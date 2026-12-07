@@ -18,7 +18,6 @@ import { join } from 'node:path';
 import { beforeEach, describe, expect, it } from 'vitest';
 import type { PersonaManifest } from '@core/types';
 import { rainClient } from '@/markets/sled/clients/rain/client.manifest';
-import ceoM from '@/markets/sled/clients/rain/personas/ceo/manifest';
 import cmoM from '@/markets/sled/clients/rain/personas/cmo/manifest';
 import cioM from '@/markets/sled/clients/rain/personas/cio/manifest';
 import stateM from '@/markets/sled/clients/rain/personas/state/manifest';
@@ -37,7 +36,7 @@ import { contextSpecs } from './_shared/context';
 
 const sum = (xs: number[]) => xs.reduce((s, x) => s + x, 0);
 const KEYS = Object.keys(CONTRACTS) as C.PersonaKey[];
-const MANIFESTS: Record<C.PersonaKey, PersonaManifest> = { ceo: ceoM, cmo: cmoM, cio: cioM, state: stateM, chw: chwM, access: accessM };
+const MANIFESTS: Record<C.PersonaKey, PersonaManifest> = { cmo: cmoM, cio: cioM, state: stateM, chw: chwM, access: accessM };
 
 // ─── 1. Contract ────────────────────────────────────────────────────────────
 
@@ -78,8 +77,7 @@ describe('RAIN data contract', () => {
 
   it('gives each persona the spec workbenches, Ask AI first in the navigation', () => {
     const expected: Record<C.PersonaKey, Array<[string, string]>> = {
-      ceo: [['valueInsights', 'full'], ['qualityGate', 'view'], ['lowValueCare', 'full'], ['dataSources', 'view']],
-      cmo: [['qualityGate', 'full'], ['lowValueCare', 'full'], ['valueInsights', 'full'], ['modelGovernance', 'cosign'], ['worklist', 'view']],
+      cmo: [['qualityGate', 'full'], ['lowValueCare', 'full'], ['modelGovernance', 'cosign'], ['worklist', 'view']],
       cio: [['modelGovernance', 'full'], ['dataSources', 'full']],
       state: [['countyExplorer', 'full'], ['valueInsights', 'full'], ['rhtpReporting', 'full']],
       chw: [['worklist', 'full'], ['scheduling', 'full']],
@@ -201,13 +199,6 @@ describe('RAIN figures reconcile', () => {
 
   it('quotes the master numbers on every KPI tile', () => {
     const tile = (k: C.PersonaKey, id: string) => CONTRACTS[k].kpis.find((t) => t.id === id)!.value;
-    expect(tile('ceo', 'members')).toBe(C.num(C.CONTRACT.members));
-    expect(tile('ceo', 'pmpm')).toBe(`$${C.CONTRACT.actualPmpm} / $${C.CONTRACT.expectedPmpm}`);
-    expect(tile('ceo', 'above')).toBe(`+${C.CONTRACT.abovePct}%`);
-    expect(tile('ceo', 'gate')).toBe(`${C.CONTRACT.gateMet} of ${C.CONTRACT.gateMeasures}`);
-    expect(tile('ceo', 'lowValue')).toBe(C.usdK(C.LOW_VALUE.annual));
-    expect(tile('ceo', 'ed')).toBe(String(C.ED.per1000));
-    expect(tile('ceo', 'days')).toBe(String(C.CONTRACT.daysLeft));
     expect(tile('cmo', 'bp')).toBe('58%');
     expect(tile('cmo', 'lowValue')).toBe(C.num(C.LOW_VALUE.services));
     expect(tile('cmo', 'coding')).toBe(`${C.CODING.members} members`);
@@ -225,7 +216,7 @@ describe('RAIN figures reconcile', () => {
     expect(tile('access', 'bookings')).toBe(String(C.CARE.brandonBookings));
     expect(tile('access', 'unconfirmed')).toBe(String(C.CARE.brandonUnconfirmed));
     expect(tile('access', 'rReplies')).toBe(String(C.CARE.brandonRReplies));
-    for (const k of ['ceo', 'cmo', 'cio', 'state'] as const) expect(CONTRACTS[k].kpis.length, k).toBe(7);
+    for (const k of ['cmo', 'cio', 'state'] as const) expect(CONTRACTS[k].kpis.length, k).toBe(7);
   });
 });
 
@@ -234,9 +225,9 @@ describe('RAIN figures reconcile', () => {
 type Flow = { ai_message?: string; suggested_chips?: string[]; capability?: string };
 
 describe('RAIN client', () => {
-  it('lists the six operator personas and then Linda in the spec order, Gregory Haskins default', () => {
-    expect(rainClient.personas.map((p) => p.identity.name)).toEqual(['Gregory Haskins, MBA', 'Dr. Naomi Castellanos', 'Raj Malhotra', 'Dr. Lauren Pike', 'Teresa Lopez, CHW', 'Brandon Kee', 'Linda Garcia']);
-    expect(rainClient.defaultPersonaId).toBe('rain_ceo');
+  it('lists the five operator personas and then Linda in the spec order, Dr. Castellanos default', () => {
+    expect(rainClient.personas.map((p) => p.identity.name)).toEqual(['Dr. Naomi Castellanos', 'Raj Malhotra', 'Dr. Lauren Pike', 'Teresa Lopez, CHW', 'Brandon Kee', 'Linda Garcia']);
+    expect(rainClient.defaultPersonaId).toBe('rain_cmo');
     expect(rainClient.branding.primaryColor).toBe('#003366');
   });
 });
@@ -331,10 +322,6 @@ describe.each(KEYS)('%s conversation', (k) => {
 describe('RAIN keeps every spec fact, in short form', () => {
   const said = (k: C.PersonaKey, id: string) => [CONTRACTS[k].steps[id].ai, ...(CONTRACTS[k].steps[id].points ?? [])].join(' ');
   it.each([
-    ['ceo', 'ceo_brief', ['$412', '$386', '6.7%', '2 of the 3', '58 days', '$618K']],
-    ['ceo', 'ceo_gap', ['$12', '73', '3.1%', '$8', '312 vs 251', '$5.50', '$0.50', '1,180']],
-    ['ceo', 'ceo_recover', ['$398', '180', 'CMS165', '268', '3 of 5', '300', '$1.1M']],
-    ['ceo', 'ceo_board', ['top 300', '73-member coding list', 'Dr. Castellanos']],
     ['cmo', 'cmo_winnemucca', ['27%', '9%', 'April', '71%', '$162K', 'red-flag', 'missing order set']],
     ['cmo', 'cmo_close', ['210', '180', '65%', '268', 'CMS165', '4 points', 'Q1']],
     ['cmo', 'cmo_campaign', ['144 in person', '268 telehealth', '37']],

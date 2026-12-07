@@ -3,17 +3,15 @@
  * on today's work and the button into their main workbench.
  */
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight, MessageSquare, PhoneCall, Sparkles } from 'lucide-react';
+import { ArrowRight, MessageSquare, PhoneCall } from 'lucide-react';
 import { CARE, LINDA } from '@/data/rain/_shared/constants';
 import { getTeresaWorklist } from '@/data/rain/_shared/records';
 import { Button, ValueBasedCareCard } from '@/components/value-based-care/shell/valueBasedCareKit';
-import { useRainState } from '@/components/value-based-care/shell/store';
 import { CampaignProgress } from './quality';
 
 /** Today's work for the care team (no insights, no capability tags). */
 export function TaskBriefing({ role }: { role: 'chw' | 'access' }) {
   const navigate = useNavigate();
-  const { approved } = useRainState();
   if (role === 'chw') {
     const list = getTeresaWorklist();
     return (
@@ -31,14 +29,6 @@ export function TaskBriefing({ role }: { role: 'chw' | 'access' }) {
               <b>Needs attention:</b> {CARE.teresaNoCallback} patients you called yesterday have not called back.
             </span>
           </li>
-          {approved.outreach300 && (
-            <li className="flex items-start gap-2 text-[13px]">
-              <Sparkles className="mt-0.5 h-4 w-4 flex-shrink-0 text-brand" aria-hidden="true" />
-              <span>
-                <b>New from Gregory Haskins:</b> outreach worklist for the top 300 impactable members.
-              </span>
-            </li>
-          )}
         </ul>
         <div className="mt-3">
           <CampaignProgress compact />

@@ -53,8 +53,8 @@ describe('recorded adapter', () => {
   });
 
   it('answers a chip with the same turn the scripted engine picks', async () => {
-    const ref = { clientId: 'rain', personaId: 'rain_ceo' };
-    const manifest = (await getMarkets().flatMap((m) => m.clients).find((c) => c.id === 'rain')!.personas.find((p) => p.id === 'rain_ceo')!.load()).default as PersonaManifest;
+    const ref = { clientId: 'rain', personaId: 'rain_cmo' };
+    const manifest = (await getMarkets().flatMap((m) => m.clients).find((c) => c.id === 'rain')!.personas.find((p) => p.id === 'rain_cmo')!.load()).default as PersonaManifest;
     const [chip, flowKey] = Object.entries(manifest.flows.chipToFlowKey).find(([, k]) => k in manifest.flows.chatFlows)!;
     const turn = await api.ask({ ...ref, input: chip });
     expect(turn.id).toBe(flowKey);

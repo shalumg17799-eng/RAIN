@@ -10,7 +10,7 @@ describe('registry', () => {
   it('resolves the client from its market', () => {
     const found = findClient('rain');
     expect(found?.market.id).toBe('sled');
-    expect(found?.client.defaultPersonaId).toBe('rain_ceo');
+    expect(found?.client.defaultPersonaId).toBe('rain_cmo');
   });
 
   it('finds a persona module', () => {

@@ -73,12 +73,6 @@ export default function Worklist({ access, filter }: { access: Access; filter: s
           <Inbox className="mt-0.5 h-4 w-4 flex-shrink-0 text-brand" aria-hidden="true" />
           From {personaUi('cmo').identity.greeting}: BP campaign, {BP.nearControl} patients; {CARE.teresaTop} top priority at your sites this week.
         </p>
-        {store.approved.outreach300 && (
-          <p className="flex items-start gap-2 rounded-xl bg-brand/[0.06] px-3 py-2 text-[12.5px] text-text">
-            <Sparkles className="mt-0.5 h-4 w-4 flex-shrink-0 text-brand" aria-hidden="true" />
-            From Gregory Haskins: top 300 outreach worklist, queued after the BP campaign.
-          </p>
-        )}
         {pendingFix && (
           <p role="status" className="flex items-start gap-2 rounded-xl border border-warning/40 bg-warning-subtle px-3 py-2 text-[12.5px] text-warning-700">
             <AlertTriangle className="mt-0.5 h-4 w-4 flex-shrink-0" aria-hidden="true" />

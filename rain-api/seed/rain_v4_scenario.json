@@ -3,7 +3,6 @@
  "constants": {
   "ILLUSTRATIVE": "Synthetic data for a demo. Sierra Basin Community Health, High Desert Health Plan and every person shown are fictional.",
   "PERSONAS": {
-   "ceo": "rain_ceo",
    "cmo": "rain_cmo",
    "hargrove": "rain_hargrove",
    "cio": "rain_cio",

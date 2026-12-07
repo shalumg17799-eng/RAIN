@@ -32,37 +32,6 @@ const tile = (k: C.PersonaKey, id: string) => CONTRACTS[k].kpis.find((t) => t.id
 const measure = (id: C.MeasureId) => C.MEASURES.find((m) => m.id === id)!;
 
 describe('RAIN signal cards quote the master numbers', () => {
-  it('CEO: cost above expected', () => {
-    const t = said('ceo', 'SIG-CEO-1');
-    for (const f of [
-      `$${C.CONTRACT.actualPmpm} vs $${C.CONTRACT.expectedPmpm}`,
-      C.num(C.CONTRACT.members),
-      `${C.CONTRACT.abovePct}%`,
-      C.usdM(C.CONTRACT.annualGap),
-    ]) {
-      expect(t, f).toContain(f);
-    }
-  });
-
-  it('CEO: quality gate at risk', () => {
-    const t = said('ceo', 'SIG-CEO-2');
-    expect(t).toContain(`${C.CONTRACT.gateMet} of the ${C.CONTRACT.gateNeeded} measures needed`);
-    expect(t).toContain(`${C.BP.shortPts} points short`);
-    expect(t).toContain(`${C.CONTRACT.daysLeft} days left`);
-    expect(signal('ceo', 'SIG-CEO-2').metric).toBe(
-      `${C.CONTRACT.gateMet} of ${C.CONTRACT.gateMeasures} met · needs ${C.CONTRACT.gateNeeded}`,
-    );
-  });
-
-  it('CEO: low-value care, led by the largest library item', () => {
-    const t = said('ceo', 'SIG-CEO-3');
-    expect(t).toContain(`${C.num(C.LOW_VALUE.services)} services across ${C.LOW_VALUE.measures} measures`);
-    expect(signal('ceo', 'SIG-CEO-3').metric).toBe(`${C.usdK(C.LOW_VALUE.annual)} a year`);
-    const largest = [...C.LV_MEASURES].sort((a, b) => b.dollars - a.dollars)[0];
-    expect(largest.name.toLowerCase()).toContain('low back pain');
-    expect(t).toContain('Low back pain imaging is the largest item');
-  });
-
   it('CMO: BP control, low back pain imaging and coding recapture', () => {
     const bp = measure('CMS165');
     const t1 = said('cmo', 'SIG-CMO-1');
@@ -121,8 +90,6 @@ describe('RAIN signal cards quote the master numbers', () => {
 
 describe('RAIN hand-offs and the remaining tiles', () => {
   it('hands off exactly the counts the constants hold', () => {
-    expect(HANDOFFS.outreach300.count).toBe(C.COHORT.topRanked);
-    expect(HANDOFFS.coding73.count).toBe(C.CODING.members);
     expect(HANDOFFS.bp412.count).toBe(C.BP.nearControl);
     expect(HANDOFFS.shareNetworks.count).toBe(C.STATE.networks);
     for (const h of Object.values(HANDOFFS)) {
@@ -211,7 +178,6 @@ describe('RAIN cited sources', () => {
   const UNLISTED = [
     'Aggregated Claims',
     'All aggregated sources',
-    'All executive data sources',
     'BP Campaign Worklist',
     'Care Plan Templates',
     'Contact Log',
@@ -230,7 +196,7 @@ describe('RAIN cited sources', () => {
   });
 
   it.todo(
-    'sources: signal/step sources in ceo/cmo/cio/state/chw/access.json name labels absent from _shared/sources.ts ALL_SOURCES (the Data Sources workbench): Aggregated Claims, BP Campaign Worklist, Care Plan Templates, Contact Log, Data Quality Monitor, Data Sources Registry, EHR Schedule, Grantee Registry, Model Card, Pipeline Monitor, Screening Tool, Worklist Hand-off (plus the umbrella labels "All aggregated sources" / "All executive data sources")',
+    'sources: signal/step sources in cmo/cio/state/chw/access.json name labels absent from _shared/sources.ts ALL_SOURCES (the Data Sources workbench): Aggregated Claims, BP Campaign Worklist, Care Plan Templates, Contact Log, Data Quality Monitor, Data Sources Registry, EHR Schedule, Grantee Registry, Model Card, Pipeline Monitor, Screening Tool, Worklist Hand-off (plus the umbrella label "All aggregated sources")',
   );
 });
 

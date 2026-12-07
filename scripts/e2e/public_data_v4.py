@@ -32,7 +32,7 @@ overlay_src = "\n".join(ROOT.joinpath("rain-api", f).read_text(encoding="utf-8")
                         if ROOT.joinpath("rain-api", f).exists())
 # the contracts as the backend renders them now (templates + computed numbers)
 import urllib.request  # noqa: E402
-with urllib.request.urlopen("http://localhost:8003/api/v4/ui/data?clientId=rain", timeout=120) as _r:
+with urllib.request.urlopen(f"{UI}/api/v4/ui/data?clientId=rain", timeout=120) as _r:
     seed = json.loads(_r.read())["sections"]
 viz_queries = {v["props"]["query"]: f"{k}.{vid}" for k, c in seed["contracts"].items()
                for vid, v in c["viz"].items() if v["type"] == "query_table"}

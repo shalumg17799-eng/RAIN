@@ -14,7 +14,6 @@ import type { ContextKind } from '@/data/rain/_shared/context';
 import { contextSpecs } from '@/data/rain/_shared/context';
 import { selectionFor } from '@/components/value-based-care/shell/store';
 import { DriveScatter, ModelCard } from '@/components/value-based-care/cards/governance';
-import { ScenarioPanel, SegmentPyramid, SiteCompare, Waterfall } from '@/components/value-based-care/cards/insight';
 import { CampaignPreview, CampaignProgress } from '@/components/value-based-care/cards/quality';
 import { BriefPreview, ExportCard, HandoffCards, LaunchCard, Signoff } from '@/components/value-based-care/cards/actions';
 import { CountyMap, CountyTable } from '@/components/value-based-care/cards/state';
@@ -27,10 +26,6 @@ const entry = (type: string, component: BespokeEntry['component']) => bespoke({ 
 
 export const RAIN_CATALOG: BespokeEntry[] = [
   entry('rain.key_points', KeyPointsCard),
-  entry('rain.site_compare', SiteCompare),
-  entry('rain.waterfall', Waterfall),
-  entry('rain.segment_pyramid', SegmentPyramid),
-  entry('rain.scenario_panel', ScenarioPanel),
   entry('rain.campaign_preview', CampaignPreview),
   entry('rain.campaign_progress', CampaignProgress),
   entry('rain.launch_card', LaunchCard),

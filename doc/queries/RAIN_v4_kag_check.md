@@ -1,22 +1,22 @@
 # RAIN v0.4 knowledge graph (KAG): release check
 
-Release **`rain-v4.1.0`** in Neo4j database `neo4j` of the compose project `rain4` (http://localhost:17477/browser/, bolt://localhost:17690). Written by `scripts/e2e/kag_v4_refresh.py` on 2026-11-10T16:30:36+00:00 (git unknown (set RAIN_GIT_COMMIT)); re-run that script to rebuild the release and this file.
+Release **`rain-v4.1.0`** in Neo4j database `neo4j` of the compose project `rain4` (http://localhost:17477/browser/, bolt://localhost:17690). Written by `scripts/e2e/kag_v4_refresh.py` on 2026-11-30T08:54:40+00:00 (git 7d044aa); re-run that script to rebuild the release and this file.
 
-**21 of 21 checks pass**.
+**20 of 21 checks pass**; failing: K21.
 
 ## What the release holds
 
-2,456 nodes and 3,437 relationships, all with `release = 'rain-v4.1.0'`, built from:
+2,438 nodes and 3,362 relationships, all with `release = 'rain-v4.1.0'`, built from:
 
-- PRD seed: knowledge-gathering/seeds/rain_v4_prd_seed.py (sha 940de2559fcb)
+- PRD seed: knowledge-gathering/seeds/rain_v4_prd_seed.py (sha fc55edbe3634)
 - ontology: artifacts/rain-v4-kag-records.json (present) + platform/ontology/upper-ontology.v1.json
 - postgres: rain_v4 synthetic, public_data, ui_v4: 84 tables, 65 foreign keys (pg_catalog, exact counts)
 - planned DDL: doc/prd/RAIN_Platform_PRD_v0.4_planned_schemas.sql: 53 planned tables
 - computed context: rain-api ui_data_v4.load_sections (computed now); templates from ui_v4.dataset (templates)
-- query pack: doc/queries/rain_v4_persona_queries.sql: 70 queries; backend PERSONA_IDS 7
+- query pack: doc/queries/rain_v4_persona_queries.sql: 60 queries; backend PERSONA_IDS 6
 - flows: rain-api/flow_v4.py: 9 endpoints
-- frontend: WORKBENCHES 11, switcher personas 7
-- public manifest: .data/public/MANIFEST.md (present)
+- frontend: WORKBENCHES 11, switcher personas 6
+- public manifest: .data/public/MANIFEST.md (missing)
 
 Graph model (main paths):
 
@@ -31,16 +31,28 @@ Graph model (main paths):
 
 Every run that deleted something is logged on the release node (`MATCH (r:Release) RETURN r.cleanup_log`).
 
-- **2026-11-10 (first run)** (run `b1c8b8aae47d`):
-  - unreleased v1/v2 seed graph and Platform upper-ontology nodes: 278 nodes, 581 relationships (CachedQuestion 40, CascadeBranch 5, ClosureEvent 1, Concept 15, Concept:Platform 9, Constant 1, CountyRegion 3, CoverageGap 2, KPI 71, Persona 11, Signal 33, SourceField 49, SourceSystem 38)
-  - superseded releases: `rain-v4.0.0` 744 nodes, 1094 relationships
+- **2026-11-17T08:19:04+00:00** (run `bc7a2b50c984`):
+  - unreleased v1/v2 seed graph and Platform upper-ontology nodes: 570 nodes, 929 relationships (Attribute 210, CachedQuestion 40, CascadeBranch 5, ClosureEvent 1, Concept 70, Concept:Platform 9, Constant 1, CountyRegion 3, CoverageGap 2, Entity 26, KPI 71, Persona 11, Signal 33, SourceField 49, SourceSystem 39)
+  - superseded releases: `rain-v2.0.0` 533 nodes, `rain-v3.0.0` 523 nodes, 1321 relationships
   - stale content of `rain-v4.1.0` from an earlier run: 0 nodes, 0 relationships
-- **2026-11-10T16:29:43+00:00** (run `1bcfdd6e5185`):
+- **2026-11-30T07:32:44+00:00** (run `bb5b3dad2fa0`):
   - unreleased v1/v2 seed graph and Platform upper-ontology nodes: 0 nodes, 0 relationships
   - superseded releases: none, 0 relationships
-  - stale content of `rain-v4.1.0` from an earlier run: 147 nodes, 511 relationships
+  - stale content of `rain-v4.1.0` from an earlier run: 10 nodes, 38 relationships
+- **2026-11-30T07:36:41+00:00** (run `c774e8d846f3`):
+  - unreleased v1/v2 seed graph and Platform upper-ontology nodes: 0 nodes, 0 relationships
+  - superseded releases: none, 0 relationships
+  - stale content of `rain-v4.1.0` from an earlier run: 7 nodes, 29 relationships
+- **2026-11-30T07:37:41+00:00** (run `913b8f252723`):
+  - unreleased v1/v2 seed graph and Platform upper-ontology nodes: 0 nodes, 0 relationships
+  - superseded releases: none, 0 relationships
+  - stale content of `rain-v4.1.0` from an earlier run: 1 nodes, 0 relationships
+- **2026-11-30T08:54:40+00:00** (run `e8a49720ae04`):
+  - unreleased v1/v2 seed graph and Platform upper-ontology nodes: 0 nodes, 0 relationships
+  - superseded releases: none, 0 relationships
+  - stale content of `rain-v4.1.0` from an earlier run: 0 nodes, 8 relationships
 
-This run: before 2,456 nodes / 3,429 relationships (rain-v4.1.0 2456); after 2,456 / 3,437 (rain-v4.1.0 2456).
+This run: before 2,438 nodes / 3,370 relationships (rain-v4.1.0 2438); after 2,438 / 3,362 (rain-v4.1.0 2438).
 
 ## Checks
 
@@ -52,7 +64,7 @@ MATCH (n) RETURN coalesce(n.release, '(none)') AS release, count(*) AS nodes ORD
 
 | release | nodes |
 |---|---|
-| rain-v4.1.0 | 2456 |
+| rain-v4.1.0 | 2438 |
 
 ### K02 PASS: No node without a release (the v1/v2 seed graph is gone)
 
@@ -78,7 +90,7 @@ MATCH (n) WHERE any(l IN labels(n) WHERE l IN ['KPI','SourceField','CachedQuesti
 
 _no rows_
 
-### K05 PASS: Exactly 7 personas, each with a backend id and a UI persona id
+### K05 PASS: Exactly 6 personas, each with a backend id and a UI persona id
 
 ```cypher
 MATCH (p:Persona {release: 'rain-v4.1.0'}) RETURN count(p) AS personas, count(p.persona_id) AS with_kag_id, count(p.ui_persona_id) AS with_ui_id
@@ -86,9 +98,9 @@ MATCH (p:Persona {release: 'rain-v4.1.0'}) RETURN count(p) AS personas, count(p.
 
 | personas | with_kag_id | with_ui_id |
 |---|---|---|
-| 7 | 7 | 7 |
+| 6 | 6 | 6 |
 
-### K06 PASS: Only the seven personas: every Persona is a PRD v0.4 persona of v0.3 origin, and no RetiredPersona node
+### K06 PASS: Only the six personas: every Persona is a PRD v0.4 persona of v0.3 origin, and no RetiredPersona node
 
 ```cypher
 MATCH (p) WHERE (p:Persona AND (p.release <> 'rain-v4.1.0' OR p.prd_origin <> 'v0.3' OR p.prd_version <> 'v0.4')) OR p:RetiredPersona RETURN labels(p) AS labels, p.name AS persona, p.release AS release
@@ -104,13 +116,12 @@ MATCH (p:Persona {release: 'rain-v4.1.0'}) RETURN p.order AS order, p.name AS pe
 
 | order | persona | kag_id | ui_id | ui_status | workbenches | queries |
 |---|---|---|---|---|---|---|
-| 1 | Gregory Haskins, MBA | rain_ceo | rain_ceo | switcher | 4 | 10 |
-| 2 | Dr. Naomi Castellanos | rain_cmo | rain_cmo | switcher | 5 | 10 |
-| 3 | Raj Malhotra | rain_cio | rain_cio | switcher | 2 | 10 |
-| 4 | Dr. Lauren Pike | rain_state | rain_state | switcher | 3 | 10 |
-| 5 | Teresa Lopez, CHW | rain_chw | rain_chw | switcher | 2 | 10 |
-| 6 | Brandon Kee | rain_access | rain_access | switcher | 2 | 10 |
-| 7 | Linda Garcia | patient_linda_garcia | rain_linda | switcher | 1 | 10 |
+| 1 | Dr. Naomi Castellanos | rain_cmo | rain_cmo | switcher | 5 | 10 |
+| 2 | Raj Malhotra | rain_cio | rain_cio | switcher | 2 | 10 |
+| 3 | Dr. Lauren Pike | rain_state | rain_state | switcher | 3 | 10 |
+| 4 | Teresa Lopez, CHW | rain_chw | rain_chw | switcher | 2 | 10 |
+| 5 | Brandon Kee | rain_access | rain_access | switcher | 2 | 10 |
+| 6 | Linda Garcia | patient_linda_garcia | rain_linda | switcher | 1 | 10 |
 
 ### K08 PASS: Every persona has pack queries
 
@@ -128,7 +139,7 @@ MATCH (p:Persona {release: 'rain-v4.1.0'}) WHERE NOT (p)-[:USES]->(:Workbench) A
 
 _no rows_
 
-### K10 PASS: Every pack query is in the graph (70 in doc/queries/rain_v4_persona_queries.sql)
+### K10 PASS: Every pack query is in the graph (60 in doc/queries/rain_v4_persona_queries.sql)
 
 ```cypher
 MATCH (q:Query {release: 'rain-v4.1.0'}) RETURN count(q) AS queries
@@ -136,7 +147,7 @@ MATCH (q:Query {release: 'rain-v4.1.0'}) RETURN count(q) AS queries
 
 | queries |
 |---|
-| 70 |
+| 60 |
 
 ### K11 PASS: Every query reads at least one existing Table node and names no missing table
 
@@ -162,9 +173,9 @@ MATCH (t:Table {release: 'rain-v4.1.0'}) RETURN t.schema AS schema, count(t) AS 
 
 | schema | tables | rows | columns |
 |---|---|---|---|
-| public_data | 24 | 83263 | 1505 |
-| synthetic | 59 | 689446 | 468 |
-| ui_v4 | 1 | 15 | 5 |
+| public_data | 24 | 64891 | 1505 |
+| synthetic | 59 | 689428 | 468 |
+| ui_v4 | 1 | 22 | 5 |
 
 ### K14 PASS: Every column belongs to exactly one table; every foreign key points at a column of a table
 
@@ -222,13 +233,15 @@ MATCH (f:Flow {release: 'rain-v4.1.0'}) WHERE f.method = 'POST' AND NOT (f)-[:WR
 
 _no rows_
 
-### K21 PASS: Every data source has a load status; blocked ones say why
+### K21 FAIL: Every data source has a load status; blocked ones say why
 
 ```cypher
 MATCH (s:DataSource {release: 'rain-v4.1.0'}) WHERE s.load_status IS NULL OR (s.load_status = 'blocked' AND s.blocked_reason IS NULL) OR s.load_status = 'missing' RETURN s.name AS source, s.load_status AS status
 ```
 
-_no rows_
+| source | status |
+|---|---|
+| County Health Rankings (archived 2025 + March 2026) | missing |
 
 ### K22 info: Data sources by load status
 
@@ -241,7 +254,8 @@ MATCH (s:DataSource {release: 'rain-v4.1.0'}) RETURN s.load_status AS status, co
 | blocked | 5 | FCC National Broadband Map, CMS Medicare Geographic Variation, VSAC value sets (eCQM value-set expansions), CMS Provider of Services file (official CMS download), HRSA FORHP data files (eligible ZIP codes, county and tract workbook) |
 | computed | 5 | Low-value care measure library, HIE ADT feed (synthetic), RAIN cost model, RAIN impactability score, eCQM engine |
 | generated | 7 | Synthea (MITRE), Synthetic MCO eligibility and attribution, Synthetic claims (Synthea output, adjusted to Nevada Medicaid patterns), Synthetic EHR (FHIR R4 US Core), Synthetic remote BP readings, Synthetic schedules, eligibility responses and SMS logs, Contract benchmark |
-| loaded | 16 | CDC PLACES (2025 release), CDC/ATSDR Social Vulnerability Index (2022), HRSA Health Professional Shortage Areas, County Health Rankings (archived 2025 + March 2026), USDA Rural-Urban Continuum Codes (2023), HRSA FORHP rural areas, Census ZCTA relationship and gazetteer files, Census cartographic boundary files (2024), Census ACS 5-year (2020 to 2024), HRSA health center sites, CMS Hospital General Information and quality, CMS Provider of Services file, NPPES NPI Registry, HRSA Uniform Data System (UDS), CMS eCQMs (CMS165, CMS122, CMS125, CMS130, CMS2), OpenStreetMap road network (via Geofabrik) |
+| loaded | 15 | CDC PLACES (2025 release), CDC/ATSDR Social Vulnerability Index (2022), HRSA Health Professional Shortage Areas, USDA Rural-Urban Continuum Codes (2023), HRSA FORHP rural areas, Census ZCTA relationship and gazetteer files, Census cartographic boundary files (2024), Census ACS 5-year (2020 to 2024), HRSA health center sites, CMS Hospital General Information and quality, CMS Provider of Services file, NPPES NPI Registry, HRSA Uniform Data System (UDS), CMS eCQMs (CMS165, CMS122, CMS125, CMS130, CMS2), OpenStreetMap road network (via Geofabrik) |
+| missing | 1 | County Health Rankings (archived 2025 + March 2026) |
 
 ### K23 info: Nodes by label
 
@@ -253,15 +267,15 @@ MATCH (n {release: 'rain-v4.1.0'}) RETURN labels(n)[1] AS label, count(*) AS nod
 |---|---|
 | Column | 1978 |
 | Table | 84 |
-| Query | 70 |
+| Query | 60 |
 | Class | 59 |
 | MetricGroup | 40 |
 | DataSource | 33 |
 | System | 30 |
 | Dataset | 29 |
-| Enterprise | 28 |
+| Enterprise | 24 |
 | SuccessMetric | 17 |
-| Step | 16 |
+| Step | 12 |
 | Workbench | 11 |
 | Metric | 10 |
 | Flow | 9 |
@@ -290,15 +304,15 @@ MATCH ({release: 'rain-v4.1.0'})-[r]->() RETURN type(r) AS type, count(*) AS rel
 |---|---|
 | HAS_COLUMN | 1978 |
 | COMPUTED_FROM | 206 |
-| READS | 192 |
+| READS | 175 |
 | IN_SCHEMA | 84 |
-| ALIGNS_TO | 81 |
-| SEES | 71 |
-| ASKS | 70 |
+| ALIGNS_TO | 80 |
 | DERIVED_FROM | 69 |
-| SHOWS | 67 |
 | RELATES_TO | 66 |
 | REFERENCES | 65 |
+| ASKS | 60 |
+| SEES | 60 |
+| SHOWS | 59 |
 | MAPS_TO | 59 |
 | FED_BY | 59 |
 | FEEDS | 33 |
@@ -307,29 +321,29 @@ MATCH ({release: 'rain-v4.1.0'})-[r]->() RETURN type(r) AS type, count(*) AS rel
 | PROVIDED_BY | 25 |
 | WRITES | 25 |
 | LOADS | 24 |
-| USES | 19 |
-| OWNS_METRIC | 16 |
-| HAS_STEP | 16 |
-| TAGGED_WITH | 16 |
+| USES | 15 |
 | SERVES | 13 |
-| HAS_SIGNAL | 12 |
-| REFERS_TO | 12 |
+| OWNS_METRIC | 13 |
+| HAS_STEP | 12 |
+| TAGGED_WITH | 12 |
 | REPORTS | 10 |
+| HAS_SIGNAL | 9 |
+| REFERS_TO | 9 |
 | TRIGGERS | 8 |
-| LANDS_ON | 7 |
-| PARTICIPATES_IN | 7 |
 | SERVES_COUNTY | 6 |
 | OVERSEES | 6 |
 | SUPPORTS | 6 |
-| VIEWS | 6 |
-| WORKS_FOR | 6 |
+| LANDS_ON | 6 |
+| PARTICIPATES_IN | 6 |
 | HAS_MEASURE | 5 |
 | INSTANCE_OF | 5 |
+| VIEWS | 5 |
+| WORKS_FOR | 5 |
 | HAS_PROPERTY | 5 |
-| LAUNCHES | 4 |
 | SEGMENTED_BY | 3 |
+| LAUNCHES | 3 |
 
-_12 more rows_
+_11 more rows_
 
 ### K25 PASS: Every Table node exists in Postgres rain_v4, and every table of the three schemas has a Table node
 

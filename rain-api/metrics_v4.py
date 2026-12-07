@@ -30,8 +30,8 @@ CONFIG = {
     "linda": "M-40107",                      # the patient persona (Use Case C)
     "chw": "Teresa Lopez", "access": "Brandon Kee",
     "imaging_site": "winnemucca",            # the low back pain imaging outlier site
-    # the seven personas, in switcher order
-    "personas": {"ceo": "rain_ceo", "cmo": "rain_cmo", "cio": "rain_cio", "state": "rain_state",
+    # the six personas, in switcher order (CMO first and default: the CEO persona is retired)
+    "personas": {"cmo": "rain_cmo", "cio": "rain_cio", "state": "rain_state",
                  "chw": "rain_chw", "access": "rain_access", "linda": "rain_linda"},
     "illustrative": "Synthetic data for a demo. Sierra Basin Community Health, High Desert Health Plan and every person shown are fictional.",
     "product": "Ask AI",

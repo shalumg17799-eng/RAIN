@@ -19,25 +19,6 @@ exports[`shared pages render identically per persona > rain/rain_access 1`] = `
 }
 `;
 
-exports[`shared pages render identically per persona > rain/rain_ceo 1`] = `
-{
-  "actionDiagram": "fa65395520",
-  "agentInventory": "fc48bf85ea",
-  "agentObservability": "d20ba27473",
-  "anomalyDiagram": "02082f8b2a",
-  "dataSources": "!error window.matchMedia is not a function",
-  "governance": "ad1a510b97",
-  "journey": "8c18a90618",
-  "myReports": "aa776c8e0f",
-  "predictiveDiagram": "abf52db9ec",
-  "proactiveDiagram": "10f8bc222e",
-  "risk": "85f325aa8b",
-  "segmentationDiagram": "366b5852b0",
-  "stats": "489568ec2b",
-  "talkToDataDiagram": "2073fc6e5f",
-}
-`;
-
 exports[`shared pages render identically per persona > rain/rain_chw 1`] = `
 {
   "actionDiagram": "d9454770f6",

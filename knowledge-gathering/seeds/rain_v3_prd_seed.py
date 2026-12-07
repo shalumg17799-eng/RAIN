@@ -257,23 +257,12 @@ def build_records():
 
     # ---- personas --------------------------------------------------------------------------
     personas = [
-        ("GregoryHaskins", "Gregory Haskins, MBA", "Chief Executive Officer", "A", 1,
-         "org:SierraBasinCommunityHealth", "page:AskCockpitAI",
-         "FQHC CEO focused on data-driven operations and sustainability",
-         ["MCO contract reports", "claims", "finance", "RAIN cost model"],
-         [("ValueInsights", "full"), ("QualityGateAndCampaigns", "view"),
-          ("LowValueCare", "full"), ("DataSources", "view")],
-         ["Why are we above expected cost?", "Which members drive the most spend?",
-          "How close are we to the quality gate?", "Where is the low-value care?",
-          "What happens if we do nothing?", "Compare our sites on cost per member",
-          "Generate the board brief"],
-         "the money"),
         ("NaomiCastellanos", "Dr. Naomi Castellanos",
          "Chief Medical Officer and Value-Based Care Quality Lead", "A", 2,
          "org:SierraBasinCommunityHealth", "page:AskCockpitAI",
          "FQHC CMO accountable for quality measures, provider practice and outcomes",
          ["EHR", "eCQM reports", "UDS reporting", "claims", "RAIN quality engine"],
-         [("QualityGateAndCampaigns", "full"), ("LowValueCare", "full"), ("ValueInsights", "full"),
+         [("QualityGateAndCampaigns", "full"), ("LowValueCare", "full"),
           ("ModelGovernance", "co-sign"), ("Worklist", "view")],
          ["How close are we to each quality target?", "Which patients are closest to BP control?",
           "Show low-value care by site", "Which providers order the most low-value imaging?",
@@ -328,8 +317,6 @@ def build_records():
             R(f"persona:{key}", "LANDS_ON", landing),
             R(f"persona:{key}", "VIEWS", "checkpoint:Q3Reconciliation2026", angle=angle),
             *[R(f"persona:{key}", "USES", f"workbench:{w}", access=a) for w, a in wbs])
-    rels.append(R("persona:NaomiCastellanos", "REPORTS_TO", "persona:GregoryHaskins"))
-    rels.append(R("persona:RajMalhotra", "REPORTS_TO", "persona:GregoryHaskins"))
 
     add(N("persona:LindaGarcia", "Persona", name="Linda Garcia", role="Patient", order=3,
           archetype="58-year-old Medicaid member in Battle Mountain with hypertension and "
@@ -345,17 +332,6 @@ def build_records():
 
     # ---- priority signals -------------------------------------------------------------------
     signals = [
-        ("GregoryHaskins", "CostAboveExpected", "Cost Running Above Expected", "CRITICAL",
-         "Q3 reconciliation shows $412 PMPM against an expected $386 across 9,400 attributed "
-         "members, 6.7 percent above expected, about $2.9M annualized. 236 high-need members "
-         "(2.5 percent) account for 41 percent of spend.", "metric:PmpmActualVsExpected"),
-        ("GregoryHaskins", "QualityGateAtRisk", "Quality Gate at Risk", "CRITICAL",
-         "Shared savings require 3 of 5 quality measures at target. The network meets 2. "
-         "Blood pressure control (CMS165) is 7 points short with 58 days left.",
-         "metric:QualityGateStatus"),
-        ("GregoryHaskins", "LowValueCareSpend", "Low-Value Care Spend", "WARNING",
-         "2,140 services across 14 low-value care measures, $618K annualized. Imaging for "
-         "uncomplicated low back pain is the largest single item.", "metric:LowValueCare"),
         ("NaomiCastellanos", "BpControlShort", "Blood Pressure Control Short of Target",
          "CRITICAL", "CMS165 is at 58 percent against a 65 percent target. About 180 more of "
          "the 2,250 hypertensive members need a controlled reading. 412 of them had a last "
@@ -400,40 +376,6 @@ def build_records():
 
     # ---- guided conversation steps (Use Case A personas) ------------------------------------
     steps = [
-        ("GregoryHaskins", 1, "ProactiveIntelligence", "(Initial greeting, no prompt)",
-         "Flags the three signals: $412 vs $386 PMPM (+6.7%), quality gate at 2 of the "
-         "needed 3 with 58 days left, $618K/yr in low-value care; most of the gap is "
-         "explainable and part of it recoverable this year.",
-         "Three signal cards. KPI tiles. PMPM actual-vs-expected trend line since January.",
-         ["Claims", "MCO Eligibility", "Contract Benchmark", "eCQM Engine", "Low-Value Care Library"],
-         None),
-        ("GregoryHaskins", 2, "ConvergedConversation", "Break down the gap",
-         "The $26 PMPM gap has four parts: $12 coding gap (73 high-need members not "
-         "recaptured, expected cost understated ~3.1%), $8 excess avoidable ED (312 vs 251 "
-         "per 1,000), $5.50 low-value care, $0.50 noise. Half is a documentation fix; most "
-         "of the rest traces to ~1,180 changeable rising-risk members.",
-         "Waterfall $386 to $412 with four labeled bars. Segment pyramid: 236 high-need, "
-         "1,180 impactable, 7,984 stable, with share of spend.",
-         ["Claims", "EHR (FHIR)", "MCO Eligibility", "Contract Benchmark",
-          "CMS Medicare Geographic Variation"],
-         ("ValueInsights", True)),
-        ("GregoryHaskins", 3, "PredictiveIntelligence", "What can we still recover by December 31?",
-         "Three moves: recapture coding for the 73 members (corrects benchmark to ~$398), "
-         "get ~180 more hypertensive members controlled to pass the gate (home cuff "
-         "readings count for CMS165; telehealth recheck for the 268 driving >1 hour), and "
-         "start outreach to the top 300 impactable members (~$1.1M avoided over 12 months).",
-         "Scenario panel: do nothing vs three moves. Bars for gap, quality gate, 12-month "
-         "avoided cost. Timeline to December 31.",
-         ["RAIN Cost Model", "eCQM Engine", "Impactability Score", "Travel Time (OpenStreetMap)",
-          "Contract Benchmark"],
-         None),
-        ("GregoryHaskins", 4, "AutomatedAction", "Generate the board brief",
-         "One-page board brief: the checkpoint, the four-part gap, the three moves with "
-         "owners and dates, the 2027 renegotiation position. Two hand-offs for approval: "
-         "top-300 outreach worklist to the care team, 73-member coding recapture list to "
-         "Dr. Castellanos.",
-         "Brief preview. Two hand-off cards with Approve buttons.",
-         ["All Use Case A sources"], None),
         ("NaomiCastellanos", 1, "ProactiveIntelligence", "(Initial greeting, no prompt)",
          "Three quality signals: BP control at 58% needs 65% in 58 days; 412 hypertensive "
          "members within 10 points of control so the target is reachable; a low-value "

@@ -112,7 +112,7 @@ export interface WorkbenchMeta {
 
 /** The workbench catalog (spec), in the order the left navigation lists them. */
 export const WORKBENCHES: Record<WorkbenchId, WorkbenchMeta> = {
-  valueInsights: { id: 'valueInsights', nav: 'valueInsights', path: '/value-insights', title: 'Value Insights', priority: 'P1', subtitle: 'See where cost runs above expected and why. Select a part of the gap, a segment or a site to ask about it.' },
+  valueInsights: { id: 'valueInsights', nav: 'valueInsights', path: '/value-insights', title: 'Value Insights', priority: 'P2', subtitle: 'The state view of cost and use by county: aggregated and de-identified.' },
   qualityGate: { id: 'qualityGate', nav: 'qualityGate', path: '/quality-gate', title: 'Quality Gate and Campaigns', priority: 'P1', subtitle: 'Track the five gate measures, see who is behind each gap, and approve outreach campaigns.' },
   lowValueCare: { id: 'lowValueCare', nav: 'lowValueCare', path: '/low-value-care', title: 'Low-Value Care', priority: 'P2', subtitle: 'Find care that adds cost without adding value. Sort by spend, then select a measure, site or provider.' },
   modelGovernance: { id: 'modelGovernance', nav: 'modelGovernance', path: '/model-governance', title: 'Model Governance', priority: 'P1', subtitle: 'Check the risk model before outreach uses it: review the subgroup result, compare versions, then sign off.' },

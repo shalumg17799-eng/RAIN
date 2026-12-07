@@ -265,8 +265,8 @@ def ask(body: dict, response: Response):
             flow_key = _scripted_loose_chip(match, user_input)
         if not flow_key and not query:
             query = pq.find_query(persona_id, user_input, "close")
-            # A query whose question is also a scripted question (CEO-S5 "Compare our sites on cost
-            # per member") is left to the scripted answer here; its id or exact text still runs it.
+            # A query whose question is also a scripted question is left to the scripted answer
+            # here; its id or exact text still runs it.
             if query and pq._loose(query["question"]) in _scripted_questions(match):
                 query = None
         if not flow_key and not query:

@@ -38,4 +38,11 @@ $v3 = Get-Content "$out\03-rain-v3.sql"
 $v3 = $v3 -replace "^CREATE DATABASE rain_v3 .*$", "CREATE DATABASE rain_v3 WITH TEMPLATE = template0 ENCODING = 'UTF8';"
 [IO.File]::WriteAllLines((Join-Path (Get-Location) "$out\03-rain-v3.sql"), $v3)  # UTF-8, no BOM
 
-Write-Host "Wrote $out\01-roles.sql, $out\02-rain.sql and $out\03-rain-v3.sql"
+# The PRD v0.4 database (rain_v4: synthetic + public_data + ui_v4), same locale rewrite.
+& "$PgBin\pg_dump.exe" -U $AdminUser -h localhost -d rain_v4 --create --no-owner --encoding=UTF8 -f "$out\04-rain-v4.sql"
+if ($LASTEXITCODE -ne 0) { throw "pg_dump rain_v4 failed" }
+$v4 = Get-Content "$out\04-rain-v4.sql"
+$v4 = $v4 -replace "^CREATE DATABASE rain_v4 .*$", "CREATE DATABASE rain_v4 WITH TEMPLATE = template0 ENCODING = 'UTF8';"
+[IO.File]::WriteAllLines((Join-Path (Get-Location) "$out\04-rain-v4.sql"), $v4)  # UTF-8, no BOM
+
+Write-Host "Wrote $out\01-roles.sql, $out\02-rain.sql, $out\03-rain-v3.sql and $out\04-rain-v4.sql"

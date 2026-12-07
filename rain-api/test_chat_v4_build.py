@@ -16,7 +16,7 @@ import chat_v4
 HERE = Path(__file__).resolve().parent
 SEED = json.loads((HERE / "seed" / "rain_v4_ui_data.json").read_text(encoding="utf-8"))["sections"]
 FIXTURES = HERE / "fixtures" / "ultra_v3"
-PERSONAS = ["rain_ceo", "rain_cmo", "rain_cio", "rain_state", "rain_chw", "rain_access"]
+PERSONAS = ["rain_cmo", "rain_cio", "rain_state", "rain_chw", "rain_access"]
 
 
 @pytest.fixture(scope="module")
@@ -31,10 +31,15 @@ V4_PERSONAS = list(SEED["constants"]["PERSONAS"].values())
 @pytest.mark.parametrize("part", ["context", "briefing", "match"])
 def test_part_equals_recording(built, pid, part):
     recorded = json.loads((FIXTURES / f"{pid}.json").read_text(encoding="utf-8"))
-    if part == "context":  # v0.4 lists seven personas (the patient joins the switcher) and a new tagline; the rest is unchanged
+    if part == "context":  # v0.4 lists six personas (CEO retired, the patient joins the switcher) and a new tagline;
+        # the CMO's own navSlots also drop valueInsights, the CEO's old provider-scope view; the rest is unchanged
         def keep(c):
-            return {k: v for k, v in c.items() if k not in ("personas", "client")}
+            rest = {k: v for k, v in c.items() if k not in ("personas", "client")}
+            rest["persona"] = {k: v for k, v in rest["persona"].items() if k != "navSlots"}
+            return rest
         assert keep(built[pid][part]) == keep(recorded[part])
+        expected_nav = [s for s in recorded[part]["persona"]["navSlots"] if not (pid == "rain_cmo" and s == "valueInsights")]
+        assert built[pid][part]["persona"]["navSlots"] == expected_nav
         assert [p["id"] for p in built[pid][part]["personas"]] == V4_PERSONAS
         return
     assert built[pid][part] == recorded[part]

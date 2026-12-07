@@ -35,7 +35,7 @@ export default function RainPage({ page }: { page: string }) {
   // Keyed by persona so a switch never carries one persona's selection into another's view.
   switch (id) {
     case 'valueInsights':
-      return <ValueInsights key={key} access={access} filter={filter} stateScope={key === 'state'} />;
+      return <ValueInsights key={key} access={access} />;
     case 'qualityGate':
       return <QualityGate key={key} access={access} filter={filter} />;
     case 'lowValueCare':

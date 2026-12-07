@@ -50,6 +50,6 @@ describe('PersonaContext reads the registry', () => {
     expect(seen.persona.id).toBe('rain_cmo');
     sessionStorage.clear();
     mount('rain', '?persona=not_a_rain_persona');
-    expect(seen.persona.id).toBe('rain_ceo');
+    expect(seen.persona.id).toBe('rain_cmo');
   });
 });

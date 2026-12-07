@@ -133,22 +133,6 @@
     },
     "templates": {
       "contract_overrides": {
-        "ceo": {
-          "viz": {
-            "v_gate": {
-              "type": "stack",
-              "props": {
-                "dataset": "quality_gate"
-              }
-            },
-            "v_pmpm_trend": {
-              "type": "stack",
-              "props": {
-                "dataset": "pmpm_trend"
-              }
-            }
-          }
-        },
         "cmo": {
           "viz": {
             "v_gate": {

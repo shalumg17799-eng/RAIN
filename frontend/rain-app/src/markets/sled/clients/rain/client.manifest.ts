@@ -3,11 +3,13 @@
  * Nevada, Reno), the value-based care prototype v2. Shown through a fictional
  * FQHC network (Sierra Basin Community Health) at its Q3 contract checkpoint.
  *
- * Seven personas in switcher order, Gregory Haskins first and default: the six
- * operators (Haskins, Castellanos, Malhotra, Pike, Lopez, Kee), then the patient
- * Linda Garcia. Every one lands on Ask Cockpit.AI; the left navigation lists
- * only that persona's workbenches. The patient is a switcher persona: she sees
- * only her own record, and her one workbench is her own /patient thread.
+ * v3 (leadership feedback): the CEO persona was removed. His contract review
+ * reaches the CMO as a hand-off summary, so Dr. Naomi Castellanos is first and
+ * default: the five remaining operators (Castellanos, Malhotra, Pike, Lopez,
+ * Kee), then the patient Linda Garcia. Every one lands on Ask Cockpit.AI; the
+ * left navigation lists only that persona's workbenches. The patient is a
+ * switcher persona: she sees only her own record, and her one workbench is
+ * her own /patient thread.
  *
  * Branding keeps v1's RAIN mark and the UNR wordmark in text (no UNR logo file
  * was supplied), on the spec's navy #003366 (12.6:1 on white). The theme
@@ -18,7 +20,6 @@
  * `node scripts/check-registration.mjs rain` warns when the two drift.
  */
 import type { ClientManifest } from '@core/types';
-import { rainCeoPersona } from './personas/ceo';
 import { rainCmoPersona } from './personas/cmo';
 import { rainCioPersona } from './personas/cio';
 import { rainStatePersona } from './personas/state';
@@ -42,7 +43,6 @@ export const rainClient: ClientManifest = {
     },
   },
   personas: [
-    rainCeoPersona,
     rainCmoPersona,
     rainCioPersona,
     rainStatePersona,
@@ -50,7 +50,7 @@ export const rainClient: ClientManifest = {
     rainAccessPersona,
     rainLindaPersona,
   ],
-  defaultPersonaId: 'rain_ceo',
+  defaultPersonaId: 'rain_cmo',
   theme: {
     light: {
       brand: '#003366',

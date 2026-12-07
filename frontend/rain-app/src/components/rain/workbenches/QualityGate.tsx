@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { CheckCircle2, Send } from 'lucide-react';
-import { BP, CODING, MEASURES, isMet, num } from '@/data/rain/_shared/constants';
+import { BP, MEASURES, isMet, num } from '@/data/rain/_shared/constants';
 import { personaUi } from '@/data/rain/personaUi';
 import type { Access } from '@/data/rain/_shared/contract';
 import { WORKBENCHES } from '@/data/rain/_shared/contract';
@@ -94,11 +94,6 @@ export default function QualityGate({ access, filter }: { access: Access; filter
         ) : (
           <p className="text-[13px] text-text">
             {selectedMeasure.current}% now, target {selectedMeasure.higherIsBetter ? `${selectedMeasure.target}% or higher` : `${selectedMeasure.target}% or lower`}, projected {selectedMeasure.projected}% by December 31. {selectedMeasure.id === 'CMS130' ? 'A mailed FIT kit campaign adds about 4 points; it starts now and counts toward next year.' : selectedMeasure.id === 'CMS122' ? 'Planned for Q1: two readings and a medication cycle do not fit in 58 days.' : 'Met: keep the current workflow.'}
-          </p>
-        )}
-        {store.approved.coding73 && (
-          <p className="mt-2 rounded-lg bg-brand/[0.06] px-3 py-2 text-[12.5px] text-text">
-            Received from Gregory Haskins: coding recapture list, {CODING.members} high-need members, for their next visit or a telehealth review.
           </p>
         )}
       </RainCard>

@@ -1,6 +1,6 @@
 """RAIN v0.4 persona queries API: each persona's synthetic-data and public-data queries as backend endpoints.
 
-The queries are the validated pack in doc/queries/rain_v4_persona_queries.sql (7 personas x 5 synthetic +
+The queries are the validated pack in doc/queries/rain_v4_persona_queries.sql (6 personas x 5 synthetic +
 5 public; override the path with RAIN_QUERY_PACK). The patient keeps her pack id (patient_linda_garcia); her app
 id (rain_linda) is accepted as an alias. Every run is read-only, as the backend login
 (rain_app), with a 15 s statement timeout, and is logged with its request id.
@@ -28,7 +28,7 @@ router = APIRouter(tags=["persona-queries-v4"])
 log = logging.getLogger("rain.api.queries")
 
 PACK = Path(os.getenv("RAIN_QUERY_PACK", Path(__file__).resolve().parents[1] / "doc/queries/rain_v4_persona_queries.sql"))
-PERSONA_IDS = ("rain_ceo", "rain_cmo", "rain_cio", "rain_state", "rain_chw", "rain_access", "patient_linda_garcia")
+PERSONA_IDS = ("rain_cmo", "rain_cio", "rain_state", "rain_chw", "rain_access", "patient_linda_garcia")
 # The patient is an app persona (rain_linda); the pack keeps her own id. Either id names the same queries.
 PERSONA_ALIASES = {"rain_linda": "patient_linda_garcia"}
 # A patient sees only their own record: in the chat, a patient persona can run only its own queries.
@@ -115,7 +115,7 @@ def execute(q: dict, request_id: str = "-") -> dict:
 
 # ─── Finding a query from what someone typed in the chat ──────────────────────
 
-_QUERY_ID = re.compile(r"\b(CEO|CMO|CIO|STATE|CHW|ACCESS|GAR)-[SP][1-5]\b", re.I)
+_QUERY_ID = re.compile(r"\b(CMO|CIO|STATE|CHW|ACCESS|GAR)-[SP][1-5]\b", re.I)
 _STOP = {"the", "a", "an", "is", "are", "to", "for", "of", "on", "in", "at", "me", "my", "our", "we", "i", "what",
          "show", "tell", "give", "about", "this", "that", "it", "can", "do", "does", "how", "which", "who", "and",
          "or", "by", "with", "each", "every", "have", "has", "per", "vs", "from", "their", "they", "still", "most",
@@ -152,7 +152,7 @@ def _words(text: str) -> set[str]:
 def find_query(persona_id: str, text: str, level: str) -> dict | None:
     """The pack query a chat input asks for.
 
-    level "exact": the query id (e.g. CEO-P1) or the question exactly as written (any persona, own first).
+    level "exact": the query id (e.g. CMO-P1) or the question exactly as written (any persona, own first).
     level "close": the question modulo case, punctuation and spacing, or a 20+ character part of it (own persona
                    first); or every word typed (2 or more, lightly stemmed: "my blood pressure readings") appears in
                    one of this persona's own questions.

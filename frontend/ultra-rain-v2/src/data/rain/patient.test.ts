@@ -216,7 +216,7 @@ describe('Linda: Use Case C feeds A and B', () => {
 describe('Linda: persona', () => {
   it('is the last persona in the switcher and opens her phone view only', () => {
     expect(rainClient.personas.at(-1)!.id).toBe(C.PATIENT_PERSONA_ID);
-    expect(rainClient.defaultPersonaId).toBe(C.PERSONAS.ceo);
+    expect(rainClient.defaultPersonaId).toBe(C.PERSONAS.cmo);
     expect(patientM.id).toBe(C.PATIENT_PERSONA_ID);
     expect(patientM.features?.navSlots).toEqual(['ask']);
     expect(patientM.initialExtras).toBeDefined();

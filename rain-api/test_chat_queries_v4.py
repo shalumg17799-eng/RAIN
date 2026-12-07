@@ -68,25 +68,25 @@ def test_typing_the_question_runs_the_query(q):
 
 @needs_db
 def test_id_partial_and_reworded_questions():
-    assert_query_turn(ask("rain_ceo", "CEO-P1"), "CEO-P1")
-    assert_query_turn(ask("rain_ceo", "run cmo-p2 please"), "CMO-P2")
-    assert_query_turn(ask("rain_ceo", "Profile of the six counties we serve"), "CEO-P1")
-    assert_query_turn(ask("rain_ceo", "profile of the six counties we serve: population, rurality (RUCC 2023) and social vulnerability"), "CEO-P1")
+    assert_query_turn(ask("rain_cmo", "CMO-P1"), "CMO-P1")
+    assert_query_turn(ask("rain_state", "run cmo-p2 please"), "CMO-P2")
+    assert_query_turn(ask("rain_cmo", "How prevalent is high blood pressure, and how many adults take BP medication, in our counties vs Nevada?"), "CMO-P1")
+    assert_query_turn(ask("rain_cmo", "how prevalent is high blood pressure, and how many adults take bp medication, in our counties vs nevada? also the medication adherence context"), "CMO-P1")
     assert_query_turn(ask("rain_state", "households without internet by county for broadband"), "STATE-P4")
     assert_query_turn(ask("rain_access", "ACCESS-P2"), "ACCESS-P2")
     assert_query_turn(ask("rain_chw", "which primary care practices are in our towns"), "CHW-P5")
 
 
 def test_scripted_chips_keep_their_recorded_answers():
-    assert ask("rain_ceo", "Where is the low-value care?").json()["id"] == "ceo_lvc"
-    assert ask("rain_ceo", "Compare our sites on cost per member").json()["id"] == "ceo_sites"
+    assert ask("rain_state", "Where is low-value care concentrated?").json()["id"] == "st_lvc"
+    assert ask("rain_cmo", "Show low-value care by site").json()["id"] == "cmo_sites"
     # a query whose question duplicates a scripted one: loosely typed → the scripted answer
-    assert ask("rain_ceo", "Hi RAIN, compare our sites on cost per member please").json()["id"] == "ceo_sites"
+    assert ask("rain_cmo", "Hi RAIN, show low-value care by site please").json()["id"] == "cmo_sites"
     assert ask("rain_state", "Show me the county view").json()["id"] == "st_county"
 
 
 def test_off_topic_still_gets_the_default_answer():
-    assert ask("rain_ceo", "What is the weather in Reno tomorrow?").json()["id"] == "__default__"
+    assert ask("rain_cmo", "What is the weather in Reno tomorrow?").json()["id"] == "__default__"
 
 
 # ─── Which pack query a chat input finds (no database: the pack file only) ─────────────────────────────
@@ -103,7 +103,7 @@ def test_the_patient_finds_only_her_own_queries(patient):
     assert _found(patient, "GAR-S1", "exact") == "GAR-S1"
     assert _found(patient, pack["GAR-S3"]["question"], "exact") == "GAR-S3"
     # never an operator's: not by id, not by question, not loosely. The same words may find her OWN query.
-    for qid in ("CEO-S1", "CHW-S2", "ACCESS-S2", "STATE-P1"):
+    for qid in ("CMO-S1", "CHW-S2", "ACCESS-S2", "STATE-P1"):
         assert _found(patient, qid, "exact") is None, qid
         for text, level in ((pack[qid]["question"], "exact"), (pack[qid]["question"], "close"),
                             (pack[qid]["question"].lower().rstrip("?"), "fuzzy")):
@@ -113,12 +113,12 @@ def test_the_patient_finds_only_her_own_queries(patient):
     assert (_found(patient, "show my visits", "close") or _found(patient, "show my visits", "fuzzy")) == "GAR-S1"
 
 
-def test_only_the_seven_personas_have_queries():
+def test_only_the_six_personas_have_queries():
     pack = pq._pack()
     assert {q["persona"] for q in pack.values()} == set(pq.PERSONA_IDS)
     for gone in ("HAR-S1", "BEL-S1", "HOL-S1", "BRK-S1", "OKA-S1", "ROS-S1", "HAN-S1"):
         assert gone not in pack
-        assert _found("rain_ceo", gone, "exact") is None
+        assert _found("rain_cmo", gone, "exact") is None
 
 
 # ─── The patient persona in the chat ───────────────────────────────────────────────────────────────────
@@ -129,7 +129,7 @@ def test_the_patient_answers_her_scripted_chips():
 
 
 @needs_db
-@pytest.mark.parametrize("persona,text", [("rain_linda", "CEO-S1"), ("rain_linda", "CHW-S1"), ("rain_linda", "ACCESS-S2"),
+@pytest.mark.parametrize("persona,text", [("rain_linda", "CMO-S1"), ("rain_linda", "CHW-S1"), ("rain_linda", "ACCESS-S2"),
                                           ("rain_linda", "Who is on the BP campaign list?")])
 def test_the_patient_never_gets_other_members_rows_in_the_chat(persona, text):
     turn = ask(persona, text).json()

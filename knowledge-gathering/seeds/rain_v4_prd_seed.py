@@ -6,13 +6,13 @@ factory extract and planned schemas. This seed adds the rest of PRD v0.4
 counties and sites, the Q3 contract checkpoint, quality gate, measures, segments, use cases,
 pages, workbenches, capabilities, the v0.3 personas, signals and guided steps) and adds:
 
-- the roster properties of the seven personas (origin, data scope, build status, switcher order);
+- the roster properties of the six personas (origin, data scope, build status, switcher order);
 - the new READS edges of the workbenches;
 - the 17 success metrics with their owner personas.
 
-The v0.4 roster is the seven v0.3 personas only (Haskins, Castellanos, Malhotra, Pike, Lopez, Kee,
-Linda Garcia). The v0.2 personas and Hannah Lee were removed from the KAG and the UI on 2026-11-10,
-and no retired persona is kept in the graph.
+The v0.4 roster is six of the seven v0.3 personas (Castellanos, Malhotra, Pike, Lopez, Kee, Linda
+Garcia). Haskins (the CEO) and the v0.2 personas and Hannah Lee were removed from the KAG and the
+UI, and no retired persona is kept in the graph.
 
 Every node is release-scoped (rain-v4.0.0, provenance ["prd_seed"]). Neo4j Community has a
 single user database, so the default target is database `neo4j`; override with NEO4J_URI,
@@ -39,11 +39,11 @@ v3.SCHEMAS_SQL = SCHEMAS_SQL  # the Data Sources workbench catalogs the v0.4 sou
 N, R = v3.N, v3.R
 
 # The persona switcher order (operators, then the patient).
-ORDER = ["GregoryHaskins", "NaomiCastellanos", "RajMalhotra", "LaurenPike", "TeresaLopez", "BrandonKee",
+ORDER = ["NaomiCastellanos", "RajMalhotra", "LaurenPike", "TeresaLopez", "BrandonKee",
          "LindaGarcia"]
 # Origin, data scope and build status of every persona.
 ROSTER = {
-    "GregoryHaskins": ("v0.3", "Network", "MVP"), "NaomiCastellanos": ("v0.3", "Network", "MVP"),
+    "NaomiCastellanos": ("v0.3", "Network", "MVP"),
     "RajMalhotra": ("v0.3", "Network, all sources", "MVP"), "LaurenPike": ("v0.3", "State, aggregate", "MVP"),
     "TeresaLopez": ("v0.3", "Assigned patients", "MVP"), "BrandonKee": ("v0.3", "Network schedule", "MVP"),
     "LindaGarcia": ("v0.3", "Self", "MVP"),
@@ -101,15 +101,15 @@ def build_records():
         ("M04", "Days to third-next-available appointment", "B", "Measure at pilot start", "20% reduction", ["BrandonKee"]),
         ("M05", "High-risk patients with outreach completed in 30 days", "A, B", "0 (no worklist today)", "60%", ["TeresaLopez"]),
         ("M06", "Care-gap closure rate (contract measure set)", "A", "Measure at pilot start", "+10 percentage points", ["NaomiCastellanos"]),
-        ("M07", "Avoidable ED visits per 1,000 members", "A", "312 (benchmark 251)", "10% reduction", ["GregoryHaskins"]),
+        ("M07", "Avoidable ED visits per 1,000 members", "A", "312 (benchmark 251)", "10% reduction", []),
         ("M08", "Out-of-range remote readings acted on within 24 hours", "A", "None today", "90%", []),
         ("M09", "Weekly active staff users over licensed staff users", "Both", "None", "75%", ["RajMalhotra"]),
         ("M10", "Time to onboard a new clinic", "Both", "None", "Under 30 days", ["RajMalhotra"]),
-        ("M11", "Cost above expected per member per month", "A", "+6.7% ($412 against $386)", "About 3.5% after coding recapture", ["GregoryHaskins"]),
+        ("M11", "Cost above expected per member per month", "A", "+6.7% ($412 against $386)", "About 3.5% after coding recapture", []),
         ("M12", "Contract quality measures at target", "A", "2 of 5", "3 of 5 by contract year end", ["NaomiCastellanos"]),
         ("M13", "Blood pressure control (CMS165)", "A", "58%", "65%", ["NaomiCastellanos"]),
         ("M14", "Coding recapture for high-need members", "A", "73 open", "All 73 reviewed by December 31", ["NaomiCastellanos"]),
-        ("M15", "Cost avoided by top 300 impactable outreach", "A", "$0", "$1.1M over 12 months (estimate)", ["GregoryHaskins"]),
+        ("M15", "Cost avoided by top 300 impactable outreach", "A", "$0", "$1.1M over 12 months (estimate)", []),
         ("M16", "Frontier-ZIP rank gap in the impactability model", "A", "18% lower; 57 missing from the top 300", "Under the BR-08 threshold", ["RajMalhotra"]),
         ("M17", "Low-value care spend", "A", "$618K a year, 2,140 services", "To set with Dr. Castellanos", ["NaomiCastellanos"]),
     ]

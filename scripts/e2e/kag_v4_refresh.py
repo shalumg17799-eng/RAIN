@@ -97,7 +97,7 @@ LEGACY_LABELS = {"KPI", "SourceField", "CachedQuestion", "SourceSystem", "Signal
 
 # ─── curated knowledge (what the code does not state in a parseable form) ──────────────────────────────────
 # PRD seed persona key -> (UI contract key, UI persona id). The backend query id comes from PERSONA_IDS and the pack.
-PERSONAS = [("GregoryHaskins", "ceo", "rain_ceo"), ("NaomiCastellanos", "cmo", "rain_cmo"),
+PERSONAS = [("NaomiCastellanos", "cmo", "rain_cmo"),
             ("RajMalhotra", "cio", "rain_cio"), ("LaurenPike", "state", "rain_state"),
             ("TeresaLopez", "chw", "rain_chw"), ("BrandonKee", "access", "rain_access"),
             ("LindaGarcia", "linda", "rain_linda")]
@@ -1061,7 +1061,7 @@ def checks(n_personas: int, n_queries: int) -> list[tuple]:
         ("K05", f"Exactly {n_personas} personas, each with a backend id and a UI persona id",
          f"MATCH (p:Persona {{release: '{R}'}}) RETURN count(p) AS personas, count(p.persona_id) AS with_kag_id, "
          "count(p.ui_persona_id) AS with_ui_id", ("eq", [{"personas": n_personas, "with_kag_id": n_personas, "with_ui_id": n_personas}])),
-        ("K06", "Only the seven personas: every Persona is a PRD v0.4 persona of v0.3 origin, and no RetiredPersona node",
+        ("K06", "Only the six personas: every Persona is a PRD v0.4 persona of v0.3 origin, and no RetiredPersona node",
          f"MATCH (p) WHERE (p:Persona AND (p.release <> '{R}' OR p.prd_origin <> 'v0.3' OR p.prd_version <> 'v0.4')) "
          "OR p:RetiredPersona RETURN labels(p) AS labels, p.name AS persona, p.release AS release", "zero"),
         ("K07", "The persona roster with UI status, workbench access and pack queries",
@@ -1210,15 +1210,15 @@ def write_check_doc(results, summary):
 def write_browser_pack():
     R = RELEASE
     q = [
-        ("KAG-1", "The seven v0.4 personas: origin, scope, UI id and status, workbenches, pack queries",
+        ("KAG-1", "The six v0.4 personas: origin, scope, UI id and status, workbenches, pack queries",
          f"MATCH (p:Persona {{release: '{R}'}})\nRETURN p.order AS order, p.name AS name, p.role AS role, p.prd_origin AS prd_origin, "
          "p.data_scope AS data_scope,\n       p.persona_id AS kag_id, p.ui_persona_id AS ui_id, p.ui_status AS ui_status, "
          "p.workbench_count AS workbenches, p.queries AS queries\nORDER BY p.order;"),
         ("KAG-2", "Every persona with everything it links to (graph view)",
          f"MATCH (p:Persona {{release: '{R}'}})-[r]->(x)\nWHERE NOT x:Query\nRETURN p, r, x;"),
-        ("KAG-3", "One persona's neighbourhood (swap the id: rain_ceo, rain_cmo, rain_cio, rain_state, rain_chw, rain_access,\n"
+        ("KAG-3", "One persona's neighbourhood (swap the id: rain_cmo, rain_cio, rain_state, rain_chw, rain_access,\n"
                   "//            patient_linda_garcia)",
-         f"MATCH (p:Persona {{release: '{R}', persona_id: 'rain_ceo'}})-[r]-(x)\nRETURN p, r, x;"),
+         f"MATCH (p:Persona {{release: '{R}', persona_id: 'rain_cmo'}})-[r]-(x)\nRETURN p, r, x;"),
         ("KAG-4", "Priority signals per persona (PRD)",
          f"MATCH (p:Persona {{release: '{R}'}})-[:HAS_SIGNAL]->(s:Signal)\nRETURN p.name AS persona, s.name AS signal, "
          "s.severity AS severity, s.detail AS detail\nORDER BY p.order, s.severity;"),

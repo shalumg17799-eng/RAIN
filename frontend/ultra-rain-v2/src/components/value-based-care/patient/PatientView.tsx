@@ -137,7 +137,7 @@ export default function PatientView() {
   const isLinda = persona?.id === PATIENT_PERSONA_ID;
   const back = () => {
     if (!isLinda && window.history.length > 1) navigate(-1);
-    else navigate(`/ask?persona=${isLinda ? (store.lastOperator ?? PERSONAS.ceo) : persona?.id ?? PERSONAS.ceo}`);
+    else navigate(`/ask?persona=${isLinda ? (store.lastOperator ?? PERSONAS.cmo) : persona?.id ?? PERSONAS.cmo}`);
   };
   const updates = careTeamUpdates(store);
   const canJump = linda.visit === 'keep' && !linda.afterVisit;

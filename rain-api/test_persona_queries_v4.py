@@ -26,8 +26,8 @@ def _db_ready() -> bool:
 
 def test_pack_has_five_synthetic_and_five_public_per_persona():
     body = client.get("/api/v4/queries").json()
-    assert body["count"] == 70
-    assert len(pq.PERSONA_IDS) == 7
+    assert body["count"] == 60
+    assert len(pq.PERSONA_IDS) == 6
     assert {q["persona"] for q in pq._pack().values()} == set(pq.PERSONA_IDS)
     for persona in pq.PERSONA_IDS:
         mine = client.get("/api/v4/queries", params={"persona": persona}).json()["queries"]

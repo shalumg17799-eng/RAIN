@@ -95,8 +95,8 @@ def test_the_patient_opens_only_her_own_view():
     assert not TPL["contracts"]["linda"]["signals"]          # a task briefing, no insight signals
 
 
-def test_only_the_seven_personas_have_templates():
-    keys = ["ceo", "cmo", "cio", "state", "chw", "access", "linda"]
+def test_only_the_six_personas_have_templates():
+    keys = ["cmo", "cio", "state", "chw", "access", "linda"]
     assert list(TPL["contracts"]) == keys and list(TPL["personas"]) == keys
     assert {m["persona"] for m in TPL["mapping"]} <= set(keys)
 

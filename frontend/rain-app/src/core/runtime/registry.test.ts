@@ -12,11 +12,11 @@ describe('registry (RAIN build)', () => {
   it('resolves RAIN from the SLED market', () => {
     const found = findClient('rain');
     expect(found?.market.id).toBe('sled');
-    expect(found?.client.defaultPersonaId).toBe('rain_ceo');
+    expect(found?.client.defaultPersonaId).toBe('rain_cmo');
   });
 
   it('finds every RAIN persona module', () => {
-    for (const id of ['rain_ceo', 'rain_cmo', 'rain_cio', 'rain_state', 'rain_chw', 'rain_access']) {
+    for (const id of ['rain_cmo', 'rain_cio', 'rain_state', 'rain_chw', 'rain_access']) {
       expect(getPersonaModule('rain', id)?.id).toBe(id);
     }
   });

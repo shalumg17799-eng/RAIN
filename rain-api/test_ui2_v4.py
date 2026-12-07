@@ -22,7 +22,7 @@ client = TestClient(app)
 
 NEW_DATASETS = {"pmpm_trend", "winnemucca_trend", "quality_gate", "pc_trend", "banner_pending_fix", "banner_freshness"}
 RETIRED = {"rain.pmpm_trend", "rain.quality_tracker", "rain.annotated_trend", "rain.pc_trend", "rain.banner_preview"}
-OPERATORS = ["rain_ceo", "rain_cmo", "rain_cio", "rain_state", "rain_chw", "rain_access"]
+OPERATORS = ["rain_cmo", "rain_cio", "rain_state", "rain_chw", "rain_access"]
 
 
 def _db_ready() -> bool:
@@ -58,7 +58,7 @@ def test_v4_ui_does_not_see_the_extras(both):
     assert "patient" not in v4["contracts"] and "linda" in v4["contracts"]
     assert "PATIENT_PERSONA_ID" not in v4["constants"] and "PC_TREND" not in v4["constants"]
     assert not NEW_DATASETS & set(v4["datasets"])
-    assert v4["contracts"]["ceo"]["viz"]["v_gate"]["type"] == "rain.quality_tracker"
+    assert v4["contracts"]["cmo"]["viz"]["v_gate"]["type"] == "rain.quality_tracker"
     assert len(v4["sources"]["SYNTHETIC_SOURCES"]) == v4["constants"]["MODEL"]["syntheticSources"]
 
 
@@ -91,14 +91,13 @@ def test_v2_is_v4_plus_only_the_documented_extras(both):
 def test_contracts_carry_the_new_visuals(both):
     v4, body, _h = both
     v2 = body["sections"]
-    assert set(v2["contracts"]) == {"ceo", "cmo", "cio", "state", "chw", "access", "patient"}
-    expected = {("ceo", "v_gate"): "quality_gate", ("ceo", "v_pmpm_trend"): "pmpm_trend",
-                ("cmo", "v_gate"): "quality_gate", ("cmo", "v_winnemucca_trend"): "winnemucca_trend",
+    assert set(v2["contracts"]) == {"cmo", "cio", "state", "chw", "access", "patient"}
+    expected = {("cmo", "v_gate"): "quality_gate", ("cmo", "v_winnemucca_trend"): "winnemucca_trend",
                 ("cio", "v_banner"): "banner_pending_fix", ("cio", "v_freshness_banner"): "banner_freshness",
                 ("state", "v_trend"): "pc_trend"}
     for (p, viz), dataset in expected.items():
         assert v2["contracts"][p]["viz"][viz] == {"type": "stack", "props": {"dataset": dataset}}
-    for p in ("ceo", "cmo", "cio", "state", "chw", "access"):
+    for p in ("cmo", "cio", "state", "chw", "access"):
         c2, c4 = copy.deepcopy(v2["contracts"][p]), copy.deepcopy(v4["contracts"][p])
         for (q, viz) in expected:
             if q == p:
@@ -159,8 +158,8 @@ def test_patient_runs_her_own_ten_queries_and_only_hers():
         r = client.post("/api/v4/ui2/ask", json={"clientId": "rain", "personaId": "rain_patient", "input": text})
         assert r.json()["id"] == f"query:{qid}", text
     # someone else's query is refused, never run; her scripted chip still wins
-    r = client.post("/api/v4/ui2/ask", json={"clientId": "rain", "personaId": "rain_patient", "input": "CEO-S1"})
-    assert r.json()["id"] == "query:refused:CEO-S1" and r.json()["components"] == []
+    r = client.post("/api/v4/ui2/ask", json={"clientId": "rain", "personaId": "rain_patient", "input": "CMO-S1"})
+    assert r.json()["id"] == "query:refused:CMO-S1" and r.json()["components"] == []
     r = client.post("/api/v4/ui2/ask", json={"clientId": "rain", "personaId": "rain_patient", "input": ui2_v4.WEEK_CHIP})
     assert r.json()["id"] == "pt_week"
 

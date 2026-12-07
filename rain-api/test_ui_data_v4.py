@@ -62,7 +62,7 @@ def test_serves_every_section_computed_from_rows(response):
     assert len(rec["campaignMembers"]) == _one("SELECT count(*) FROM synthetic.campaign_member WHERE campaign_id = 'BP2026'")
     assert "inboxItems" not in rec and "previsitSummaries" not in rec     # their workbenches were removed with their personas
     assert list(body["sections"]["constants"]["PERSONAS"].values()) == [
-        "rain_ceo", "rain_cmo", "rain_cio", "rain_state", "rain_chw", "rain_access", "rain_linda"]
+        "rain_cmo", "rain_cio", "rain_state", "rain_chw", "rain_access", "rain_linda"]
 
 
 def test_no_number_is_stored_in_ui_v4():
@@ -84,8 +84,6 @@ def test_contract_numbers_are_sql_over_the_rows(response):
     assert c["members"] == members
     assert c["actualPmpm"] == round(spend / (members * 9))
     assert c["expectedPmpm"] == round(expected)
-    kpis = {k["id"]: k for k in response.json()["sections"]["contracts"]["ceo"]["kpis"]}
-    assert kpis["pmpm"]["value"] == f"${c['actualPmpm']} / ${c['expectedPmpm']}"
 
 
 def test_proof_headers_and_checksum(response):

@@ -10,7 +10,7 @@ import { rainValue } from './backendData';
 
 const C = <T,>(key: string) => rainValue<T>('constants', key);
 
-export type PersonaKey = 'ceo' | 'cmo' | 'cio' | 'state' | 'chw' | 'access' | 'linda';
+export type PersonaKey = 'cmo' | 'cio' | 'state' | 'chw' | 'access' | 'linda';
 export type MeasureId = 'CMS2' | 'CMS125' | 'CMS165' | 'CMS122' | 'CMS130';
 export type CountyId = 'elko' | 'humboldt' | 'lander' | 'pershing' | 'whitePine' | 'churchill';
 

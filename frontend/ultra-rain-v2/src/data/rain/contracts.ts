@@ -10,7 +10,6 @@ import { rainValue } from './_shared/backendData';
 const contract = (key: PersonaKey) => rainValue<RainContract>('contracts', key);
 
 export const CONTRACTS: Record<PersonaKey, RainContract> = {
-  ceo: contract('ceo'),
   cmo: contract('cmo'),
   cio: contract('cio'),
   state: contract('state'),
