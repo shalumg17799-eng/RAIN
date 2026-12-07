@@ -1,0 +1,44 @@
+[
+  {
+    "trigger": "briefing",
+    "capabilityName": "Today's briefing",
+    "diagram": "Proactive Intelligence",
+    "description": "Opens with what changed since Mina's last look: a theme spike, coverage, unowned feedback, and posted information that does not match.",
+    "eyebrow": "WHAT THIS SHOWS"
+  },
+  {
+    "trigger": "converged",
+    "capabilityName": "Scorecard",
+    "diagram": "Converged Conversation",
+    "description": "Strategic Plan KPIs and feedback themes across sources in one view, each value labelled.",
+    "eyebrow": "WHAT THIS SHOWS"
+  },
+  {
+    "trigger": "friction",
+    "capabilityName": "Where this number comes from",
+    "diagram": "Friction Observability",
+    "description": "Where each number comes from, who owns it, and what is waiting on access.",
+    "eyebrow": "WHAT THIS SHOWS"
+  },
+  {
+    "trigger": "predictive",
+    "capabilityName": "Pace to target",
+    "diagram": "Predictive Intelligence",
+    "description": "Which KPIs are early warnings for case delay risk, from the risk register pairings.",
+    "eyebrow": "WHAT THIS SHOWS"
+  },
+  {
+    "trigger": "anomaly",
+    "capabilityName": "Courthouse comparison",
+    "diagram": "Anomaly Detection",
+    "description": "The four sample courthouses side by side, as a prompt for discussion.",
+    "eyebrow": "WHAT THIS SHOWS"
+  },
+  {
+    "trigger": "action",
+    "capabilityName": "Drafted action",
+    "diagram": "Automated Action",
+    "description": "Drafts the slide, email, meeting, ticket and access request; nothing runs until Mina approves.",
+    "eyebrow": "WHAT THIS SHOWS"
+  }
+]

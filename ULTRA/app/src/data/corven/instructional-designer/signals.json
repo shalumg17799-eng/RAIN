@@ -1,0 +1,20 @@
+[
+  {
+    "id": "SIG-CORVEN-ID-001",
+    "type": "skill_gap",
+    "title": "Priya Raman requested PC-9 lockout training for 289 people",
+    "description": "Three roles: field service technicians, crew supervisors and maintenance technicians. Needed through approval by 9:00 AM so wave 1 can go out today.",
+    "impact": "high",
+    "severity": "critical",
+    "affected_count": 289,
+    "sources": ["Competency and Skills Matrix", "SOP and Equipment Document Library"],
+    "timestamp": "Today, 7:08 AM",
+    "trend": "approval due 9:00 AM",
+    "primary": true,
+    "confidence": {
+      "score": 94,
+      "rationale": "The roles and headcounts come from the skills matrix. The three source documents are the current revisions in the document library."
+    },
+    "metric_text": "289 people · 3 roles"
+  }
+]

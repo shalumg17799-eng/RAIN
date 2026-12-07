@@ -1,0 +1,66 @@
+[
+  {
+    "id": "SIG-USSFCU-FIN-001",
+    "type": "delinquency_drift",
+    "primary": true,
+    "title": "Delinquency drifting in one segment",
+    "severity": "critical",
+    "bucket": "Delinquencies",
+    "description": "Home Improvement Loan (unsecured) 60-day delinquency has reached 1.8% (illustrative), up from 1.1% two quarters ago and now past the 1.5% aligned parameter. It is the only pool trending outside tolerance, and it is a portfolio USSFCU underwrites and markets through contractors, so it is worth watching closely.",
+    "source": "Core banking system (loan servicing and delinquency)",
+    "action": "Open the delinquency trend by segment and isolate the pool driving it.",
+    "sources": [
+      "Core banking system (loan servicing and delinquency)"
+    ],
+    "timestamp": "2026-09-24T06:00:00",
+    "summary": "Home Improvement Loan (unsecured) 60-day delinquency is 1.8% (illustrative), up from 1.1% two quarters ago and past the 1.5% aligned parameter. The only pool outside tolerance.",
+    "actionShort": "Open the delinquency trend and isolate the pool.",
+    "metric_text": "1.8% vs 1.5% parameter · up from 1.1%",
+    "confidence": {
+      "score": 94
+    }
+  },
+  {
+    "id": "SIG-USSFCU-FIN-002",
+    "type": "risk_tolerance_limit",
+    "title": "A portfolio nearing a board risk-tolerance limit",
+    "severity": "warning",
+    "bucket": "Risk-tolerance threshold",
+    "description": "The first-mortgage portfolio is at 571% of net worth (illustrative), $655M against the 600% board cap, the closest any portfolio has come to a limit this year, with about $33M of headroom.",
+    "source": "Core banking system, models (portfolio balance and capital position)",
+    "action": "Check every portfolio against its board limit and see the remaining headroom.",
+    "sources": [
+      "Core banking system",
+      "Models (portfolio balance and capital position)"
+    ],
+    "timestamp": "2026-09-24T06:00:00",
+    "summary": "First mortgage is at 571% of net worth (illustrative), $655M against the 600% board cap, with about $33M of headroom.",
+    "actionShort": "Check every portfolio against its board limit.",
+    "metric_text": "571% of net worth · about $33M headroom",
+    "confidence": {
+      "score": 92
+    }
+  },
+  {
+    "id": "SIG-USSFCU-FIN-003",
+    "type": "liquidity_shutdown_exposure",
+    "title": "Liquidity and shutdown exposure building",
+    "severity": "warning",
+    "bucket": "Trigger events and liquidity",
+    "description": "Loan-to-share is 84% (illustrative), a five-year high, and a large share of deposits sits in a handful of Senate-community payroll groups. A government shutdown is the scenario that would test both at once.",
+    "source": "Models (asset-liability), core banking system, general ledger",
+    "action": "Model the shutdown scenario and test the capital and liquidity cushion.",
+    "sources": [
+      "Models (asset-liability)",
+      "Core banking system",
+      "General ledger"
+    ],
+    "timestamp": "2026-09-24T06:00:00",
+    "summary": "Loan-to-share is 84% (illustrative), a five-year high, with deposits concentrated in a few Senate-community payroll groups. A shutdown would test both.",
+    "actionShort": "Model the shutdown and test the cushion.",
+    "metric_text": "84% loan-to-share · five-year high",
+    "confidence": {
+      "score": 88
+    }
+  }
+]

@@ -1,0 +1,101 @@
+[
+  {
+    "id": "ds-mdf-01",
+    "name": "Adjudication Queue",
+    "status": "connected",
+    "description": "Every flagged return waiting for review, with its flag reasons and history. Synthetic identifiers, masked.",
+    "icon": "users",
+    "freshness": "Today, 6:05 AM",
+    "vendorAgnostic": true
+  },
+  {
+    "id": "ds-mdf-02",
+    "name": "Fraud Vendor Scores",
+    "status": "connected",
+    "description": "The detection vendor's score and rule hits for each return, loaded hourly.",
+    "icon": "shield",
+    "freshness": "Today, 6:00 AM",
+    "vendorAgnostic": true
+  },
+  {
+    "id": "ds-mdf-03",
+    "name": "Triage Model",
+    "status": "connected",
+    "description": "Scores flagged returns as likely legitimate, standard, or high risk, with the reasons that clear each one. Advises; a person decides.",
+    "icon": "brain",
+    "freshness": "Today, 6:05 AM",
+    "vendorAgnostic": true
+  },
+  {
+    "id": "ds-mdf-04",
+    "name": "Return Data (Legacy and Tax Connect)",
+    "status": "connected",
+    "description": "Tax Connect returns and legacy-era return history, aligned to one taxpayer and one return in the conformed layer.",
+    "icon": "database",
+    "freshness": "Today, 6:10 AM",
+    "vendorAgnostic": true
+  },
+  {
+    "id": "ds-mdf-05",
+    "name": "Payment and Banking Data",
+    "status": "connected",
+    "description": "Refund disbursements and bank account history, the source of shared-account links.",
+    "icon": "trending-up",
+    "freshness": "Today, 4:45 AM",
+    "vendorAgnostic": true
+  },
+  {
+    "id": "ds-mdf-06",
+    "name": "Device and Session Data",
+    "status": "connected",
+    "description": "Device fingerprints and session signals from Tax Connect filing.",
+    "icon": "monitor",
+    "freshness": "Today, 6:00 AM",
+    "vendorAgnostic": true
+  },
+  {
+    "id": "ds-mdf-07",
+    "name": "Preparer Registry",
+    "status": "connected",
+    "description": "Registered preparers and their IDs, used to link returns filed by one preparer.",
+    "icon": "file-text",
+    "freshness": "Sunday",
+    "vendorAgnostic": true
+  },
+  {
+    "id": "ds-mdf-08",
+    "name": "Data-Match Feeds",
+    "status": "connected",
+    "description": "Death records, employer withholding, prior-year returns, and incarceration matches. The death-record load is the one that failed.",
+    "icon": "alert-triangle",
+    "freshness": "Monthly and weekly",
+    "vendorAgnostic": true
+  },
+  {
+    "id": "ds-mdf-09",
+    "name": "Load Monitor",
+    "status": "connected",
+    "description": "Freshness and completeness checks on all 23 feeds, with dependent releases paused when a check fails.",
+    "icon": "shield-check",
+    "freshness": "Live",
+    "vendorAgnostic": true
+  },
+  {
+    "id": "ds-mdf-10",
+    "name": "Data Catalog and Lineage",
+    "status": "connected",
+    "description": "Owners, lineage, quality rules, and access tags for every table, from source through raw, conformed, and marts.",
+    "icon": "route",
+    "freshness": "Live",
+    "vendorAgnostic": true
+  },
+  {
+    "id": "ds-mdf-11",
+    "name": "Access Policies and Audit Log",
+    "status": "connected",
+    "description": "Role-based access, masking of personal identifiers, and a log of every view and change.",
+    "icon": "shield",
+    "freshness": "Live",
+    "vendorAgnostic": true
+  }
+]

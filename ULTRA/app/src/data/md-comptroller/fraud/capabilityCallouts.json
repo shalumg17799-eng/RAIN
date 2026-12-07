@@ -1,0 +1,32 @@
+[
+  {
+    "trigger": "briefing",
+    "capabilityName": "Proactive Intelligence",
+    "description": "The queue brief arrives before the first case is opened. Ultra reads the adjudication queue, the vendor scores, and the load monitor together, and leads with the ring and the missed load, already paused for review.",
+    "eyebrow": "RADIANT AI CAPABILITY"
+  },
+  {
+    "trigger": "anomaly",
+    "capabilityName": "Anomaly Detection",
+    "description": "Link analysis across return, payment, device, and preparer data finds returns that no single rule flags. Shared bank accounts, devices, and a preparer ID tie Tax Connect returns to accounts last active only in legacy-era records.",
+    "eyebrow": "RADIANT AI CAPABILITY"
+  },
+  {
+    "trigger": "predictive",
+    "capabilityName": "Predictive Intelligence",
+    "description": "A triage score sorts flagged returns into fast, standard, and high-risk lanes, with the reason each return was flagged and what clears it. Nothing is released without a person.",
+    "eyebrow": "RADIANT AI CAPABILITY"
+  },
+  {
+    "trigger": "friction",
+    "capabilityName": "Friction Observability",
+    "description": "Every feed checked for freshness and completeness, with dependent releases paused when a check fails. Lineage, owners, access tags, and the audit log on every table behind a score.",
+    "eyebrow": "RADIANT AI CAPABILITY"
+  },
+  {
+    "trigger": "action",
+    "capabilityName": "Automated Action",
+    "description": "The referral package and the fast-review assignments are built in one step and wait in review. Season results go to the executive dashboard, and aggregate figures only to Communications.",
+    "eyebrow": "RADIANT AI CAPABILITY"
+  }
+]

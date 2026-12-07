@@ -1,0 +1,54 @@
+[
+  {
+    "id": "SIG-CORVEN-TECH-001",
+    "type": "skill_gap",
+    "title": "PC-9 lockout module, built for PP-417",
+    "description": "12 minutes. Starts with the step from your May 12 near-miss and skips what you are already rated on.",
+    "impact": "high",
+    "severity": "critical",
+    "affected_count": 1,
+    "sources": ["Competency and Skills Matrix", "HSE and Operations Systems"],
+    "timestamp": "Today, 8:52 AM",
+    "trend": "assigned this morning",
+    "primary": true,
+    "confidence": {
+      "score": 96,
+      "rationale": "Required for your role and never rated. The near-miss confirms which step to start with."
+    },
+    "metric_text": "12 min · due June 22"
+  },
+  {
+    "id": "SIG-CORVEN-TECH-002",
+    "type": "certification",
+    "title": "High-Pressure Equipment Safety cert expires August 12",
+    "description": "58 days left. A 36-minute renewal replaces the standard 120, because the PC-9 module covers three of its topics.",
+    "impact": "high",
+    "severity": "warning",
+    "affected_count": 1,
+    "sources": ["Learning Management System"],
+    "timestamp": "Today, 4:10 AM",
+    "trend": "58 days left",
+    "confidence": {
+      "score": 98,
+      "rationale": "The expiry date is recorded in the LMS."
+    },
+    "metric_text": "58 days left"
+  },
+  {
+    "id": "SIG-CORVEN-TECH-003",
+    "type": "overdue",
+    "title": "2 overdue courses, and one of them clears itself",
+    "description": "The 48-minute vendor PC-9 intro is superseded by your new module. The hand and finger safety refresher is still due, 15 days overdue.",
+    "impact": "medium",
+    "severity": "info",
+    "affected_count": 2,
+    "sources": ["Learning Management System"],
+    "timestamp": "Today, 4:10 AM",
+    "trend": "oldest since April 30",
+    "confidence": {
+      "score": 95,
+      "rationale": "The new module covers everything the vendor intro assessed, so passing it clears that assignment."
+    },
+    "metric_text": "2 overdue · 1 superseded"
+  }
+]

@@ -1,0 +1,78 @@
+{
+  "note": "Spec \u00a77. `real: true` figures are public and sourced (NCUA call report, Dec 2025); everything else is illustrative and renders with that marker. The KPI carousel reads this file for the real/illustrative flag and the source and calculation strings; the tile visuals come from the manifest's ui.stats. Each KPI also carries its own confidence score and trust state, because spec \u00a713 puts a confidence badge on every business figure, not just every exhibit.",
+  "validated_at": "2026-02-10T06:02:00",
+  "kpis": {
+    "assets": {
+      "provenance": "esfcu",
+      "sourceLabel": "Core banking + finance",
+      "sourceCitation": "NCUA call report, Dec 2025",
+      "target": "Steady, managed growth",
+      "calc": "Sum of all asset accounts",
+      "confidence": 98,
+      "state": "validated"
+    },
+    "members": {
+      "provenance": "esfcu",
+      "sourceLabel": "Membership system",
+      "sourceCitation": "NCUA call report, Dec 2025",
+      "target": "Grow and deepen",
+      "calc": "Count of active members",
+      "confidence": 96,
+      "state": "validated"
+    },
+    "net_worth": {
+      "provenance": "esfcu",
+      "sourceLabel": "Finance and call report",
+      "sourceCitation": "NCUA call report, Dec 2025",
+      "target": "Above 7% (well capitalized)",
+      "calc": "Net worth divided by total assets",
+      "confidence": 99,
+      "state": "validated"
+    },
+    "loan_to_share": {
+      "provenance": "esfcu",
+      "sourceLabel": "Core + lending",
+      "sourceCitation": "Derived from NCUA call report, Dec 2025 \u2014 $1.04B loans \u00f7 $1.16B shares",
+      "target": "Below internal policy ceiling",
+      "calc": "Total loans divided by total shares",
+      "confidence": 94,
+      "state": "validated"
+    },
+    "share_growth": {
+      "provenance": "illustrative",
+      "sourceLabel": "Core banking",
+      "sourceCitation": "Illustrative",
+      "target": "Ahead of loan growth",
+      "calc": "Year-over-year change in total shares",
+      "confidence": 91,
+      "state": "validated"
+    },
+    "loan_growth": {
+      "provenance": "illustrative",
+      "sourceLabel": "Lending system",
+      "sourceCitation": "Illustrative",
+      "target": "Balanced to funding",
+      "calc": "Year-over-year change in total loans",
+      "confidence": 93,
+      "state": "validated"
+    },
+    "on_hand_liquidity": {
+      "provenance": "illustrative",
+      "sourceLabel": "Finance and ALM workbook",
+      "sourceCitation": "Illustrative",
+      "target": "Above internal floor",
+      "calc": "Liquid assets divided by total assets",
+      "confidence": 86,
+      "state": "validated"
+    },
+    "data_trust": {
+      "provenance": "illustrative",
+      "sourceLabel": "Governance and lineage layer",
+      "sourceCitation": "Illustrative",
+      "target": "100% validated overnight",
+      "calc": "Share of figures current, validated and traceable",
+      "confidence": 92,
+      "state": "pending"
+    }
+  }
+}

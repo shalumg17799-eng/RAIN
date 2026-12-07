@@ -1,0 +1,115 @@
+[
+  {
+    "id": "SIG-NFCU-PA-001",
+    "type": "frontier_usage_review",
+    "title": "Frontier Usage Review \u2014 Auto Loan Spike",
+    "description": "Priya's spike response is queued for routine frontier-usage review. All member data resolved locally; one reasoning task used the frontier model on non-PII inputs. Confirm the justification and close.",
+    "impact": "low",
+    "severity": "review",
+    "affected_count": 1,
+    "sources": [
+      "Routing log (Postgres)",
+      "LLM usage log",
+      "KAG (Neo4j)"
+    ],
+    "timestamp": "2026-04-23T08:47:00Z",
+    "trend": "stable",
+    "metrics": {
+      "member_fields_resolved_locally": "100%",
+      "frontier_tasks": 1,
+      "pii_to_frontier": 0
+    },
+    "confidence": {
+      "score": 98,
+      "rationale": "Routing log and KAG tags agree on every field: all member data resolved by the in-environment SLM, one reasoning task on non-PII inputs. Deterministic trace, no inference.",
+      "signals_used": [
+        "Routing log (Postgres)",
+        "KAG (Neo4j)"
+      ],
+      "threshold": 70,
+      "model_version": "sovereign-router-v2.0",
+      "validated_at": "2026-04-23T08:47:12Z",
+      "escalation": {
+        "triggered": false,
+        "reason": null,
+        "route_to": null,
+        "review_queue": null
+      }
+    },
+    "metric_text": "1 frontier task \u00b7 0 PII \u00b7 confirm and close"
+  },
+  {
+    "id": "SIG-NFCU-PA-002",
+    "type": "spend_on_track",
+    "title": "Contact Center Spend \u2014 On Track",
+    "description": "Frontier spend is within budget this month. The frontier model handled a small share of tasks; the in-environment SLM handled the rest.",
+    "impact": "low",
+    "severity": "healthy",
+    "affected_count": 0,
+    "sources": [
+      "LLM usage log",
+      "LiteLLM cost records (Postgres)"
+    ],
+    "timestamp": "2026-04-23T07:30:00Z",
+    "trend": "stable",
+    "metrics": {
+      "frontier_task_share": "11%",
+      "token_split": "88% SLM / 12% frontier",
+      "spend_vs_all_frontier": "-71%"
+    },
+    "confidence": {
+      "score": 96,
+      "rationale": "Task share and spend are direct gateway telemetry against the monthly budget. No inference.",
+      "signals_used": [
+        "LiteLLM gateway",
+        "LiteLLM cost records (Postgres)"
+      ],
+      "threshold": 70,
+      "model_version": "sovereign-router-v2.0",
+      "validated_at": "2026-04-23T07:30:00Z",
+      "escalation": {
+        "triggered": false,
+        "reason": null,
+        "route_to": null,
+        "review_queue": null
+      }
+    },
+    "metric_text": "11% frontier \u00b7 71% under all-frontier"
+  },
+  {
+    "id": "SIG-NFCU-PA-003",
+    "type": "borderline_classification",
+    "title": "Borderline Classification Caught",
+    "description": "The knowledge graph flagged a public-looking field, the current auto loan rate, as member-specific and held it local. Logged for audit.",
+    "impact": "low",
+    "severity": "info",
+    "affected_count": 1,
+    "sources": [
+      "KAG (Neo4j)"
+    ],
+    "timestamp": "2026-04-23T08:46:00Z",
+    "trend": "stable",
+    "metrics": {
+      "field": "Current Auto Loan Rate",
+      "rule": "DG-04",
+      "outcome": "held in-environment"
+    },
+    "confidence": {
+      "score": 94,
+      "rationale": "Classification by meaning, not keyword matching. The graph links the field to its source system and the governing policy node (DG-04); the tag is read directly via Cypher.",
+      "signals_used": [
+        "KAG (Neo4j)"
+      ],
+      "threshold": 70,
+      "model_version": "sovereign-router-v2.0",
+      "validated_at": "2026-04-23T08:46:00Z",
+      "escalation": {
+        "triggered": false,
+        "reason": null,
+        "route_to": null,
+        "review_queue": null
+      }
+    },
+    "metric_text": "DG-04 \u00b7 held in-environment"
+  }
+]

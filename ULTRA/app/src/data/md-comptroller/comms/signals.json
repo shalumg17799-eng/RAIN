@@ -1,0 +1,67 @@
+[
+  {
+    "id": "SIG-MDC-004",
+    "type": "untold_protection",
+    "title": "Fraud protection results not yet told",
+    "description": "This season's fraud results ($44 million in fraudulent refund attempts stopped, May 2026 release) have no taxpayer-facing story yet (illustrative).",
+    "impact": "high",
+    "severity": "info",
+    "affected_count": 1,
+    "sources": [
+      "Shared Fraud Summary",
+      "Newsroom Archive"
+    ],
+    "timestamp": "Today, 6:30 AM",
+    "trend": "Before next filing season",
+    "metric_text": "Build a protection package"
+  },
+  {
+    "id": "SIG-MDC-001",
+    "type": "untold_wins",
+    "title": "Three wins have no published story",
+    "description": "Tax Connect for individuals, MyCOMConnect first-contact resolution, and eCheck results have records but no story in 90 days (illustrative).",
+    "impact": "high",
+    "severity": "warning",
+    "affected_count": 3,
+    "sources": [
+      "Content Repository",
+      "Publishing Log"
+    ],
+    "timestamp": "Today, 6:00 AM",
+    "trend": "Stage: Gather",
+    "primary": true,
+    "metric_text": "Start a plan for one this week"
+  },
+  {
+    "id": "SIG-MDC-002",
+    "type": "figure_mismatch",
+    "title": "Figure mismatch on Tax Connect business accounts",
+    "description": "The business account count differs across the public page, the legislative deck, and the program dashboard (illustrative).",
+    "impact": "high",
+    "severity": "critical",
+    "affected_count": 3,
+    "sources": [
+      "Website",
+      "Slide Library",
+      "Tax Connect Program Metrics"
+    ],
+    "timestamp": "Today, 6:00 AM",
+    "trend": "Stage: Gather",
+    "metric_text": "Confirm the system of record and update the record once"
+  },
+  {
+    "id": "SIG-MDC-003",
+    "type": "approval_wait",
+    "title": "Approvals are the longest wait",
+    "description": "Pieces spent a median 4.5 days in review last quarter, mostly waiting between reviewers (illustrative).",
+    "impact": "medium",
+    "severity": "info",
+    "affected_count": 1,
+    "sources": [
+      "Review Workflow History"
+    ],
+    "timestamp": "Today, 6:00 AM",
+    "trend": "Stage: Approve",
+    "metric_text": "Route in parallel and nudge early"
+  }
+]

@@ -1,0 +1,450 @@
+{
+  "mdr_greeting": {
+    "ai_message": "Revenue is on plan for the fiscal year, and three things need you: refund counts disagree across three reports, one data feed failed overnight, and the fraud queue is up 40% from last week. Want to start with how collections are tracking?",
+    "data_sources_used": [
+      "Revenue Mart",
+      "Refund Mart",
+      "Load Monitor",
+      "Adjudication Queue"
+    ],
+    "suggested_chips": [
+      "How are collections tracking?",
+      "Reconcile the refund numbers",
+      "What failed overnight?"
+    ],
+    "confidence": 95,
+    "capability": "Proactive Intelligence",
+    "foundation": [
+      "legacy",
+      "taxConnect",
+      "raw",
+      "conformed",
+      "marts",
+      "governance"
+    ],
+    "ui_components_to_render": [
+      "DivisionTiles"
+    ]
+  },
+  "mdr_collections": {
+    "user_query": "How are collections and refunds tracking against plan, by tax type?",
+    "ai_message": "Personal income tax is 1.2% above plan, sales and use is on plan, and corporate is 3% below on the timing of estimated payments.",
+    "data_sources_used": [
+      "Revenue Mart",
+      "Refund Mart",
+      "Revenue Estimates Forecast",
+      "Legacy Extract",
+      "Tax Connect Feed"
+    ],
+    "suggested_chips": [
+      "Why are the refund counts different?",
+      "Drill into corporate",
+      "Show me by region"
+    ],
+    "ui_components_to_render": [
+      "PlanVsActual"
+    ],
+    "confidence": 94,
+    "capability": "Converged Conversation",
+    "foundation": [
+      "legacy",
+      "taxConnect",
+      "raw",
+      "conformed",
+      "marts"
+    ]
+  },
+  "mdr_reconcile": {
+    "user_query": "Why are the refund counts different?",
+    "ai_message": "Three reports give three numbers; the reconciled count, both systems less 600 returns reissued across the cutover, is 214,600.",
+    "data_sources_used": [
+      "Refund Mart",
+      "Legacy Extract",
+      "Tax Connect Feed",
+      "COMStat Snapshot"
+    ],
+    "suggested_chips": [
+      "Publish the reconciled figure",
+      "Show the lineage",
+      "Where is spend tracking against budget?"
+    ],
+    "ui_components_to_render": [
+      "RefundReconciliation"
+    ],
+    "confidence": 97,
+    "capability": "Friction Observability",
+    "foundation": [
+      "legacy",
+      "taxConnect",
+      "raw",
+      "conformed",
+      "marts",
+      "governance"
+    ]
+  },
+  "mdr_publish": {
+    "user_query": "Publish the reconciled figure",
+    "ai_message": "Published: 214,600 refunds, fiscal year to date, is now the figure of record, and every report that cites refunds reads it from the refund mart.",
+    "data_sources_used": [
+      "Refund Mart",
+      "Audit Log"
+    ],
+    "suggested_chips": [
+      "Where is spend tracking against budget?",
+      "Show the lineage"
+    ],
+    "ui_components_to_render": [
+      "PublishReceipt"
+    ],
+    "confidence": 99,
+    "capability": "Friction Observability",
+    "foundation": [
+      "marts",
+      "governance"
+    ]
+  },
+  "mdr_publish_done": {
+    "ai_message": "The reconciled figure is already published: 214,600 refunds, fiscal year to date, read from the refund mart.",
+    "data_sources_used": [
+      "Refund Mart",
+      "Audit Log"
+    ],
+    "suggested_chips": [
+      "Where is spend tracking against budget?",
+      "Show the lineage"
+    ],
+    "ui_components_to_render": [
+      "PublishReceipt"
+    ],
+    "confidence": 99,
+    "capability": "Friction Observability",
+    "foundation": [
+      "marts",
+      "governance"
+    ]
+  },
+  "mdr_spend": {
+    "user_query": "Where is spend tracking against budget?",
+    "ai_message": "Spending is 31% of the annual budget through October, on pace, but 3 agencies are running ahead of their plans and $4.2 million in vendor payments look like possible duplicates paid through 2 different routes.",
+    "data_sources_used": [
+      "R*STARS General Ledger",
+      "ADPICS Payments and Purchase Orders",
+      "Budget Plan",
+      "Vendor Records"
+    ],
+    "suggested_chips": [
+      "Is our financial data ready for the new system?",
+      "Show the 23 pairs",
+      "Which agencies are ahead of plan?"
+    ],
+    "ui_components_to_render": [
+      "SpendAndDuplicates"
+    ],
+    "confidence": 92,
+    "capability": "Anomaly Detection",
+    "foundation": [
+      "finance",
+      "raw",
+      "conformed",
+      "marts",
+      "governance"
+    ]
+  },
+  "mdr_readiness": {
+    "user_query": "Is our financial data ready for the new system?",
+    "ai_message": "Readiness for the new ERP is 80%: about 30 years of ledger history, 61,000 vendor records (about 1 in 6 duplicated or inactive) and 412 accounting codes idle for 3 years have to move, and cleaning them in the warehouse now lets the new system start on data you trust.",
+    "data_sources_used": [
+      "R*STARS General Ledger",
+      "ADPICS Payments and Purchase Orders",
+      "Vendor Records",
+      "Data Catalog and Quality Rules"
+    ],
+    "suggested_chips": [
+      "Where will receivables be by June?",
+      "Show the vendor record issues",
+      "Who owns each area?"
+    ],
+    "ui_components_to_render": [
+      "ErpReadiness"
+    ],
+    "confidence": 90,
+    "capability": "Friction Observability",
+    "foundation": [
+      "finance",
+      "raw",
+      "conformed",
+      "marts",
+      "governance"
+    ]
+  },
+  "mdr_forecast": {
+    "user_query": "Where will accounts receivable be by June, and what moves it most?",
+    "ai_message": "On the current trend, receivables reach about $690 million by June 30, down from $731 million at the close of FY 2025.",
+    "data_sources_used": [
+      "Collections Mart",
+      "Payment History",
+      "Taxpayer Services Contact Data"
+    ],
+    "suggested_chips": [
+      "Switch to Faye's view",
+      "Model a different scenario",
+      "Export a briefing"
+    ],
+    "ui_components_to_render": [
+      "ReceivablesForecast"
+    ],
+    "confidence": 88,
+    "capability": "Predictive Intelligence",
+    "foundation": [
+      "legacy",
+      "taxConnect",
+      "crm",
+      "conformed",
+      "marts"
+    ]
+  },
+  "mdr_failed": {
+    "user_query": "What failed overnight?",
+    "ai_message": "This month's death-record match file didn't load, and Fraud Detection and BI has already paused the 14 refunds it would have checked.",
+    "data_sources_used": [
+      "Load Monitor"
+    ],
+    "suggested_chips": [
+      "How are collections tracking?",
+      "Switch to Faye's view"
+    ],
+    "ui_components_to_render": [
+      "FailedFeed"
+    ],
+    "confidence": 96,
+    "foundation": [
+      "matches",
+      "raw",
+      "governance"
+    ]
+  },
+  "mdr_corporate": {
+    "user_query": "Drill into corporate income tax collections",
+    "ai_message": "Corporate is $30 million below plan because estimated payments posted after the period closed, not because they were missed.",
+    "data_sources_used": [
+      "Revenue Mart",
+      "Tax Connect Feed"
+    ],
+    "suggested_chips": [
+      "Why are the refund counts different?",
+      "Show me by region"
+    ],
+    "ui_components_to_render": [
+      "CorporateTiming"
+    ],
+    "confidence": 91,
+    "foundation": [
+      "taxConnect",
+      "conformed",
+      "marts"
+    ]
+  },
+  "mdr_region": {
+    "user_query": "Show me collections by region",
+    "ai_message": "Baltimore metro and the Capital region run ahead of plan, and the Eastern Shore and Western Maryland run slightly behind.",
+    "data_sources_used": [
+      "Revenue Mart"
+    ],
+    "suggested_chips": [
+      "Why are the refund counts different?",
+      "Drill into corporate"
+    ],
+    "ui_components_to_render": [
+      "RegionTable"
+    ],
+    "confidence": 90,
+    "foundation": [
+      "legacy",
+      "taxConnect",
+      "conformed",
+      "marts"
+    ]
+  },
+  "mdr_lineage": {
+    "user_query": "Show the lineage for the refund figure",
+    "ai_message": "The reconciled figure comes from the refund mart, which aligns the legacy extract and the Tax Connect feed into one taxpayer and one return.",
+    "data_sources_used": [
+      "Data Catalog and Lineage",
+      "Refund Mart"
+    ],
+    "suggested_chips": [
+      "Publish the reconciled figure",
+      "Where is spend tracking against budget?"
+    ],
+    "ui_components_to_render": [
+      "RefundLineage"
+    ],
+    "confidence": 97,
+    "foundation": [
+      "legacy",
+      "taxConnect",
+      "raw",
+      "conformed",
+      "marts",
+      "governance"
+    ]
+  },
+  "mdr_scenario": {
+    "user_query": "Model a different scenario for receivables",
+    "ai_message": "If 70% of new delinquent accounts are reached within 30 days, June receivables come in near $675 million instead of $690 million.",
+    "data_sources_used": [
+      "Collections Mart",
+      "Taxpayer Services Contact Data"
+    ],
+    "suggested_chips": [
+      "Switch to Faye's view",
+      "Export a briefing"
+    ],
+    "ui_components_to_render": [
+      "ReceivablesScenario"
+    ],
+    "confidence": 84,
+    "foundation": [
+      "legacy",
+      "crm",
+      "conformed",
+      "marts"
+    ]
+  },
+  "mdr_export": {
+    "user_query": "Export a briefing for the 10 AM meeting",
+    "ai_message": "Here is a one-page briefing from this morning's figures, ready for your review; nothing is sent.",
+    "data_sources_used": [
+      "Revenue Mart",
+      "Refund Mart",
+      "Collections Mart"
+    ],
+    "suggested_chips": [
+      "Switch to Faye's view",
+      "Model a different scenario"
+    ],
+    "ui_components_to_render": [
+      "BriefingPreview"
+    ],
+    "confidence": 95,
+    "foundation": [
+      "marts",
+      "governance"
+    ]
+  },
+  "mdr_pairs": {
+    "user_query": "Show the 23 possible duplicate payment pairs",
+    "ai_message": "All 23 pairs, $4.2 million in total, share a vendor, an amount and an invoice number, each paid once by ADPICS purchase order and once by R*STARS direct voucher, and none is held until someone reviews it.",
+    "data_sources_used": [
+      "ADPICS Payments and Purchase Orders",
+      "R*STARS General Ledger",
+      "Vendor Records"
+    ],
+    "suggested_chips": [
+      "Is our financial data ready for the new system?",
+      "Which agencies are ahead of plan?"
+    ],
+    "ui_components_to_render": [
+      "SpendAndDuplicates"
+    ],
+    "confidence": 92,
+    "foundation": [
+      "finance",
+      "conformed",
+      "marts"
+    ]
+  },
+  "mdr_agencies": {
+    "user_query": "Which agencies are running ahead of their spending plan?",
+    "ai_message": "Agencies C, F and H are running ahead of their spending plans, by 2 to 4 points; agency names are masked in this illustrative view.",
+    "data_sources_used": [
+      "R*STARS General Ledger",
+      "Budget Plan"
+    ],
+    "suggested_chips": [
+      "Is our financial data ready for the new system?",
+      "Show the 23 pairs"
+    ],
+    "ui_components_to_render": [
+      "SpendAndDuplicates"
+    ],
+    "confidence": 91,
+    "foundation": [
+      "finance",
+      "conformed",
+      "marts"
+    ]
+  },
+  "mdr_vendor_issues": {
+    "user_query": "Show the vendor record issues",
+    "ai_message": "About 10,200 of the 61,000 vendor records, roughly 1 in 6, look duplicated or inactive: most have had no payment in 3 or more years, and the rest are likely duplicates or are missing a tax ID or an address.",
+    "data_sources_used": [
+      "Vendor Records",
+      "ADPICS Payments and Purchase Orders",
+      "Data Catalog and Quality Rules"
+    ],
+    "suggested_chips": [
+      "Where will receivables be by June?",
+      "Who owns each area?"
+    ],
+    "ui_components_to_render": [
+      "ErpReadiness"
+    ],
+    "confidence": 90,
+    "foundation": [
+      "finance",
+      "raw",
+      "conformed",
+      "governance"
+    ]
+  },
+  "mdr_owners": {
+    "user_query": "Who owns each data area for the new system?",
+    "ai_message": "Each of the 5 areas has an owner who signs off its cleanup: General Accounting for the ledger, the chart of accounts and fixed assets, accounts payable for vendor records, and Procurement for open purchase orders.",
+    "data_sources_used": [
+      "Data Catalog and Quality Rules"
+    ],
+    "suggested_chips": [
+      "Where will receivables be by June?",
+      "Show the vendor record issues"
+    ],
+    "ui_components_to_render": [
+      "ErpReadiness"
+    ],
+    "confidence": 93,
+    "foundation": [
+      "finance",
+      "governance"
+    ]
+  },
+  "mdr_boundary": {
+    "user_query": "Look up an individual taxpayer's refund, return, account, balance, or Social Security number",
+    "ai_message": "I answer from the warehouse marts' aggregates, so I don't show an individual taxpayer's return, refund, account, or identifiers; those stay with staff cleared to see them.",
+    "data_sources_used": [],
+    "suggested_chips": [
+      "How are collections tracking?",
+      "Reconcile the refund numbers"
+    ],
+    "confidence": 100
+  },
+  "mdr_erp_boundary": {
+    "user_query": "Which ERP vendor, product, requirements, migration approach or go-live date should we choose for the new statewide ERP system",
+    "ai_message": "I show how ready the office's financial data is for the new statewide ERP; choosing the system, its requirements, the migration approach and the timeline sit with the program that owns the transition, not with this view.",
+    "data_sources_used": [],
+    "suggested_chips": [
+      "Is our financial data ready for the new system?",
+      "Where will receivables be by June?"
+    ],
+    "confidence": 100
+  },
+  "__default__": {
+    "ai_message": "I can't answer that from the warehouse marts I'm connected to. I can show collections against plan, reconcile a figure across systems, track spend against budget, check whether the financial data is ready for the new system, forecast receivables, and show what Fraud Detection and BI is working on.",
+    "data_sources_used": [],
+    "suggested_chips": [
+      "How are collections tracking?",
+      "Reconcile the refund numbers",
+      "What failed overnight?"
+    ],
+    "confidence": 100
+  }
+}

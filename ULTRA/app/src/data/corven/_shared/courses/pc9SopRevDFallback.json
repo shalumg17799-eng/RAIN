@@ -1,0 +1,122 @@
+{
+  "provenance": "prepared",
+  "note": "Written by hand to show what a correct comparison returns. Shown, and labelled as prepared, when Claude is not connected or the live call fails. Replace it with a recorded run by setting ANTHROPIC_API_KEY and running node scripts/record-sop-diff.mjs.",
+  "result": {
+    "summary": "Rev D adds a gauge check to step 4: after bleeding the high-rate accumulator, the technician confirms 0 psi on gauge PG-3 before isolating control power, on units with the accumulator package. Five slides carry the old wording and question 2 should test the new check, so the course goes back to review as an amendment.",
+    "changed_steps": [
+      {
+        "step": 4,
+        "before": "Bleed the high-rate accumulator to zero before isolating control power.",
+        "after": "Bleed the high-rate accumulator to zero and confirm 0 psi on gauge PG-3 before isolating control power. Units with the high-rate accumulator package only.",
+        "what_changed": "After bleeding the accumulator, the technician now has to read 0 psi on gauge PG-3 before isolating control power, on units with the high-rate accumulator package."
+      }
+    ],
+    "applies_to": "Units with the high-rate accumulator package only.",
+    "slides": [
+      {
+        "slide_id": "pc9-s01",
+        "lesson": 0,
+        "action": "rewrite",
+        "reason": "The cover names the procedure revision the course was built from, which is now rev D.",
+        "heading": "PC-9 Lockout/Tagout on your unit, PP-417",
+        "body": [
+          "12 minutes, 6 lessons",
+          "Built from CES-PP-SOP-114 rev D and the Midland yard PC-9",
+          "Starts with the step from May 12"
+        ],
+        "callout": "",
+        "points": [],
+        "narration": "This module is the PC-9 lockout on your unit, PP-417. It takes twelve minutes across six short lessons. It was built from the PC-9 lockout procedure at revision D and the Midland yard PC-9, and it starts with the step from May twelfth, because that is the step that matters most on this unit."
+      },
+      {
+        "slide_id": "pc9-s02",
+        "lesson": 0,
+        "action": "rewrite",
+        "reason": "Step 4 now ends with confirming 0 psi on PG-3, so the objective about proving zero pressure has to name the gauge.",
+        "heading": "Three things you will be able to do",
+        "body": [
+          "Lock out the PC-9 in the right order, with the accumulator bled before control power",
+          "Prove zero stored pressure by reading 0 psi on gauge PG-3",
+          "Tag every isolation point and run a clean try-out"
+        ],
+        "callout": "",
+        "points": [],
+        "narration": "By the end you will be able to do three things. Lock out the PC-9 in the right order, with the accumulator bled before control power. Prove zero stored pressure by reading zero p s i on gauge PG-3. And tag every isolation point, then run a clean try-out."
+      },
+      {
+        "slide_id": "pc9-s05",
+        "lesson": 2,
+        "action": "rewrite",
+        "reason": "Step 4 adds the PG-3 reading at the accumulator, and step 5 can only follow once PG-3 reads zero.",
+        "heading": "Your unit: the five isolation points on PP-417",
+        "body": [
+          "Select each point, in the order you will use them"
+        ],
+        "callout": "",
+        "points": [
+          {
+            "n": 4,
+            "detail": "Bleed to zero and read 0 psi on gauge PG-3. Do this before the cabinet."
+          },
+          {
+            "n": 5,
+            "detail": "The PC-9 cabinet disconnect. Isolate control power only after PG-3 reads zero."
+          }
+        ],
+        "narration": "This is your unit. There are five isolation points on PP-417, numbered in the order the procedure uses them. At the accumulator, bleed to zero and read zero p s i on gauge PG-3 before you go to the cabinet. At the cabinet disconnect, isolate control power only after PG-3 reads zero. Select each point to see what you do there."
+      },
+      {
+        "slide_id": "pc9-s06",
+        "lesson": 3,
+        "action": "rewrite",
+        "reason": "This slide teaches step 4, which now requires confirming 0 psi on PG-3 before control power.",
+        "heading": "Bleed the accumulator, read 0 psi on PG-3, then control power",
+        "body": [],
+        "callout": "New in rev D: confirm 0 psi on PG-3 before you touch the cabinet.",
+        "points": [],
+        "narration": "Step four has changed. Bleed the high-rate accumulator to zero, then confirm zero p s i on gauge PG-3 on the accumulator skid. A quiet pump does not tell you the accumulator is empty, the gauge does. Only when PG-3 reads zero do you move to step five and isolate control power at the cabinet disconnect."
+      },
+      {
+        "slide_id": "pc9-s07",
+        "lesson": 3,
+        "action": "follows_sop",
+        "reason": "The practice lists step 4 in the procedure's own words, which update with the procedure."
+      },
+      {
+        "slide_id": "pc9-s08",
+        "lesson": 4,
+        "action": "follows_sop",
+        "reason": "The full lockout lists step 4 in the procedure's own words, which update with the procedure."
+      },
+      {
+        "slide_id": "pc9-s11",
+        "lesson": 5,
+        "action": "rewrite",
+        "reason": "The summary defines zero without the gauge, and step 4 now defines it as 0 psi on PG-3.",
+        "heading": "Three things to remember",
+        "body": [
+          "Bleed the accumulator before control power. Always in that order.",
+          "Zero means 0 psi on PG-3, not a quiet pump.",
+          "Try-out is the proof. If the console responds, stop and call your supervisor."
+        ],
+        "callout": "",
+        "points": [],
+        "narration": "Three things to take with you. One. Bleed the accumulator before control power, always in that order. Two. Zero means zero p s i on gauge PG-3, not a quiet pump. Three. Try-out is the proof. If the console responds, stop and call your supervisor."
+      }
+    ],
+    "questions": [
+      {
+        "question": 2,
+        "reason": "No question tests the PG-3 check that step 4 now requires.",
+        "q": "Where do you confirm the accumulator is at zero on PP-417?",
+        "options": [
+          "The console rate display",
+          "Gauge PG-3 on the accumulator skid",
+          "The engine tachometer"
+        ],
+        "answer": 1,
+        "why": "Step 4 of rev D says to confirm 0 psi on gauge PG-3 before isolating control power."
+      }
+    ]
+  }
+}

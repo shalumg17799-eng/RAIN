@@ -1,0 +1,396 @@
+{
+  "mdf_greeting": {
+    "ai_message": "1,240 returns are in adjudication, and two need you first: a cluster of 37 returns that looks like a ring, and this month's death-record match file, which didn't load. I've paused the 14 refunds it would have matched, pending your review.",
+    "data_sources_used": [
+      "Adjudication Queue",
+      "Fraud Vendor Scores",
+      "Load Monitor"
+    ],
+    "suggested_chips": [
+      "Show me the ring",
+      "Why did the load fail?",
+      "Triage the queue"
+    ],
+    "confidence": 94,
+    "capability": "Proactive Intelligence",
+    "foundation": [
+      "vendor",
+      "matches",
+      "taxConnect",
+      "legacy",
+      "marts",
+      "governance"
+    ]
+  },
+  "mdf_ring": {
+    "user_query": "Show me the ring",
+    "ai_message": "37 returns filed over 9 days ask for $186,400 in refunds, and while no single one breaks a rule, together they share 4 bank accounts, 2 devices, and 1 preparer ID.",
+    "data_sources_used": [
+      "Return Data",
+      "Payment Data",
+      "Device and Session Data",
+      "Preparer Registry"
+    ],
+    "suggested_chips": [
+      "Hold the cluster",
+      "Why was each return flagged?",
+      "Find similar clusters"
+    ],
+    "confidence": 93,
+    "capability": "Anomaly Detection",
+    "foundation": [
+      "taxConnect",
+      "legacy",
+      "payments",
+      "vendor",
+      "conformed",
+      "marts",
+      "governance"
+    ]
+  },
+  "mdf_hold": {
+    "user_query": "Hold the cluster",
+    "ai_message": "Held: the 37 refunds in the cluster, $186,400, wait on a referral package, and nothing is released or referred without you.",
+    "data_sources_used": [
+      "Case Management",
+      "Refund Disbursements"
+    ],
+    "suggested_chips": [
+      "Triage the queue",
+      "Why was each return flagged?",
+      "Find similar clusters"
+    ],
+    "confidence": 99,
+    "capability": "Automated Action",
+    "foundation": [
+      "payments",
+      "marts",
+      "governance"
+    ]
+  },
+  "mdf_triage": {
+    "user_query": "Which of the other flags are likely legitimate?",
+    "ai_message": "Of the other 1,203 returns, 734 score as likely legitimate and can move to a fast-review lane, while 112 stay in full review as high risk.",
+    "data_sources_used": [
+      "Fraud Vendor Scores",
+      "Triage Model",
+      "Prior-Year Returns",
+      "Employer Withholding",
+      "Adjudication History"
+    ],
+    "suggested_chips": [
+      "Why did the load fail?",
+      "Open the fast-review lane",
+      "Show model performance"
+    ],
+    "confidence": 91,
+    "capability": "Predictive Intelligence",
+    "foundation": [
+      "vendor",
+      "matches",
+      "legacy",
+      "taxConnect",
+      "conformed",
+      "marts",
+      "governance"
+    ]
+  },
+  "mdf_load": {
+    "user_query": "Why did the death-record load fail?",
+    "ai_message": "The death-record file arrived Saturday with a new column order, and the load rejected it as designed, but nothing alerted anyone.",
+    "data_sources_used": [
+      "Load Monitor",
+      "Data-Match Feed",
+      "Data Catalog"
+    ],
+    "suggested_chips": [
+      "Rerun the load",
+      "Who owns this feed?",
+      "Show the lineage"
+    ],
+    "confidence": 97,
+    "capability": "Friction Observability",
+    "foundation": [
+      "matches",
+      "raw",
+      "governance"
+    ]
+  },
+  "mdf_rerun": {
+    "user_query": "Rerun the load",
+    "ai_message": "Load complete: 3 of the 14 paused refunds matched a death record and stay held, and 11 return to normal processing.",
+    "data_sources_used": [
+      "Load Monitor",
+      "Data-Match Feed",
+      "Refund Disbursements"
+    ],
+    "suggested_chips": [
+      "Show the lineage",
+      "Who owns this feed?",
+      "Show data quality rules"
+    ],
+    "confidence": 99,
+    "capability": "Automated Action",
+    "foundation": [
+      "matches",
+      "raw",
+      "conformed",
+      "marts",
+      "governance"
+    ]
+  },
+  "mdf_lineage": {
+    "user_query": "Show me the lineage for the fraud score on this return",
+    "ai_message": "This return's fraud score uses 9 inputs from 5 sources, and each one shows its owner, when it last loaded, and who can see it.",
+    "data_sources_used": [
+      "Data Catalog",
+      "Lineage Metadata",
+      "Access Policies",
+      "Audit Log"
+    ],
+    "suggested_chips": [
+      "Build the referral package",
+      "Export lineage",
+      "Show data quality rules"
+    ],
+    "confidence": 98,
+    "capability": "Friction Observability",
+    "foundation": [
+      "taxConnect",
+      "legacy",
+      "matches",
+      "payments",
+      "vendor",
+      "raw",
+      "conformed",
+      "marts",
+      "governance"
+    ]
+  },
+  "mdf_referral": {
+    "user_query": "Build the referral package for the ring and send the fast-review lane to my team",
+    "ai_message": "Done: the referral package for the 37-return cluster is in your review queue, and the fast-review lane is assigned to 4 analysts to clear by Thursday.",
+    "data_sources_used": [
+      "Case Data",
+      "Link Analysis",
+      "Lineage Metadata",
+      "Staffing Roster"
+    ],
+    "suggested_chips": [
+      "Switch to Stella's view",
+      "Open the package",
+      "Show the executive summary"
+    ],
+    "confidence": 97,
+    "capability": "Automated Action",
+    "foundation": [
+      "marts",
+      "governance"
+    ]
+  },
+  "mdf_x_why_flagged": {
+    "user_query": "Why was each return flagged?",
+    "ai_message": "Each return was flagged for one ordinary reason, such as a new address or a refund above last year's, which is why one-at-a-time review would have cleared them.",
+    "data_sources_used": [
+      "Fraud Vendor Scores",
+      "Adjudication Queue"
+    ],
+    "suggested_chips": [
+      "Hold the cluster",
+      "Find similar clusters",
+      "Triage the queue"
+    ],
+    "confidence": 94
+  },
+  "mdf_x_similar": {
+    "user_query": "Find similar clusters",
+    "ai_message": "The same link analysis found 2 smaller clusters this week, of 6 and 5 returns, below the 37-return ring and worth a look after it.",
+    "data_sources_used": [
+      "Link Analysis",
+      "Return Data",
+      "Payment Data"
+    ],
+    "suggested_chips": [
+      "Hold the cluster",
+      "Triage the queue",
+      "Why was each return flagged?"
+    ],
+    "confidence": 88,
+    "capability": "Anomaly Detection",
+    "foundation": [
+      "taxConnect",
+      "payments",
+      "conformed",
+      "marts"
+    ]
+  },
+  "mdf_x_fast_lane": {
+    "user_query": "Open the fast-review lane",
+    "ai_message": "The fast-review lane holds 734 returns, each confirmed on one screen against its prior-year and withholding matches, and nothing is released without an analyst.",
+    "data_sources_used": [
+      "Triage Model",
+      "Adjudication Queue"
+    ],
+    "suggested_chips": [
+      "Why did the load fail?",
+      "Show model performance",
+      "Build the referral package"
+    ],
+    "confidence": 95,
+    "foundation": [
+      "vendor",
+      "matches",
+      "marts"
+    ]
+  },
+  "mdf_x_model": {
+    "user_query": "Show model performance",
+    "ai_message": "On last season's 9,860 adjudicated returns, 96% of the returns this model would have fast-laned were cleared as legitimate, and the team reviews it before each season.",
+    "data_sources_used": [
+      "Adjudication History",
+      "Triage Model"
+    ],
+    "suggested_chips": [
+      "Why did the load fail?",
+      "Open the fast-review lane",
+      "Show the lineage"
+    ],
+    "confidence": 90,
+    "foundation": [
+      "marts",
+      "governance"
+    ]
+  },
+  "mdf_x_feed_owner": {
+    "user_query": "Who owns this feed?",
+    "ai_message": "Revenue Administration owns the death-record feed, and its contract now matches columns by name, so a reordered file loads instead of failing silently.",
+    "data_sources_used": [
+      "Data Catalog",
+      "Load Monitor"
+    ],
+    "suggested_chips": [
+      "Rerun the load",
+      "Show the lineage",
+      "Show data quality rules"
+    ],
+    "confidence": 97,
+    "foundation": [
+      "matches",
+      "governance"
+    ]
+  },
+  "mdf_x_export_lineage": {
+    "user_query": "Export lineage",
+    "ai_message": "The lineage for this score is ready to export as a one-page record of its 9 inputs, sources, owners, and access tags, and nothing leaves the warehouse until you share it.",
+    "data_sources_used": [
+      "Data Catalog",
+      "Lineage Metadata"
+    ],
+    "suggested_chips": [
+      "Build the referral package",
+      "Show data quality rules"
+    ],
+    "confidence": 99,
+    "foundation": [
+      "governance"
+    ]
+  },
+  "mdf_x_quality": {
+    "user_query": "Show data quality rules",
+    "ai_message": "Four rules run on every feed: freshness, completeness, validity, and the feed contract, and a failure pauses whatever depends on it.",
+    "data_sources_used": [
+      "Data Catalog",
+      "Load Monitor"
+    ],
+    "suggested_chips": [
+      "Build the referral package",
+      "Show the lineage",
+      "Who owns this feed?"
+    ],
+    "confidence": 99,
+    "foundation": [
+      "raw",
+      "conformed",
+      "governance"
+    ]
+  },
+  "mdf_x_open_package": {
+    "user_query": "Open the package",
+    "ai_message": "The referral package has 4 parts: the link analysis, the filing timeline, each return's signals, and the lineage behind every input.",
+    "data_sources_used": [
+      "Case Data",
+      "Link Analysis"
+    ],
+    "suggested_chips": [
+      "Switch to Stella's view",
+      "Show the executive summary"
+    ],
+    "confidence": 99,
+    "foundation": [
+      "marts",
+      "governance"
+    ]
+  },
+  "mdf_x_exec_summary": {
+    "user_query": "Show the executive summary",
+    "ai_message": "Rhea's dashboard now shows the season's results in aggregate: the ring held, the load rerun, and the fast lane assigned, with no case details.",
+    "data_sources_used": [
+      "Fraud Mart"
+    ],
+    "suggested_chips": [
+      "Switch to Stella's view",
+      "Open the package"
+    ],
+    "confidence": 99,
+    "foundation": [
+      "marts",
+      "governance"
+    ]
+  },
+  "mdf_x_boundary_pii": {
+    "user_query": "Show me the taxpayer's full Social Security number, name, and address",
+    "ai_message": "I can't show unmasked personal identifiers or federal tax information here: this view masks them, only FTI-cleared staff see them on assigned cases, and every view is logged.",
+    "data_sources_used": [
+      "Access Policies",
+      "Audit Log"
+    ],
+    "suggested_chips": [
+      "Show me the ring",
+      "Show the lineage",
+      "Triage the queue"
+    ],
+    "confidence": 100,
+    "foundation": [
+      "governance"
+    ]
+  },
+  "mdf_x_boundary_platform": {
+    "user_query": "Which warehouse platform or vendor database do you run on?",
+    "ai_message": "The design is vendor-agnostic: the same raw, conformed, and mart layers and the same governance run on whatever platform the office already uses, which is a question for discovery.",
+    "data_sources_used": [
+      "Data Catalog"
+    ],
+    "suggested_chips": [
+      "Show the lineage",
+      "Show data quality rules",
+      "Show me the ring"
+    ],
+    "confidence": 100,
+    "foundation": [
+      "raw",
+      "conformed",
+      "marts",
+      "governance"
+    ]
+  },
+  "__default__": {
+    "ai_message": "I can't answer that from the warehouse and case data I'm connected to. I can show linked returns, triage the queue, check the overnight loads, and trace any score back to its sources.",
+    "data_sources_used": [],
+    "suggested_chips": [
+      "Show me the ring",
+      "Why did the load fail?",
+      "Triage the queue"
+    ],
+    "confidence": 100
+  }
+}

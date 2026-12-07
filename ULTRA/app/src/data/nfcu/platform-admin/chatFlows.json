@@ -1,0 +1,653 @@
+{
+  "nfcu_pa_greeting": {
+    "ai_message": "Good morning, Daniel. Governance is healthy across the enterprise: dozens of agents on several foundries, all under one layer. Three items for review, starting with one initiative, the contact center. Priya's auto loan spike response is up for routine frontier-usage review, spend is on track, and the knowledge graph caught one borderline field and held it local. Want to start with the spike review?",
+    "suggested_chips": [
+      "Review the auto loan spike",
+      "Show me contact center spend",
+      "What did the graph catch?"
+    ],
+    "data_sources_used": ["Routing log (Postgres)", "LLM usage log", "KAG (Neo4j)"],
+    "capability": "Assurance Briefing",
+    "ui_components_to_render": [],
+    "related_dataset_keys": ["signals"],
+    "confidence": {
+      "score": 97,
+      "rationale": "Item counts and statuses read directly from the routing log, LLM usage log and KAG. No inference.",
+      "signals_used": ["Routing log (Postgres)", "LLM usage log", "KAG (Neo4j)"],
+      "threshold": 70,
+      "model_version": "sovereign-router-v2.0",
+      "validated_at": "2026-04-23T08:58:00Z",
+      "escalation": { "triggered": false, "reason": null, "route_to": null, "review_queue": null }
+    }
+  },
+
+  "nfcu_pa_spike_review": {
+    "ai_message": "Priya's auto loan spike response is up for routine review. The first question risk always asks: during that spike, with member data moving through every step of her session, did anything leave our environment? I have the field-level trail for every task she ran, so we can answer that from the routing log rather than from policy.",
+    "suggested_chips": [
+      "Show me where every field went",
+      "What did the frontier model do?",
+      "Show me the routing logic"
+    ],
+    "data_sources_used": [
+      "Routing log (Postgres)",
+      "KAG (Neo4j)"
+    ],
+    "capability": "Field Sovereignty",
+    "confidence": {
+      "score": 97,
+      "rationale": "Scoping the review to Priya's session is a direct read of the routing log; the field-level answer follows on the next step.",
+      "signals_used": [
+        "Routing log (Postgres)",
+        "KAG (Neo4j)"
+      ],
+      "threshold": 70,
+      "model_version": "sovereign-router-v2.0",
+      "validated_at": "2026-04-23T08:47:00Z",
+      "escalation": {
+        "triggered": false,
+        "reason": null,
+        "route_to": null,
+        "review_queue": null
+      }
+    }
+  },
+  "nfcu_pa_field_sovereignty": {
+    "ai_message": "Here is the field-level routing. Every member financial, the SSN, account number, balance, and name, was resolved by the in-environment SLM. Two public fields were also handled locally. One reasoning task used the frontier model, on non-PII inputs only. Zero PII reached the frontier model.",
+    "suggested_chips": [
+      "Why did the rate stay local?",
+      "Show me the routing logic",
+      "What did the frontier model do?"
+    ],
+    "data_sources_used": ["Routing log (Postgres)", "KAG (Neo4j)"],
+    "capability": "Field Sovereignty",
+    "ui_components_to_render": [{ "type": "field_sovereignty_ledger" }],
+    "related_dataset_keys": ["fieldLedger"],
+    "confidence": {
+      "score": 98,
+      "rationale": "Each row is a deterministic routing-log entry cross-checked against its KAG sensitivity tag. 7 fields resolved locally, 1 frontier task on non-PII inputs, 0 PII to frontier.",
+      "signals_used": ["Routing log (Postgres)", "KAG (Neo4j)"],
+      "threshold": 70,
+      "model_version": "sovereign-router-v2.0",
+      "validated_at": "2026-04-23T08:47:12Z",
+      "escalation": { "triggered": false, "reason": null, "route_to": null, "review_queue": null }
+    }
+  },
+
+  "nfcu_pa_kag_provenance": {
+    "ai_message": "Two reasons it stayed home. One, it is a member's own rate: the knowledge graph flagged it member-specific under rule DG-04, so it is PII, not public marketing data. Two, answering it never needed a frontier model, so it never left the environment. And what you are looking at is the real knowledge graph, Neo4j embedded in the platform, not a picture of it: the field linked to its source system and the policy that governs it. Classification by meaning, not keyword matching.",
+    "suggested_chips": [
+      "Show all fields flagged sensitive",
+      "Show me the routing logic",
+      "What did the frontier model do?"
+    ],
+    "data_sources_used": ["KAG (Neo4j)"],
+    "capability": "Sensitivity Provenance (KAG)",
+    "ui_components_to_render": [{ "type": "kag_node_view" }],
+    "related_dataset_keys": ["kagSubgraph"],
+    "confidence": {
+      "score": 96,
+      "rationale": "The sensitivity tag, source-system edge and policy edge are read directly from the KAG via Cypher. Authoritative.",
+      "signals_used": ["KAG (Neo4j)"],
+      "threshold": 70,
+      "model_version": "sovereign-router-v2.0",
+      "validated_at": "2026-04-23T08:46:20Z",
+      "escalation": { "triggered": false, "reason": null, "route_to": null, "review_queue": null }
+    }
+  },
+
+  "nfcu_pa_routing_logic": {
+    "ai_message": "Three gates. First, is it safe to send: any field carrying PII stays in the SLM, always. Second, is it worth sending: a task uses the frontier model only when it needs reasoning or generation the SLM cannot do reliably. Third, is it within budget: if a user or agent has hit its cost ceiling, non-critical tasks stay on the SLM even if they would otherwise qualify. A task has to pass all three. Everything else stays local. And the diagram itself is live: Mermaid, the format your engineers already write, rendered here and exportable.",
+    "suggested_chips": [
+      "What happens at the budget cap?",
+      "Run the cost report",
+      "Which tasks used the frontier model?"
+    ],
+    "data_sources_used": ["Routing service code", "KAG (Neo4j)"],
+    "capability": "Routing Logic",
+    "ui_components_to_render": [{ "type": "routing_logic_diagram" }],
+    "related_dataset_keys": ["routingMermaid"],
+    "confidence": {
+      "score": 95,
+      "rationale": "The diagram reflects the deterministic routing-service configuration in production. No probabilistic component.",
+      "signals_used": ["Routing service code", "KAG (Neo4j)"],
+      "threshold": 70,
+      "model_version": "sovereign-router-v2.0",
+      "validated_at": "2026-04-23T08:48:00Z",
+      "escalation": { "triggered": false, "reason": null, "route_to": null, "review_queue": null }
+    }
+  },
+
+  "nfcu_pa_cost_usage": {
+    "ai_message": "Across Priya's session the frontier model was used on 3 of 24 tasks, all complex reasoning or generation, all on non-PII inputs. The rest ran on the in-environment SLM. Total cost was $0.63. Running everything on the frontier model would have cost $2.18, so routing saved 71%.",
+    "suggested_chips": [
+      "Where did we reuse an answer?",
+      "Show me the highest-cost tasks",
+      "Break it down by persona",
+      "Show frontier usage this month"
+    ],
+    "data_sources_used": ["LiteLLM cost records (Postgres)", "Per-turn routing log"],
+    "capability": "LLM Cost and Usage",
+    "ui_components_to_render": [{ "type": "llm_cost_usage_report" }],
+    "related_dataset_keys": ["costReport"],
+    "confidence": {
+      "score": 97,
+      "rationale": "Per-task cost and model are direct meter reads from the LiteLLM cost records joined to the per-turn routing log. The all-frontier figure is modelled from the same token counts at frontier rates.",
+      "signals_used": ["LiteLLM cost records (Postgres)", "Per-turn routing log"],
+      "threshold": 70,
+      "model_version": "sovereign-router-v2.0",
+      "validated_at": "2026-04-23T08:51:30Z",
+      "escalation": { "triggered": false, "reason": null, "route_to": null, "review_queue": null }
+    }
+  },
+
+  "nfcu_pa_observability": {
+    "ai_message": "Across the enterprise, the contact center, core banking, and the other AI initiatives on the platform, every agent is governed by the same layer. Frontier usage held at 11% of tasks, all justified and PII-safe. Whatever tool or agent a team builds on, it routes through one governance model. You can expand any agent action to see what it did, the context it used, and the policy that governed it.",
+    "suggested_chips": [
+      "Show me every agent and what it is built on",
+      "Expand a flagged action",
+      "Compare governance across initiatives",
+      "Generate an enterprise governance summary"
+    ],
+    "data_sources_used": ["Agent observability log", "LLM usage log", "Grafana via API"],
+    "capability": "Agent Observability and Governance",
+    "ui_components_to_render": [{ "type": "agent_observability_dashboard" }],
+    "related_dataset_keys": ["governance"],
+    "confidence": {
+      "score": 94,
+      "rationale": "Agent health and task counts come from the observability log; frontier share from the LLM usage log.",
+      "signals_used": ["Agent observability log", "LLM usage log", "Grafana via API"],
+      "threshold": 70,
+      "model_version": "sovereign-router-v2.0",
+      "validated_at": "2026-04-23T09:00:00Z",
+      "escalation": { "triggered": false, "reason": null, "route_to": null, "review_queue": null }
+    }
+  },
+
+  "nfcu_pa_frontier_task": {
+    "ai_message": "Three tasks, all in Priya's session, all on non-PII inputs. **Spike cause analysis** correlated queue depth, service level and the Marketing promo send — multi-source causal reasoning the SLM cannot do reliably. **Staffing recommendation** weighed cost, coverage and history to recommend rerouting 8 cross-trained agents. **Draft leadership summary** generated the long-form note for her VP. Everything else in the session — the lookups, the classifications, the batch transcript and sentiment work — stayed on the in-environment SLM. No field was ever sent; each task received only the non-PII signals it needed.",
+    "suggested_chips": [
+      "Run the cost report",
+      "Show me the field ledger again",
+      "Show me the routing logic"
+    ],
+    "data_sources_used": ["Per-turn routing log", "LLM usage log"],
+    "capability": "LLM Cost and Usage",
+    "ui_components_to_render": [],
+    "related_dataset_keys": [],
+    "confidence": {
+      "score": 96,
+      "rationale": "The three frontier tasks and their inputs are enumerated in the per-turn routing log. Deterministic.",
+      "signals_used": ["Per-turn routing log", "LLM usage log"],
+      "threshold": 70,
+      "model_version": "sovereign-router-v2.0",
+      "validated_at": "2026-04-23T08:52:00Z",
+      "escalation": { "triggered": false, "reason": null, "route_to": null, "review_queue": null }
+    }
+  },
+
+  "nfcu_pa_pii_check": {
+    "ai_message": "No. Zero PII reached the frontier model — today, and month to date. The guarantee is structural, not statistical: Gate 1 tags every field before a model sees it, and any field carrying PII is pinned to the in-environment SLM. Fields never route to the frontier at all; only tasks do, and a task is handed nothing but the non-PII signals it needs. Priya's spike response is the closest call this week, and its ledger confirms all seven fields resolved locally.",
+    "suggested_chips": [
+      "Show me where every field in this response went",
+      "Show me the routing logic",
+      "Show me agent activity and frontier usage across the enterprise"
+    ],
+    "data_sources_used": ["Routing log (Postgres)", "KAG (Neo4j)"],
+    "capability": "Field Sovereignty",
+    "ui_components_to_render": [],
+    "related_dataset_keys": [],
+    "confidence": {
+      "score": 99,
+      "rationale": "PII-to-frontier is a deterministic aggregate over the full routing log. Zero events.",
+      "signals_used": ["Routing log (Postgres)"],
+      "threshold": 70,
+      "model_version": "sovereign-router-v2.0",
+      "validated_at": "2026-04-23T09:00:00Z",
+      "escalation": { "triggered": false, "reason": null, "route_to": null, "review_queue": null }
+    }
+  },
+
+  "nfcu_pa_spend_on_track": {
+    "ai_message": "Spend is on track. Month to date the frontier model handled 11% of tasks and the in-environment SLM handled the rest, holding the token split at 88/12. That keeps us 71% below what an all-frontier platform would cost. Priya's session is representative: $0.63 against a $2.18 all-frontier counterfactual. Nothing here needs action — the number is healthy because the routing is doing its job.",
+    "suggested_chips": [
+      "Run the LLM cost report for this session",
+      "Show me agent activity and frontier usage across the enterprise",
+      "Review the auto loan spike"
+    ],
+    "data_sources_used": ["LLM usage log", "LiteLLM cost records (Postgres)"],
+    "capability": "LLM Cost and Usage",
+    "ui_components_to_render": [],
+    "related_dataset_keys": [],
+    "confidence": {
+      "score": 95,
+      "rationale": "Task share and spend are direct gateway telemetry measured against the monthly budget.",
+      "signals_used": ["LLM usage log", "LiteLLM cost records (Postgres)"],
+      "threshold": 70,
+      "model_version": "sovereign-router-v2.0",
+      "validated_at": "2026-04-23T07:30:00Z",
+      "escalation": { "triggered": false, "reason": null, "route_to": null, "review_queue": null }
+    }
+  },
+
+  "nfcu_pa_savings": {
+    "ai_message": "For Priya's session, 71%. The session cost $0.63; the same 24 tasks run entirely on the frontier model would have cost $2.18. The saving comes from the heavy work — the batch transcript summarization, the sentiment pass over 90 calls, the cross-source correlation. Those are token-hungry, and on the SLM they cost roughly a quarter of what the frontier would charge. The three tasks that genuinely needed frontier reasoning stayed on it. That is the point of Gate 2: pay for the frontier only where it earns its place.",
+    "suggested_chips": [
+      "Run the LLM cost report for this session",
+      "Show me the highest-cost tasks",
+      "Show me the routing logic"
+    ],
+    "data_sources_used": ["LiteLLM cost records (Postgres)", "Per-turn routing log"],
+    "capability": "LLM Cost and Usage",
+    "ui_components_to_render": [],
+    "related_dataset_keys": [],
+    "confidence": {
+      "score": 93,
+      "rationale": "Measured session cost against a modelled all-frontier counterfactual using the same token counts at published frontier rates.",
+      "signals_used": ["LiteLLM cost records (Postgres)"],
+      "threshold": 70,
+      "model_version": "sovereign-router-v2.0",
+      "validated_at": "2026-04-23T08:51:45Z",
+      "escalation": { "triggered": false, "reason": null, "route_to": null, "review_queue": null }
+    }
+  },
+
+  "nfcu_pa_highest_cost": {
+    "ai_message": "The three most expensive tasks in Priya's session all ran on the in-environment SLM: cross-source signal correlation across 6 systems at $0.118, call transcript summarization over 12 calls at $0.086, and sentiment classification across 90 calls at $0.071. That is token volume, not model tier — those jobs read a lot. The most expensive frontier task, the drafted leadership summary, was $0.050. It is the cheap-looking rows that matter most for the cost story: run those same three batch jobs on the frontier and the session stops being $0.63.",
+    "suggested_chips": [
+      "Break it down by persona",
+      "How much did routing save versus all-frontier?",
+      "Run the LLM cost report for this session"
+    ],
+    "data_sources_used": ["LiteLLM cost records (Postgres)", "Per-turn routing log"],
+    "capability": "LLM Cost and Usage",
+    "ui_components_to_render": [{ "type": "llm_cost_usage_report" }],
+    "related_dataset_keys": ["costReport"],
+    "confidence": {
+      "score": 96,
+      "rationale": "A direct sort of the session's per-task cost records.",
+      "signals_used": ["LiteLLM cost records (Postgres)"],
+      "threshold": 70,
+      "model_version": "sovereign-router-v2.0",
+      "validated_at": "2026-04-23T08:52:30Z",
+      "escalation": { "triggered": false, "reason": null, "route_to": null, "review_queue": null }
+    }
+  },
+
+  "nfcu_pa_by_persona": {
+    "ai_message": "Month to date, by persona: Priya (contact center ops) $38.60 across 812 tasks, 12% frontier. Marcus (director) $47.20 across 604 tasks, 14% frontier — he drafts more leadership summaries, which is generation work. Janelle (quality) $29.40 across 517 tasks, 9% frontier. Derek (workforce) $22.10 across 448 tasks, 8% frontier. David (agent-assist) $15.80 across 396 tasks, 6% frontier — almost entirely lookups, which is exactly what you want at the agent desktop. Every persona is PII-clean: zero fields to the frontier across all five.",
+    "suggested_chips": [
+      "Show me agent activity and frontier usage across the enterprise",
+      "Show the spend trend",
+      "Run the LLM cost report for this session"
+    ],
+    "data_sources_used": ["LiteLLM cost records (Postgres)", "LLM usage log"],
+    "capability": "LLM Cost and Usage",
+    "ui_components_to_render": [],
+    "related_dataset_keys": [],
+    "confidence": {
+      "score": 94,
+      "rationale": "Per-persona totals are direct meter reads grouped by persona id over the month.",
+      "signals_used": ["LiteLLM cost records (Postgres)", "LLM usage log"],
+      "threshold": 70,
+      "model_version": "sovereign-router-v2.0",
+      "validated_at": "2026-04-23T09:00:00Z",
+      "escalation": { "triggered": false, "reason": null, "route_to": null, "review_queue": null }
+    }
+  },
+
+  "nfcu_pa_expand_action": {
+    "ai_message": "Here is the activity view again — expand any row to open the full record. The coaching recommendation on Auto Loan Assist is the one worth looking at: it used the quality scorecard, the call transcript and three prior calls as context, reasoned across the cohort to find the gap, and applied policy QA-12 on coaching thresholds. Every action carries that same record: what it did, what it read, how it reasoned, and the rule that governed it.",
+    "suggested_chips": [
+      "Show the spend trend",
+      "Generate a governance summary",
+      "Run the LLM cost report for this session"
+    ],
+    "data_sources_used": ["Agent observability log", "Per-turn logging table"],
+    "capability": "Agent Observability and Governance",
+    "ui_components_to_render": [{ "type": "agent_observability_dashboard" }],
+    "related_dataset_keys": ["governance"],
+    "confidence": {
+      "score": 95,
+      "rationale": "The action, context, chain-of-thought and applied policy are read from the observability log for that turn.",
+      "signals_used": ["Agent observability log"],
+      "threshold": 70,
+      "model_version": "sovereign-router-v2.0",
+      "validated_at": "2026-04-23T09:00:00Z",
+      "escalation": { "triggered": false, "reason": null, "route_to": null, "review_queue": null }
+    }
+  },
+
+  "nfcu_pa_spend_trend": {
+    "ai_message": "Frontier spend over the last five weeks: $0.42, $0.48, $0.55, $0.51, $0.63. The rise tracks contact center volume, not routing drift — the frontier task share has held between 10% and 12% the whole way. That is the number to watch. If share climbs while volume is flat, Gate 2 has loosened and something is escalating to the frontier that should not be. It hasn't.",
+    "suggested_chips": [
+      "Show me agent activity and frontier usage across the enterprise",
+      "Generate a governance summary",
+      "Break it down by persona"
+    ],
+    "data_sources_used": ["LLM usage log", "Grafana via API"],
+    "capability": "Agent Observability and Governance",
+    "ui_components_to_render": [{ "type": "agent_observability_dashboard" }],
+    "related_dataset_keys": ["governance"],
+    "confidence": {
+      "score": 93,
+      "rationale": "Weekly spend is a direct aggregate of the usage log; the share-vs-volume read is a trend observation over five points.",
+      "signals_used": ["LLM usage log", "Grafana via API"],
+      "threshold": 70,
+      "model_version": "sovereign-router-v2.0",
+      "validated_at": "2026-04-23T09:00:00Z",
+      "escalation": { "triggered": false, "reason": null, "route_to": null, "review_queue": null }
+    }
+  },
+
+  "nfcu_pa_gov_summary": {
+    "ai_message": "Here is the month-to-date governance summary for the contact center. Four claims, one open item — the detail behind each number is in the turns above.",
+    "suggested_chips": [
+      "Review the auto loan spike",
+      "Show me agent activity and frontier usage across the enterprise",
+      "Show me contact center spend"
+    ],
+    "data_sources_used": ["Routing log (Postgres)", "LLM usage log", "Agent observability log", "KAG (Neo4j)"],
+    "capability": "Agent Observability and Governance",
+    "ui_components_to_render": [],
+    "related_dataset_keys": [],
+    "confidence": {
+      "score": 95,
+      "rationale": "Aggregation of already-validated governance metrics; no inference beyond formatting.",
+      "signals_used": ["Routing log (Postgres)", "LLM usage log", "Agent observability log"],
+      "threshold": 70,
+      "model_version": "sovereign-router-v2.0",
+      "validated_at": "2026-04-23T09:00:00Z",
+      "escalation": { "triggered": false, "reason": null, "route_to": null, "review_queue": null }
+    }
+  },
+  "nfcu_pa_budget_guardrail": {
+    "ai_message": "One heavy user in the insights tool crossed their session budget this morning. The platform automatically shifted their remaining tasks from the frontier model to the in-environment SLM. They kept getting complete, accurate answers, and spend stayed inside the cap. No interruption, no manual intervention.",
+    "suggested_chips": [
+      "Show me who is near their budget",
+      "Show the routing logic",
+      "Run the cost report"
+    ],
+    "data_sources_used": ["LiteLLM cost records (Postgres)", "Budget policy config", "Routing log (Postgres)"],
+    "capability": "Budget Guardrail",
+    "ui_components_to_render": [{ "type": "budget_guardrail_panel" }],
+    "related_dataset_keys": ["budgetGuardrail"],
+    "confidence": {
+      "score": 96,
+      "rationale": "Per-task spend is a direct meter read from the LiteLLM cost records; the downshift point is the routing log entry where the budget gate fired. The no-downshift figure is modelled from the same token counts at frontier rates.",
+      "signals_used": ["LiteLLM cost records (Postgres)", "Budget policy config", "Routing log (Postgres)"],
+      "threshold": 70,
+      "model_version": "sovereign-router-v2.0",
+      "validated_at": "2026-04-23T09:00:00Z",
+      "escalation": { "triggered": false, "reason": null, "route_to": null, "review_queue": null }
+    }
+  },
+  "nfcu_pa_near_budget": {
+    "ai_message": "Marcus is the only user who has crossed a session budget today; he is the case above. Two others are inside 80% of theirs and will downshift automatically if they cross. Nobody is near the hard cap, and no task has been refused.",
+    "suggested_chips": [
+      "Show the routing logic",
+      "Run the cost report",
+      "Show me where we reused an answer instead of calling a model"
+    ],
+    "data_sources_used": ["LiteLLM cost records (Postgres)", "Budget policy config"],
+    "capability": "Budget Guardrail",
+    "ui_components_to_render": [{ "type": "budget_guardrail_panel" }],
+    "related_dataset_keys": ["budgetGuardrail"],
+    "confidence": {
+      "score": 94,
+      "rationale": "Spend-to-cap ratios read from the LiteLLM cost records against the budget policy config. Deterministic.",
+      "signals_used": ["LiteLLM cost records (Postgres)", "Budget policy config"],
+      "threshold": 70,
+      "model_version": "sovereign-router-v2.0",
+      "validated_at": "2026-04-23T09:00:00Z",
+      "escalation": { "triggered": false, "reason": null, "route_to": null, "review_queue": null }
+    }
+  },
+  "nfcu_pa_cache_reuse": {
+    "ai_message": "Priya and Marcus both asked for the same auto loan spike summary within the hour. The first call ran once. The second was served from the semantic cache, so it never reached a model. Same answer, zero new tokens, near-zero cost, and a faster response. This month, cache reuse avoided 214 model calls.",
+    "suggested_chips": [
+      "Show agent activity across the enterprise",
+      "Show cache hit rate this month",
+      "Which answers are cached?",
+      "Run the cost report"
+    ],
+    "data_sources_used": ["Semantic cache log", "LiteLLM gateway", "Routing log (Postgres)"],
+    "capability": "Semantic Cache Reuse",
+    "ui_components_to_render": [{ "type": "cache_reuse_panel" }],
+    "related_dataset_keys": ["cacheReuse"],
+    "confidence": {
+      "score": 96,
+      "rationale": "Both queries and the cache decision are read from the semantic cache log joined to the routing log. The similarity score is the value the cache compared against its 0.90 reuse threshold.",
+      "signals_used": ["Semantic cache log", "LiteLLM gateway", "Routing log (Postgres)"],
+      "threshold": 70,
+      "model_version": "sovereign-router-v2.0",
+      "validated_at": "2026-04-23T09:00:00Z",
+      "escalation": { "triggered": false, "reason": null, "route_to": null, "review_queue": null }
+    }
+  },
+  "nfcu_pa_cache_hit_rate": {
+    "ai_message": "13.6% of tasks this month were served from the semantic cache: 214 of 1,577. That avoided about 899,000 tokens and $23.54, and every cached answer came back in roughly a seventh of the time. Reuse only fires above 0.90 similarity, inside the same tenant, on a 24-hour TTL, so a stale or cross-tenant answer cannot be served.",
+    "suggested_chips": [
+      "Run the cost report",
+      "Show me agent activity and frontier usage across the enterprise",
+      "Show me the routing logic"
+    ],
+    "data_sources_used": ["Semantic cache log", "LiteLLM gateway"],
+    "capability": "Semantic Cache Reuse",
+    "ui_components_to_render": [{ "type": "cache_reuse_panel" }],
+    "related_dataset_keys": ["cacheReuse"],
+    "confidence": {
+      "score": 95,
+      "rationale": "Hit count and token savings are meter reads from the semantic cache log; the rate is that count over the month's task total from the LLM usage log.",
+      "signals_used": ["Semantic cache log", "LiteLLM gateway"],
+      "threshold": 70,
+      "model_version": "sovereign-router-v2.0",
+      "validated_at": "2026-04-23T09:00:00Z",
+      "escalation": { "triggered": false, "reason": null, "route_to": null, "review_queue": null }
+    }
+  },
+  "nfcu_pa_agent_inventory": {
+    "ai_message": "Across NFCU, teams are running 17 AI agents on six foundries. Contact center and collections are on Copilot Studio and Azure AI Foundry, a member-facing assistant is on Anthropic, a core-banking pilot is on Backbase AI. Every one of them routes through the same governance layer for PII, cost, and audit. Three agents are not yet onboarded to governance. Here is the full inventory.",
+    "suggested_chips": [
+      "Group these by foundry",
+      "Show anything not yet under governance",
+      "Onboard an agent to governance"
+    ],
+    "data_sources_used": ["Agent registry", "Routing log (Postgres)", "Policy config", "LLM usage log"],
+    "capability": "Enterprise Agent Inventory",
+    "ui_components_to_render": [{ "type": "enterprise_agent_inventory" }],
+    "related_dataset_keys": ["agentRegistry"],
+    "confidence": {
+      "score": 93,
+      "rationale": "Rows are the agent registry joined to the routing log and policy config. The three ungoverned agents were found by the registry scan; their PII and budget posture is unknown precisely because they do not route through the layer.",
+      "signals_used": ["Agent registry", "Routing log (Postgres)", "Policy config"],
+      "threshold": 70,
+      "model_version": "sovereign-router-v2.0",
+      "validated_at": "2026-04-23T09:00:00Z",
+      "escalation": { "triggered": false, "reason": null, "route_to": null, "review_queue": null }
+    }
+  },
+  "nfcu_pa_by_foundry": {
+    "ai_message": "Grouped by foundry: Copilot Studio carries five agents, Azure AI Foundry three, Anthropic three, Cloud core three, OpenAI two, and the Backbase AI core-banking pilot one. Six foundries, one governance model. Nothing about the routing, PII rules, or cost controls changes with the platform underneath, which is the point: teams pick the tool, governance does not fragment.",
+    "suggested_chips": [
+      "Show anything not yet under governance",
+      "Onboard an agent to governance",
+      "Generate a governance summary"
+    ],
+    "data_sources_used": ["Agent registry", "Policy config"],
+    "capability": "Enterprise Agent Inventory",
+    "ui_components_to_render": [{ "type": "enterprise_agent_inventory" }],
+    "related_dataset_keys": ["agentRegistry"],
+    "confidence": {
+      "score": 94,
+      "rationale": "A direct grouping of the agent registry by runtime. No inference.",
+      "signals_used": ["Agent registry"],
+      "threshold": 70,
+      "model_version": "sovereign-router-v2.0",
+      "validated_at": "2026-04-23T09:00:00Z",
+      "escalation": { "triggered": false, "reason": null, "route_to": null, "review_queue": null }
+    }
+  },
+  "nfcu_pa_ungoverned": {
+    "ai_message": "Three agents are running outside the governance layer: a marketing copy generator on OpenAI, a legal contract summarizer pilot on Anthropic, and a data science sandbox agent on unpinned models. I cannot tell you whether they are PII-safe or inside budget, because they do not route through the layer. That is the honest answer, and it is the proliferation risk in one line. None are member-facing today.",
+    "suggested_chips": [
+      "Onboard an agent to governance",
+      "Group these by foundry",
+      "Generate a governance summary"
+    ],
+    "data_sources_used": ["Agent registry", "Routing log (Postgres)"],
+    "capability": "Enterprise Agent Inventory",
+    "ui_components_to_render": [{ "type": "enterprise_agent_inventory" }],
+    "related_dataset_keys": ["agentRegistry"],
+    "confidence": {
+      "score": 88,
+      "rationale": "The three agents were identified by the registry scan finding runtimes with no corresponding routing-log traffic. Their internal behaviour is unknown by definition, so confidence covers their existence and runtime, not their data handling.",
+      "signals_used": ["Agent registry", "Routing log (Postgres)"],
+      "threshold": 70,
+      "model_version": "sovereign-router-v2.0",
+      "validated_at": "2026-04-23T09:00:00Z",
+      "escalation": { "triggered": false, "reason": null, "route_to": null, "review_queue": null }
+    }
+  },
+  "nfcu_pa_onboard_agent": {
+    "ai_message": "Onboarding an agent points it at the LiteLLM gateway and attaches the current policy version. From that moment its fields are tagged by the knowledge graph, the three gates apply, and every action lands in the observability log. For the contract summarizer that would mean PII rules on legal documents and a session budget. It is a routing change, not a rebuild, and the team keeps working on Anthropic. Want me to draft the change request?",
+    "suggested_chips": [
+      "Show anything not yet under governance",
+      "Generate a governance summary",
+      "Show me agent activity and frontier usage across the enterprise"
+    ],
+    "data_sources_used": ["Agent registry", "Policy config"],
+    "capability": "Enterprise Agent Inventory",
+    "ui_components_to_render": [{ "type": "enterprise_agent_inventory" }],
+    "related_dataset_keys": ["agentRegistry"],
+    "confidence": {
+      "score": 90,
+      "rationale": "The onboarding path is the documented policy-attach procedure in the policy config. Describes the change; does not execute it.",
+      "signals_used": ["Agent registry", "Policy config"],
+      "threshold": 70,
+      "model_version": "sovereign-router-v2.0",
+      "validated_at": "2026-04-23T09:00:00Z",
+      "escalation": { "triggered": false, "reason": null, "route_to": null, "review_queue": null }
+    }
+  },
+
+  "nfcu_pa_ask_gov_posture": {
+    "ai_message": "Governance is green. Zero PII reached the frontier model this month and 100% of sensitive fields resolved in-environment. Frontier usage sits at 11% of tasks enterprise-wide, all justified and on non-PII inputs. One open item: confirm the justification on Priya's spike review and close it. Everything else is clear.",
+    "suggested_chips": ["What's the open item?", "Which policies are applied?", "How much did routing save?"],
+    "data_sources_used": ["Routing log (Postgres)", "LLM usage log", "KAG (Neo4j)"],
+    "capability": "Agent Observability and Governance",
+    "ui_components_to_render": [],
+    "related_dataset_keys": [],
+    "confidence": { "score": 96, "rationale": "Aggregation of the routing log, LLM usage log and KAG; no inference beyond formatting.", "signals_used": ["Routing log (Postgres)", "LLM usage log"], "threshold": 70, "model_version": "sovereign-router-v2.0", "validated_at": "2026-04-23T09:00:00Z", "escalation": { "triggered": false, "reason": null, "route_to": null, "review_queue": null } }
+  },
+  "nfcu_pa_ask_gov_open_item": {
+    "ai_message": "One open item this cycle: Priya's auto loan spike used the frontier model on one reasoning task. It ran on non-PII inputs and is within policy, so this is a routine frontier-usage review — confirm the justification and close it. No breach, no escalation.",
+    "suggested_chips": ["What's the governance posture?", "Which policies are applied?"],
+    "data_sources_used": ["Routing log (Postgres)", "LLM usage log"],
+    "capability": "Agent Observability and Governance",
+    "ui_components_to_render": [],
+    "related_dataset_keys": [],
+    "confidence": { "score": 95, "rationale": "Read directly from the routing log entry for Priya's session.", "signals_used": ["Routing log (Postgres)"], "threshold": 70, "model_version": "sovereign-router-v2.0", "validated_at": "2026-04-23T09:00:00Z", "escalation": { "triggered": false, "reason": null, "route_to": null, "review_queue": null } }
+  },
+  "nfcu_pa_ask_gov_policies": {
+    "ai_message": "The knowledge graph governs sensitivity: DG-04 classifies member-specific financial terms (it caught the auto loan rate), DG-07 keeps PII fields in-environment. Routing adds DG-11 for scale-out cost, DG-14 for per-session budget, and DG-16 for semantic reuse. Every agent action is logged against the policy that drove it.",
+    "suggested_chips": ["What's the governance posture?", "What's the open item?"],
+    "data_sources_used": ["KAG (Neo4j)", "Policy config"],
+    "capability": "Sensitivity Provenance (KAG)",
+    "ui_components_to_render": [],
+    "related_dataset_keys": [],
+    "confidence": { "score": 96, "rationale": "Policy nodes read from the KAG and policy config.", "signals_used": ["KAG (Neo4j)"], "threshold": 70, "model_version": "sovereign-router-v2.0", "validated_at": "2026-04-23T09:00:00Z", "escalation": { "triggered": false, "reason": null, "route_to": null, "review_queue": null } }
+  },
+
+  "nfcu_pa_ask_obs_degraded": {
+    "ai_message": "Card Disputes is the one agent on Watch. Root cause, at 86% confidence, is upstream SLM queue saturation on inference pool 02 — not the agent itself. Containment fell to 61%, below the 65% threshold, while response time climbed to 2,840ms. The recommended fix (scale pool 02 to 4 replicas) is awaiting your approval; nothing has executed.",
+    "suggested_chips": ["What's the frontier share by initiative?", "How many agents are healthy?"],
+    "data_sources_used": ["Agent observability log", "Grafana via API"],
+    "capability": "Agent Observability and Governance",
+    "ui_components_to_render": [],
+    "related_dataset_keys": [],
+    "confidence": { "score": 90, "rationale": "RCA correlation from the observability log; the 86% is the agent's own confidence on the queue-saturation finding.", "signals_used": ["Agent observability log"], "threshold": 70, "model_version": "sovereign-router-v2.0", "validated_at": "2026-04-23T09:00:00Z", "escalation": { "triggered": false, "reason": null, "route_to": null, "review_queue": null } }
+  },
+  "nfcu_pa_ask_obs_frontier": {
+    "ai_message": "Frontier usage held at 11% of tasks across every initiative this month — Contact Center, Core Banking, Member Assistant and Collections all route through the same gates, so the share is comparable across them. The other 89% ran on the in-environment SLM. Every frontier call was on non-PII inputs.",
+    "suggested_chips": ["Why is Card Disputes degraded?", "How many agents are healthy?"],
+    "data_sources_used": ["LLM usage log", "Agent observability log"],
+    "capability": "Agent Observability and Governance",
+    "ui_components_to_render": [],
+    "related_dataset_keys": [],
+    "confidence": { "score": 95, "rationale": "Frontier share is the LLM usage log's task split, grouped by initiative.", "signals_used": ["LLM usage log"], "threshold": 70, "model_version": "sovereign-router-v2.0", "validated_at": "2026-04-23T09:00:00Z", "escalation": { "triggered": false, "reason": null, "route_to": null, "review_queue": null } }
+  },
+  "nfcu_pa_ask_obs_health": {
+    "ai_message": "Five of the six governed agents are healthy; Card Disputes is on Watch for volume, not compliance. Across all initiatives that is 1,577 tasks handled this month with 179 on the frontier model. No agent has a compliance flag — the one Watch is a capacity issue upstream.",
+    "suggested_chips": ["Why is Card Disputes degraded?", "What's the frontier share by initiative?"],
+    "data_sources_used": ["Agent observability log", "LLM usage log"],
+    "capability": "Agent Observability and Governance",
+    "ui_components_to_render": [],
+    "related_dataset_keys": [],
+    "confidence": { "score": 94, "rationale": "Counts summed from the observability log's per-agent records.", "signals_used": ["Agent observability log"], "threshold": 70, "model_version": "sovereign-router-v2.0", "validated_at": "2026-04-23T09:00:00Z", "escalation": { "triggered": false, "reason": null, "route_to": null, "review_queue": null } }
+  },
+
+  "nfcu_pa_ask_inv_ungoverned": {
+    "ai_message": "Three of the 17 agents are not yet under governance: a marketing copy generator on OpenAI, a legal contract summarizer pilot on Anthropic, and a data science sandbox agent on unpinned models. I can't tell you whether they are PII-safe or inside budget, because they don't route through the layer — that unknown is exactly the proliferation risk. None are member-facing today.",
+    "suggested_chips": ["Which foundries are in use?", "What isn't PII-safe?"],
+    "data_sources_used": ["Agent registry", "Routing log (Postgres)"],
+    "capability": "Enterprise Agent Inventory",
+    "ui_components_to_render": [],
+    "related_dataset_keys": [],
+    "confidence": { "score": 88, "rationale": "The three were found by the registry scan as runtimes with no routing-log traffic; their internals are unknown by definition.", "signals_used": ["Agent registry"], "threshold": 70, "model_version": "sovereign-router-v2.0", "validated_at": "2026-04-23T09:00:00Z", "escalation": { "triggered": false, "reason": null, "route_to": null, "review_queue": null } }
+  },
+  "nfcu_pa_ask_inv_foundries": {
+    "ai_message": "Six foundries in production: Copilot Studio (5 agents), Azure AI Foundry (3), Anthropic (3), Cloud core (3), OpenAI (2), and the Backbase AI core-banking pilot (1). One governance model sits over all of them — the routing, PII rules and cost controls don't change with the platform underneath. That's the point: teams pick the tool, governance stays common.",
+    "suggested_chips": ["How many agents are ungoverned?", "What isn't PII-safe?"],
+    "data_sources_used": ["Agent registry"],
+    "capability": "Enterprise Agent Inventory",
+    "ui_components_to_render": [],
+    "related_dataset_keys": [],
+    "confidence": { "score": 95, "rationale": "A direct grouping of the registry by runtime.", "signals_used": ["Agent registry"], "threshold": 70, "model_version": "sovereign-router-v2.0", "validated_at": "2026-04-23T09:00:00Z", "escalation": { "triggered": false, "reason": null, "route_to": null, "review_queue": null } }
+  },
+  "nfcu_pa_ask_inv_pii": {
+    "ai_message": "Every one of the 14 governed agents is PII-safe and inside budget — their fields are tagged by the knowledge graph and pass the three gates. The three ungoverned agents show '—' for PII-safe because outside the layer that answer doesn't exist. Onboarding any of them attaches the current policy and closes that gap.",
+    "suggested_chips": ["How many agents are ungoverned?", "Which foundries are in use?"],
+    "data_sources_used": ["Agent registry", "Routing log (Postgres)", "Policy config"],
+    "capability": "Enterprise Agent Inventory",
+    "ui_components_to_render": [],
+    "related_dataset_keys": [],
+    "confidence": { "score": 91, "rationale": "PII-safe status read from the routing log for governed agents; null for the three with no traffic.", "signals_used": ["Agent registry", "Routing log (Postgres)"], "threshold": 70, "model_version": "sovereign-router-v2.0", "validated_at": "2026-04-23T09:00:00Z", "escalation": { "triggered": false, "reason": null, "route_to": null, "review_queue": null } }
+  },
+
+  "nfcu_pa_ask_ds_routing": {
+    "ai_message": "Routing decisions draw on three sources: the Routing Log (Postgres) records the per-field sensitivity tag and the gate outcome, the KAG (Neo4j) decides what is sensitive and why, and the LiteLLM Gateway emits the token and cost split as each request routes. All three are connected and live.",
+    "suggested_chips": ["Where does sensitivity classification come from?", "Which sources are live?"],
+    "data_sources_used": ["Routing log (Postgres)", "KAG (Neo4j)", "LiteLLM Gateway"],
+    "capability": "Routing Logic",
+    "ui_components_to_render": [],
+    "related_dataset_keys": [],
+    "confidence": { "score": 95, "rationale": "Source roles read from the data source registry.", "signals_used": ["Routing log (Postgres)"], "threshold": 70, "model_version": "sovereign-router-v2.0", "validated_at": "2026-04-23T09:00:00Z", "escalation": { "triggered": false, "reason": null, "route_to": null, "review_queue": null } }
+  },
+  "nfcu_pa_ask_ds_sensitivity": {
+    "ai_message": "Sensitivity classification comes from the KAG Knowledge Graph (Neo4j). It links each field to its source system and the governing policy node — DG-04 for member-specific financial terms, DG-07 for PII — so classification is by meaning, not keyword matching. That is what caught the auto loan rate and held it local.",
+    "suggested_chips": ["What feeds the routing decision?", "Which sources are live?"],
+    "data_sources_used": ["KAG (Neo4j)"],
+    "capability": "Sensitivity Provenance (KAG)",
+    "ui_components_to_render": [],
+    "related_dataset_keys": [],
+    "confidence": { "score": 96, "rationale": "The classification edge is read from the KAG.", "signals_used": ["KAG (Neo4j)"], "threshold": 70, "model_version": "sovereign-router-v2.0", "validated_at": "2026-04-23T09:00:00Z", "escalation": { "triggered": false, "reason": null, "route_to": null, "review_queue": null } }
+  },
+  "nfcu_pa_ask_ds_live": {
+    "ai_message": "All eight sources are connected: the Routing Log and LiteLLM Cost Records (Postgres), the LLM Usage Log, the KAG (Neo4j), the LiteLLM Gateway, the Agent Observability Log, Grafana via API, and the Model Registry. Together they back every figure on the governance and observability pages — nothing shown is unsourced.",
+    "suggested_chips": ["What feeds the routing decision?", "Where does sensitivity classification come from?"],
+    "data_sources_used": ["Routing log (Postgres)", "LLM usage log", "KAG (Neo4j)", "LiteLLM Gateway"],
+    "capability": "Agent Observability and Governance",
+    "ui_components_to_render": [],
+    "related_dataset_keys": [],
+    "confidence": { "score": 97, "rationale": "Connection status read directly from the data source registry.", "signals_used": ["Model Registry"], "threshold": 70, "model_version": "sovereign-router-v2.0", "validated_at": "2026-04-23T09:00:00Z", "escalation": { "triggered": false, "reason": null, "route_to": null, "review_queue": null } }
+  },
+  "__default__": {
+    "ai_message": "That's outside the governance telemetry I can see.\n\nI can review the auto loan spike, check whether any PII reached the frontier model, draw the routing logic, or run the LLM cost report for this session.",
+    "suggested_chips": [
+      "Review the auto loan spike",
+      "Did any PII reach the frontier model?",
+      "Run the LLM cost report for this session"
+    ],
+    "capability": "Converged Conversation"
+  }
+}

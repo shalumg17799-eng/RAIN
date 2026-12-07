@@ -1,0 +1,246 @@
+[
+  {
+    "client": "financial_services",
+    "persona": "ops"
+  },
+  {
+    "client": "financial_services",
+    "persona": "cx"
+  },
+  {
+    "client": "financial_services",
+    "persona": "retention"
+  },
+  {
+    "client": "financial_services",
+    "persona": "risk"
+  },
+  {
+    "client": "penfed",
+    "persona": "ops"
+  },
+  {
+    "client": "penfed",
+    "persona": "cx"
+  },
+  {
+    "client": "penfed",
+    "persona": "retention"
+  },
+  {
+    "client": "penfed",
+    "persona": "risk"
+  },
+  {
+    "client": "penfed",
+    "persona": "penfed_capmarkets"
+  },
+  {
+    "client": "ussfcu",
+    "persona": "risk"
+  },
+  {
+    "client": "ussfcu",
+    "persona": "ussfcu_evelyn"
+  },
+  {
+    "client": "ussfcu",
+    "persona": "ussfcu_nadia"
+  },
+  {
+    "client": "ussfcu",
+    "persona": "ussfcu_ceo"
+  },
+  {
+    "client": "ussfcu",
+    "persona": "ussfcu_cfo"
+  },
+  {
+    "client": "ussfcu",
+    "persona": "ussfcu_finance"
+  },
+  {
+    "client": "ussfcu",
+    "persona": "ops"
+  },
+  {
+    "client": "ussfcu",
+    "persona": "cx"
+  },
+  {
+    "client": "ussfcu",
+    "persona": "retention"
+  },
+  {
+    "client": "nfcu",
+    "persona": "nfcu_supervisor"
+  },
+  {
+    "client": "nfcu",
+    "persona": "nfcu_platform_admin"
+  },
+  {
+    "client": "nfcu",
+    "persona": "nfcu_analyst"
+  },
+  {
+    "client": "nfcu",
+    "persona": "nfcu_workforce"
+  },
+  {
+    "client": "nfcu",
+    "persona": "nfcu_director"
+  },
+  {
+    "client": "nfcu",
+    "persona": "nfcu_member"
+  },
+  {
+    "client": "nfcu",
+    "persona": "nfcu_agent"
+  },
+  {
+    "client": "esfcu",
+    "persona": "esfcu_ceo"
+  },
+  {
+    "client": "esfcu",
+    "persona": "esfcu_cro"
+  },
+  {
+    "client": "riverside_health",
+    "persona": "care_ops"
+  },
+  {
+    "client": "newfold_digital",
+    "persona": "newfold_director"
+  },
+  {
+    "client": "newfold_digital",
+    "persona": "newfold_ops"
+  },
+  {
+    "client": "aramco",
+    "persona": "aramco_complex_manager"
+  },
+  {
+    "client": "aramco",
+    "persona": "aramco_hse_gm"
+  },
+  {
+    "client": "aramco",
+    "persona": "aramco_shift_supervisor"
+  },
+  {
+    "client": "aramco",
+    "persona": "aramco_permit_issuer"
+  },
+  {
+    "client": "corven",
+    "persona": "corven_ld_director"
+  },
+  {
+    "client": "corven",
+    "persona": "corven_instructional_designer"
+  },
+  {
+    "client": "corven",
+    "persona": "corven_technician"
+  },
+  {
+    "client": "att",
+    "persona": "att_billing_operator"
+  },
+  {
+    "client": "att",
+    "persona": "att_platform_admin"
+  },
+  {
+    "client": "lyte_fiber",
+    "persona": "lyte_cx"
+  },
+  {
+    "client": "lyte_fiber",
+    "persona": "lyte_revenue"
+  },
+  {
+    "client": "lyte_fiber",
+    "persona": "lyte_planning"
+  },
+  {
+    "client": "doit",
+    "persona": "doit_author"
+  },
+  {
+    "client": "doit",
+    "persona": "doit_admin"
+  },
+  {
+    "client": "doit",
+    "persona": "doit_resident"
+  },
+  {
+    "client": "amisa",
+    "persona": "amisa_director"
+  },
+  {
+    "client": "amisa",
+    "persona": "amisa_hr"
+  },
+  {
+    "client": "md_comptroller",
+    "persona": "md_comptroller_revops"
+  },
+  {
+    "client": "md_comptroller",
+    "persona": "md_comptroller_fraud"
+  },
+  {
+    "client": "md_comptroller",
+    "persona": "md_comptroller_comms"
+  },
+  {
+    "client": "sclac",
+    "persona": "sclac_cx"
+  },
+  {
+    "client": "sclac",
+    "persona": "sclac_nancy"
+  },
+  {
+    "client": "sclac",
+    "persona": "sclac_jeff"
+  },
+  {
+    "client": "rain",
+    "persona": "rain_cmo"
+  },
+  {
+    "client": "rain",
+    "persona": "rain_cio"
+  },
+  {
+    "client": "rain",
+    "persona": "rain_state"
+  },
+  {
+    "client": "rain",
+    "persona": "rain_chw"
+  },
+  {
+    "client": "rain",
+    "persona": "rain_access"
+  },
+  {
+    "client": "rain",
+    "persona": "rain_patient"
+  },
+  {
+    "client": "mdh",
+    "persona": "mdh_ltss"
+  },
+  {
+    "client": "mdh",
+    "persona": "mdh_cio"
+  }
+]

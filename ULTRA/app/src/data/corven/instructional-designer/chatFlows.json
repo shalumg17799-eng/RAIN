@@ -1,0 +1,161 @@
+{
+  "id_greeting": {
+    "ai_message": "Good morning, Elena. Priya needs PC-9 lockout training approved by 9:00 AM, and everything you need to build it is attached to her request.",
+    "suggested_chips": [
+      "Generate the PC-9 training for every role"
+    ],
+    "data_sources_used": [
+      "SOP and Equipment Document Library",
+      "Competency and Skills Matrix",
+      "Core HR (HRIS)"
+    ],
+    "confidence": 94,
+    "capability": "Proactive Intelligence"
+  },
+  "id_generated": {
+    "user_query": "Generate the PC-9 training for every role",
+    "ai_message": "Priya's one request became a course for each role, built around what that role actually does on the PC-9.",
+    "suggested_chips": [
+      "Review the technician course",
+      "Show me where each lesson came from"
+    ],
+    "data_sources_used": [
+      "SOP and Equipment Document Library",
+      "Competency and Skills Matrix",
+      "Core HR (HRIS)"
+    ],
+    "confidence": 93,
+    "capability": "Automated Action",
+    "ui_components_to_render": [
+      {
+        "type": "variants",
+        "kind": "pc9"
+      }
+    ]
+  },
+  "id_review": {
+    "user_query": "Review the technician course",
+    "ai_message": "Every lesson links back to the paragraph it came from, so you can check the course against its source before anyone signs it.",
+    "suggested_chips": [
+      "Send the PC-9 courses for approval",
+      "Generate the PC-9 training for every role"
+    ],
+    "data_sources_used": [
+      "SOP and Equipment Document Library",
+      "HSE and Operations Systems"
+    ],
+    "confidence": 95,
+    "capability": "Converged Conversation",
+    "ui_components_to_render": [
+      {
+        "type": "reviewer_preview"
+      },
+      {
+        "type": "source_trace"
+      }
+    ]
+  },
+  "id_submitted": {
+    "user_query": "Send the PC-9 courses for approval",
+    "ai_message": "Each course goes only to the reviewers it needs, and they work at the same time instead of in a queue.",
+    "suggested_chips": [
+      "Check the approval status",
+      "Review the technician course"
+    ],
+    "data_sources_used": [
+      "Learning Management System",
+      "Core HR (HRIS)"
+    ],
+    "confidence": 94,
+    "capability": "Automated Action",
+    "ui_components_to_render": [
+      {
+        "type": "approval_table"
+      }
+    ]
+  },
+  "id_approval_round": {
+    "user_query": "Check the approval status",
+    "ai_message": "Design review sent one course back: the supervisor guide does not say which steps a supervisor should watch. I can name them in step 3 and resubmit.",
+    "suggested_chips": [
+      "Apply the designer's change and resubmit",
+      "Review the technician course"
+    ],
+    "data_sources_used": [
+      "Learning Management System"
+    ],
+    "confidence": 92,
+    "capability": "Automated Action",
+    "ui_components_to_render": [
+      {
+        "type": "approval_table"
+      }
+    ]
+  },
+  "id_approval_resolved": {
+    "user_query": "Apply the designer's change and resubmit",
+    "ai_message": "All 3 courses are approved, 1 hour 36 minutes after Priya's request, and they are back with her to publish.",
+    "suggested_chips": [
+      "What happens when the SOP changes?"
+    ],
+    "data_sources_used": [
+      "Learning Management System",
+      "Core HR (HRIS)"
+    ],
+    "confidence": 95,
+    "capability": "Automated Action",
+    "ui_components_to_render": [
+      {
+        "type": "approval_table"
+      }
+    ]
+  },
+  "id_sop_change": {
+    "user_query": "What happens when the SOP changes?",
+    "ai_message": "Rev D of the lockout SOP came in at 9:12 AM, after Priya published these courses. I am checking what changed against the course, to find who actually needs an update.",
+    "suggested_chips": [
+      "Regenerate and re-flag the 142"
+    ],
+    "data_sources_used": [
+      "Change Feed",
+      "SOP and Equipment Document Library",
+      "Learning Management System",
+      "Quality and Field Data"
+    ],
+    "confidence": 94,
+    "capability": "Proactive Intelligence",
+    "ui_components_to_render": [
+      {
+        "type": "sop_change"
+      }
+    ]
+  },
+  "id_regenerated": {
+    "user_query": "Regenerate and re-flag the 142",
+    "ai_message": "Only the slides rev D touches were rewritten, and only the people it affects will hear about it. Everyone else keeps their completion.",
+    "suggested_chips": [
+      "Review the technician course"
+    ],
+    "data_sources_used": [
+      "SOP and Equipment Document Library",
+      "Learning Management System"
+    ],
+    "confidence": 95,
+    "capability": "Automated Action",
+    "ui_components_to_render": [
+      {
+        "type": "regenerated"
+      }
+    ]
+  },
+  "__default__": {
+    "ai_message": "I did not follow that one.\n\nI can generate the PC-9 courses Priya asked for, open the technician course for your review, and walk the courses through approval.",
+    "suggested_chips": [
+      "Generate the PC-9 training for every role",
+      "Review the technician course",
+      "Send the PC-9 courses for approval"
+    ],
+    "confidence": 55,
+    "capability": "Converged Conversation"
+  }
+}

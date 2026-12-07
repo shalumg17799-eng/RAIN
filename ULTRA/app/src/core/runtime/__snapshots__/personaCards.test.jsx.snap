@@ -1,0 +1,4218 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`persona chat cards render identically > amisa/amisa_director 1`] = `
+{
+  "director_approvals": [
+    "ApprovalRequestCard#649d73b1b4",
+  ],
+  "director_approved": [
+    "ApprovalRequestCard#b53d9e1e72",
+  ],
+  "director_benchmark": [
+    "BenchmarkAnswerCard#ae9f4e2e70",
+  ],
+  "director_boundary": [
+    "BoundaryCard#12bf5e9962",
+  ],
+  "director_completion": [
+    "ParticipationCard#17084fc776",
+  ],
+  "director_greeting": [
+    "ParticipationCard#17084fc776",
+  ],
+  "director_greeting_quality_done": [
+    "ParticipationCard#17084fc776",
+  ],
+  "director_narrative_detail": [
+    "DataQualitySweepCard#4b99b87340",
+  ],
+  "director_participation": [
+    "Stack#27e91b8af0",
+  ],
+  "director_peers": [
+    "PeerComparisonCard#c5b0e884c8",
+  ],
+  "director_publish_confirm": [
+    "SchoolSummaryCard#ceff5fed08",
+  ],
+  "director_published": [
+    "SchoolSummaryCard#71103ddd2d",
+  ],
+  "director_quality": [
+    "DataQualitySweepCard#4b99b87340",
+  ],
+  "director_quality_applied": [
+    "SweepResultCard#025d455705",
+  ],
+  "director_quality_kept": [
+    "SweepResultCard#025d455705",
+  ],
+  "director_saved": [
+    "SavedReportReceiptCard#da39a3ee5e",
+  ],
+  "director_summary": [
+    "SchoolSummaryCard#ceff5fed08",
+  ],
+  "director_suppressed": [
+    "PeerComparisonCard#915ecca5bf",
+  ],
+}
+`;
+
+exports[`persona chat cards render identically > amisa/amisa_hr 1`] = `
+{
+  "hr_definition": [
+    "ReopenAssignmentCard#28e0a5894b",
+  ],
+  "hr_greeting": [
+    "AssignmentCard#253b16fdc7",
+    "ReopenAssignmentCard#28e0a5894b",
+  ],
+  "hr_reopen": [
+    "ReopenAssignmentCard#28e0a5894b",
+  ],
+  "hr_request": [
+    "NewRequestCard#f4a3830750",
+  ],
+  "hr_request_sent": [
+    "NewRequestCard#65636ad43a",
+  ],
+  "hr_submitted": [
+    "MySchoolCard#af834cfb2f",
+  ],
+}
+`;
+
+exports[`persona chat cards render identically > aramco/aramco_complex_manager 1`] = `
+{
+  "aramco_cm_board": [
+    "Stack#1e972f2ab2",
+    "MusterBoard#da39a3ee5e",
+  ],
+  "aramco_cm_committee_pack": [
+    "Stack#1e972f2ab2",
+    "MusterBoard#da39a3ee5e",
+  ],
+  "aramco_cm_headcount": [
+    "HeadcountReconciliationPanel#da39a3ee5e",
+  ],
+  "aramco_cm_schedule_safety": [
+    "CurrentStateDiagram#af01a59eb5",
+  ],
+  "aramco_cm_surge": [
+    "CurrentStateDiagram#af01a59eb5",
+  ],
+  "aramco_cm_unit_rollup": [
+    "UnitRollupTable#da39a3ee5e",
+    "LazySiteMap#da39a3ee5e",
+  ],
+}
+`;
+
+exports[`persona chat cards render identically > aramco/aramco_hse_gm 1`] = `
+{
+  "aramco_hse_actions": [
+    "PrioritizedActionCards#da39a3ee5e",
+  ],
+  "aramco_hse_asset_fleet": [
+    "AssetHealthCard#da39a3ee5e",
+  ],
+  "aramco_hse_asset_health": [
+    "AssetHealthCard#da39a3ee5e",
+  ],
+  "aramco_hse_confined_space": [
+    "LazyIndoorViewer#da39a3ee5e",
+    "PermitDetailCard#da39a3ee5e",
+  ],
+  "aramco_hse_current_state": [
+    "CurrentStateDiagram#af01a59eb5",
+  ],
+  "aramco_hse_edit_action_1": [
+    "PrioritizedActionCards#da39a3ee5e",
+  ],
+  "aramco_hse_entry_exit_log": [
+    "LazyIndoorViewer#da39a3ee5e",
+    "PermitDetailCard#da39a3ee5e",
+  ],
+  "aramco_hse_evidence_job1": [
+    "LazySiteMap#da39a3ee5e",
+    "FlaggedJobsTable#da39a3ee5e",
+  ],
+  "aramco_hse_exclusion_permits": [
+    "AssetHealthCard#da39a3ee5e",
+  ],
+  "aramco_hse_export_recon": [
+    "HeadcountReconciliationPanel#da39a3ee5e",
+  ],
+  "aramco_hse_flagged_jobs": [
+    "LazySiteMap#da39a3ee5e",
+    "FlaggedJobsTable#da39a3ee5e",
+  ],
+  "aramco_hse_future_state": [
+    "CurrentStateDiagram#af01a59eb5",
+  ],
+  "aramco_hse_hand_off": [
+    "PrioritizedActionCards#da39a3ee5e",
+  ],
+  "aramco_hse_handover_report": [
+    "PrioritizedActionCards#da39a3ee5e",
+  ],
+  "aramco_hse_incident_log": [
+    "MusterBoard#da39a3ee5e",
+    "MusterLocationMap#da39a3ee5e",
+  ],
+  "aramco_hse_journey": [
+    "JourneyMap#c0dd4f3320",
+  ],
+  "aramco_hse_message_wardens": [
+    "MusterBoard#da39a3ee5e",
+    "MusterLocationMap#da39a3ee5e",
+  ],
+  "aramco_hse_muster": [
+    "MusterBoard#da39a3ee5e",
+    "MusterLocationMap#da39a3ee5e",
+  ],
+  "aramco_hse_muster_benchmark": [
+    "MusterBoard#da39a3ee5e",
+    "MusterLocationMap#da39a3ee5e",
+  ],
+  "aramco_hse_no_signal_2": [
+    "MusterBoard#da39a3ee5e",
+    "MusterLocationMap#da39a3ee5e",
+  ],
+  "aramco_hse_riskiest_job": [
+    "LazySiteMap#da39a3ee5e",
+    "FlaggedJobsTable#da39a3ee5e",
+  ],
+  "aramco_hse_site_map": [
+    "LazySiteMap#da39a3ee5e",
+  ],
+  "aramco_hse_source_reliability": [
+    "HeadcountReconciliationPanel#da39a3ee5e",
+  ],
+  "aramco_hse_standby_person": [
+    "LazyIndoorViewer#da39a3ee5e",
+    "PermitDetailCard#da39a3ee5e",
+  ],
+  "aramco_hse_surge_exposure": [
+    "LazySiteMap#da39a3ee5e",
+  ],
+  "aramco_hse_trust": [
+    "Stack#1e972f2ab2",
+    "HeadcountReconciliationPanel#da39a3ee5e",
+  ],
+  "aramco_hse_unmatched_28": [
+    "HeadcountReconciliationPanel#da39a3ee5e",
+  ],
+}
+`;
+
+exports[`persona chat cards render identically > aramco/aramco_permit_issuer 1`] = `
+{
+  "aramco_iss_cycle_time": [
+    "CurrentStateDiagram#af01a59eb5",
+  ],
+  "aramco_iss_expiring": [
+    "LazySiteMap#da39a3ee5e",
+    "LazyIndoorViewer#da39a3ee5e",
+    "PermitDetailCard#da39a3ee5e",
+  ],
+  "aramco_iss_extension": [
+    "FlaggedJobsTable#da39a3ee5e",
+  ],
+  "aramco_iss_general_permit": [
+    "FlaggedJobsTable#da39a3ee5e",
+  ],
+  "aramco_iss_lapsed": [
+    "FlaggedJobsTable#da39a3ee5e",
+  ],
+  "aramco_iss_night_shift": [
+    "CurrentStateDiagram#af01a59eb5",
+  ],
+  "aramco_iss_notify": [
+    "FlaggedJobsTable#da39a3ee5e",
+  ],
+}
+`;
+
+exports[`persona chat cards render identically > aramco/aramco_shift_supervisor 1`] = `
+{
+  "aramco_sup_assigned": [
+    "PrioritizedActionCards#da39a3ee5e",
+  ],
+  "aramco_sup_confined_space": [
+    "LazyIndoorViewer#da39a3ee5e",
+    "PermitDetailCard#da39a3ee5e",
+  ],
+  "aramco_sup_expired_permits": [
+    "FlaggedJobsTable#da39a3ee5e",
+  ],
+  "aramco_sup_extension": [
+    "PrioritizedActionCards#da39a3ee5e",
+  ],
+  "aramco_sup_gas_reminder": [
+    "LazyIndoorViewer#da39a3ee5e",
+    "PermitDetailCard#da39a3ee5e",
+  ],
+  "aramco_sup_muster": [
+    "MusterBoard#da39a3ee5e",
+  ],
+  "aramco_sup_on_location": [
+    "FlaggedJobsTable#da39a3ee5e",
+  ],
+  "aramco_sup_stop_work": [
+    "PrioritizedActionCards#da39a3ee5e",
+  ],
+}
+`;
+
+exports[`persona chat cards render identically > att/att_billing_operator 1`] = `
+{
+  "att_op_apply_above_90": [
+    "ResolutionLogPanel#da39a3ee5e",
+  ],
+  "att_op_apply_fix": [
+    "ResolutionLogPanel#da39a3ee5e",
+  ],
+  "att_op_biggest_risk": [
+    "PatternCardGrid#da39a3ee5e",
+  ],
+  "att_op_close_and_prove": [
+    "ResolutionLogPanel#da39a3ee5e",
+  ],
+  "att_op_current_state": [
+    "CurrentStateDiagram#c879f52792",
+  ],
+  "att_op_escalate_low": [
+    "ResolutionLogPanel#da39a3ee5e",
+  ],
+  "att_op_escalated_items": [
+    "ResolutionLogPanel#da39a3ee5e",
+  ],
+  "att_op_export_audit": [
+    "ResolutionLogPanel#da39a3ee5e",
+  ],
+  "att_op_export_pdf": [
+    "ResolutionLogPanel#da39a3ee5e",
+  ],
+  "att_op_fastest_path": [
+    "PatternDetailPanel#da39a3ee5e",
+  ],
+  "att_op_future_state": [
+    "CurrentStateDiagram#c879f52792",
+  ],
+  "att_op_greeting": [
+    "CycleOverviewCards#da39a3ee5e",
+    "BusinessImpactStrip#da39a3ee5e",
+  ],
+  "att_op_hero_pattern": [
+    "PatternDetailPanel#da39a3ee5e",
+  ],
+  "att_op_highest_confidence": [
+    "PatternCardGrid#da39a3ee5e",
+  ],
+  "att_op_journey": [
+    "JourneyMap#6b91e342c0",
+  ],
+  "att_op_look_ahead": [
+    "PatternDetailPanel#da39a3ee5e",
+  ],
+  "att_op_low_confidence_rows": [
+    "PatternDetailPanel#da39a3ee5e",
+  ],
+  "att_op_next_pattern": [
+    "PatternDetailPanel#da39a3ee5e",
+  ],
+  "att_op_patterns": [
+    "PatternCardGrid#da39a3ee5e",
+  ],
+  "att_op_return_overview": [
+    "CycleOverviewCards#da39a3ee5e",
+  ],
+  "att_op_sla_remaining": [
+    "CycleOverviewCards#da39a3ee5e",
+  ],
+  "att_op_sort_by_impact": [
+    "PatternCardGrid#da39a3ee5e",
+  ],
+  "att_op_trust": [
+    "PatternDetailPanel#da39a3ee5e",
+  ],
+}
+`;
+
+exports[`persona chat cards render identically > att/att_platform_admin 1`] = `
+{
+  "att_adm_agents_by_cause": [
+    "AgentFleetPanel#da39a3ee5e",
+  ],
+  "att_adm_confirm_save": [
+    "ThresholdPanel#da39a3ee5e",
+  ],
+  "att_adm_current_state": [
+    "CurrentStateDiagram#11c19f62cb",
+  ],
+  "att_adm_diagnose": [
+    "LatencyDiagnosisPanel#da39a3ee5e",
+  ],
+  "att_adm_error_history": [
+    "LatencyDiagnosisPanel#da39a3ee5e",
+  ],
+  "att_adm_forecast": [
+    "RetrainingPanel#da39a3ee5e",
+  ],
+  "att_adm_future_state": [
+    "CurrentStateDiagram#11c19f62cb",
+  ],
+  "att_adm_greeting": [
+    "AgentFleetPanel#da39a3ee5e",
+  ],
+  "att_adm_harden_sync": [
+    "RootCausePanel#da39a3ee5e",
+  ],
+  "att_adm_journey": [
+    "JourneyMap#bf863b562c",
+  ],
+  "att_adm_keep_90": [
+    "ThresholdPanel#da39a3ee5e",
+  ],
+  "att_adm_keep_schedule": [
+    "RetrainingPanel#da39a3ee5e",
+  ],
+  "att_adm_latency_trends": [
+    "LatencyDiagnosisPanel#da39a3ee5e",
+  ],
+  "att_adm_notify_operators": [
+    "RetrainingInProgressPanel#da39a3ee5e",
+  ],
+  "att_adm_retrain": [
+    "RetrainingInProgressPanel#da39a3ee5e",
+  ],
+  "att_adm_return_health": [
+    "AgentFleetPanel#da39a3ee5e",
+  ],
+  "att_adm_root_causes": [
+    "RootCausePanel#da39a3ee5e",
+  ],
+  "att_adm_save_all": [
+    "ThresholdPanel#da39a3ee5e",
+    "AdvancedSettingsPanel#da39a3ee5e",
+  ],
+  "att_adm_should_retrain": [
+    "RetrainingPanel#da39a3ee5e",
+  ],
+  "att_adm_sme_high_risk": [
+    "ThresholdPanel#da39a3ee5e",
+  ],
+  "att_adm_threshold": [
+    "ThresholdPanel#da39a3ee5e",
+  ],
+}
+`;
+
+exports[`persona chat cards render identically > corven/corven_instructional_designer 1`] = `
+{
+  "id_approval_resolved": [
+    "Stack#a58dc73102",
+    "Stack#9cbfb1b12c",
+  ],
+  "id_approval_round": [
+    "Callout#209ec8d1c0",
+    "Stack#1e2e583330",
+  ],
+  "id_generated": [
+    "Callout#cf0d4293a3",
+    "Stack#e264aab3af",
+  ],
+  "id_greeting": [
+    "Stack#8c8db87055",
+  ],
+  "id_regenerated": [
+    "RegeneratedCard#b35e0926c9",
+  ],
+  "id_review": [
+    "Callout#cf0d4293a3",
+    "MicroModuleCard#0439702b0a",
+    "Stack#e791fabe36",
+    "Stack#7490bdd383",
+  ],
+  "id_sop_change": [
+    "SopChangeCard#a9f3a53ba2",
+  ],
+  "id_submitted": [
+    "Callout#026e02dc16",
+    "Stack#29252004c4",
+  ],
+}
+`;
+
+exports[`persona chat cards render identically > corven/corven_ld_director 1`] = `
+{
+  "ld_cliff": [
+    "Stack#a2dff22ef4",
+  ],
+  "ld_courses_ready": [
+    "Stack#361d4811ac",
+    "Stack#9cbfb1b12c",
+  ],
+  "ld_deployed": [
+    "Callout#ba4abb4450",
+    "Stack#6cf172a85b",
+  ],
+  "ld_gap": [
+    "Stack#0c0e4c0c1b",
+  ],
+  "ld_nudge": [
+    "Stack#8ab76c371e",
+  ],
+  "ld_nudge_reminder": [
+    "Stack#22c2d9c679",
+  ],
+  "ld_nudge_sent": [
+    "Stack#23ce532b3c",
+  ],
+  "ld_report": [
+    "Stack#a2812a0f23",
+  ],
+  "ld_request": [
+    "Stack#545b522a99",
+  ],
+  "ld_tracking": [
+    "Stack#6accacf5b9",
+  ],
+}
+`;
+
+exports[`persona chat cards render identically > corven/corven_technician 1`] = `
+{
+  "tech_cert": [
+    "Stack#a6a71e8fe3",
+  ],
+  "tech_check": [
+    "KnowledgeCheckCard#6fbe11a042",
+  ],
+  "tech_check_retry": [
+    "KnowledgeCheckCard#c19ae49efa",
+  ],
+  "tech_course": [
+    "CourseLaunchCard#496a3eb881",
+  ],
+  "tech_lms": [
+    "LmsRecordCard#b32eb74be4",
+  ],
+  "tech_lms_open": [
+    "LmsRecordCard#b32eb74be4",
+  ],
+  "tech_module": [
+    "MicroModuleCard#4330b55aad",
+  ],
+  "tech_passed": [
+    "Stack#f0fd5c354e",
+  ],
+  "tech_scheduled": [
+    "Stack#397f68c9ac",
+  ],
+  "tech_why": [
+    "Stack#cd6032f55b",
+  ],
+}
+`;
+
+exports[`persona chat cards render identically > doit/doit_admin 1`] = `
+{
+  "admin_approve_1_confirm": [
+    "ApprovePermitModal#ab44b138a4",
+  ],
+  "admin_approve_2_confirm": [
+    "ApproveServiceCenterModal#752a2738f1",
+  ],
+  "admin_approve_both_confirm": [
+    "ApproveBothModal#c9e699b90e",
+  ],
+  "admin_both_approved": [
+    "ApprovalQueueCard#e7ec2a0f18",
+  ],
+  "admin_brief": [
+    "LeadershipBriefCard#2891a5e40d",
+  ],
+  "admin_by_survey": [
+    "SurveyBreakdownCard#b3bb84cfe7",
+  ],
+  "admin_flag": [
+    "DataQualityFlagCard#fd64942773",
+  ],
+  "admin_picker": [
+    "SurveyPickerCard#7a4866939c",
+  ],
+  "admin_queue": [
+    "ApprovalQueueCard#e7ec2a0f18",
+  ],
+  "admin_queue_clear": [
+    "ApprovalQueueCard#e7ec2a0f18",
+  ],
+  "admin_regional": [
+    "RegionalBreakdownCard#7f553f3ba5",
+  ],
+  "admin_results": [
+    "CrossSurveyInsightCard#285778e844",
+  ],
+  "admin_saved": [
+    "SavedReportReceiptCard#da39a3ee5e",
+  ],
+  "admin_send_back_1_confirm": [
+    "SendBackPermitModal#75ad88d9a4",
+  ],
+  "admin_send_back_2_confirm": [
+    "SendBackServiceCenterModal#582de66723",
+  ],
+  "admin_send_confirm": [
+    "SendBriefModal#f5a8ce16e7",
+  ],
+  "admin_survey_1": [
+    "ApprovalCard#2fc386c89a",
+  ],
+  "admin_survey_2": [
+    "ApprovalCard#a4e3f3c9a0",
+  ],
+  "admin_survey_2_after_return": [
+    "ApprovalCard#a4e3f3c9a0",
+  ],
+  "admin_verbatims": [
+    "ResidentQuoteCard#906a9cd96d",
+  ],
+}
+`;
+
+exports[`persona chat cards render identically > doit/doit_author 1`] = `
+{
+  "author_cleaning": [
+    "DataCleaningCard#84496a7e26",
+  ],
+  "author_delivery": [
+    "DeliverySelector#f98c5b6f37",
+  ],
+  "author_draft_status": [
+    "DraftSurveyPanel#da7e9703c8",
+  ],
+  "author_drill": [
+    "WaitTimesInsightCard#f73cfe4784",
+  ],
+  "author_more_quotes": [
+    "ResidentQuoteCard#b140a36e0f",
+  ],
+  "author_preview": [
+    "SurveyPreviewModal#cc523c7d38",
+  ],
+  "author_publish_confirm": [
+    "PublishConfirmModal#270a5eccf7",
+  ],
+  "author_published": [
+    "SubmittedForApprovalCard#a2b1831b35",
+  ],
+  "author_published_clear": [
+    "SubmittedForApprovalCard#a2b1831b35",
+  ],
+  "author_quotes": [
+    "ResidentQuoteCard#906a9cd96d",
+  ],
+  "author_report": [
+    "ReportEditorCard#50913a7f23",
+  ],
+  "author_results": [
+    "CleaningResultCard#157b9fc670",
+    "InsightSummaryCard#cec96d921d",
+  ],
+  "author_results_all": [
+    "InsightSummaryCard#cec96d921d",
+  ],
+  "author_saved": [
+    "SavedReportReceiptCard#da39a3ee5e",
+  ],
+  "author_saved_draft_done": [
+    "SavedReportReceiptCard#da39a3ee5e",
+  ],
+  "author_send_confirm": [
+    "SendConfirmModal#8fcfa14315",
+  ],
+  "author_suggest": [
+    "SuggestedOptionsCard#fa1fd5cd0d",
+  ],
+  "author_survey_status": [
+    "SurveyStatusCard#136f653d3c",
+  ],
+}
+`;
+
+exports[`persona chat cards render identically > doit/doit_resident 1`] = `
+{
+  "resident_greeting": [
+    "ReopenSurveyCard#d9dfc4bef0",
+  ],
+  "resident_reopen": [
+    "ReopenSurveyCard#d9dfc4bef0",
+  ],
+}
+`;
+
+exports[`persona chat cards render identically > esfcu/esfcu_ceo 1`] = `
+{
+  "esfcu_ceo_adjust_action": [
+    "BoardBriefingPreview#3d8f9e9481",
+  ],
+  "esfcu_ceo_assign_owners": [
+    "BoardBriefingPreview#3d8f9e9481",
+  ],
+  "esfcu_ceo_reconcile_division": [
+    "MergerReconciliationPanel#79c378c085",
+  ],
+  "esfcu_ceo_show_options": [
+    "LiquidityForecastChart#af5f7da4f9",
+  ],
+  "esfcu_ceo_signal_1_liquidity": [
+    "SignalCard#bf25e84618",
+    "LoansVsSharesChart#2f23282e65",
+  ],
+  "esfcu_ceo_signal_2_reconciliation": [
+    "SignalCard#686c5f48b2",
+    "MergerReconciliationPanel#79c378c085",
+  ],
+  "esfcu_ceo_signal_3_seasonality": [
+    "SignalCard#4df2baa89c",
+    "LiquidityForecastChart#af5f7da4f9",
+  ],
+  "esfcu_ceo_trace_deposit": [
+    "DepositLineageTrace#031281f77f",
+  ],
+  "esfcu_ceo_turn_anomalies": [
+    "AnomalyList#11a497b25d",
+  ],
+  "esfcu_ceo_turn_board_briefing": [
+    "BoardBriefingPreview#3d8f9e9481",
+  ],
+  "esfcu_ceo_turn_full_briefing": [
+    "LaunchPresentation#fd76d646d6",
+  ],
+  "esfcu_ceo_turn_liquidity": [
+    "LoansVsSharesChart#2f23282e65",
+  ],
+  "esfcu_ceo_turn_membership": [
+    "Stack#5b35a0380e",
+  ],
+  "esfcu_ceo_turn_projection": [
+    "LiquidityForecastChart#af5f7da4f9",
+  ],
+  "esfcu_ceo_turn_trust": [
+    "MergerReconciliationPanel#79c378c085",
+    "CeoDataTrustStrip#ed0ce6e51f",
+  ],
+  "esfcu_ceo_where_stands": [
+    "CeoDataTrustStrip#22ec01d573",
+  ],
+}
+`;
+
+exports[`persona chat cards render identically > esfcu/esfcu_cro 1`] = `
+{
+  "esfcu_cro_adjust_response": [
+    "NextStepsPanel#8a986f68ed",
+  ],
+  "esfcu_cro_assign_owners": [
+    "NextStepsPanel#8a986f68ed",
+  ],
+  "esfcu_cro_bring_into_scope": [
+    "FraudReconciliationPanel#58c0304474",
+  ],
+  "esfcu_cro_rerank_queue": [
+    "AlertQueue#d37eef3564",
+  ],
+  "esfcu_cro_show_options": [
+    "ResponseOptionsPanel#506857e19a",
+  ],
+  "esfcu_cro_signal_1_surge": [
+    "SignalCard#b1921617e7",
+    "ScamTrendChart#b05043f34d",
+  ],
+  "esfcu_cro_signal_2_coverage": [
+    "SignalCard#4b8737132c",
+    "FraudReconciliationPanel#58c0304474",
+  ],
+  "esfcu_cro_signal_3_mule": [
+    "SignalCard#1451dee899",
+    "FraudLinkGraph#811a823363",
+  ],
+  "esfcu_cro_turn_exposure": [
+    "ExposureForecastChart#56109d40e8",
+  ],
+  "esfcu_cro_turn_full_briefing": [
+    "LaunchRiskBriefing#b62ca4d95c",
+  ],
+  "esfcu_cro_turn_response": [
+    "NextStepsPanel#8a986f68ed",
+  ],
+  "esfcu_cro_turn_surge": [
+    "ScamTrendChart#b05043f34d",
+    "FraudLinkGraph#26c601cd15",
+  ],
+  "esfcu_cro_turn_trust": [
+    "FraudReconciliationPanel#58c0304474",
+    "CroDataTrustStrip#4f405ac233",
+  ],
+  "esfcu_cro_turn_unusual": [
+    "FraudLinkGraph#811a823363",
+    "AlertQueue#d37eef3564",
+  ],
+  "esfcu_cro_where_stands": [
+    "CroDataTrustStrip#3fdae7f7e5",
+  ],
+}
+`;
+
+exports[`persona chat cards render identically > financial_services/cx 1`] = `
+{
+  "cx_signal_1_channel_switch": [
+    "SignalCard#4dbb5394c6",
+  ],
+  "cx_signal_2_journey_abandon": [
+    "SignalCard#fe525294c9",
+  ],
+  "cx_signal_3_ivr_escalation": [
+    "SignalCard#fbb046918e",
+  ],
+}
+`;
+
+exports[`persona chat cards render identically > financial_services/ops 1`] = `
+{
+  "signal_1_mortgage": [
+    "TrendChart#00f0d2d075",
+  ],
+  "signal_2_auto_loan": [
+    "TrendChart#6ecd051c79",
+  ],
+  "signal_3_cd_complaint": [
+    "SignalCard#34c9ec6b4f",
+  ],
+}
+`;
+
+exports[`persona chat cards render identically > financial_services/retention 1`] = `
+{
+  "ret_signal_1_churn_surge": [
+    "SignalCard#edcae107d4",
+  ],
+  "ret_signal_2_engagement_decay": [
+    "SignalCard#bb93a23a09",
+  ],
+  "ret_signal_3_retiree_disengage": [
+    "SignalCard#e2904d1ad9",
+  ],
+}
+`;
+
+exports[`persona chat cards render identically > financial_services/risk 1`] = `
+{
+  "risk_signal_1_structuring": [
+    "SignalCard#bed0fbd150",
+  ],
+  "risk_signal_2_wire_anomaly": [
+    "SignalCard#c404e4a3d7",
+  ],
+  "risk_signal_3_ncua_decline": [
+    "SignalCard#745817e4bf",
+  ],
+}
+`;
+
+exports[`persona chat cards render identically > lyte_fiber/lyte_cx 1`] = `
+{
+  "lc_action": [
+    "div#fabb0ec378",
+  ],
+  "lc_audience": [
+    "Grid#4eeccac13c",
+    "DataTable#4141eed6cf",
+    "IllustrativeDataChip#b03f29806e",
+  ],
+  "lc_cohort": [
+    "div#63ef5616dd",
+  ],
+  "lc_export": [
+    "div#e0dde2c624",
+  ],
+  "lc_lineage": [
+    "div#115b4c3c91",
+  ],
+  "lc_network": [
+    "div#0fe27ae948",
+  ],
+  "lc_promo": [
+    "Chart#37764d6e73",
+    "Callout#da03c05fc3",
+    "IllustrativeDataChip#b03f29806e",
+  ],
+  "lc_risk": [
+    "div#4825704d6e",
+  ],
+  "lc_ticket": [
+    "div#b23e7c17b0",
+  ],
+  "lc_track": [
+    "Grid#a2e96954ba",
+    "Callout#98d5823843",
+  ],
+  "lc_trust": [
+    "div#f1f0b303e9",
+  ],
+  "x_arch": [
+    "div#e583078ed9",
+  ],
+  "x_contract": [
+    "DataTable#16a7c28fe0",
+  ],
+  "x_onboard": [
+    "div#c0de01e2d3",
+    "DataTable#74fca664cb",
+    "div#36d61b8b7d",
+  ],
+  "x_playbook": [
+    "div#755ee9c0b8",
+  ],
+  "x_today": [
+    "CurrentStateDiagram#e0723a7264",
+  ],
+}
+`;
+
+exports[`persona chat cards render identically > lyte_fiber/lyte_planning 1`] = `
+{
+  "lp_assumptions": [
+    "DataTable#d3ede7d8f1",
+    "IllustrativeDataChip#b03f29806e",
+  ],
+  "lp_buy": [
+    "div#9918f1e56f",
+  ],
+  "lp_grant": [
+    "Grid#3d8511d06b",
+    "Callout#3ad0cdba13",
+  ],
+  "lp_hubs": [
+    "DataTable#8927d9a897",
+    "IllustrativeDataChip#b03f29806e",
+  ],
+  "lp_rank": [
+    "div#34b95a7240",
+  ],
+  "lp_recal": [
+    "div#ec799b6be9",
+  ],
+  "lp_send": [
+    "Callout#558010c856",
+    "div#16ee3df7d6",
+  ],
+  "x_arch": [
+    "div#e583078ed9",
+  ],
+  "x_contract": [
+    "DataTable#16a7c28fe0",
+  ],
+  "x_onboard": [
+    "div#c0de01e2d3",
+    "DataTable#74fca664cb",
+    "div#36d61b8b7d",
+  ],
+  "x_playbook": [
+    "div#755ee9c0b8",
+  ],
+  "x_today": [
+    "CurrentStateDiagram#e0723a7264",
+  ],
+}
+`;
+
+exports[`persona chat cards render identically > lyte_fiber/lyte_revenue 1`] = `
+{
+  "lr_cable": [
+    "div#ae2c17d1d8",
+  ],
+  "lr_counter": [
+    "div#63ee80ae6c",
+  ],
+  "lr_entry": [
+    "div#5aa26dd008",
+  ],
+  "lr_fwa": [
+    "div#ac87b5a11e",
+  ],
+  "lr_messages": [
+    "Chart#2c83037162",
+    "IllustrativeDataChip#c264de2593",
+  ],
+  "lr_mix": [
+    "Chart#054e7e58d5",
+    "IllustrativeDataChip#b03f29806e",
+  ],
+  "lr_overbuild": [
+    "div#dba88e8838",
+  ],
+  "lr_pricing": [
+    "Stack#bef6cf52c7",
+    "IllustrativeDataChip#b03f29806e",
+  ],
+  "x_arch": [
+    "div#e583078ed9",
+  ],
+  "x_contract": [
+    "DataTable#16a7c28fe0",
+  ],
+  "x_onboard": [
+    "div#c0de01e2d3",
+    "DataTable#74fca664cb",
+    "div#36d61b8b7d",
+  ],
+  "x_playbook": [
+    "div#755ee9c0b8",
+  ],
+  "x_today": [
+    "CurrentStateDiagram#e0723a7264",
+  ],
+}
+`;
+
+exports[`persona chat cards render identically > md_comptroller/md_comptroller_comms 1`] = `
+{
+  "mdc_approve": [
+    "Stack#b4fdc784f3",
+  ],
+  "mdc_audiences": [
+    "Stack#041799c6bf",
+  ],
+  "mdc_figure": [
+    "Stack#8722308ee4",
+  ],
+  "mdc_nudge": [
+    "Stack#78ef5b1786",
+  ],
+  "mdc_package": [
+    "Stack#ef0712d7d1",
+  ],
+  "mdc_plan": [
+    "Stack#31a467461a",
+  ],
+  "mdc_results": [
+    "Stack#9470c25bfe",
+  ],
+  "mdc_rewrite": [
+    "Stack#6eefd06a07",
+  ],
+  "mdc_route": [
+    "Stack#f3ba119d77",
+  ],
+  "mdc_s1": [
+    "Stack#0fb06c924f",
+  ],
+  "mdc_s_package": [
+    "Stack#a13e8e2d89",
+  ],
+  "mdc_s_preview_bulletin": [
+    "Stack#2bd1716f33",
+  ],
+  "mdc_s_public_release": [
+    "Stack#ec1ca43167",
+  ],
+  "mdc_s_routed": [
+    "Stack#40b65e09e1",
+  ],
+  "mdc_s_who_needs": [
+    "Stack#9f0e0e3f3c",
+  ],
+  "mdc_schedule": [
+    "Stack#84a75f8ad1",
+  ],
+  "mdc_wins": [
+    "Stack#12ada1e19a",
+  ],
+}
+`;
+
+exports[`persona chat cards render identically > md_comptroller/md_comptroller_fraud 1`] = `
+{
+  "mdf_greeting": [
+    "div#b5004c714c",
+  ],
+  "mdf_hold": [
+    "div#1c3b367984",
+  ],
+  "mdf_lineage": [
+    "div#6cc94aff66",
+  ],
+  "mdf_load": [
+    "div#ee5d19029a",
+  ],
+  "mdf_referral": [
+    "div#1804e2b37c",
+  ],
+  "mdf_rerun": [
+    "div#c057a5d4c3",
+  ],
+  "mdf_ring": [
+    "div#b0568f8ba7",
+  ],
+  "mdf_triage": [
+    "div#5bf1e7bfca",
+  ],
+  "mdf_x_quality": [
+    "Stack#9e24613fdf",
+  ],
+}
+`;
+
+exports[`persona chat cards render identically > md_comptroller/md_comptroller_revops 1`] = `
+{
+  "mdr_agencies": [
+    "div#1b89399601",
+  ],
+  "mdr_collections": [
+    "Stack#1546203912",
+  ],
+  "mdr_corporate": [
+    "Stack#b1064c0caf",
+  ],
+  "mdr_export": [
+    "div#6e5e8ef694",
+  ],
+  "mdr_failed": [
+    "div#b9be077716",
+  ],
+  "mdr_forecast": [
+    "div#cbd3c6c1b9",
+  ],
+  "mdr_greeting": [
+    "div#56f2084c83",
+  ],
+  "mdr_lineage": [
+    "div#f19ecb7ac1",
+  ],
+  "mdr_owners": [
+    "div#f02a04c075",
+  ],
+  "mdr_pairs": [
+    "div#f20c31da7d",
+  ],
+  "mdr_publish": [
+    "div#ec1a7abe18",
+  ],
+  "mdr_publish_done": [
+    "div#ec1a7abe18",
+  ],
+  "mdr_readiness": [
+    "div#fcfd135382",
+  ],
+  "mdr_reconcile": [
+    "div#084b933f47",
+  ],
+  "mdr_region": [
+    "div#2760a61a86",
+  ],
+  "mdr_scenario": [
+    "div#ed0098d244",
+  ],
+  "mdr_spend": [
+    "div#448a728649",
+  ],
+  "mdr_vendor_issues": [
+    "div#3dc05acba8",
+  ],
+}
+`;
+
+exports[`persona chat cards render identically > mdh/mdh_cio 1`] = `
+{
+  "cio_agents": [
+    "DataTable#143eb50d56",
+    "IllustrativeDataChip#4a7a52c0d4",
+  ],
+  "cio_assessment": [
+    "Callout#5627a929fd",
+    "Stack#071885f70c",
+    "Stack#f9d41cea9a",
+    "IllustrativeDataChip#af36af49c4",
+  ],
+  "cio_backlog": [
+    "DataTable#2ae0f1ed5d",
+    "Callout#8a6affa611",
+    "IllustrativeDataChip#ad43f8a942",
+  ],
+  "cio_correlation": [
+    "Stack#077c3484a1",
+    "IllustrativeDataChip#75f8db0d11",
+  ],
+  "cio_cost": [
+    "DataTable#11ea3bf2d1",
+    "DataTable#ea1eec3d59",
+    "Callout#913d3f9cc1",
+  ],
+  "cio_deepdive": [
+    "DataTable#e2a73c20bf",
+    "Callout#383be0cde5",
+  ],
+  "cio_drift": [
+    "DataTable#2da7e3ac9d",
+    "Callout#5f359e3105",
+    "IllustrativeDataChip#b0070102f1",
+  ],
+  "cio_estate": [
+    "StatusSummary#a2f95896c5",
+    "DataTable#53235e399e",
+    "Callout#444f7a17b3",
+    "Stack#077c3484a1",
+    "IllustrativeDataChip#a314cba675",
+  ],
+  "cio_governance": [
+    "DataTable#1480394ea7",
+    "DataTable#7590f2fd81",
+    "Callout#fa9f312ad1",
+    "Callout#097292d350",
+    "IllustrativeDataChip#f63a0a85da",
+  ],
+  "cio_ownership": [
+    "DataTable#f37f6132cf",
+  ],
+  "cio_parity": [
+    "Grid#c5dc523ade",
+    "DataTable#25a452e523",
+    "DataTable#74e1701a5b",
+    "Callout#abb532dc8a",
+    "IllustrativeDataChip#41aa582532",
+  ],
+  "cio_summary": [
+    "DataTable#5e36aab100",
+  ],
+}
+`;
+
+exports[`persona chat cards render identically > mdh/mdh_ltss 1`] = `
+{
+  "ltss_agent": [
+    "Grid#91709b656b",
+    "DataTable#3fbc89713f",
+    "Callout#980d0019bc",
+    "IllustrativeDataChip#7d8c98e9c2",
+  ],
+  "ltss_approved": [
+    "Grid#d42b15451a",
+    "Callout#45e7b7293c",
+  ],
+  "ltss_audit": [
+    "DataTable#916a4d9dc5",
+    "Grid#76871ae24f",
+    "Callout#cfc1a08ff9",
+    "Callout#b019fcd426",
+  ],
+  "ltss_denials": [
+    "Chart#10fbb0fa38",
+    "Callout#c500f7282d",
+    "IllustrativeDataChip#61b52edebf",
+  ],
+  "ltss_funnel": [
+    "EnrollmentFunnel#b4d496bdb2",
+    "Stack#264f52f223",
+  ],
+  "ltss_handoff": [
+    "Callout#1e55f87a27",
+    "CurrentStateDiagram#e0a3db98dc",
+    "Chart#5bf53531a8",
+    "DataTable#707c32ac2d",
+    "IllustrativeDataChip#aa9df6d589",
+  ],
+  "ltss_impact": [
+    "Chart#8f91c92315",
+    "IllustrativeDataChip#df5a6d6485",
+  ],
+  "ltss_outreach": [
+    "DataTable#8634f6e537",
+    "IllustrativeDataChip#45e2c11f69",
+  ],
+  "ltss_regions": [
+    "DataTable#707c32ac2d",
+    "Callout#79ede20af4",
+    "IllustrativeDataChip#79ec7346fe",
+  ],
+  "ltss_report": [
+    "DataTable#feb9c63392",
+  ],
+  "ltss_risk": [
+    "Grid#1c9482858d",
+    "Callout#358a65378c",
+    "IllustrativeDataChip#4ec5eecd3d",
+  ],
+  "ltss_rollback": [
+    "Callout#28fe96308d",
+  ],
+  "ltss_stuck": [
+    "Grid#5ba5415f92",
+    "DataTable#4f846da326",
+    "IllustrativeDataChip#da87c2f63d",
+  ],
+}
+`;
+
+exports[`persona chat cards render identically > newfold_digital/newfold_director 1`] = `
+{
+  "newfold_dir_act_si_escalation": [
+    "MemoPreview#151682f88c",
+    "Stack#836fc705f2",
+  ],
+  "newfold_dir_cascade_impact": [
+    "CascadeDiagram#018f6e7ea5",
+  ],
+  "newfold_dir_consolidation_detail": [
+    "MigrationTimeline#d9182eae5e",
+  ],
+  "newfold_dir_export_comparison": [
+    "MonthComparisonTable#5bd6bd3cad",
+  ],
+  "newfold_dir_failing_flows": [
+    "Stack#836fc705f2",
+  ],
+  "newfold_dir_fourth_scenario": [
+    "Stack#8c62802490",
+  ],
+  "newfold_dir_month_compare": [
+    "MonthComparisonTable#5bd6bd3cad",
+  ],
+  "newfold_dir_signal_1_service": [
+    "BrandRollupTable#34ef6be54d",
+    "ServiceLevelByBrandChart#a581f2329d",
+    "CascadeDiagram#018f6e7ea5",
+  ],
+  "newfold_dir_signal_2_consolidation": [
+    "MigrationTimeline#d9182eae5e",
+  ],
+  "newfold_dir_turn_2_scenarios": [
+    "Stack#8c62802490",
+  ],
+  "newfold_dir_weekly_report": [
+    "Stack#28889e4061",
+  ],
+}
+`;
+
+exports[`persona chat cards render identically > newfold_digital/newfold_ops 1`] = `
+{
+  "newfold_ops_act_agents": [
+    "AgentAllocationPanel#c4f8b76a2f",
+  ],
+  "newfold_ops_act_explainer": [
+    "AgentAllocationPanel#c4f8b76a2f",
+  ],
+  "newfold_ops_act_macro": [
+    "SiteDownCorrelation#7629d04170",
+  ],
+  "newfold_ops_act_offers": [
+    "SaveDeskPanel#5031ade5e1",
+  ],
+  "newfold_ops_add_agents": [
+    "SaveDeskPanel#5031ade5e1",
+  ],
+  "newfold_ops_affected": [
+    "SiteDownCorrelation#7629d04170",
+  ],
+  "newfold_ops_compare_cycle": [
+    "Stack#9322ab2a7d",
+  ],
+  "newfold_ops_daily_report": [
+    "DailyOpsReport#ee173ffad6",
+  ],
+  "newfold_ops_fix_eta": [
+    "SiteDownCorrelation#7629d04170",
+  ],
+  "newfold_ops_forecast_staffing": [
+    "WaitTimeForecast#e7094f0875",
+  ],
+  "newfold_ops_highest_value": [
+    "SaveDeskPanel#5031ade5e1",
+  ],
+  "newfold_ops_recommendations": [
+    "WaitTimeForecast#e7094f0875",
+  ],
+  "newfold_ops_savedesk_status": [
+    "SaveDeskPanel#5031ade5e1",
+  ],
+  "newfold_ops_signal_2_outage": [
+    "SiteDownCorrelation#7629d04170",
+  ],
+  "newfold_ops_signal_3_savedesk": [
+    "SaveDeskPanel#5031ade5e1",
+  ],
+  "newfold_ops_spike_cause": [
+    "Stack#c4a5e01f5d",
+  ],
+  "newfold_ops_walkthrough": [
+    "Stack#c4a5e01f5d",
+  ],
+}
+`;
+
+exports[`persona chat cards render identically > nfcu/nfcu_agent 1`] = `
+{
+  "nfcu_agent_action_log": [
+    "Stack#8a8b9156fb",
+  ],
+  "nfcu_agent_step2_breakdown": [
+    "AgentRootCauseCard#cfae575725",
+  ],
+  "nfcu_agent_step4_verify": [
+    "AgentComplianceGate#e64ca5aca4",
+  ],
+  "nfcu_agent_step6_execute": [
+    "Stack#8a8b9156fb",
+  ],
+}
+`;
+
+exports[`persona chat cards render identically > nfcu/nfcu_analyst 1`] = `
+{
+  "nfcu_ana_ot_trajectory": [
+    "OvertimeBudgetBar#eedaee370f",
+  ],
+  "nfcu_ana_signal_1_tax_season": [
+    "SignalCard#4992208704",
+    "TaxSeasonChart#d78b2288db",
+  ],
+  "nfcu_ana_signal_2_training": [
+    "SignalCard#4a0c1abe7a",
+    "CohortChart#d474b2ae5f",
+  ],
+  "nfcu_ana_signal_3_ot_budget": [
+    "SignalCard#57749ef029",
+    "OvertimeBudgetBar#eedaee370f",
+  ],
+  "nfcu_ana_turn_1_tax_season": [
+    "TaxSeasonChart#d78b2288db",
+  ],
+  "nfcu_ana_turn_2_what_if": [
+    "TaxSeasonScenarioTable#499061cb4a",
+  ],
+  "nfcu_ana_turn_3_cohort": [
+    "CohortChart#d474b2ae5f",
+  ],
+}
+`;
+
+exports[`persona chat cards render identically > nfcu/nfcu_director 1`] = `
+{
+  "nfcu_dir_brief_cascade_risk": [
+    "Stack#8def92822f",
+  ],
+  "nfcu_dir_brief_mortgage_repeat": [
+    "MigrationPhaseTimeline#9a1e1c5eca",
+  ],
+  "nfcu_dir_brief_promo_surge": [
+    "MigrationPhaseTimeline#9a1e1c5eca",
+  ],
+  "nfcu_dir_brief_sentiment_trend": [
+    "Stack#8def92822f",
+  ],
+  "nfcu_dir_brief_sip_degradation": [
+    "Stack#8def92822f",
+  ],
+  "nfcu_dir_brief_staffing_outlook": [
+    "OvertimeBudgetBar#679980bc84",
+  ],
+  "nfcu_dir_cascade_impact": [
+    "Stack#8def92822f",
+  ],
+  "nfcu_dir_deadline_impact": [
+    "MigrationPhaseTimeline#9a1e1c5eca",
+  ],
+  "nfcu_dir_migration_detail": [
+    "MigrationPhaseTimeline#9a1e1c5eca",
+  ],
+  "nfcu_dir_phase_2_options": [
+    "MigrationPhaseTimeline#9a1e1c5eca",
+  ],
+  "nfcu_dir_signal_1_service": [
+    "SignalCard#1690d1e002",
+    "Stack#8def92822f",
+  ],
+  "nfcu_dir_signal_2_migration": [
+    "SignalCard#7faf84af7d",
+    "MigrationPhaseTimeline#9a1e1c5eca",
+  ],
+  "nfcu_dir_signal_3_budget": [
+    "SignalCard#b05f018ebe",
+    "OvertimeBudgetBar#679980bc84",
+  ],
+  "nfcu_dir_turn_1_team_rollup": [
+    "Stack#8def92822f",
+  ],
+  "nfcu_dir_turn_2_scenarios": [
+    "Stack#a2b15f540a",
+  ],
+}
+`;
+
+exports[`persona chat cards render identically > nfcu/nfcu_member 1`] = `
+{
+  "nfcu_member_step3_decline": [
+    "MemberDeclineTrail#d1a87c75a1",
+  ],
+  "nfcu_member_step4_salary": [
+    "MemberDeclineTrail#5310545134",
+  ],
+  "nfcu_member_step5_latefee": [
+    "Stack#4f2a57e983",
+  ],
+  "nfcu_member_step6_fix": [
+    "Stack#e9ff995389",
+  ],
+}
+`;
+
+exports[`persona chat cards render identically > nfcu/nfcu_platform_admin 1`] = `
+{
+  "nfcu_pa_agent_inventory": [
+    "EnterpriseAgentInventory#da39a3ee5e",
+  ],
+  "nfcu_pa_budget_guardrail": [
+    "BudgetGuardrailPanel#da39a3ee5e",
+  ],
+  "nfcu_pa_by_foundry": [
+    "EnterpriseAgentInventory#da39a3ee5e",
+  ],
+  "nfcu_pa_cache_hit_rate": [
+    "CacheReusePanel#da39a3ee5e",
+  ],
+  "nfcu_pa_cache_reuse": [
+    "CacheReusePanel#da39a3ee5e",
+  ],
+  "nfcu_pa_cost_usage": [
+    "LlmCostUsageReport#da39a3ee5e",
+  ],
+  "nfcu_pa_expand_action": [
+    "AgentObservabilityGovernanceDashboard#da39a3ee5e",
+  ],
+  "nfcu_pa_field_sovereignty": [
+    "Stack#c4ba51444d",
+  ],
+  "nfcu_pa_gov_summary": [
+    "GovernanceSummaryCard#da39a3ee5e",
+  ],
+  "nfcu_pa_highest_cost": [
+    "LlmCostUsageReport#da39a3ee5e",
+  ],
+  "nfcu_pa_kag_provenance": [
+    "KagNodeView#da39a3ee5e",
+  ],
+  "nfcu_pa_near_budget": [
+    "BudgetGuardrailPanel#da39a3ee5e",
+  ],
+  "nfcu_pa_observability": [
+    "AgentObservabilityGovernanceDashboard#da39a3ee5e",
+  ],
+  "nfcu_pa_onboard_agent": [
+    "EnterpriseAgentInventory#da39a3ee5e",
+  ],
+  "nfcu_pa_routing_logic": [
+    "RoutingDiagram#da39a3ee5e",
+  ],
+  "nfcu_pa_spend_trend": [
+    "AgentObservabilityGovernanceDashboard#da39a3ee5e",
+  ],
+  "nfcu_pa_ungoverned": [
+    "EnterpriseAgentInventory#da39a3ee5e",
+  ],
+}
+`;
+
+exports[`persona chat cards render identically > nfcu/nfcu_supervisor 1`] = `
+{
+  "nfcu_sup_brief_agent_fatigue": [
+    "Stack#ab02f764b9",
+  ],
+  "nfcu_sup_brief_dual_incident": [
+    "Stack#8d1899ba50",
+  ],
+  "nfcu_sup_brief_ivr_containment": [
+    "Stack#8d1899ba50",
+  ],
+  "nfcu_sup_brief_pindrop_failures": [
+    "Stack#ab02f764b9",
+  ],
+  "nfcu_sup_brief_repeat_contact": [
+    "QualityScoreTable#754d99d4dc",
+  ],
+  "nfcu_sup_brief_sentiment_trend": [
+    "QualityScoreTable#754d99d4dc",
+  ],
+  "nfcu_sup_overtime_agents": [
+    "Stack#ab02f764b9",
+  ],
+  "nfcu_sup_recovery_t4_human_override": [
+    "Stack#f0b02ab41d",
+  ],
+  "nfcu_sup_recovery_t6_audit_link": [
+    "Callout#51349e99db",
+  ],
+  "nfcu_sup_signal_1_queue_spike": [
+    "SignalCard#d2c2608258",
+    "Stack#8d1899ba50",
+  ],
+  "nfcu_sup_signal_2_staffing": [
+    "SignalCard#b4af7553b6",
+  ],
+  "nfcu_sup_signal_3_sentiment": [
+    "SignalCard#a379bf6542",
+  ],
+  "nfcu_sup_turn_1_queue_health": [
+    "Stack#8d1899ba50",
+  ],
+}
+`;
+
+exports[`persona chat cards render identically > nfcu/nfcu_workforce 1`] = `
+{
+  "nfcu_wf_quality_scores": [
+    "QualityScoreTable#754d99d4dc",
+  ],
+  "nfcu_wf_signal_1_compliance": [
+    "SignalCard#7e0b0e4e40",
+    "ComplianceChart#beb0e0221a",
+  ],
+  "nfcu_wf_signal_2_repeat_contact": [
+    "SignalCard#d32a79d583",
+  ],
+  "nfcu_wf_signal_3_burnout": [
+    "SignalCard#3ab8f01a6c",
+  ],
+  "nfcu_wf_turn_1_compliance_detail": [
+    "ComplianceChart#beb0e0221a",
+  ],
+}
+`;
+
+exports[`persona chat cards render identically > penfed/cx 1`] = `
+{
+  "cx_signal_1_channel_switch": [
+    "SignalCard#4dbb5394c6",
+  ],
+  "cx_signal_2_journey_abandon": [
+    "SignalCard#fe525294c9",
+  ],
+  "cx_signal_3_ivr_escalation": [
+    "SignalCard#fbb046918e",
+  ],
+}
+`;
+
+exports[`persona chat cards render identically > penfed/ops 1`] = `
+{
+  "signal_1_mortgage": [
+    "TrendChart#00f0d2d075",
+  ],
+  "signal_2_auto_loan": [
+    "TrendChart#6ecd051c79",
+  ],
+  "signal_3_cd_complaint": [
+    "SignalCard#34c9ec6b4f",
+  ],
+}
+`;
+
+exports[`persona chat cards render identically > penfed/penfed_capmarkets 1`] = `
+{
+  "dealer_remediation_action": [
+    "Stack#80c82425d4",
+  ],
+  "delinquency_drivers": [
+    "AbsDelinquencyTrend#4b87c1f681",
+  ],
+  "execute_scenario_b": [
+    "ScenarioComparisonTable#fd11970606",
+  ],
+  "hedge_fix_options": [
+    "Stack#e001ca40bb",
+    "YieldCurveCompare#4dff2d0500",
+  ],
+  "q_abs_collateral_overview": [
+    "AbsDelinquencyTrend#4b87c1f681",
+  ],
+  "q_capital_sensitivity": [
+    "CapitalWaterfall#ba51dbe58d",
+  ],
+  "q_underperforming_dealers": [
+    "Stack#80c82425d4",
+  ],
+  "signal_1_abs": [
+    "SignalCard#e9dc91d9e3",
+    "AbsDelinquencyTrend#4b87c1f681",
+  ],
+  "signal_2_hedge": [
+    "SignalCard#5d9482c65e",
+    "Stack#e001ca40bb",
+  ],
+  "signal_3_dealer": [
+    "SignalCard#ddb4fba452",
+    "Stack#80c82425d4",
+  ],
+  "turn_1_walkthrough": [
+    "AbsDelinquencyTrend#4b87c1f681",
+  ],
+  "turn_2_dealer_breakdown": [
+    "Stack#80c82425d4",
+  ],
+  "turn_3_trigger_scenarios": [
+    "ScenarioComparisonTable#fd11970606",
+  ],
+  "turn_4_hedge_anomaly": [
+    "Stack#e001ca40bb",
+    "YieldCurveCompare#4dff2d0500",
+  ],
+  "turn_5_capital_impact": [
+    "CapitalWaterfall#ba51dbe58d",
+  ],
+}
+`;
+
+exports[`persona chat cards render identically > penfed/retention 1`] = `
+{
+  "ret_signal_1_churn_surge": [
+    "SignalCard#edcae107d4",
+  ],
+  "ret_signal_2_engagement_decay": [
+    "SignalCard#bb93a23a09",
+  ],
+  "ret_signal_3_retiree_disengage": [
+    "SignalCard#e2904d1ad9",
+  ],
+}
+`;
+
+exports[`persona chat cards render identically > penfed/risk 1`] = `
+{
+  "risk_signal_1_structuring": [
+    "SignalCard#bed0fbd150",
+  ],
+  "risk_signal_2_wire_anomaly": [
+    "SignalCard#c404e4a3d7",
+  ],
+  "risk_signal_3_ncua_decline": [
+    "SignalCard#745817e4bf",
+  ],
+}
+`;
+
+exports[`persona chat cards render identically > rain/rain_access 1`] = `
+{
+  "acc_brief": [
+    "div#562c7601a5",
+  ],
+  "acc_ctx_mode": [
+    "Callout#479ead9d4e",
+    "IllustrativeDataChip#9dfac96c4f",
+  ],
+  "acc_ctx_plan": [
+    "Stack#a64e1c759f",
+    "Callout#ebbb47c14f",
+    "IllustrativeDataChip#9dfac96c4f",
+  ],
+  "acc_ctx_slots": [
+    "Stack#e302889703",
+    "IllustrativeDataChip#9dfac96c4f",
+  ],
+  "acc_open_reminders": [
+    "div#936266fadd",
+  ],
+  "acc_r": [
+    "Stack#16694d8376",
+    "IllustrativeDataChip#9dfac96c4f",
+  ],
+  "acc_start": [
+    "div#7beb24224c",
+  ],
+  "acc_unconfirmed": [
+    "Stack#31abbc3bc0",
+    "IllustrativeDataChip#9dfac96c4f",
+  ],
+}
+`;
+
+exports[`persona chat cards render identically > rain/rain_chw 1`] = `
+{
+  "chw_brief": [
+    "div#080d4d8623",
+  ],
+  "chw_closest": [
+    "Stack#5af06e8d7f",
+    "IllustrativeDataChip#9dfac96c4f",
+  ],
+  "chw_ctx_book": [
+    "div#9de8d6b3b5",
+  ],
+  "chw_ctx_mode": [
+    "Callout#479ead9d4e",
+    "IllustrativeDataChip#9dfac96c4f",
+  ],
+  "chw_ctx_plan": [
+    "Stack#a64e1c759f",
+    "Callout#ebbb47c14f",
+    "IllustrativeDataChip#9dfac96c4f",
+  ],
+  "chw_ctx_rank": [
+    "Callout#42b26bba09",
+    "Grid#637b257391",
+    "IllustrativeDataChip#9dfac96c4f",
+  ],
+  "chw_ctx_slots": [
+    "Stack#e302889703",
+    "IllustrativeDataChip#9dfac96c4f",
+  ],
+  "chw_ctx_talk": [
+    "Stack#1aa3f08abe",
+    "Callout#f1b30207cf",
+    "IllustrativeDataChip#9dfac96c4f",
+  ],
+  "chw_noreply": [
+    "Stack#31abbc3bc0",
+    "Stack#9377a73335",
+    "IllustrativeDataChip#9dfac96c4f",
+  ],
+  "chw_open": [
+    "div#5864a0b4d4",
+  ],
+  "chw_progress": [
+    "div#1ade7cf77d",
+  ],
+}
+`;
+
+exports[`persona chat cards render identically > rain/rain_cio 1`] = `
+{
+  "cio_57": [
+    "Stack#5112f806f3",
+    "IllustrativeDataChip#9dfac96c4f",
+  ],
+  "cio_adt": [
+    "div#4a9964762f",
+  ],
+  "cio_banner": [
+    "Stack#85ff259118",
+    "IllustrativeDataChip#9dfac96c4f",
+  ],
+  "cio_brief": [
+    "div#763ccb4266",
+    "Grid#f87086fa1c",
+    "IllustrativeDataChip#9dfac96c4f",
+  ],
+  "cio_card": [
+    "div#b28a0d0429",
+  ],
+  "cio_cosign": [
+    "div#a6e592aeb0",
+  ],
+  "cio_ctx_feature": [
+    "Callout#64b94aca78",
+    "IllustrativeDataChip#9dfac96c4f",
+  ],
+  "cio_ctx_source": [
+    "Grid#7456938a7b",
+    "Text#2d66403d17",
+    "IllustrativeDataChip#9dfac96c4f",
+  ],
+  "cio_features": [
+    "Stack#40c0964e05",
+    "IllustrativeDataChip#9dfac96c4f",
+  ],
+  "cio_fix": [
+    "div#896a2a6f70",
+    "Grid#3a5314cf11",
+    "Stack#b2238bc45b",
+    "IllustrativeDataChip#9dfac96c4f",
+  ],
+  "cio_match": [
+    "Stack#e32929a7fe",
+    "IllustrativeDataChip#9dfac96c4f",
+  ],
+  "cio_open_ds": [
+    "div#cd95950133",
+  ],
+  "cio_packet": [
+    "div#201db66f0f",
+    "Stack#44c0a21911",
+    "IllustrativeDataChip#9dfac96c4f",
+  ],
+  "cio_public": [
+    "Stack#ce1e910c7e",
+    "IllustrativeDataChip#9dfac96c4f",
+  ],
+  "cio_signoff": [
+    "div#a6e592aeb0",
+  ],
+  "cio_social": [
+    "Chart#4123302ffd",
+    "IllustrativeDataChip#9dfac96c4f",
+  ],
+  "cio_stale": [
+    "Stack#2de6f6f560",
+    "IllustrativeDataChip#9dfac96c4f",
+  ],
+  "cio_subgroup": [
+    "div#30e04943ea",
+    "Chart#1ba70425be",
+    "div#05382aba33",
+    "div#c98c042761",
+    "div#db2e31394e",
+    "IllustrativeDataChip#9dfac96c4f",
+  ],
+}
+`;
+
+exports[`persona chat cards render identically > rain/rain_cmo 1`] = `
+{
+  "cmo_412": [
+    "Stack#9e72c11979",
+    "IllustrativeDataChip#9dfac96c4f",
+  ],
+  "cmo_a1c": [
+    "Callout#cb13ea266a",
+    "IllustrativeDataChip#9dfac96c4f",
+  ],
+  "cmo_approve": [
+    "div#86a7eaf9d4",
+  ],
+  "cmo_brief": [
+    "div#f3fb814995",
+    "Stack#0d7a542306",
+    "IllustrativeDataChip#9dfac96c4f",
+  ],
+  "cmo_campaign": [
+    "div#3eaa392c53",
+    "div#c5167b182d",
+  ],
+  "cmo_close": [
+    "div#251962015f",
+    "Chart#59a1e68d55",
+    "Grid#c75b3f4869",
+    "IllustrativeDataChip#9dfac96c4f",
+  ],
+  "cmo_coding": [
+    "Stack#ff3ace6191",
+    "IllustrativeDataChip#9dfac96c4f",
+  ],
+  "cmo_ctx_feature": [
+    "Callout#64b94aca78",
+    "IllustrativeDataChip#9dfac96c4f",
+  ],
+  "cmo_ctx_gap": [
+    "Callout#8213726c16",
+    "IllustrativeDataChip#9dfac96c4f",
+  ],
+  "cmo_ctx_lvm": [
+    "Grid#5675491f1b",
+    "Text#957acfb9d2",
+    "IllustrativeDataChip#9dfac96c4f",
+  ],
+  "cmo_ctx_measure": [
+    "Grid#cba9b78841",
+    "IllustrativeDataChip#9dfac96c4f",
+  ],
+  "cmo_ctx_rank": [
+    "Callout#42b26bba09",
+    "Grid#637b257391",
+    "IllustrativeDataChip#9dfac96c4f",
+  ],
+  "cmo_ctx_segment": [
+    "Grid#cbc882c5d9",
+    "IllustrativeDataChip#9dfac96c4f",
+  ],
+  "cmo_ctx_site": [
+    "Grid#c19e4f2968",
+    "Text#34a0c4eff6",
+    "IllustrativeDataChip#9dfac96c4f",
+  ],
+  "cmo_fit": [
+    "Grid#665b071e64",
+    "IllustrativeDataChip#9dfac96c4f",
+  ],
+  "cmo_note": [
+    "div#941b607dc6",
+  ],
+  "cmo_open_lvc": [
+    "div#bef29e2987",
+  ],
+  "cmo_orders": [
+    "Stack#e619d7edff",
+    "IllustrativeDataChip#9dfac96c4f",
+  ],
+  "cmo_providers": [
+    "Stack#22ff7e9724",
+    "IllustrativeDataChip#9dfac96c4f",
+  ],
+  "cmo_sites": [
+    "Chart#65448f035a",
+    "IllustrativeDataChip#9dfac96c4f",
+  ],
+  "cmo_targets": [
+    "Stack#0d7a542306",
+    "IllustrativeDataChip#9dfac96c4f",
+  ],
+  "cmo_winnemucca": [
+    "div#a3c6976d6f",
+    "Chart#44f22da5a3",
+    "Stack#7d7280d483",
+    "Stack#745e9b7c58",
+    "IllustrativeDataChip#9dfac96c4f",
+  ],
+}
+`;
+
+exports[`persona chat cards render identically > rain/rain_patient 1`] = `{}`;
+
+exports[`persona chat cards render identically > rain/rain_state 1`] = `
+{
+  "st_12m": [
+    "Chart#df8db4b337",
+    "IllustrativeDataChip#9dfac96c4f",
+  ],
+  "st_bb": [
+    "div#97df4f8604",
+  ],
+  "st_brief": [
+    "div#a361c85b76",
+  ],
+  "st_county": [
+    "div#2dc029b05c",
+    "div#e79bc683f0",
+  ],
+  "st_csv": [
+    "div#181c1761ef",
+  ],
+  "st_ctx_churchill": [
+    "Grid#87ab0d6a6b",
+    "IllustrativeDataChip#9dfac96c4f",
+  ],
+  "st_ctx_elko": [
+    "Grid#d4737c426e",
+    "IllustrativeDataChip#9dfac96c4f",
+  ],
+  "st_ctx_humboldt": [
+    "Grid#d32b7b188b",
+    "IllustrativeDataChip#9dfac96c4f",
+  ],
+  "st_ctx_lander": [
+    "Grid#8cf2f771a8",
+    "IllustrativeDataChip#9dfac96c4f",
+  ],
+  "st_ctx_pershing": [
+    "Grid#990d0994eb",
+    "IllustrativeDataChip#9dfac96c4f",
+  ],
+  "st_ctx_whitePine": [
+    "Grid#c87f906735",
+    "IllustrativeDataChip#9dfac96c4f",
+  ],
+  "st_funds": [
+    "div#c720b913dd",
+    "Stack#45baa525ff",
+    "Callout#816953215f",
+    "div#268c88e71b",
+    "IllustrativeDataChip#9dfac96c4f",
+  ],
+  "st_lvc": [
+    "Chart#c247505dfc",
+    "IllustrativeDataChip#9dfac96c4f",
+  ],
+  "st_networks": [
+    "Stack#465f06ae34",
+    "IllustrativeDataChip#9dfac96c4f",
+  ],
+  "st_pdf": [
+    "div#b02b2a67e6",
+  ],
+  "st_share": [
+    "div#6c5fe8c08e",
+  ],
+  "st_summary": [
+    "div#bcd6f90958",
+  ],
+  "st_trend": [
+    "Stack#da2ba57ef7",
+    "IllustrativeDataChip#9dfac96c4f",
+  ],
+}
+`;
+
+exports[`persona chat cards render identically > riverside_health/care_ops 1`] = `{}`;
+
+exports[`persona chat cards render identically > sclac/sclac_cx 1`] = `
+{
+  "decline_ranking": [
+    "KpiInline#438dad59e9",
+  ],
+  "kc_cant_answer": [
+    "KpiInline#510b894c58",
+  ],
+  "kc_court_wide": [
+    "KpiInline#b4cd808fd3",
+  ],
+  "kc_courthouses": [
+    "KpiInline#b4fdafc6b9",
+  ],
+  "kc_division": [
+    "KpiInline#f32b956c05",
+  ],
+  "kc_family": [
+    "KpiInline#3945fb8d3e",
+  ],
+  "kc_gap": [
+    "KpiInline#82849d154f",
+  ],
+  "kc_greeting": [
+    "KpiInline#d0faa64b78",
+  ],
+  "kc_index": [
+    "KpiInline#0edc9d660d",
+  ],
+  "kc_lose_time": [
+    "KpiInline#191e877b28",
+  ],
+  "kc_note": [
+    "KpiInline#6529d86c4e",
+  ],
+  "kc_note_send": [
+    "KpiInline#6529d86c4e",
+  ],
+  "kc_owner": [
+    "KpiInline#4e6790011d",
+  ],
+  "kc_scorecard": [
+    "KpiInline#f48ded2375",
+  ],
+  "kc_voices": [
+    "KpiInline#846737799f",
+  ],
+  "m_div__aggregate-satisfaction__D1": [
+    "Stack#16d3915469",
+  ],
+  "m_div__aggregate-satisfaction__D2": [
+    "Stack#3f0d8dd258",
+  ],
+  "m_div__aggregate-satisfaction__D3": [
+    "Stack#6c137d0e80",
+  ],
+  "m_div__aggregate-satisfaction__D4": [
+    "Stack#fb87ab20ae",
+  ],
+  "m_div__aggregate-satisfaction__D5": [
+    "Stack#05a8bb38e8",
+  ],
+  "m_div__aggregate-satisfaction__D6": [
+    "Stack#00e5c67797",
+  ],
+  "m_div__cs-training-coverage__D1": [
+    "Stack#8f5194a270",
+  ],
+  "m_div__cs-training-coverage__D2": [
+    "Stack#d110ed21d6",
+  ],
+  "m_div__cs-training-coverage__D3": [
+    "Stack#4f7259c0b2",
+  ],
+  "m_div__cs-training-coverage__D4": [
+    "Stack#5179aef251",
+  ],
+  "m_div__cs-training-coverage__D5": [
+    "Stack#de9b34dcbc",
+  ],
+  "m_div__cs-training-coverage__D6": [
+    "Stack#83ce8291b4",
+  ],
+  "m_div__engagement__D1": [
+    "Stack#75484cf9d9",
+  ],
+  "m_div__engagement__D2": [
+    "Stack#0e1ec31bfa",
+  ],
+  "m_div__engagement__D3": [
+    "Stack#cb9dfacb02",
+  ],
+  "m_div__engagement__D4": [
+    "Stack#41b3fdccda",
+  ],
+  "m_div__engagement__D5": [
+    "Stack#06ab93f872",
+  ],
+  "m_div__engagement__D6": [
+    "Stack#b0a93c7d92",
+  ],
+  "m_div__hearing-appearance__D1": [
+    "Stack#cb5d1d771b",
+  ],
+  "m_div__hearing-appearance__D2": [
+    "Stack#d929afe9c9",
+  ],
+  "m_div__hearing-appearance__D3": [
+    "Stack#9e2aac7b2c",
+  ],
+  "m_div__hearing-appearance__D4": [
+    "Stack#060b668cac",
+  ],
+  "m_div__hearing-appearance__D5": [
+    "Stack#a951b054bc",
+  ],
+  "m_div__hearing-appearance__D6": [
+    "Stack#122d4c68f8",
+  ],
+  "m_div__online-self-service__D1": [
+    "Stack#2de89e8cac",
+  ],
+  "m_div__online-self-service__D2": [
+    "Stack#2847c47c94",
+  ],
+  "m_div__online-self-service__D3": [
+    "Stack#51c2365ed4",
+  ],
+  "m_div__online-self-service__D4": [
+    "Stack#078332e7ef",
+  ],
+  "m_div__online-self-service__D5": [
+    "Stack#821bf3510d",
+  ],
+  "m_div__online-self-service__D6": [
+    "Stack#29d4172776",
+  ],
+  "m_owner__ada-digital-accessibility": [
+    "Stack#0956a52bf9",
+  ],
+  "m_owner__aggregate-satisfaction": [
+    "Stack#ae58a8dc07",
+  ],
+  "m_owner__cs-training-coverage": [
+    "Stack#9a822842d7",
+  ],
+  "m_owner__engagement": [
+    "Stack#a9d312358e",
+  ],
+  "m_owner__first-contact-resolution": [
+    "Stack#490fff2791",
+  ],
+  "m_owner__hard-to-fill-vacancy": [
+    "Stack#1f2886159b",
+  ],
+  "m_owner__hearing-appearance": [
+    "Stack#c4fe92257d",
+  ],
+  "m_owner__interpreter-requests-filled": [
+    "Stack#18768c298d",
+  ],
+  "m_owner__interpreter-same-day": [
+    "Stack#0dfb759f7b",
+  ],
+  "m_owner__languages-remote": [
+    "Stack#de0c979b7c",
+  ],
+  "m_owner__online-self-service": [
+    "Stack#e4ed976c44",
+  ],
+  "m_owner__plan-kpis-on-target": [
+    "Stack#9a93506610",
+  ],
+  "m_owner__portfolio-alignment": [
+    "Stack#88ee7e7bd4",
+  ],
+  "m_owner__public-sentiment": [
+    "Stack#ba1ac4efa1",
+  ],
+  "m_owner__public-trust": [
+    "Stack#89ba475c84",
+  ],
+  "m_owner__remote-hearing-wait": [
+    "Stack#ee32c59353",
+  ],
+  "m_owner__self-help-wait": [
+    "Stack#948eaa89f6",
+  ],
+  "m_owner__service-desk-wait": [
+    "Stack#d46a32efd8",
+  ],
+  "m_owner__span-of-control": [
+    "Stack#65622becd1",
+  ],
+  "m_owner__staff-complaints": [
+    "Stack#b45cb14a29",
+  ],
+  "m_owner__suggestions-acted-on": [
+    "Stack#6cc7f50c05",
+  ],
+  "m_owner__system-reliability": [
+    "Stack#a67c3c99f0",
+  ],
+  "m_owner__wayfinding": [
+    "Stack#5976a45097",
+  ],
+  "m_owner__well-being": [
+    "Stack#109ced9373",
+  ],
+  "m_site__aggregate-satisfaction__airport-courthouse": [
+    "Stack#49ce4d7274",
+  ],
+  "m_site__aggregate-satisfaction__alfred-j-mccourtney-juvenile-justice-center": [
+    "Stack#b46aeb5736",
+  ],
+  "m_site__aggregate-satisfaction__alhambra-courthouse": [
+    "Stack#e2c2794dc1",
+  ],
+  "m_site__aggregate-satisfaction__bellflower-courthouse": [
+    "Stack#a2a125292e",
+  ],
+  "m_site__aggregate-satisfaction__beverly-hills-courthouse": [
+    "Stack#403b97f4f3",
+  ],
+  "m_site__aggregate-satisfaction__burbank-courthouse": [
+    "Stack#432b14d0ec",
+  ],
+  "m_site__aggregate-satisfaction__catalina-courthouse": [
+    "Stack#d07ab853cd",
+  ],
+  "m_site__aggregate-satisfaction__central-arraignment-courthouse": [
+    "Stack#cba172cbd3",
+  ],
+  "m_site__aggregate-satisfaction__chatsworth-courthouse": [
+    "Stack#d362cb3a8d",
+  ],
+  "m_site__aggregate-satisfaction__clara-shortridge-foltz-criminal-justice-center": [
+    "Stack#d089597ebf",
+  ],
+  "m_site__aggregate-satisfaction__compton-courthouse": [
+    "Stack#5852123a93",
+  ],
+  "m_site__aggregate-satisfaction__downey-courthouse": [
+    "Stack#4f63547846",
+  ],
+  "m_site__aggregate-satisfaction__east-los-angeles-courthouse": [
+    "Stack#a66bf2d28c",
+  ],
+  "m_site__aggregate-satisfaction__edmund-d-edelman-childrens-courthouse": [
+    "Stack#6032fd9c55",
+  ],
+  "m_site__aggregate-satisfaction__el-monte-courthouse": [
+    "Stack#e420c4d28d",
+  ],
+  "m_site__aggregate-satisfaction__glendale-courthouse": [
+    "Stack#c98af12158",
+  ],
+  "m_site__aggregate-satisfaction__governor-george-deukmejian-courthouse": [
+    "Stack#65a2873c19",
+  ],
+  "m_site__aggregate-satisfaction__hollywood-courthouse": [
+    "Stack#e7296a20b7",
+  ],
+  "m_site__aggregate-satisfaction__inglewood-courthouse": [
+    "Stack#e0f4c123b2",
+  ],
+  "m_site__aggregate-satisfaction__inglewood-juvenile-courthouse": [
+    "Stack#394a7d9f7a",
+  ],
+  "m_site__aggregate-satisfaction__metropolitan-courthouse": [
+    "Stack#9933051158",
+  ],
+  "m_site__aggregate-satisfaction__michael-d-antonovich-antelope-valley-courthouse": [
+    "Stack#76c26d4a82",
+  ],
+  "m_site__aggregate-satisfaction__norwalk-courthouse": [
+    "Stack#9e38c16f61",
+  ],
+  "m_site__aggregate-satisfaction__pasadena-courthouse": [
+    "Stack#05cb761a72",
+  ],
+  "m_site__aggregate-satisfaction__pomona-courthouse": [
+    "Stack#9537c6ad8a",
+  ],
+  "m_site__aggregate-satisfaction__san-fernando-courthouse": [
+    "Stack#db39fb7f56",
+  ],
+  "m_site__aggregate-satisfaction__santa-clarita-courthouse": [
+    "Stack#d74018dc23",
+  ],
+  "m_site__aggregate-satisfaction__santa-monica-courthouse": [
+    "Stack#1bbac27715",
+  ],
+  "m_site__aggregate-satisfaction__spring-street-courthouse": [
+    "Stack#b11943d412",
+  ],
+  "m_site__aggregate-satisfaction__stanley-mosk-courthouse": [
+    "Stack#e121076ffb",
+  ],
+  "m_site__aggregate-satisfaction__sylmar-juvenile-courthouse": [
+    "Stack#6d767fcc21",
+  ],
+  "m_site__aggregate-satisfaction__torrance-courthouse": [
+    "Stack#ed2643e17e",
+  ],
+  "m_site__aggregate-satisfaction__van-nuys-east-courthouse": [
+    "Stack#7b9c993c2d",
+  ],
+  "m_site__aggregate-satisfaction__van-nuys-west-courthouse": [
+    "Stack#0f80dd8be4",
+  ],
+  "m_site__aggregate-satisfaction__west-covina-courthouse": [
+    "Stack#266f9cac62",
+  ],
+  "m_site__aggregate-satisfaction__whittier-courthouse": [
+    "Stack#397c65d4df",
+  ],
+  "m_site__hearing-appearance__airport-courthouse": [
+    "Stack#136a746fbb",
+  ],
+  "m_site__hearing-appearance__alfred-j-mccourtney-juvenile-justice-center": [
+    "Stack#36bf23ec9c",
+  ],
+  "m_site__hearing-appearance__alhambra-courthouse": [
+    "Stack#15fa289226",
+  ],
+  "m_site__hearing-appearance__bellflower-courthouse": [
+    "Stack#5330ebe70a",
+  ],
+  "m_site__hearing-appearance__beverly-hills-courthouse": [
+    "Stack#c13cfb659a",
+  ],
+  "m_site__hearing-appearance__burbank-courthouse": [
+    "Stack#8767097519",
+  ],
+  "m_site__hearing-appearance__catalina-courthouse": [
+    "Stack#4b5a1b0415",
+  ],
+  "m_site__hearing-appearance__central-arraignment-courthouse": [
+    "Stack#804664715a",
+  ],
+  "m_site__hearing-appearance__chatsworth-courthouse": [
+    "Stack#15516ff068",
+  ],
+  "m_site__hearing-appearance__clara-shortridge-foltz-criminal-justice-center": [
+    "Stack#31662e85ea",
+  ],
+  "m_site__hearing-appearance__compton-courthouse": [
+    "Stack#363f391377",
+  ],
+  "m_site__hearing-appearance__downey-courthouse": [
+    "Stack#054270d4c2",
+  ],
+  "m_site__hearing-appearance__east-los-angeles-courthouse": [
+    "Stack#1d8119e877",
+  ],
+  "m_site__hearing-appearance__edmund-d-edelman-childrens-courthouse": [
+    "Stack#e0483e1eb0",
+  ],
+  "m_site__hearing-appearance__el-monte-courthouse": [
+    "Stack#1c7b76f851",
+  ],
+  "m_site__hearing-appearance__glendale-courthouse": [
+    "Stack#aca337be44",
+  ],
+  "m_site__hearing-appearance__governor-george-deukmejian-courthouse": [
+    "Stack#28e09e6824",
+  ],
+  "m_site__hearing-appearance__hollywood-courthouse": [
+    "Stack#fe2cd7c526",
+  ],
+  "m_site__hearing-appearance__inglewood-courthouse": [
+    "Stack#871f57a4a8",
+  ],
+  "m_site__hearing-appearance__inglewood-juvenile-courthouse": [
+    "Stack#c04eeb82b9",
+  ],
+  "m_site__hearing-appearance__metropolitan-courthouse": [
+    "Stack#e6f4416c22",
+  ],
+  "m_site__hearing-appearance__michael-d-antonovich-antelope-valley-courthouse": [
+    "Stack#4d0071a974",
+  ],
+  "m_site__hearing-appearance__norwalk-courthouse": [
+    "Stack#c5ffa4327a",
+  ],
+  "m_site__hearing-appearance__pasadena-courthouse": [
+    "Stack#84be0f602f",
+  ],
+  "m_site__hearing-appearance__pomona-courthouse": [
+    "Stack#0391f7b9b3",
+  ],
+  "m_site__hearing-appearance__san-fernando-courthouse": [
+    "Stack#15a0edfec6",
+  ],
+  "m_site__hearing-appearance__santa-clarita-courthouse": [
+    "Stack#dc220ffbc7",
+  ],
+  "m_site__hearing-appearance__santa-monica-courthouse": [
+    "Stack#172f3218bd",
+  ],
+  "m_site__hearing-appearance__spring-street-courthouse": [
+    "Stack#a290117302",
+  ],
+  "m_site__hearing-appearance__stanley-mosk-courthouse": [
+    "Stack#2b9e642e8a",
+  ],
+  "m_site__hearing-appearance__sylmar-juvenile-courthouse": [
+    "Stack#ee8f3e04bc",
+  ],
+  "m_site__hearing-appearance__torrance-courthouse": [
+    "Stack#2b7e6546be",
+  ],
+  "m_site__hearing-appearance__van-nuys-east-courthouse": [
+    "Stack#c9645f4f19",
+  ],
+  "m_site__hearing-appearance__van-nuys-west-courthouse": [
+    "Stack#a99cbf9da8",
+  ],
+  "m_site__hearing-appearance__west-covina-courthouse": [
+    "Stack#f72e11a6b1",
+  ],
+  "m_site__hearing-appearance__whittier-courthouse": [
+    "Stack#0e0b4983a8",
+  ],
+  "m_site__interpreter-requests-filled__airport-courthouse": [
+    "Stack#0c653c3bbb",
+  ],
+  "m_site__interpreter-requests-filled__alfred-j-mccourtney-juvenile-justice-center": [
+    "Stack#67912fb128",
+  ],
+  "m_site__interpreter-requests-filled__alhambra-courthouse": [
+    "Stack#69ae8d52a0",
+  ],
+  "m_site__interpreter-requests-filled__bellflower-courthouse": [
+    "Stack#ad8a51c9b5",
+  ],
+  "m_site__interpreter-requests-filled__beverly-hills-courthouse": [
+    "Stack#b610d25892",
+  ],
+  "m_site__interpreter-requests-filled__burbank-courthouse": [
+    "Stack#3e5618cd25",
+  ],
+  "m_site__interpreter-requests-filled__catalina-courthouse": [
+    "Stack#cce7cb85ed",
+  ],
+  "m_site__interpreter-requests-filled__central-arraignment-courthouse": [
+    "Stack#92bcf967d0",
+  ],
+  "m_site__interpreter-requests-filled__chatsworth-courthouse": [
+    "Stack#99b4fbad94",
+  ],
+  "m_site__interpreter-requests-filled__clara-shortridge-foltz-criminal-justice-center": [
+    "Stack#945af896a2",
+  ],
+  "m_site__interpreter-requests-filled__compton-courthouse": [
+    "Stack#e1ab3f2b4c",
+  ],
+  "m_site__interpreter-requests-filled__downey-courthouse": [
+    "Stack#e6bf130ae5",
+  ],
+  "m_site__interpreter-requests-filled__east-los-angeles-courthouse": [
+    "Stack#39085b8fa3",
+  ],
+  "m_site__interpreter-requests-filled__edmund-d-edelman-childrens-courthouse": [
+    "Stack#4214d49e7d",
+  ],
+  "m_site__interpreter-requests-filled__el-monte-courthouse": [
+    "Stack#a79365e816",
+  ],
+  "m_site__interpreter-requests-filled__glendale-courthouse": [
+    "Stack#d8c25582a6",
+  ],
+  "m_site__interpreter-requests-filled__governor-george-deukmejian-courthouse": [
+    "Stack#cad2018312",
+  ],
+  "m_site__interpreter-requests-filled__hollywood-courthouse": [
+    "Stack#bef4fd72a5",
+  ],
+  "m_site__interpreter-requests-filled__inglewood-courthouse": [
+    "Stack#b7e1f08c44",
+  ],
+  "m_site__interpreter-requests-filled__inglewood-juvenile-courthouse": [
+    "Stack#f3f3367e73",
+  ],
+  "m_site__interpreter-requests-filled__metropolitan-courthouse": [
+    "Stack#bcc1ce3a11",
+  ],
+  "m_site__interpreter-requests-filled__michael-d-antonovich-antelope-valley-courthouse": [
+    "Stack#d53be0047b",
+  ],
+  "m_site__interpreter-requests-filled__norwalk-courthouse": [
+    "Stack#d15ec338ba",
+  ],
+  "m_site__interpreter-requests-filled__pasadena-courthouse": [
+    "Stack#3a2188b71c",
+  ],
+  "m_site__interpreter-requests-filled__pomona-courthouse": [
+    "Stack#839580c094",
+  ],
+  "m_site__interpreter-requests-filled__san-fernando-courthouse": [
+    "Stack#65352c113a",
+  ],
+  "m_site__interpreter-requests-filled__santa-clarita-courthouse": [
+    "Stack#e3786c7a7f",
+  ],
+  "m_site__interpreter-requests-filled__santa-monica-courthouse": [
+    "Stack#1917b862dc",
+  ],
+  "m_site__interpreter-requests-filled__spring-street-courthouse": [
+    "Stack#eb133fceff",
+  ],
+  "m_site__interpreter-requests-filled__stanley-mosk-courthouse": [
+    "Stack#ef900f11bd",
+  ],
+  "m_site__interpreter-requests-filled__sylmar-juvenile-courthouse": [
+    "Stack#738740f901",
+  ],
+  "m_site__interpreter-requests-filled__torrance-courthouse": [
+    "Stack#497f04e8e6",
+  ],
+  "m_site__interpreter-requests-filled__van-nuys-east-courthouse": [
+    "Stack#8a7ad89a9f",
+  ],
+  "m_site__interpreter-requests-filled__van-nuys-west-courthouse": [
+    "Stack#6555120208",
+  ],
+  "m_site__interpreter-requests-filled__west-covina-courthouse": [
+    "Stack#cf11e55d51",
+  ],
+  "m_site__interpreter-requests-filled__whittier-courthouse": [
+    "Stack#ff87ae4f8a",
+  ],
+  "m_value__ada-digital-accessibility": [
+    "Stack#0956a52bf9",
+  ],
+  "m_value__aggregate-satisfaction": [
+    "Stack#ae58a8dc07",
+  ],
+  "m_value__cs-training-coverage": [
+    "Stack#9a822842d7",
+  ],
+  "m_value__engagement": [
+    "Stack#a9d312358e",
+  ],
+  "m_value__first-contact-resolution": [
+    "Stack#490fff2791",
+  ],
+  "m_value__hard-to-fill-vacancy": [
+    "Stack#1f2886159b",
+  ],
+  "m_value__hearing-appearance": [
+    "Stack#c4fe92257d",
+  ],
+  "m_value__interpreter-requests-filled": [
+    "Stack#18768c298d",
+  ],
+  "m_value__interpreter-same-day": [
+    "Stack#0dfb759f7b",
+  ],
+  "m_value__languages-remote": [
+    "Stack#de0c979b7c",
+  ],
+  "m_value__online-self-service": [
+    "Stack#e4ed976c44",
+  ],
+  "m_value__plan-kpis-on-target": [
+    "Stack#9a93506610",
+  ],
+  "m_value__portfolio-alignment": [
+    "Stack#88ee7e7bd4",
+  ],
+  "m_value__public-sentiment": [
+    "Stack#ba1ac4efa1",
+  ],
+  "m_value__public-trust": [
+    "Stack#89ba475c84",
+  ],
+  "m_value__remote-hearing-wait": [
+    "Stack#ee32c59353",
+  ],
+  "m_value__self-help-wait": [
+    "Stack#948eaa89f6",
+  ],
+  "m_value__service-desk-wait": [
+    "Stack#d46a32efd8",
+  ],
+  "m_value__span-of-control": [
+    "Stack#65622becd1",
+  ],
+  "m_value__staff-complaints": [
+    "Stack#b45cb14a29",
+  ],
+  "m_value__suggestions-acted-on": [
+    "Stack#6cc7f50c05",
+  ],
+  "m_value__system-reliability": [
+    "Stack#a67c3c99f0",
+  ],
+  "m_value__wayfinding": [
+    "Stack#5976a45097",
+  ],
+  "m_value__well-being": [
+    "Stack#109ced9373",
+  ],
+}
+`;
+
+exports[`persona chat cards render identically > sclac/sclac_jeff 1`] = `
+{
+  "decline_ranking": [
+    "KpiInline#764cb1efa0",
+  ],
+  "kj_civil_pair": [
+    "KpiInline#7e674c63b8",
+  ],
+  "kj_compare_civil": [
+    "KpiInline#480b5ae5f4",
+  ],
+  "kj_courthouses": [
+    "KpiInline#764cb1efa0",
+  ],
+  "kj_cx_plan": [
+    "KpiInline#a36e2de51a",
+  ],
+  "kj_deck": [
+    "KpiInline#dbee527dda",
+  ],
+  "kj_division": [
+    "KpiInline#6af69c6652",
+  ],
+  "kj_greeting": [
+    "KpiInline#81ae8391f4",
+  ],
+  "kj_greeting_story": [
+    "KpiInline#252f17a55f",
+  ],
+  "kj_kri_panel": [
+    "KpiInline#3b0416ce5a",
+  ],
+  "kj_kris_moved": [
+    "KpiInline#89e450e7ee",
+  ],
+  "kj_note": [
+    "KpiInline#701665ff10",
+  ],
+  "kj_note_edit": [
+    "KpiInline#701665ff10",
+  ],
+  "kj_note_send": [
+    "KpiInline#701665ff10",
+  ],
+  "kj_off_target": [
+    "KpiInline#fdd244c57b",
+  ],
+  "kj_owner": [
+    "KpiInline#e1a2e985ea",
+  ],
+  "kj_owner_family": [
+    "KpiInline#e1a2e985ea",
+  ],
+  "kj_raise_set": [
+    "KpiInline#a6d2405e87",
+  ],
+  "kj_scorecard": [
+    "KpiInline#fdd244c57b",
+  ],
+  "kj_trace_ttd": [
+    "KpiInline#e1a2e985ea",
+  ],
+  "kj_ttd_family": [
+    "KpiInline#bac0d79007",
+  ],
+  "m_div__aggregate-satisfaction__D1": [
+    "KpiInline#293fdd1ff5",
+  ],
+  "m_div__aggregate-satisfaction__D2": [
+    "KpiInline#31b71d120b",
+  ],
+  "m_div__aggregate-satisfaction__D3": [
+    "KpiInline#59a2ee7945",
+  ],
+  "m_div__aggregate-satisfaction__D4": [
+    "KpiInline#6d798178f9",
+  ],
+  "m_div__aggregate-satisfaction__D5": [
+    "KpiInline#f2520318a9",
+  ],
+  "m_div__aggregate-satisfaction__D6": [
+    "KpiInline#a0a9456c7a",
+  ],
+  "m_div__clearance-rate__D1": [
+    "KpiInline#602372d83a",
+  ],
+  "m_div__clearance-rate__D2": [
+    "KpiInline#58ee84acc7",
+  ],
+  "m_div__clearance-rate__D3": [
+    "KpiInline#24b590bbe8",
+  ],
+  "m_div__clearance-rate__D4": [
+    "KpiInline#4cad6bfbd4",
+  ],
+  "m_div__clearance-rate__D5": [
+    "KpiInline#6bfdd1caeb",
+  ],
+  "m_div__clearance-rate__D6": [
+    "KpiInline#094a1e7781",
+  ],
+  "m_div__compliance-training__D1": [
+    "KpiInline#a94fafcbb3",
+  ],
+  "m_div__compliance-training__D2": [
+    "KpiInline#f048ad30e5",
+  ],
+  "m_div__compliance-training__D3": [
+    "KpiInline#3dc8be4d30",
+  ],
+  "m_div__compliance-training__D4": [
+    "KpiInline#95fa07a787",
+  ],
+  "m_div__compliance-training__D5": [
+    "KpiInline#e463a11e1d",
+  ],
+  "m_div__compliance-training__D6": [
+    "KpiInline#6b073ae92c",
+  ],
+  "m_div__hearing-appearance__D1": [
+    "KpiInline#caf9322b20",
+  ],
+  "m_div__hearing-appearance__D2": [
+    "KpiInline#1dffe2f4fa",
+  ],
+  "m_div__hearing-appearance__D3": [
+    "KpiInline#604533ac0a",
+  ],
+  "m_div__hearing-appearance__D4": [
+    "KpiInline#b2ac371a2d",
+  ],
+  "m_div__hearing-appearance__D5": [
+    "KpiInline#5a0ba56e22",
+  ],
+  "m_div__hearing-appearance__D6": [
+    "KpiInline#f07d5ccae0",
+  ],
+  "m_div__online-self-service__D1": [
+    "KpiInline#8409580815",
+  ],
+  "m_div__online-self-service__D2": [
+    "KpiInline#f5d87b8d33",
+  ],
+  "m_div__online-self-service__D3": [
+    "KpiInline#77bf0d3f62",
+  ],
+  "m_div__online-self-service__D4": [
+    "KpiInline#02e4aa56da",
+  ],
+  "m_div__online-self-service__D5": [
+    "KpiInline#cd5fa7af25",
+  ],
+  "m_div__online-self-service__D6": [
+    "KpiInline#0d6de0d0a4",
+  ],
+  "m_div__time-to-disposition__D1": [
+    "KpiInline#858afd7bf1",
+  ],
+  "m_div__time-to-disposition__D2": [
+    "KpiInline#b9f9b5e2c0",
+  ],
+  "m_div__time-to-disposition__D3": [
+    "KpiInline#d4c33c9aa6",
+  ],
+  "m_div__time-to-disposition__D4": [
+    "KpiInline#f54738779a",
+  ],
+  "m_div__time-to-disposition__D5": [
+    "KpiInline#335707226c",
+  ],
+  "m_div__time-to-disposition__D6": [
+    "KpiInline#7afd2641f8",
+  ],
+  "m_div__upskilling__D1": [
+    "KpiInline#8a0c7b35ed",
+  ],
+  "m_div__upskilling__D2": [
+    "KpiInline#8b9b4edbf3",
+  ],
+  "m_div__upskilling__D3": [
+    "KpiInline#9e01551f90",
+  ],
+  "m_div__upskilling__D4": [
+    "KpiInline#ccc9006439",
+  ],
+  "m_div__upskilling__D5": [
+    "KpiInline#9ae30484b7",
+  ],
+  "m_div__upskilling__D6": [
+    "KpiInline#b50956029e",
+  ],
+  "m_div__virtual-share__D1": [
+    "KpiInline#9c9f54d3d5",
+  ],
+  "m_div__virtual-share__D2": [
+    "KpiInline#1489bfce1f",
+  ],
+  "m_div__virtual-share__D3": [
+    "KpiInline#1c70c4b09d",
+  ],
+  "m_div__virtual-share__D4": [
+    "KpiInline#2b935004ec",
+  ],
+  "m_div__virtual-share__D5": [
+    "KpiInline#013fc9ea86",
+  ],
+  "m_div__virtual-share__D6": [
+    "KpiInline#0997be9e26",
+  ],
+  "m_owner__ada-digital-accessibility": [
+    "KpiInline#667a9dff57",
+  ],
+  "m_owner__aggregate-satisfaction": [
+    "KpiInline#2f1336a5a7",
+  ],
+  "m_owner__clearance-rate": [
+    "KpiInline#bce35b4f63",
+  ],
+  "m_owner__community-engagement": [
+    "KpiInline#7854554683",
+  ],
+  "m_owner__compliance-training": [
+    "KpiInline#8a1827d7ad",
+  ],
+  "m_owner__cost-per-case": [
+    "KpiInline#401ddf45cc",
+  ],
+  "m_owner__custody-case-aging": [
+    "KpiInline#b787fa0bff",
+  ],
+  "m_owner__emergency-preparedness": [
+    "KpiInline#8a87d92478",
+  ],
+  "m_owner__facilities-disruptions": [
+    "KpiInline#f415153797",
+  ],
+  "m_owner__hearing-appearance": [
+    "KpiInline#4d206e57a6",
+  ],
+  "m_owner__internal-fill": [
+    "KpiInline#905ff35d25",
+  ],
+  "m_owner__interpreter-requests-filled": [
+    "KpiInline#4e6790011d",
+  ],
+  "m_owner__it-security": [
+    "KpiInline#fb85932a3e",
+  ],
+  "m_owner__judicial-threats": [
+    "KpiInline#92a749483f",
+  ],
+  "m_owner__languages-remote": [
+    "KpiInline#590440028f",
+  ],
+  "m_owner__offer-decline": [
+    "KpiInline#f6327540df",
+  ],
+  "m_owner__online-self-service": [
+    "KpiInline#787dab6bef",
+  ],
+  "m_owner__public-trust": [
+    "KpiInline#6acc25f50a",
+  ],
+  "m_owner__records-requests": [
+    "KpiInline#45a93e5a48",
+  ],
+  "m_owner__regrettable-separation": [
+    "KpiInline#b3c390ebe8",
+  ],
+  "m_owner__security-compliance": [
+    "KpiInline#1aca0dbdcb",
+  ],
+  "m_owner__security-staffing": [
+    "KpiInline#8278ee6dee",
+  ],
+  "m_owner__self-help-wait": [
+    "KpiInline#1332abc7ed",
+  ],
+  "m_owner__stakeholder-satisfaction": [
+    "KpiInline#fe68da46f2",
+  ],
+  "m_owner__tech-on-time": [
+    "KpiInline#c44022ac13",
+  ],
+  "m_owner__time-role-vacant": [
+    "KpiInline#eb342e8950",
+  ],
+  "m_owner__time-to-disposition": [
+    "KpiInline#e1a2e985ea",
+  ],
+  "m_owner__total-turnover": [
+    "KpiInline#4c4a5c3d90",
+  ],
+  "m_owner__transparency-datasets": [
+    "KpiInline#89f93369ea",
+  ],
+  "m_owner__upskilling": [
+    "KpiInline#07c0af1e5e",
+  ],
+  "m_owner__vacancy-rate": [
+    "KpiInline#fefc657963",
+  ],
+  "m_owner__virtual-gap": [
+    "KpiInline#6f750c1481",
+  ],
+  "m_owner__virtual-share": [
+    "KpiInline#afb314b206",
+  ],
+  "m_owner__workforce-diversity": [
+    "KpiInline#9c9d0e67e4",
+  ],
+  "m_site__aggregate-satisfaction__airport-courthouse": [
+    "KpiInline#a969ad87de",
+  ],
+  "m_site__aggregate-satisfaction__alfred-j-mccourtney-juvenile-justice-center": [
+    "KpiInline#4bff11ab9e",
+  ],
+  "m_site__aggregate-satisfaction__alhambra-courthouse": [
+    "KpiInline#09c7f97672",
+  ],
+  "m_site__aggregate-satisfaction__bellflower-courthouse": [
+    "KpiInline#cfbaaa2531",
+  ],
+  "m_site__aggregate-satisfaction__beverly-hills-courthouse": [
+    "KpiInline#37b714f2bf",
+  ],
+  "m_site__aggregate-satisfaction__burbank-courthouse": [
+    "KpiInline#9fa2c99935",
+  ],
+  "m_site__aggregate-satisfaction__catalina-courthouse": [
+    "KpiInline#7ed82ae07f",
+  ],
+  "m_site__aggregate-satisfaction__central-arraignment-courthouse": [
+    "KpiInline#ca855d6a56",
+  ],
+  "m_site__aggregate-satisfaction__chatsworth-courthouse": [
+    "KpiInline#e4800f097b",
+  ],
+  "m_site__aggregate-satisfaction__clara-shortridge-foltz-criminal-justice-center": [
+    "KpiInline#ce72d8a306",
+  ],
+  "m_site__aggregate-satisfaction__compton-courthouse": [
+    "KpiInline#0b5b33d024",
+  ],
+  "m_site__aggregate-satisfaction__downey-courthouse": [
+    "KpiInline#71d1221269",
+  ],
+  "m_site__aggregate-satisfaction__east-los-angeles-courthouse": [
+    "KpiInline#16c8d77885",
+  ],
+  "m_site__aggregate-satisfaction__edmund-d-edelman-childrens-courthouse": [
+    "KpiInline#4bfe5ad793",
+  ],
+  "m_site__aggregate-satisfaction__el-monte-courthouse": [
+    "KpiInline#7885b8e7a6",
+  ],
+  "m_site__aggregate-satisfaction__glendale-courthouse": [
+    "KpiInline#928030b13f",
+  ],
+  "m_site__aggregate-satisfaction__governor-george-deukmejian-courthouse": [
+    "KpiInline#38451d88ee",
+  ],
+  "m_site__aggregate-satisfaction__hollywood-courthouse": [
+    "KpiInline#80eb71602f",
+  ],
+  "m_site__aggregate-satisfaction__inglewood-courthouse": [
+    "KpiInline#bf69205d3a",
+  ],
+  "m_site__aggregate-satisfaction__inglewood-juvenile-courthouse": [
+    "KpiInline#7cea5b99f4",
+  ],
+  "m_site__aggregate-satisfaction__metropolitan-courthouse": [
+    "KpiInline#1c555906e7",
+  ],
+  "m_site__aggregate-satisfaction__michael-d-antonovich-antelope-valley-courthouse": [
+    "KpiInline#4318fbe0ec",
+  ],
+  "m_site__aggregate-satisfaction__norwalk-courthouse": [
+    "KpiInline#9ec341bd03",
+  ],
+  "m_site__aggregate-satisfaction__pasadena-courthouse": [
+    "KpiInline#4c2b4a5ef2",
+  ],
+  "m_site__aggregate-satisfaction__pomona-courthouse": [
+    "KpiInline#421b0ed1a4",
+  ],
+  "m_site__aggregate-satisfaction__san-fernando-courthouse": [
+    "KpiInline#8314bd9678",
+  ],
+  "m_site__aggregate-satisfaction__santa-clarita-courthouse": [
+    "KpiInline#b2a102e775",
+  ],
+  "m_site__aggregate-satisfaction__santa-monica-courthouse": [
+    "KpiInline#1db4245ea9",
+  ],
+  "m_site__aggregate-satisfaction__spring-street-courthouse": [
+    "KpiInline#bf42aa696a",
+  ],
+  "m_site__aggregate-satisfaction__stanley-mosk-courthouse": [
+    "KpiInline#456253e46b",
+  ],
+  "m_site__aggregate-satisfaction__sylmar-juvenile-courthouse": [
+    "KpiInline#725116d903",
+  ],
+  "m_site__aggregate-satisfaction__torrance-courthouse": [
+    "KpiInline#f3764c5bbb",
+  ],
+  "m_site__aggregate-satisfaction__van-nuys-east-courthouse": [
+    "KpiInline#7efb1a6d5d",
+  ],
+  "m_site__aggregate-satisfaction__van-nuys-west-courthouse": [
+    "KpiInline#40749f100d",
+  ],
+  "m_site__aggregate-satisfaction__west-covina-courthouse": [
+    "KpiInline#3d68b722fc",
+  ],
+  "m_site__aggregate-satisfaction__whittier-courthouse": [
+    "KpiInline#202e55dc6a",
+  ],
+  "m_site__clearance-rate__airport-courthouse": [
+    "KpiInline#3466be2de4",
+  ],
+  "m_site__clearance-rate__alfred-j-mccourtney-juvenile-justice-center": [
+    "KpiInline#a84e9c73aa",
+  ],
+  "m_site__clearance-rate__alhambra-courthouse": [
+    "KpiInline#de384e5bc8",
+  ],
+  "m_site__clearance-rate__bellflower-courthouse": [
+    "KpiInline#215e7b70b3",
+  ],
+  "m_site__clearance-rate__beverly-hills-courthouse": [
+    "KpiInline#9629a06387",
+  ],
+  "m_site__clearance-rate__burbank-courthouse": [
+    "KpiInline#2387fd5c46",
+  ],
+  "m_site__clearance-rate__catalina-courthouse": [
+    "KpiInline#9474399e13",
+  ],
+  "m_site__clearance-rate__central-arraignment-courthouse": [
+    "KpiInline#a25b5f4bfc",
+  ],
+  "m_site__clearance-rate__chatsworth-courthouse": [
+    "KpiInline#fba565cc8e",
+  ],
+  "m_site__clearance-rate__clara-shortridge-foltz-criminal-justice-center": [
+    "KpiInline#40e18c79ac",
+  ],
+  "m_site__clearance-rate__compton-courthouse": [
+    "KpiInline#642d7bf022",
+  ],
+  "m_site__clearance-rate__downey-courthouse": [
+    "KpiInline#b24fde25b5",
+  ],
+  "m_site__clearance-rate__east-los-angeles-courthouse": [
+    "KpiInline#8eba0ae19c",
+  ],
+  "m_site__clearance-rate__edmund-d-edelman-childrens-courthouse": [
+    "KpiInline#ce3300c33d",
+  ],
+  "m_site__clearance-rate__el-monte-courthouse": [
+    "KpiInline#dcf64a146a",
+  ],
+  "m_site__clearance-rate__glendale-courthouse": [
+    "KpiInline#4691e36097",
+  ],
+  "m_site__clearance-rate__governor-george-deukmejian-courthouse": [
+    "KpiInline#34d36267b4",
+  ],
+  "m_site__clearance-rate__hollywood-courthouse": [
+    "KpiInline#2f599a9c6b",
+  ],
+  "m_site__clearance-rate__inglewood-courthouse": [
+    "KpiInline#97a32ff25b",
+  ],
+  "m_site__clearance-rate__inglewood-juvenile-courthouse": [
+    "KpiInline#c829bed7e6",
+  ],
+  "m_site__clearance-rate__metropolitan-courthouse": [
+    "KpiInline#8e28d79c45",
+  ],
+  "m_site__clearance-rate__michael-d-antonovich-antelope-valley-courthouse": [
+    "KpiInline#7927620d9d",
+  ],
+  "m_site__clearance-rate__norwalk-courthouse": [
+    "KpiInline#496188d459",
+  ],
+  "m_site__clearance-rate__pasadena-courthouse": [
+    "KpiInline#eb47660a33",
+  ],
+  "m_site__clearance-rate__pomona-courthouse": [
+    "KpiInline#fb157ec74a",
+  ],
+  "m_site__clearance-rate__san-fernando-courthouse": [
+    "KpiInline#acfd54e69a",
+  ],
+  "m_site__clearance-rate__santa-clarita-courthouse": [
+    "KpiInline#398fa2f27a",
+  ],
+  "m_site__clearance-rate__santa-monica-courthouse": [
+    "KpiInline#c79a760b63",
+  ],
+  "m_site__clearance-rate__spring-street-courthouse": [
+    "KpiInline#98aec39c7a",
+  ],
+  "m_site__clearance-rate__stanley-mosk-courthouse": [
+    "KpiInline#7610a013e6",
+  ],
+  "m_site__clearance-rate__sylmar-juvenile-courthouse": [
+    "KpiInline#6489807e7f",
+  ],
+  "m_site__clearance-rate__torrance-courthouse": [
+    "KpiInline#f8a4ddf6cc",
+  ],
+  "m_site__clearance-rate__van-nuys-east-courthouse": [
+    "KpiInline#8b6b8628ce",
+  ],
+  "m_site__clearance-rate__van-nuys-west-courthouse": [
+    "KpiInline#6ebc27cb4f",
+  ],
+  "m_site__clearance-rate__west-covina-courthouse": [
+    "KpiInline#03527d32d0",
+  ],
+  "m_site__clearance-rate__whittier-courthouse": [
+    "KpiInline#72c9bf8733",
+  ],
+  "m_site__hearing-appearance__airport-courthouse": [
+    "KpiInline#a4334d2bbd",
+  ],
+  "m_site__hearing-appearance__alfred-j-mccourtney-juvenile-justice-center": [
+    "KpiInline#495bf61227",
+  ],
+  "m_site__hearing-appearance__alhambra-courthouse": [
+    "KpiInline#5d9c3e0872",
+  ],
+  "m_site__hearing-appearance__bellflower-courthouse": [
+    "KpiInline#7610dc0ced",
+  ],
+  "m_site__hearing-appearance__beverly-hills-courthouse": [
+    "KpiInline#b871569a62",
+  ],
+  "m_site__hearing-appearance__burbank-courthouse": [
+    "KpiInline#6c37e3faf1",
+  ],
+  "m_site__hearing-appearance__catalina-courthouse": [
+    "KpiInline#f4efd06c71",
+  ],
+  "m_site__hearing-appearance__central-arraignment-courthouse": [
+    "KpiInline#36979090bd",
+  ],
+  "m_site__hearing-appearance__chatsworth-courthouse": [
+    "KpiInline#c75af0ec91",
+  ],
+  "m_site__hearing-appearance__clara-shortridge-foltz-criminal-justice-center": [
+    "KpiInline#daca098aee",
+  ],
+  "m_site__hearing-appearance__compton-courthouse": [
+    "KpiInline#384f49e9bd",
+  ],
+  "m_site__hearing-appearance__downey-courthouse": [
+    "KpiInline#494a5c4d14",
+  ],
+  "m_site__hearing-appearance__east-los-angeles-courthouse": [
+    "KpiInline#deb81350e1",
+  ],
+  "m_site__hearing-appearance__edmund-d-edelman-childrens-courthouse": [
+    "KpiInline#a773bc0f22",
+  ],
+  "m_site__hearing-appearance__el-monte-courthouse": [
+    "KpiInline#d4908cedc1",
+  ],
+  "m_site__hearing-appearance__glendale-courthouse": [
+    "KpiInline#a874ffb865",
+  ],
+  "m_site__hearing-appearance__governor-george-deukmejian-courthouse": [
+    "KpiInline#784dd4e27b",
+  ],
+  "m_site__hearing-appearance__hollywood-courthouse": [
+    "KpiInline#60e388fbac",
+  ],
+  "m_site__hearing-appearance__inglewood-courthouse": [
+    "KpiInline#5b9517b720",
+  ],
+  "m_site__hearing-appearance__inglewood-juvenile-courthouse": [
+    "KpiInline#366389c233",
+  ],
+  "m_site__hearing-appearance__metropolitan-courthouse": [
+    "KpiInline#f7b269615f",
+  ],
+  "m_site__hearing-appearance__michael-d-antonovich-antelope-valley-courthouse": [
+    "KpiInline#84cfe9c369",
+  ],
+  "m_site__hearing-appearance__norwalk-courthouse": [
+    "KpiInline#9e690a47e7",
+  ],
+  "m_site__hearing-appearance__pasadena-courthouse": [
+    "KpiInline#16e856914a",
+  ],
+  "m_site__hearing-appearance__pomona-courthouse": [
+    "KpiInline#86ff721f65",
+  ],
+  "m_site__hearing-appearance__san-fernando-courthouse": [
+    "KpiInline#fbca723c1a",
+  ],
+  "m_site__hearing-appearance__santa-clarita-courthouse": [
+    "KpiInline#9c9b7f3194",
+  ],
+  "m_site__hearing-appearance__santa-monica-courthouse": [
+    "KpiInline#c7bf436fea",
+  ],
+  "m_site__hearing-appearance__spring-street-courthouse": [
+    "KpiInline#699d72c62b",
+  ],
+  "m_site__hearing-appearance__stanley-mosk-courthouse": [
+    "KpiInline#9f95e0b9e6",
+  ],
+  "m_site__hearing-appearance__sylmar-juvenile-courthouse": [
+    "KpiInline#8ea029e063",
+  ],
+  "m_site__hearing-appearance__torrance-courthouse": [
+    "KpiInline#59eb52d4f9",
+  ],
+  "m_site__hearing-appearance__van-nuys-east-courthouse": [
+    "KpiInline#bbaa048145",
+  ],
+  "m_site__hearing-appearance__van-nuys-west-courthouse": [
+    "KpiInline#f77fdf3e2e",
+  ],
+  "m_site__hearing-appearance__west-covina-courthouse": [
+    "KpiInline#01174ab3e0",
+  ],
+  "m_site__hearing-appearance__whittier-courthouse": [
+    "KpiInline#483fe78f72",
+  ],
+  "m_site__interpreter-requests-filled__airport-courthouse": [
+    "KpiInline#04cafcfde2",
+  ],
+  "m_site__interpreter-requests-filled__alfred-j-mccourtney-juvenile-justice-center": [
+    "KpiInline#ec8940ad46",
+  ],
+  "m_site__interpreter-requests-filled__alhambra-courthouse": [
+    "KpiInline#0dd526a6b6",
+  ],
+  "m_site__interpreter-requests-filled__bellflower-courthouse": [
+    "KpiInline#bf0e4cff27",
+  ],
+  "m_site__interpreter-requests-filled__beverly-hills-courthouse": [
+    "KpiInline#41046dc88a",
+  ],
+  "m_site__interpreter-requests-filled__burbank-courthouse": [
+    "KpiInline#991991a1c7",
+  ],
+  "m_site__interpreter-requests-filled__catalina-courthouse": [
+    "KpiInline#40a3945209",
+  ],
+  "m_site__interpreter-requests-filled__central-arraignment-courthouse": [
+    "KpiInline#2aa1beaeaa",
+  ],
+  "m_site__interpreter-requests-filled__chatsworth-courthouse": [
+    "KpiInline#1872504c4a",
+  ],
+  "m_site__interpreter-requests-filled__clara-shortridge-foltz-criminal-justice-center": [
+    "KpiInline#cac6bbbc2a",
+  ],
+  "m_site__interpreter-requests-filled__compton-courthouse": [
+    "KpiInline#4024921367",
+  ],
+  "m_site__interpreter-requests-filled__downey-courthouse": [
+    "KpiInline#c5a65eb6c8",
+  ],
+  "m_site__interpreter-requests-filled__east-los-angeles-courthouse": [
+    "KpiInline#36be572d0d",
+  ],
+  "m_site__interpreter-requests-filled__edmund-d-edelman-childrens-courthouse": [
+    "KpiInline#9d97d28982",
+  ],
+  "m_site__interpreter-requests-filled__el-monte-courthouse": [
+    "KpiInline#f2e0914e5b",
+  ],
+  "m_site__interpreter-requests-filled__glendale-courthouse": [
+    "KpiInline#695c3c4616",
+  ],
+  "m_site__interpreter-requests-filled__governor-george-deukmejian-courthouse": [
+    "KpiInline#e66a7b2dc1",
+  ],
+  "m_site__interpreter-requests-filled__hollywood-courthouse": [
+    "KpiInline#997696f8ff",
+  ],
+  "m_site__interpreter-requests-filled__inglewood-courthouse": [
+    "KpiInline#280b324b05",
+  ],
+  "m_site__interpreter-requests-filled__inglewood-juvenile-courthouse": [
+    "KpiInline#219d1c4ded",
+  ],
+  "m_site__interpreter-requests-filled__metropolitan-courthouse": [
+    "KpiInline#5bac254a7e",
+  ],
+  "m_site__interpreter-requests-filled__michael-d-antonovich-antelope-valley-courthouse": [
+    "KpiInline#f6ab6d7bb8",
+  ],
+  "m_site__interpreter-requests-filled__norwalk-courthouse": [
+    "KpiInline#cadeaf4344",
+  ],
+  "m_site__interpreter-requests-filled__pasadena-courthouse": [
+    "KpiInline#c126406515",
+  ],
+  "m_site__interpreter-requests-filled__pomona-courthouse": [
+    "KpiInline#9041b7db11",
+  ],
+  "m_site__interpreter-requests-filled__san-fernando-courthouse": [
+    "KpiInline#b51f2d2657",
+  ],
+  "m_site__interpreter-requests-filled__santa-clarita-courthouse": [
+    "KpiInline#7e655390b0",
+  ],
+  "m_site__interpreter-requests-filled__santa-monica-courthouse": [
+    "KpiInline#72e92f0fbe",
+  ],
+  "m_site__interpreter-requests-filled__spring-street-courthouse": [
+    "KpiInline#2b7aaab7db",
+  ],
+  "m_site__interpreter-requests-filled__stanley-mosk-courthouse": [
+    "KpiInline#c60b43433e",
+  ],
+  "m_site__interpreter-requests-filled__sylmar-juvenile-courthouse": [
+    "KpiInline#2539acd127",
+  ],
+  "m_site__interpreter-requests-filled__torrance-courthouse": [
+    "KpiInline#b08f843319",
+  ],
+  "m_site__interpreter-requests-filled__van-nuys-east-courthouse": [
+    "KpiInline#c0236702dc",
+  ],
+  "m_site__interpreter-requests-filled__van-nuys-west-courthouse": [
+    "KpiInline#6273494362",
+  ],
+  "m_site__interpreter-requests-filled__west-covina-courthouse": [
+    "KpiInline#0d6fad3562",
+  ],
+  "m_site__interpreter-requests-filled__whittier-courthouse": [
+    "KpiInline#67ae42b572",
+  ],
+  "m_site__time-to-disposition__airport-courthouse": [
+    "KpiInline#53fdaaf7ce",
+  ],
+  "m_site__time-to-disposition__alfred-j-mccourtney-juvenile-justice-center": [
+    "KpiInline#78c5690239",
+  ],
+  "m_site__time-to-disposition__alhambra-courthouse": [
+    "KpiInline#30c75a92e2",
+  ],
+  "m_site__time-to-disposition__bellflower-courthouse": [
+    "KpiInline#164b141764",
+  ],
+  "m_site__time-to-disposition__beverly-hills-courthouse": [
+    "KpiInline#46e446adca",
+  ],
+  "m_site__time-to-disposition__burbank-courthouse": [
+    "KpiInline#8caff6f40c",
+  ],
+  "m_site__time-to-disposition__catalina-courthouse": [
+    "KpiInline#5c42d327c2",
+  ],
+  "m_site__time-to-disposition__central-arraignment-courthouse": [
+    "KpiInline#05f0e57c2f",
+  ],
+  "m_site__time-to-disposition__chatsworth-courthouse": [
+    "KpiInline#919f5a5070",
+  ],
+  "m_site__time-to-disposition__clara-shortridge-foltz-criminal-justice-center": [
+    "KpiInline#c8cf4df869",
+  ],
+  "m_site__time-to-disposition__compton-courthouse": [
+    "KpiInline#671a3b2722",
+  ],
+  "m_site__time-to-disposition__downey-courthouse": [
+    "KpiInline#04cf83d03d",
+  ],
+  "m_site__time-to-disposition__east-los-angeles-courthouse": [
+    "KpiInline#cf2d955c19",
+  ],
+  "m_site__time-to-disposition__edmund-d-edelman-childrens-courthouse": [
+    "KpiInline#8d1584b972",
+  ],
+  "m_site__time-to-disposition__el-monte-courthouse": [
+    "KpiInline#2c84030575",
+  ],
+  "m_site__time-to-disposition__glendale-courthouse": [
+    "KpiInline#804c6e0cd4",
+  ],
+  "m_site__time-to-disposition__governor-george-deukmejian-courthouse": [
+    "KpiInline#304979d56d",
+  ],
+  "m_site__time-to-disposition__hollywood-courthouse": [
+    "KpiInline#8b17dd6bfe",
+  ],
+  "m_site__time-to-disposition__inglewood-courthouse": [
+    "KpiInline#69fd1b6447",
+  ],
+  "m_site__time-to-disposition__inglewood-juvenile-courthouse": [
+    "KpiInline#a12255debf",
+  ],
+  "m_site__time-to-disposition__metropolitan-courthouse": [
+    "KpiInline#c4925194b6",
+  ],
+  "m_site__time-to-disposition__michael-d-antonovich-antelope-valley-courthouse": [
+    "KpiInline#95e647cb10",
+  ],
+  "m_site__time-to-disposition__norwalk-courthouse": [
+    "KpiInline#cadc76524a",
+  ],
+  "m_site__time-to-disposition__pasadena-courthouse": [
+    "KpiInline#f2404feadd",
+  ],
+  "m_site__time-to-disposition__pomona-courthouse": [
+    "KpiInline#c389530861",
+  ],
+  "m_site__time-to-disposition__san-fernando-courthouse": [
+    "KpiInline#3118bff54b",
+  ],
+  "m_site__time-to-disposition__santa-clarita-courthouse": [
+    "KpiInline#a71f1f87e8",
+  ],
+  "m_site__time-to-disposition__santa-monica-courthouse": [
+    "KpiInline#ffbf5801b1",
+  ],
+  "m_site__time-to-disposition__spring-street-courthouse": [
+    "KpiInline#534bd65a1d",
+  ],
+  "m_site__time-to-disposition__stanley-mosk-courthouse": [
+    "KpiInline#68b8b175cf",
+  ],
+  "m_site__time-to-disposition__sylmar-juvenile-courthouse": [
+    "KpiInline#cac094fdef",
+  ],
+  "m_site__time-to-disposition__torrance-courthouse": [
+    "KpiInline#348e5400a6",
+  ],
+  "m_site__time-to-disposition__van-nuys-east-courthouse": [
+    "KpiInline#2671c45cbb",
+  ],
+  "m_site__time-to-disposition__van-nuys-west-courthouse": [
+    "KpiInline#cb99205773",
+  ],
+  "m_site__time-to-disposition__west-covina-courthouse": [
+    "KpiInline#7a927cade2",
+  ],
+  "m_site__time-to-disposition__whittier-courthouse": [
+    "KpiInline#38132728da",
+  ],
+  "m_value__ada-digital-accessibility": [
+    "KpiInline#f1eed20031",
+  ],
+  "m_value__aggregate-satisfaction": [
+    "KpiInline#f9d7b2adb0",
+  ],
+  "m_value__clearance-rate": [
+    "KpiInline#19d6e10513",
+  ],
+  "m_value__community-engagement": [
+    "KpiInline#2fc12cd7d1",
+  ],
+  "m_value__compliance-training": [
+    "KpiInline#4ea72ef5df",
+  ],
+  "m_value__cost-per-case": [
+    "KpiInline#a55a14c2af",
+  ],
+  "m_value__custody-case-aging": [
+    "KpiInline#6e094cf438",
+  ],
+  "m_value__emergency-preparedness": [
+    "KpiInline#f1ca76a452",
+  ],
+  "m_value__facilities-disruptions": [
+    "KpiInline#c2ba9c4441",
+  ],
+  "m_value__hearing-appearance": [
+    "KpiInline#a0c08175c7",
+  ],
+  "m_value__internal-fill": [
+    "KpiInline#c6abe98921",
+  ],
+  "m_value__interpreter-requests-filled": [
+    "KpiInline#68fafa64ba",
+  ],
+  "m_value__it-security": [
+    "KpiInline#284cc548c6",
+  ],
+  "m_value__judicial-threats": [
+    "KpiInline#9220885ca1",
+  ],
+  "m_value__languages-remote": [
+    "KpiInline#ef11d87870",
+  ],
+  "m_value__offer-decline": [
+    "KpiInline#b34462d97c",
+  ],
+  "m_value__online-self-service": [
+    "KpiInline#63219fd496",
+  ],
+  "m_value__public-trust": [
+    "KpiInline#4a877ac090",
+  ],
+  "m_value__records-requests": [
+    "KpiInline#7bbb638f09",
+  ],
+  "m_value__regrettable-separation": [
+    "KpiInline#c859b9d3b3",
+  ],
+  "m_value__security-compliance": [
+    "KpiInline#e545b800d3",
+  ],
+  "m_value__security-staffing": [
+    "KpiInline#a825f17df4",
+  ],
+  "m_value__self-help-wait": [
+    "KpiInline#a4f33b3bb3",
+  ],
+  "m_value__stakeholder-satisfaction": [
+    "KpiInline#2a383ad788",
+  ],
+  "m_value__tech-on-time": [
+    "KpiInline#0f7153eb75",
+  ],
+  "m_value__time-role-vacant": [
+    "KpiInline#6fca30bec9",
+  ],
+  "m_value__time-to-disposition": [
+    "KpiInline#36e22ee5b6",
+  ],
+  "m_value__total-turnover": [
+    "KpiInline#c9aea7229c",
+  ],
+  "m_value__transparency-datasets": [
+    "KpiInline#9374ff65bd",
+  ],
+  "m_value__upskilling": [
+    "KpiInline#4fa8f4298f",
+  ],
+  "m_value__vacancy-rate": [
+    "KpiInline#3e922a6bc2",
+  ],
+  "m_value__virtual-gap": [
+    "KpiInline#967bf9446f",
+  ],
+  "m_value__virtual-share": [
+    "KpiInline#c75c1f6ef0",
+  ],
+  "m_value__workforce-diversity": [
+    "KpiInline#1f4106dff0",
+  ],
+}
+`;
+
+exports[`persona chat cards render identically > sclac/sclac_nancy 1`] = `
+{
+  "decline_ranking": [
+    "KpiInline#3c959c60d6",
+  ],
+  "kn_control": [
+    "KpiInline#c99e4b41c4",
+  ],
+  "kn_courthouses": [
+    "KpiInline#3c959c60d6",
+  ],
+  "kn_cs_family": [
+    "KpiInline#c9ec491e12",
+  ],
+  "kn_cs_training": [
+    "KpiInline#9382cdca77",
+  ],
+  "kn_deck": [
+    "KpiInline#828a373769",
+  ],
+  "kn_division": [
+    "KpiInline#9f737b4b27",
+  ],
+  "kn_engagement": [
+    "KpiInline#fc2351ef62",
+  ],
+  "kn_greeting": [
+    "KpiInline#c52a6b9be9",
+  ],
+  "kn_greeting_shared": [
+    "KpiInline#fc6680dc5a",
+  ],
+  "kn_kri_panel": [
+    "KpiInline#43c54293e0",
+  ],
+  "kn_kris": [
+    "KpiInline#714a4378c7",
+  ],
+  "kn_longest": [
+    "KpiInline#a66614e9a4",
+  ],
+  "kn_note": [
+    "KpiInline#e37ec2dd8a",
+  ],
+  "kn_note_edit": [
+    "KpiInline#e37ec2dd8a",
+  ],
+  "kn_note_send": [
+    "KpiInline#e37ec2dd8a",
+  ],
+  "kn_owner": [
+    "KpiInline#4c4a5c3d90",
+  ],
+  "kn_raise_set": [
+    "KpiInline#4569df3e56",
+  ],
+  "kn_reply": [
+    "KpiInline#721de0ba1f",
+  ],
+  "kn_reply_send": [
+    "KpiInline#721de0ba1f",
+  ],
+  "kn_retention": [
+    "KpiInline#54a194fa67",
+  ],
+  "kn_scorecard": [
+    "KpiInline#f6ae7fc7a1",
+  ],
+  "kn_sites": [
+    "KpiInline#8b0f90b4df",
+  ],
+  "kn_supervisors": [
+    "KpiInline#6bd41b8f05",
+  ],
+  "kn_turnover": [
+    "KpiInline#eb1825a45e",
+  ],
+  "m_div__compliance-training__D1": [
+    "KpiInline#a94fafcbb3",
+  ],
+  "m_div__compliance-training__D2": [
+    "KpiInline#f048ad30e5",
+  ],
+  "m_div__compliance-training__D3": [
+    "KpiInline#3dc8be4d30",
+  ],
+  "m_div__compliance-training__D4": [
+    "KpiInline#95fa07a787",
+  ],
+  "m_div__compliance-training__D5": [
+    "KpiInline#e463a11e1d",
+  ],
+  "m_div__compliance-training__D6": [
+    "KpiInline#6b073ae92c",
+  ],
+  "m_div__cs-training-coverage__D1": [
+    "KpiInline#680efd85c8",
+  ],
+  "m_div__cs-training-coverage__D2": [
+    "KpiInline#0c5f509d0d",
+  ],
+  "m_div__cs-training-coverage__D3": [
+    "KpiInline#d6baa7b010",
+  ],
+  "m_div__cs-training-coverage__D4": [
+    "KpiInline#6f136f21aa",
+  ],
+  "m_div__cs-training-coverage__D5": [
+    "KpiInline#3d5ead26cc",
+  ],
+  "m_div__cs-training-coverage__D6": [
+    "KpiInline#94588ec2bb",
+  ],
+  "m_div__engagement__D1": [
+    "KpiInline#bdeb1ab4ac",
+  ],
+  "m_div__engagement__D2": [
+    "KpiInline#7aecd97140",
+  ],
+  "m_div__engagement__D3": [
+    "KpiInline#04418524a0",
+  ],
+  "m_div__engagement__D4": [
+    "KpiInline#f9f9228b8c",
+  ],
+  "m_div__engagement__D5": [
+    "KpiInline#8f753d70a3",
+  ],
+  "m_div__engagement__D6": [
+    "KpiInline#b60b2245de",
+  ],
+  "m_div__supervisor-coaching__D1": [
+    "KpiInline#5e9ba255d8",
+  ],
+  "m_div__supervisor-coaching__D2": [
+    "KpiInline#d53aaa7b8f",
+  ],
+  "m_div__supervisor-coaching__D3": [
+    "KpiInline#10d37f6690",
+  ],
+  "m_div__supervisor-coaching__D4": [
+    "KpiInline#e0494a7fe5",
+  ],
+  "m_div__supervisor-coaching__D5": [
+    "KpiInline#e0afeb03fb",
+  ],
+  "m_div__supervisor-coaching__D6": [
+    "KpiInline#22f6da3a45",
+  ],
+  "m_div__upskilling__D1": [
+    "KpiInline#8a0c7b35ed",
+  ],
+  "m_div__upskilling__D2": [
+    "KpiInline#8b9b4edbf3",
+  ],
+  "m_div__upskilling__D3": [
+    "KpiInline#9e01551f90",
+  ],
+  "m_div__upskilling__D4": [
+    "KpiInline#ccc9006439",
+  ],
+  "m_div__upskilling__D5": [
+    "KpiInline#9ae30484b7",
+  ],
+  "m_div__upskilling__D6": [
+    "KpiInline#b50956029e",
+  ],
+  "m_owner__attendance-compliance": [
+    "KpiInline#5f5899b454",
+  ],
+  "m_owner__compliance-training": [
+    "KpiInline#8a1827d7ad",
+  ],
+  "m_owner__cs-training-coverage": [
+    "KpiInline#cf0708aa6e",
+  ],
+  "m_owner__engagement": [
+    "KpiInline#d760a20238",
+  ],
+  "m_owner__er-early-resolution": [
+    "KpiInline#97309e3402",
+  ],
+  "m_owner__internal-fill": [
+    "KpiInline#905ff35d25",
+  ],
+  "m_owner__investigation-time": [
+    "KpiInline#3c845bb6c4",
+  ],
+  "m_owner__meet-confer": [
+    "KpiInline#c8b3247acc",
+  ],
+  "m_owner__offer-decline": [
+    "KpiInline#f6327540df",
+  ],
+  "m_owner__regrettable-separation": [
+    "KpiInline#b3c390ebe8",
+  ],
+  "m_owner__requisition-referral": [
+    "KpiInline#fd6fb1ca15",
+  ],
+  "m_owner__span-of-control": [
+    "KpiInline#b70c0cfe9b",
+  ],
+  "m_owner__students-outreach": [
+    "KpiInline#d6137df724",
+  ],
+  "m_owner__supervisor-coaching": [
+    "KpiInline#848723e969",
+  ],
+  "m_owner__time-role-vacant": [
+    "KpiInline#eb342e8950",
+  ],
+  "m_owner__total-turnover": [
+    "KpiInline#4c4a5c3d90",
+  ],
+  "m_owner__training-effect": [
+    "KpiInline#4c8da3fd65",
+  ],
+  "m_owner__upskilling": [
+    "KpiInline#07c0af1e5e",
+  ],
+  "m_owner__vacancy-rate": [
+    "KpiInline#fefc657963",
+  ],
+  "m_owner__work-location-risk": [
+    "KpiInline#c5e1f2df59",
+  ],
+  "m_owner__workforce-diversity": [
+    "KpiInline#9c9d0e67e4",
+  ],
+  "m_value__attendance-compliance": [
+    "KpiInline#73d7ee2816",
+  ],
+  "m_value__compliance-training": [
+    "KpiInline#4ea72ef5df",
+  ],
+  "m_value__cs-training-coverage": [
+    "KpiInline#9382cdca77",
+  ],
+  "m_value__engagement": [
+    "KpiInline#28d30b8c90",
+  ],
+  "m_value__er-early-resolution": [
+    "KpiInline#8c2082ab1a",
+  ],
+  "m_value__internal-fill": [
+    "KpiInline#c6abe98921",
+  ],
+  "m_value__investigation-time": [
+    "KpiInline#2b33af139c",
+  ],
+  "m_value__meet-confer": [
+    "KpiInline#10a33be135",
+  ],
+  "m_value__offer-decline": [
+    "KpiInline#b34462d97c",
+  ],
+  "m_value__regrettable-separation": [
+    "KpiInline#c859b9d3b3",
+  ],
+  "m_value__requisition-referral": [
+    "KpiInline#11ef92f904",
+  ],
+  "m_value__span-of-control": [
+    "KpiInline#bb91b968e2",
+  ],
+  "m_value__students-outreach": [
+    "KpiInline#863b90fce1",
+  ],
+  "m_value__supervisor-coaching": [
+    "KpiInline#23db5c21ef",
+  ],
+  "m_value__time-role-vacant": [
+    "KpiInline#6fca30bec9",
+  ],
+  "m_value__total-turnover": [
+    "KpiInline#c9aea7229c",
+  ],
+  "m_value__training-effect": [
+    "KpiInline#00e58e1618",
+  ],
+  "m_value__upskilling": [
+    "KpiInline#4fa8f4298f",
+  ],
+  "m_value__vacancy-rate": [
+    "KpiInline#3e922a6bc2",
+  ],
+  "m_value__work-location-risk": [
+    "KpiInline#61c7d40d3f",
+  ],
+  "m_value__workforce-diversity": [
+    "KpiInline#1f4106dff0",
+  ],
+}
+`;
+
+exports[`persona chat cards render identically > ussfcu/cx 1`] = `
+{
+  "cx_signal_1_channel_switch": [
+    "SignalCard#4dbb5394c6",
+  ],
+  "cx_signal_2_journey_abandon": [
+    "SignalCard#fe525294c9",
+  ],
+  "cx_signal_3_ivr_escalation": [
+    "SignalCard#fbb046918e",
+  ],
+}
+`;
+
+exports[`persona chat cards render identically > ussfcu/ops 1`] = `
+{
+  "signal_1_mortgage": [
+    "TrendChart#00f0d2d075",
+  ],
+  "signal_2_auto_loan": [
+    "TrendChart#6ecd051c79",
+  ],
+  "signal_3_cd_complaint": [
+    "SignalCard#34c9ec6b4f",
+  ],
+}
+`;
+
+exports[`persona chat cards render identically > ussfcu/retention 1`] = `
+{
+  "ret_signal_1_churn_surge": [
+    "SignalCard#edcae107d4",
+  ],
+  "ret_signal_2_engagement_decay": [
+    "SignalCard#bb93a23a09",
+  ],
+  "ret_signal_3_retiree_disengage": [
+    "SignalCard#e2904d1ad9",
+  ],
+}
+`;
+
+exports[`persona chat cards render identically > ussfcu/risk 1`] = `
+{
+  "risk_signal_1_structuring": [
+    "SignalCard#bed0fbd150",
+  ],
+  "risk_signal_2_wire_anomaly": [
+    "SignalCard#c404e4a3d7",
+  ],
+  "risk_signal_3_ncua_decline": [
+    "SignalCard#745817e4bf",
+  ],
+}
+`;
+
+exports[`persona chat cards render identically > ussfcu/ussfcu_ceo 1`] = `
+{
+  "ussfcu_ceo_add_recommendation": [
+    "BoardBriefingPreview#2903be0200",
+  ],
+  "ussfcu_ceo_export_document": [
+    "BoardBriefingPreview#2903be0200",
+  ],
+  "ussfcu_ceo_national_opportunity": [
+    "LiquidityProjectionChart#90d43fc9c3",
+  ],
+  "ussfcu_ceo_signal_1_liquidity": [
+    "SignalCard#9be4731929",
+    "LiquidityReconciliation#f24cc67a72",
+  ],
+  "ussfcu_ceo_signal_2_membership": [
+    "SignalCard#4fcd1413f4",
+    "Stack#db692b4ea6",
+  ],
+  "ussfcu_ceo_signal_3_trust": [
+    "SignalCard#4c5b9d2c1c",
+    "BoardTrustStrip#baae01e399",
+  ],
+  "ussfcu_ceo_trace_net_income": [
+    "NetIncomeTrace#2555e36caf",
+  ],
+  "ussfcu_ceo_turn_board_briefing": [
+    "BoardBriefingPreview#2903be0200",
+  ],
+  "ussfcu_ceo_turn_full_briefing": [
+    "BoardBriefingPreview#2903be0200",
+  ],
+  "ussfcu_ceo_turn_liquidity": [
+    "LiquidityReconciliation#f24cc67a72",
+  ],
+  "ussfcu_ceo_turn_membership": [
+    "Stack#db692b4ea6",
+  ],
+  "ussfcu_ceo_turn_projection": [
+    "LiquidityProjectionChart#90d43fc9c3",
+  ],
+  "ussfcu_ceo_turn_trust": [
+    "BoardTrustStrip#b8fc5ca86b",
+  ],
+}
+`;
+
+exports[`persona chat cards render identically > ussfcu/ussfcu_cfo 1`] = `
+{
+  "ussfcu_cfo_access_routing": [
+    "RemediationRoadmap#b14a1d2720",
+  ],
+  "ussfcu_cfo_audit_timeline": [
+    "Stack#524d19a067",
+  ],
+  "ussfcu_cfo_export_leadership": [
+    "RemediationRoadmap#b14a1d2720",
+  ],
+  "ussfcu_cfo_fix_worst_gap": [
+    "DataFlowLineageMap#a5f8878645",
+  ],
+  "ussfcu_cfo_highest_risk_figures": [
+    "DataFlowLineageMap#a5f8878645",
+  ],
+  "ussfcu_cfo_reconcile_now": [
+    "Stack#8652694159",
+  ],
+  "ussfcu_cfo_reconcile_parity": [
+    "Stack#8652694159",
+  ],
+  "ussfcu_cfo_route_and_notify": [
+    "EvidencePackagePreview#e776cfb7c0",
+  ],
+  "ussfcu_cfo_signal_1_loanloss": [
+    "SignalCard#b8606c762e",
+    "Stack#8652694159",
+  ],
+  "ussfcu_cfo_signal_2_parity": [
+    "SignalCard#4e577f6383",
+    "Stack#66bf9e4fd3",
+  ],
+  "ussfcu_cfo_signal_3_lineage": [
+    "SignalCard#a218d6e2cd",
+    "DataFlowLineageMap#a5f8878645",
+  ],
+  "ussfcu_cfo_time_cost": [
+    "Stack#524d19a067",
+  ],
+  "ussfcu_cfo_turn_data_flow": [
+    "DataFlowLineageMap#a5f8878645",
+  ],
+  "ussfcu_cfo_turn_evidence_package": [
+    "EvidencePackagePreview#e776cfb7c0",
+  ],
+  "ussfcu_cfo_turn_full_lineage": [
+    "Stack#524d19a067",
+  ],
+  "ussfcu_cfo_turn_parity_gap": [
+    "Stack#66bf9e4fd3",
+  ],
+  "ussfcu_cfo_turn_remediation_plan": [
+    "RemediationRoadmap#b14a1d2720",
+  ],
+  "ussfcu_cfo_turn_show_break": [
+    "Stack#8652694159",
+  ],
+  "ussfcu_cfo_whats_open": [
+    "EvidencePackagePreview#e776cfb7c0",
+  ],
+  "ussfcu_cfo_who_sees_what": [
+    "Stack#66bf9e4fd3",
+  ],
+}
+`;
+
+exports[`persona chat cards render identically > ussfcu/ussfcu_evelyn 1`] = `
+{
+  "ussfcu_evelyn_assign_files": [
+    "RankedRiskList#586867b7d7",
+  ],
+  "ussfcu_evelyn_competitor_mentions": [
+    "AttritionBreakdown#d030747b9c",
+  ],
+  "ussfcu_evelyn_complaint_trend": [
+    "Stack#b7a670ce52",
+  ],
+  "ussfcu_evelyn_esign_check": [
+    "RegulatoryTestPanel#96dce32dfa",
+  ],
+  "ussfcu_evelyn_export_examiner": [
+    "ExamEvidencePackage#db979f8c34",
+  ],
+  "ussfcu_evelyn_generate_population": [
+    "BatchDisclosureNotifier#1c4b540e67",
+  ],
+  "ussfcu_evelyn_hand_to_nadia": [
+    "RankedRiskList#586867b7d7",
+  ],
+  "ussfcu_evelyn_route_committee": [
+    "ExamEvidencePackage#db979f8c34",
+  ],
+  "ussfcu_evelyn_signal_1_fairlending": [
+    "SignalCard#9e6f99f698",
+  ],
+  "ussfcu_evelyn_signal_2_trid": [
+    "SignalCard#a22b3bb55e",
+  ],
+  "ussfcu_evelyn_signal_3_complaints": [
+    "SignalCard#7815b439b7",
+    "Stack#b7a670ce52",
+  ],
+  "ussfcu_evelyn_turn_attrition": [
+    "AttritionBreakdown#d030747b9c",
+  ],
+  "ussfcu_evelyn_turn_checklist": [
+    "DisclosureChecklist#cb8235113c",
+    "DisclosureCalendar#bde4c1e466",
+  ],
+  "ussfcu_evelyn_turn_deepquery": [
+    "Stack#8226799870",
+  ],
+  "ussfcu_evelyn_turn_evidence": [
+    "ExamEvidencePackage#db979f8c34",
+  ],
+  "ussfcu_evelyn_turn_ranked_risk": [
+    "RankedRiskList#586867b7d7",
+  ],
+  "ussfcu_evelyn_turn_tests": [
+    "RegulatoryTestPanel#96dce32dfa",
+  ],
+}
+`;
+
+exports[`persona chat cards render identically > ussfcu/ussfcu_finance 1`] = `
+{
+  "ussfcu_finance_turn_cushion": [
+    "CapitalLiquidityGauges#912b944bf6",
+  ],
+  "ussfcu_finance_turn_delinquency": [
+    "DelinquencyTrend#893f903022",
+  ],
+  "ussfcu_finance_turn_limits": [
+    "PortfolioLimitChart#f69cc1d1c7",
+  ],
+  "ussfcu_finance_turn_playbook": [
+    "PlaybookActionTable#6713e9696d",
+  ],
+  "ussfcu_finance_turn_seg_deposits": [
+    "SegDepositPanel#8bac0aa304",
+  ],
+  "ussfcu_finance_turn_shutdown": [
+    "ScenarioImpactTable#b085ae4316",
+  ],
+}
+`;
+
+exports[`persona chat cards render identically > ussfcu/ussfcu_finance 2`] = `
+{
+  "ussfcu_finance_turn_cushion": [
+    "CapitalLiquidityGauges#912b944bf6",
+  ],
+  "ussfcu_finance_turn_delinquency": [
+    "DelinquencyTrend#893f903022",
+  ],
+  "ussfcu_finance_turn_limits": [
+    "PortfolioLimitChart#f69cc1d1c7",
+  ],
+  "ussfcu_finance_turn_playbook": [
+    "PlaybookActionTable#6713e9696d",
+  ],
+  "ussfcu_finance_turn_seg_deposits": [
+    "SegDepositPanel#8bac0aa304",
+  ],
+  "ussfcu_finance_turn_shutdown": [
+    "ScenarioImpactTable#b085ae4316",
+  ],
+}
+`;
+
+exports[`persona chat cards render identically > ussfcu/ussfcu_nadia 1`] = `
+{
+  "ussfcu_nadia_document_cure": [
+    "DisclosureChecklist#5513695f20",
+    "DisclosureCalendar#3310bd4858",
+  ],
+  "ussfcu_nadia_flag_branch": [
+    "ProcedureAdherenceView#09ca51d2d9",
+  ],
+  "ussfcu_nadia_run_tests": [
+    "RegulatoryTestPanel#ba5a86beaf",
+  ],
+  "ussfcu_nadia_signal_1_lateloan": [
+    "SignalCard#41ef4925a9",
+  ],
+  "ussfcu_nadia_signal_2_esign": [
+    "SignalCard#b417f5aa8e",
+  ],
+  "ussfcu_nadia_signal_3_dissatisfaction": [
+    "SignalCard#d4bc82ed78",
+  ],
+  "ussfcu_nadia_turn_checklist": [
+    "DisclosureChecklist#5513695f20",
+    "DisclosureCalendar#3310bd4858",
+  ],
+  "ussfcu_nadia_turn_complaint": [
+    "ComplaintRecord#ad6684c3a2",
+  ],
+  "ussfcu_nadia_turn_openfile": [
+    "FileTimeline#d54486b979",
+  ],
+  "ussfcu_nadia_turn_procedure": [
+    "ProcedureAdherenceView#09ca51d2d9",
+  ],
+}
+`;

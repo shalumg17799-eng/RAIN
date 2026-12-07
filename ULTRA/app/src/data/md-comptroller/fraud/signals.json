@@ -1,0 +1,54 @@
+[
+  {
+    "id": "SIG-MDF-001",
+    "type": "fraud_ring",
+    "title": "Fraud ring across 37 returns",
+    "description": "37 returns in the queue share 4 bank accounts, 2 device fingerprints, and 1 preparer ID; $186,400 in refunds requested (illustrative).",
+    "impact": "high",
+    "severity": "critical",
+    "affected_count": 37,
+    "sources": [
+      "Return Data",
+      "Payment Data",
+      "Device and Session Data",
+      "Preparer Registry"
+    ],
+    "timestamp": "Today, 6:05 AM",
+    "trend": "Hold, then refer",
+    "primary": true,
+    "metric_text": "$186,400 requested"
+  },
+  {
+    "id": "SIG-MDF-002",
+    "type": "load_missed",
+    "title": "Data-match load missed",
+    "description": "This month's death-record match file did not load on schedule. 14 refunds that would have matched are paused (illustrative).",
+    "impact": "high",
+    "severity": "critical",
+    "affected_count": 14,
+    "sources": [
+      "Load Monitor",
+      "Data-Match Feed"
+    ],
+    "timestamp": "Today, 5:40 AM",
+    "trend": "Rerun, then rescore",
+    "metric_text": "14 refunds paused"
+  },
+  {
+    "id": "SIG-MDF-003",
+    "type": "low_risk_queue",
+    "title": "Adjudication queue is mostly low risk",
+    "description": "59% of the 1,240 flagged returns (734) score as likely legitimate on the triage model (illustrative).",
+    "impact": "medium",
+    "severity": "info",
+    "affected_count": 734,
+    "sources": [
+      "Fraud Vendor Scores",
+      "Triage Model",
+      "Adjudication History"
+    ],
+    "timestamp": "Today, 6:00 AM",
+    "trend": "Route to a fast-review lane",
+    "metric_text": "734 likely legitimate"
+  }
+]

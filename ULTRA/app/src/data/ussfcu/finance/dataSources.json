@@ -1,0 +1,56 @@
+[
+  {
+    "id": "ds-fin-01",
+    "name": "Core banking system",
+    "status": "connected",
+    "description": "Balances, loan servicing and delinquency, deposits and deposit transactions by SEG, and member and portfolio history. A core migration is underway.",
+    "icon": "database",
+    "lastSync": "2026-09-24T05:55:00",
+    "freshness": "Overnight scan"
+  },
+  {
+    "id": "ds-fin-02",
+    "name": "Third-party models",
+    "status": "connected",
+    "description": "Asset-liability and scenario modeling: liquidity and the what-if scenarios, including the government-shutdown employment shock.",
+    "icon": "cpu",
+    "lastSync": "2026-09-24T05:55:00",
+    "freshness": "Overnight scan"
+  },
+  {
+    "id": "ds-fin-03",
+    "name": "General ledger",
+    "status": "connected",
+    "description": "The capital position, and the ledger the ratios are measured against.",
+    "icon": "file-text",
+    "lastSync": "2026-09-24T05:55:00",
+    "freshness": "Overnight scan"
+  },
+  {
+    "id": "ds-fin-05",
+    "name": "Data warehouse",
+    "status": "connected",
+    "description": "Analytical warehouse.",
+    "icon": "database",
+    "lastSync": "2026-09-24T05:55:00",
+    "freshness": "Overnight scan"
+  },
+  {
+    "id": "ds-fin-06",
+    "name": "Reporting tools",
+    "status": "connected",
+    "description": "Reporting.",
+    "icon": "trending-up",
+    "lastSync": "2026-09-24T05:55:00",
+    "freshness": "Overnight scan"
+  },
+  {
+    "id": "ds-fin-07",
+    "name": "Board risk-tolerance limits and playbooks",
+    "status": "connected",
+    "description": "Policy documents: the board risk-tolerance limits, the aligned parameters, and the board playbooks.",
+    "icon": "shield-check",
+    "lastSync": "2026-09-24T05:55:00",
+    "freshness": "Overnight scan"
+  }
+]

@@ -1,0 +1,101 @@
+[
+ {
+  "kpiId": "K03",
+  "name": "Access index",
+  "betterWhen": "Higher",
+  "baseline": 3.535,
+  "latest": 3.8425,
+  "change": 0.3075,
+  "target": 4.1,
+  "status": "Below",
+  "direction": "Improving"
+ },
+ {
+  "kpiId": "K05",
+  "name": "Next-step clarity",
+  "betterWhen": "Higher",
+  "baseline": 0.56875,
+  "latest": 0.69225,
+  "change": 0.1235,
+  "target": 0.8,
+  "status": "Below",
+  "direction": "Improving"
+ },
+ {
+  "kpiId": "K06",
+  "name": "Post-visit satisfaction",
+  "betterWhen": "Higher",
+  "baseline": 0.66125,
+  "latest": 0.7265,
+  "change": 0.06525,
+  "target": null,
+  "status": "No target yet",
+  "direction": "Improving"
+ },
+ {
+  "kpiId": "K11",
+  "name": "Filing rejection rate",
+  "betterWhen": "Lower",
+  "baseline": 0.2115,
+  "latest": 0.15475,
+  "change": -0.05675,
+  "target": null,
+  "status": "No target yet",
+  "direction": "Improving"
+ },
+ {
+  "kpiId": "K12",
+  "name": "Self-help wait time",
+  "betterWhen": "Lower",
+  "baseline": 52.25,
+  "latest": 41.75,
+  "change": -10.5,
+  "target": null,
+  "status": "No target yet",
+  "direction": "Improving"
+ },
+ {
+  "kpiId": "K15",
+  "name": "Hearing appearance rate",
+  "betterWhen": "Higher",
+  "baseline": 0.71775,
+  "latest": 0.7555,
+  "change": 0.03775,
+  "target": null,
+  "status": "No target yet",
+  "direction": "Improving"
+ },
+ {
+  "kpiId": "K19",
+  "name": "Public information accuracy",
+  "betterWhen": "Higher",
+  "baseline": 0.782,
+  "latest": 0.8585,
+  "change": 0.0765,
+  "target": null,
+  "status": "No target yet",
+  "direction": "Improving"
+ },
+ {
+  "kpiId": "K32",
+  "name": "Feedback review rate",
+  "betterWhen": "Higher",
+  "baseline": 0.214,
+  "latest": 0.5925,
+  "change": 0.3785,
+  "target": 0.9,
+  "status": "Below",
+  "direction": "Improving"
+ },
+ {
+  "kpiId": "K33",
+  "name": "Loop closure rate",
+  "betterWhen": "Higher",
+  "baseline": 0.079,
+  "latest": 0.32675,
+  "change": 0.24775,
+  "target": null,
+  "status": "No target yet",
+  "direction": "Improving"
+ }
+]

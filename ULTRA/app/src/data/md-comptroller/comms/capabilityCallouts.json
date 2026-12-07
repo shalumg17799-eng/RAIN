@@ -1,0 +1,38 @@
+[
+  {
+    "trigger": "briefing",
+    "capabilityName": "Proactive Intelligence",
+    "description": "The morning brief arrives before the question. Ultra reads the content repository against the publishing log and the review history, and surfaces the wins with no story, the figure that no longer matches, and the stage where stories wait longest, so the comms lead hears about a win from the system, not the hallway. On the v3 morning it leads with a result another division shared: the season's fraud protection figure, told publicly but never as a taxpayer story.",
+    "eyebrow": "RADIANT AI CAPABILITY"
+  },
+  {
+    "trigger": "converged",
+    "capabilityName": "Converged Conversation",
+    "description": "One question, answered across the content repository, the news release archive, and the program metrics at once. \"Show me our recent wins\" comes back ranked by how many Marylanders each one touches, with every figure carrying its source and as-of date.",
+    "eyebrow": "RADIANT AI CAPABILITY"
+  },
+  {
+    "trigger": "friction",
+    "capabilityName": "Friction Observability",
+    "description": "The same figure, stated three ways in three places, laid side by side with its as-of date and the system of record highlighted. One update to the record fixes every piece built from it, before anything is republished.",
+    "eyebrow": "RADIANT AI CAPABILITY"
+  },
+  {
+    "trigger": "predictive",
+    "capabilityName": "Predictive Intelligence",
+    "description": "Predicts reach by audience and channel, so the plan puts each audience on the channel that actually reaches it, and predicts which piece will miss its release slot in approval, from reviewer queues, usual review hours, and calendars. Every prediction shows its inputs.",
+    "eyebrow": "RADIANT AI CAPABILITY"
+  },
+  {
+    "trigger": "anomaly",
+    "capabilityName": "Anomaly Detection",
+    "description": "Checks every piece before a person reviews it: sources traced, taxpayer-first language, plain language, and accessibility. Each flag comes with a suggested rewrite that keeps the fact and puts the taxpayer first. The check speeds review; it never replaces it. For the taxpayer protection package it also checks that no sentence tells fraudsters what the office looks for.",
+    "eyebrow": "RADIANT AI CAPABILITY"
+  },
+  {
+    "trigger": "action",
+    "capabilityName": "Automated Action",
+    "description": "Builds the whole package from one record, routes it to the right reviewers under the office's approval rules, drafts reminders reviewers can approve from, and schedules each piece for its audience through the existing tools. A person approves and releases every piece.",
+    "eyebrow": "RADIANT AI CAPABILITY"
+  }
+]

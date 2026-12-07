@@ -1,0 +1,241 @@
+{
+  "ld_greeting": {
+    "ai_message": "Good morning, Priya. Two signals on the field workforce, and they overlap.\n\n[1] 214 technicians are running the PC-9 without being rated on it, and the near-misses sit where coverage is lowest.\n[2] 438 High-Pressure Equipment Safety certs lapse this quarter, 96 of them held by people in the PC-9 gap.\n\nThe PC-9 gap is the one with near-misses attached, so I would start there.",
+    "suggested_chips": [
+      "Show the PC-9 gap by region",
+      "What about the Q3 certification cliff?"
+    ],
+    "data_sources_used": [
+      "Competency and Skills Matrix",
+      "HSE and Operations Systems",
+      "Learning Management System",
+      "Change Feed"
+    ],
+    "confidence": 94,
+    "capability": "Proactive Intelligence"
+  },
+  "ld_why_outcomes": {
+    "user_query": "Why not report completion rates?",
+    "ai_message": "Because a 100% completion rate is compatible with the same near-miss happening again. Completion tells you people clicked through. It does not tell you the step is being done in the right order at the pump.\n\nSo the report leads with what the business loses when training fails: incidents and near-misses, rework and compliance exposure. Completion and training hours are still recorded. They are inputs, not the outcome.",
+    "suggested_chips": [
+      "Build the workforce readiness report",
+      "Show the PC-9 gap by region"
+    ],
+    "data_sources_used": [
+      "HSE and Operations Systems",
+      "Quality and Field Data",
+      "Learning Management System"
+    ],
+    "confidence": 90,
+    "capability": "Converged Conversation"
+  },
+  "ld_gap": {
+    "user_query": "Show the PC-9 gap by region",
+    "ai_message": "The PC-9 training gap and the near-misses are in the same places: Bakken and the Permian Basin have the lowest coverage and 7 of the 11 near-misses.",
+    "suggested_chips": [
+      "Message the crew supervisors",
+      "Request the PC-9 training from instructional design"
+    ],
+    "data_sources_used": [
+      "Competency and Skills Matrix",
+      "HSE and Operations Systems",
+      "Quality and Field Data",
+      "Core HR (HRIS)"
+    ],
+    "confidence": 92,
+    "capability": "Anomaly Detection",
+    "ui_components_to_render": [
+      {
+        "type": "region_gap"
+      }
+    ]
+  },
+  "ld_nudge": {
+    "user_query": "Message the crew supervisors",
+    "ai_message": "Only the supervisors with someone in the gap get this, and each one sees just their own crew. Nothing is sent until you say so.",
+    "suggested_chips": [
+      "Send that message to the 27 supervisors",
+      "Request the PC-9 training from instructional design"
+    ],
+    "data_sources_used": [
+      "Competency and Skills Matrix",
+      "Core HR (HRIS)"
+    ],
+    "confidence": 93,
+    "capability": "Automated Action",
+    "ui_components_to_render": [
+      {
+        "type": "supervisor_message"
+      }
+    ]
+  },
+  "ld_nudge_sent": {
+    "user_query": "Send that message to the 27 supervisors",
+    "ai_message": "Sent at 7:05 AM, and no supervisor was given a name they do not manage.",
+    "suggested_chips": [
+      "Request the PC-9 training from instructional design",
+      "Show the PC-9 gap by region"
+    ],
+    "data_sources_used": [
+      "Core HR (HRIS)",
+      "Learning Management System"
+    ],
+    "confidence": 95,
+    "capability": "Automated Action",
+    "ui_components_to_render": [
+      {
+        "type": "supervisor_message",
+        "variant": "sent"
+      }
+    ]
+  },
+  "ld_request": {
+    "user_query": "Request the PC-9 training from instructional design",
+    "ai_message": "Sent to Elena Marsh in instructional design. She builds the courses and takes them through review, then they come back to you to publish.",
+    "suggested_chips": [
+      "Check on the PC-9 courses",
+      "What about the Q3 certification cliff?"
+    ],
+    "data_sources_used": [
+      "Competency and Skills Matrix",
+      "Core HR (HRIS)"
+    ],
+    "confidence": 95,
+    "capability": "Automated Action",
+    "ui_components_to_render": [
+      {
+        "type": "course_request",
+        "kind": "pc9"
+      }
+    ]
+  },
+  "ld_courses_ready": {
+    "user_query": "Check on the PC-9 courses",
+    "ai_message": "The PC-9 training is approved, all 3 courses, 1 hour 36 minutes after your request. Publishing it is your call.",
+    "suggested_chips": [
+      "Publish to the LMS in two waves",
+      "What about the Q3 certification cliff?"
+    ],
+    "data_sources_used": [
+      "Learning Management System",
+      "Core HR (HRIS)"
+    ],
+    "confidence": 95,
+    "capability": "Converged Conversation",
+    "ui_components_to_render": [
+      {
+        "type": "approval_table"
+      }
+    ]
+  },
+  "ld_deployed": {
+    "user_query": "Publish to the LMS in two waves",
+    "ai_message": "Published after approval, with the two lowest-coverage regions going first.",
+    "suggested_chips": [
+      "Track the rollout",
+      "What about the Q3 certification cliff?"
+    ],
+    "data_sources_used": [
+      "Learning Management System",
+      "Core HR (HRIS)"
+    ],
+    "confidence": 91,
+    "capability": "Automated Action",
+    "ui_components_to_render": [
+      {
+        "type": "deployment"
+      }
+    ]
+  },
+  "ld_tracking": {
+    "user_query": "Track the rollout",
+    "ai_message": "Wave 1 is on pace for its June 22 due date, but 44 of its technicians have not opened it yet. I can tell just their supervisors.",
+    "suggested_chips": [
+      "Remind their supervisors",
+      "Build the workforce readiness report"
+    ],
+    "data_sources_used": [
+      "Learning Management System",
+      "Competency and Skills Matrix",
+      "Core HR (HRIS)"
+    ],
+    "confidence": 93,
+    "capability": "Predictive Intelligence",
+    "ui_components_to_render": [
+      {
+        "type": "deployment",
+        "variant": "tracking"
+      }
+    ]
+  },
+  "ld_nudge_reminder": {
+    "user_query": "Remind their supervisors",
+    "ai_message": "Only the supervisors with someone behind were told, and nobody who has finished was contacted.",
+    "suggested_chips": [
+      "Build the workforce readiness report",
+      "Track the rollout"
+    ],
+    "data_sources_used": [
+      "Learning Management System",
+      "Core HR (HRIS)"
+    ],
+    "confidence": 94,
+    "capability": "Automated Action",
+    "ui_components_to_render": [
+      {
+        "type": "supervisor_message",
+        "variant": "reminder"
+      }
+    ]
+  },
+  "ld_cliff": {
+    "user_query": "What about the Q3 certification cliff?",
+    "ai_message": "Each renewal is now timed to that person's own expiry instead of one blast, and the people also in the PC-9 gap will not be taught the same material twice.",
+    "suggested_chips": [
+      "Build the workforce readiness report",
+      "Show the PC-9 gap by region"
+    ],
+    "data_sources_used": [
+      "Learning Management System",
+      "Competency and Skills Matrix"
+    ],
+    "confidence": 96,
+    "capability": "Predictive Intelligence",
+    "ui_components_to_render": [
+      {
+        "type": "cert_cliff"
+      }
+    ]
+  },
+  "ld_report": {
+    "user_query": "Build the workforce readiness report",
+    "ai_message": "The report measures readiness the way operations measures risk, so completion rates sit in the appendix, not the headline.",
+    "suggested_chips": [
+      "Why not report completion rates?",
+      "Track the rollout"
+    ],
+    "data_sources_used": [
+      "HSE and Operations Systems",
+      "Quality and Field Data",
+      "Competency and Skills Matrix",
+      "Learning Management System"
+    ],
+    "confidence": 92,
+    "capability": "Predictive Intelligence",
+    "ui_components_to_render": [
+      {
+        "type": "readiness_report"
+      }
+    ]
+  },
+  "__default__": {
+    "ai_message": "I did not follow that one.\n\nI can show you where the PC-9 gap sits, message the supervisors whose crews are behind, request the training from instructional design, publish it once it is approved and track the rollout. I can also cover the Q3 certification cliff or the workforce readiness report.",
+    "suggested_chips": [
+      "Show the PC-9 gap by region",
+      "What about the Q3 certification cliff?",
+      "Build the workforce readiness report"
+    ],
+    "confidence": 55,
+    "capability": "Converged Conversation"
+  }
+}

@@ -1,0 +1,90 @@
+[
+  {
+    "id": "ds-corven-01",
+    "name": "Core HR (HRIS)",
+    "status": "connected",
+    "description": "Role, job family, tenure, location, reporting line, transfers and promotions. Tells the platform what each role requires and flags a recent role change — a new span of control, a move onto new equipment — that implies new training.",
+    "icon": "users",
+    "lastSync": "2026-06-15T04:00:00",
+    "freshness": "Today, 4:00 AM",
+    "recordCount": 16000,
+    "vendorAgnostic": true
+  },
+  {
+    "id": "ds-corven-02",
+    "name": "Learning Management System",
+    "status": "connected",
+    "description": "Courses completed, certifications held and their expiry dates, overdue assignments and assessment scores. Shows compliance status and the certification cliffs coming up. Read from and written to: generated courses are published here as SCORM packages and assigned the ordinary way, and every completion is written back to the transcript, whichever channel the training was taken in.",
+    "icon": "file-text",
+    "lastSync": "2026-06-15T04:10:00",
+    "freshness": "Today, 4:10 AM",
+    "recordCount": 412000,
+    "vendorAgnostic": true
+  },
+  {
+    "id": "ds-corven-03",
+    "name": "Competency and Skills Matrix",
+    "status": "connected",
+    "description": "Required versus rated proficiency for every role. Pinpoints the precise gap at the individual level — a PC-9 competency that is required for the role and has never been rated, for example.",
+    "icon": "shield-check",
+    "lastSync": "2026-06-15T04:10:00",
+    "freshness": "Today, 4:10 AM",
+    "recordCount": 231000,
+    "vendorAgnostic": true
+  },
+  {
+    "id": "ds-corven-04",
+    "name": "Performance Reviews and 360s",
+    "status": "connected",
+    "description": "Manager ratings, goals, development areas and 9-box placement. Surfaces the softer gaps — coaching, feedback, readiness for a wider team — that a compliance checklist misses. Read for development areas only; ratings never leave the review.",
+    "icon": "star",
+    "lastSync": "2026-06-14T22:00:00",
+    "freshness": "Yesterday, 10:00 PM",
+    "recordCount": 15200,
+    "vendorAgnostic": true
+  },
+  {
+    "id": "ds-corven-05",
+    "name": "HSE and Operations Systems",
+    "status": "connected",
+    "description": "Incident and near-miss reports, safety observations, audit findings and equipment logs. The real-world evidence that a gap is causing risk rather than just missing a checkbox.",
+    "icon": "alert-triangle",
+    "lastSync": "2026-06-15T05:30:00",
+    "freshness": "Today, 5:30 AM",
+    "recordCount": 38400,
+    "vendorAgnostic": true
+  },
+  {
+    "id": "ds-corven-06",
+    "name": "Quality and Field Data",
+    "status": "connected",
+    "description": "Rework rates, error codes, procedure-linked failures and service tickets by job and unit. Shows where performance is actually slipping in the field, and whether it recovers after training.",
+    "icon": "trending-up",
+    "lastSync": "2026-06-15T05:30:00",
+    "freshness": "Today, 5:30 AM",
+    "recordCount": 96000,
+    "vendorAgnostic": true
+  },
+  {
+    "id": "ds-corven-07",
+    "name": "Change Feed",
+    "status": "connected",
+    "description": "New equipment rollouts, new or updated regulations, revised SOPs and acquisition onboarding. Predicts training demand before it becomes a problem, and is what triggers a module to regenerate when its source changes.",
+    "icon": "route",
+    "lastSync": "2026-06-15T09:12:00",
+    "freshness": "Today, 9:12 AM",
+    "recordCount": 1840,
+    "vendorAgnostic": true
+  },
+  {
+    "id": "ds-corven-08",
+    "name": "SOP and Equipment Document Library",
+    "status": "connected",
+    "description": "Standard operating procedures, OEM manuals, HSE standards and unit photographs. The source material every module is generated from — each lesson links back to the paragraph it came from, which is what lets a revision regenerate only the lessons it touches.",
+    "icon": "database",
+    "lastSync": "2026-06-15T09:12:00",
+    "freshness": "Today, 9:12 AM",
+    "recordCount": 6300,
+    "vendorAgnostic": true
+  }
+]

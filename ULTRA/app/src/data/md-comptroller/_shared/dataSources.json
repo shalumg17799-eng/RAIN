@@ -1,0 +1,109 @@
+[
+  {
+    "id": "ds-mdc-01",
+    "name": "Composable Content Repository",
+    "status": "connected",
+    "description": "One structured record per win: milestone, sourced metrics with as-of dates, audiences, languages, and every piece built from it. The Tax Connect record is the single source all 7 pieces are generated from. Delivered headlessly; any headless CMS in production.",
+    "icon": "database",
+    "freshness": "Live",
+    "recordCount": 14,
+    "vendorAgnostic": true
+  },
+  {
+    "id": "ds-mdc-13",
+    "name": "Shared Fraud Summary (aggregate only)",
+    "status": "connected",
+    "description": "The season's fraud protection results, shared by Fraud Detection and BI from the governed fraud mart: aggregate figures cleared for release, never case details or taxpayer data.",
+    "icon": "shield-check",
+    "freshness": "Monday, 6:30 AM",
+    "vendorAgnostic": true
+  },
+  {
+    "id": "ds-mdc-02",
+    "name": "Publishing Log",
+    "status": "connected",
+    "description": "What went live, where and when, across web, social, video, and email. How Ultra knows which wins have no story yet.",
+    "icon": "file-text",
+    "freshness": "Today, 6:00 AM",
+    "recordCount": 1240,
+    "vendorAgnostic": true
+  },
+  {
+    "id": "ds-mdc-03",
+    "name": "Press Release Archive",
+    "status": "connected",
+    "description": "Every public release and backgrounder, read as a source of record for what the agency has already said, and when.",
+    "icon": "message-circle",
+    "freshness": "Today, 6:00 AM",
+    "recordCount": 860,
+    "vendorAgnostic": true
+  },
+  {
+    "id": "ds-mdc-04",
+    "name": "Program Metrics: Tax Connect",
+    "status": "connected",
+    "description": "The system of record for portal accounts, filings, and adoption. Read-only aggregates; Ultra never sees an individual taxpayer's account.",
+    "icon": "trending-up",
+    "freshness": "Sep 30 export",
+    "recordCount": 48,
+    "vendorAgnostic": true
+  },
+  {
+    "id": "ds-mdc-06",
+    "name": "Slide Library",
+    "status": "partial",
+    "description": "Program and legislative decks on shared drives. Partially indexed, which is why a figure on slide 6 can drift from the system of record without anyone noticing.",
+    "icon": "monitor",
+    "freshness": "Indexed weekly",
+    "recordCount": 214,
+    "vendorAgnostic": true
+  },
+  {
+    "id": "ds-mdc-10",
+    "name": "Approval Rules and Review Workflow",
+    "status": "connected",
+    "description": "The office's approval rules by content type, audience, language, and risk, plus review history: who reviewed what, how long each piece waited, and every route, nudge, and approval in the audit trail (illustrative rules).",
+    "icon": "cog",
+    "freshness": "Live",
+    "recordCount": 3,
+    "vendorAgnostic": true
+  },
+  {
+    "id": "ds-mdc-07",
+    "name": "Web, Email, Video, and Social Engagement",
+    "status": "connected",
+    "description": "Results by audience and channel: email opens and clicks by segment, web article reads, video views, social reach on 6 platforms, mailer QR scans, and new Tax Connect accounts attributed to each channel (illustrative).",
+    "icon": "users",
+    "freshness": "Yesterday",
+    "recordCount": 52000,
+    "vendorAgnostic": true
+  },
+  {
+    "id": "ds-mdc-08",
+    "name": "Brand Templates and Translation",
+    "status": "connected",
+    "description": "Agency templates for video, deck, one-pager, and web, the style and plain-language rules, and the machine-translation service whose drafts a person always reviews.",
+    "icon": "brain",
+    "freshness": "Live",
+    "recordCount": 26,
+    "vendorAgnostic": true
+  },
+  {
+    "id": "ds-mdc-11",
+    "name": "Reviewer Calendars and Messaging",
+    "status": "connected",
+    "description": "Reviewer availability, usual review hours, and queue size feed the approval delay prediction; reminders go out in each reviewer's usual channel (Teams or email) with approve links inside (illustrative).",
+    "icon": "calendar",
+    "freshness": "Live",
+    "vendorAgnostic": true
+  },
+  {
+    "id": "ds-mdc-12",
+    "name": "Channel Destinations",
+    "status": "connected",
+    "description": "Website, social scheduler, email list, print vendor, and legislative liaison. Ultra schedules each release into the existing tool; a person releases every piece. Labels only in this demo; nothing is sent.",
+    "icon": "send",
+    "freshness": "Live",
+    "vendorAgnostic": true
+  }
+]

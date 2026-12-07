@@ -1,0 +1,32 @@
+[
+  {
+    "trigger": "briefing",
+    "capabilityName": "Proactive Intelligence",
+    "description": "The executive brief arrives before the 10 AM meeting. Ultra reads the revenue, refund, and collections marts against the load monitor and the adjudication queue, and surfaces the figure that disagrees, the feed that failed, and the queue that grew, with the division that owns each.",
+    "eyebrow": "RADIANT AI CAPABILITY"
+  },
+  {
+    "trigger": "converged",
+    "capabilityName": "Converged Conversation",
+    "description": "One question, answered across legacy and Tax Connect data at once. The warehouse's conformed layer lines up one taxpayer and one return across both systems, so collections and refund speed come back by tax type with a source on every bar.",
+    "eyebrow": "RADIANT AI CAPABILITY"
+  },
+  {
+    "trigger": "friction",
+    "capabilityName": "Friction Observability",
+    "description": "Refunds issued fiscal year to date, counted four ways, laid side by side with as-of times and the basis of each count. The deduplication step is shown, the warehouse refund mart is the system of record, and one reconciled figure is published with a person's confirmation. Ahead of the move from FMIS to the new ERP, the same warehouse scores the financial data's readiness area by area, with an owner for each, so the new system starts on clean data.",
+    "eyebrow": "RADIANT AI CAPABILITY"
+  },
+  {
+    "trigger": "anomaly",
+    "capabilityName": "Anomaly Detection",
+    "description": "Payments checked across both payment routes before the next run. Ultra lines up ADPICS purchase orders and R*STARS direct vouchers in the finance mart and flags pairs with the same vendor, amount, and invoice number, listing each for a person to review before anything is held.",
+    "eyebrow": "RADIANT AI CAPABILITY"
+  },
+  {
+    "trigger": "predictive",
+    "capabilityName": "Predictive Intelligence",
+    "description": "Receivables projected to June 30 with a confidence band, and the levers that move them most. The what-if shows how earlier contact on new delinquent balances changes the curve.",
+    "eyebrow": "RADIANT AI CAPABILITY"
+  }
+]

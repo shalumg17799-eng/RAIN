@@ -1,0 +1,394 @@
+[
+ {
+  "sourceId": "S01",
+  "name": "Annual public poll",
+  "owner": "Strategy office (OCSI), via the polling vendor",
+  "system": "Vendor file",
+  "holds": "Resident trust and perception items",
+  "grain": "Respondent",
+  "refresh": "Annual",
+  "integrationPath": "File drop",
+  "status": "Exists",
+  "feeds": [
+   "K01",
+   "K02"
+  ],
+  "feedsNote": null,
+  "department": "Strategy"
+ },
+ {
+  "sourceId": "S02",
+  "name": "Employee engagement survey",
+  "owner": "HR / Organizational Development",
+  "system": "Survey platform export",
+  "holds": "Engagement items and index",
+  "grain": "Respondent, reported by unit",
+  "refresh": "Annual",
+  "integrationPath": "File drop",
+  "status": "Exists",
+  "feeds": [
+   "K28"
+  ],
+  "feedsNote": null,
+  "department": "HR"
+ },
+ {
+  "sourceId": "S04",
+  "name": "Kiosk feedback button",
+  "owner": "IT controls the kiosk data; owner to be confirmed",
+  "system": "Kiosk application",
+  "holds": "Feedback clicks and comments (exists, not shared)",
+  "grain": "Submission",
+  "refresh": "Real time",
+  "integrationPath": "API",
+  "status": "Access needed",
+  "feeds": [],
+  "feedsNote": null,
+  "department": "IT"
+ },
+ {
+  "sourceId": "S05",
+  "name": "Post-visit text survey",
+  "owner": "To be decided",
+  "system": "SMS survey tool (not yet chosen)",
+  "holds": "Short post-transaction survey",
+  "grain": "Respondent",
+  "refresh": "Real time",
+  "integrationPath": "API",
+  "status": "Not collected",
+  "feeds": [
+   "K05",
+   "K06",
+   "K07"
+  ],
+  "feedsNote": null,
+  "department": "CX program"
+ },
+ {
+  "sourceId": "S06",
+  "name": "Courthouse exit survey (Access and Fairness)",
+  "owner": "EPMO, once the survey launches",
+  "system": "Tablet or paper, CourTools Measure 1 items",
+  "holds": "Access and fairness items",
+  "grain": "Respondent",
+  "refresh": "Periodic waves",
+  "integrationPath": "File or API",
+  "status": "Not collected",
+  "feeds": [
+   "K03",
+   "K04",
+   "K08",
+   "K18"
+  ],
+  "feedsNote": null,
+  "department": "EPMO"
+ },
+ {
+  "sourceId": "S07",
+  "name": "Jury data",
+  "owner": "Jury Services",
+  "system": "Jury management system",
+  "holds": "Summons, qualification, utilization, satisfaction",
+  "grain": "Juror; panel",
+  "refresh": "Daily",
+  "integrationPath": "Export",
+  "status": "Exists",
+  "feeds": [
+   "K20",
+   "K21",
+   "K22"
+  ],
+  "feedsNote": null,
+  "department": "Operations"
+ },
+ {
+  "sourceId": "S08",
+  "name": "Division case management systems",
+  "owner": "Each division; IT/CTS as data steward",
+  "system": "Each division's case management system",
+  "holds": "Filings, rejections, hearings, appearances, dispositions",
+  "grain": "Case event",
+  "refresh": "Daily",
+  "integrationPath": "Court stack API",
+  "status": "Exists",
+  "feeds": [
+   "K11",
+   "K15",
+   "K25",
+   "K26",
+   "K27"
+  ],
+  "feedsNote": null,
+  "department": "IT"
+ },
+ {
+  "sourceId": "S09",
+  "name": "Judicial Council statewide reporting",
+  "owner": "Research and data / Judicial Council",
+  "system": "JBSIS submissions; public Court Profile dashboard",
+  "holds": "Filings, dispositions, time to disposition, workload",
+  "grain": "Court; case type; month",
+  "refresh": "Monthly",
+  "integrationPath": "Existing extract",
+  "status": "Exists",
+  "feeds": [
+   "K23",
+   "K24"
+  ],
+  "feedsNote": null,
+  "department": "Judicial Council"
+ },
+ {
+  "sourceId": "S10",
+  "name": "Self-help queuing system",
+  "owner": "Self-Help (managing attorney)",
+  "system": "Self-help queuing system",
+  "holds": "Check-ins, services, workshops",
+  "grain": "Visit",
+  "refresh": "Real time",
+  "integrationPath": "Export or API",
+  "status": "Exists",
+  "feeds": [
+   "K09",
+   "K10",
+   "K12",
+   "K13"
+  ],
+  "feedsNote": null,
+  "department": "Operations"
+ },
+ {
+  "sourceId": "S11",
+  "name": "IT Service Desk",
+  "owner": "IT Service Desk",
+  "system": "ServiceNow (workflow) and the call distribution system",
+  "holds": "Calls per queue and agent, wait and handle time, incidents and requests",
+  "grain": "Ticket",
+  "refresh": "Real time",
+  "integrationPath": "ServiceNow API",
+  "status": "Exists",
+  "feeds": [
+   "K35"
+  ],
+  "feedsNote": null,
+  "department": "IT"
+ },
+ {
+  "sourceId": "S12",
+  "name": "HR system",
+  "owner": "Human Resources",
+  "system": "HRIS",
+  "holds": "Headcount, separations, bargaining unit",
+  "grain": "Employee",
+  "refresh": "Monthly",
+  "integrationPath": "Export",
+  "status": "Exists",
+  "feeds": [
+   "K29"
+  ],
+  "feedsNote": null,
+  "department": "HR"
+ },
+ {
+  "sourceId": "S13",
+  "name": "Interpreter services scheduling",
+  "owner": "Interpreter Services",
+  "system": "Scheduling system",
+  "holds": "Requests, languages, fulfillment",
+  "grain": "Assignment",
+  "refresh": "Daily",
+  "integrationPath": "Export",
+  "status": "Partial",
+  "feeds": [
+   "K17",
+   "K40"
+  ],
+  "feedsNote": null,
+  "department": "Operations"
+ },
+ {
+  "sourceId": "S14",
+  "name": "Hearing reminder services",
+  "owner": "Mixed: JCC service, website opt-in, pilots",
+  "system": "Text reminder platforms",
+  "holds": "Enrollment and sends",
+  "grain": "Party; hearing",
+  "refresh": "Daily",
+  "integrationPath": "Export",
+  "status": "Partial",
+  "feeds": [
+   "K16"
+  ],
+  "feedsNote": null,
+  "department": "IT"
+ },
+ {
+  "sourceId": "S15",
+  "name": "Field audits",
+  "owner": "CX program",
+  "system": "Activity 1.5 instrument; information accuracy checklist",
+  "holds": "Wayfinding, signage, posted information checks",
+  "grain": "Audit item",
+  "refresh": "Quarterly",
+  "integrationPath": "Manual entry",
+  "status": "Not collected",
+  "feeds": [
+   "K19"
+  ],
+  "feedsNote": null,
+  "department": "CX program"
+ },
+ {
+  "sourceId": "S16",
+  "name": "Social listening and public reviews",
+  "owner": "CX program",
+  "system": "Public review sites; scan",
+  "holds": "Public comments coded to themes (public commentary)",
+  "grain": "Comment",
+  "refresh": "Monthly",
+  "integrationPath": "Scheduled pull",
+  "status": "Exists",
+  "feeds": [],
+  "feedsNote": null,
+  "department": "CX program"
+ },
+ {
+  "sourceId": "S17",
+  "name": "EPMO project portfolio",
+  "owner": "EPMO",
+  "system": "Project dashboard",
+  "holds": "Projects, focus areas, sponsors, status",
+  "grain": "Project",
+  "refresh": "Weekly",
+  "integrationPath": "Export",
+  "status": "Exists",
+  "feeds": [
+   "K36",
+   "K37"
+  ],
+  "feedsNote": null,
+  "department": "EPMO"
+ },
+ {
+  "sourceId": "S18",
+  "name": "Enterprise risk register",
+  "owner": "Enterprise Risk Management",
+  "system": "Risk register",
+  "holds": "Key risk indicators",
+  "grain": "Risk; period",
+  "refresh": "Monthly",
+  "integrationPath": "Export",
+  "status": "Exists",
+  "feeds": [],
+  "feedsNote": "Risk indicator pairing",
+  "department": "Strategy"
+ },
+ {
+  "sourceId": "S19",
+  "name": "Qualitative research repository",
+  "owner": "CX program",
+  "system": "Interview coding workbook",
+  "holds": "Coded passages, themes, codebook",
+  "grain": "Passage",
+  "refresh": "Per study",
+  "integrationPath": "File",
+  "status": "Exists",
+  "feeds": [],
+  "feedsNote": "Theme dimension",
+  "department": "CX program"
+ },
+ {
+  "sourceId": "S20",
+  "name": "Public phone lines",
+  "owner": "Unknown",
+  "system": "Phone system",
+  "holds": "Calls offered, answered, abandoned",
+  "grain": "Call",
+  "refresh": "Daily",
+  "integrationPath": "Export",
+  "status": "Unknown",
+  "feeds": [
+   "K14"
+  ],
+  "feedsNote": null,
+  "department": "Call centers"
+ },
+ {
+  "sourceId": "S21",
+  "name": "LACourtConnect remote appearance platform",
+  "owner": "CTS",
+  "system": "Remote appearance platform",
+  "holds": "Sessions, joins, post-hearing survey (if added)",
+  "grain": "Session",
+  "refresh": "Daily",
+  "integrationPath": "API",
+  "status": "Unknown",
+  "feeds": [
+   "K38"
+  ],
+  "feedsNote": null,
+  "department": "IT"
+ },
+ {
+  "sourceId": "S22",
+  "name": "Court Commons outreach logs",
+  "owner": "Court Commons program",
+  "system": "Event logs",
+  "holds": "Events, people served, languages, topics",
+  "grain": "Event",
+  "refresh": "Monthly",
+  "integrationPath": "Export",
+  "status": "Unknown",
+  "feeds": [
+   "K39"
+  ],
+  "feedsNote": null,
+  "department": "Operations"
+ },
+ {
+  "sourceId": "S23",
+  "name": "Court data warehouse",
+  "owner": "IT controls access",
+  "system": "Data warehouse",
+  "holds": "Case system extracts and reporting tables",
+  "grain": "Varies",
+  "refresh": "Daily",
+  "integrationPath": "Warehouse connector",
+  "status": "Access needed",
+  "feeds": [],
+  "feedsNote": "Reporting layer",
+  "department": "IT"
+ },
+ {
+  "sourceId": "S24",
+  "name": "Feedback workflow (proposed)",
+  "owner": "To be confirmed",
+  "system": "ServiceNow (workflow), once court user feedback is collected",
+  "holds": "Each feedback signal, its owner, review date and outcome",
+  "grain": "Signal",
+  "refresh": "Real time",
+  "integrationPath": "ServiceNow API",
+  "status": "Not collected",
+  "feeds": [
+   "K32",
+   "K33",
+   "K34"
+  ],
+  "feedsNote": null,
+  "department": "IT"
+ },
+ {
+  "sourceId": "S25",
+  "name": "Judicial officer satisfaction survey (proposed)",
+  "owner": "To be confirmed",
+  "system": "Survey (not yet run); needs a liaison agreement",
+  "holds": "Support from courtroom staff, technology, remote hearings",
+  "grain": "Response",
+  "refresh": "Annual",
+  "integrationPath": "Survey export",
+  "status": "Access needed",
+  "feeds": [],
+  "feedsNote": "Staff and judges voice",
+  "department": "Judicial officers"
+ }
+]

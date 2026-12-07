@@ -1,0 +1,255 @@
+{
+  "tech_greeting": {
+    "ai_message": "Good afternoon, Marcus. You have 4 required items, and 2 of them are overdue. One is new today. Here is the order I would do them in.\n\n[1] PC-9 lockout on your unit, PP-417. New, assigned this morning: Learning and Workforce Development published it after approval. 12 minutes, due June 22, 7 days left. It is first because of the May 12 near-miss.\n[2] Your High-Pressure Equipment Safety cert expires August 12, 58 days left. A 36-minute renewal is lined up.\n[3] Hand and Finger Injury Prevention refresher. 20 minutes, 15 days overdue.\n\nThe 48-minute vendor PC-9 intro is also showing overdue. Pass the new module and it clears itself.",
+    "data_sources_used": [
+      "Learning Management System",
+      "Competency and Skills Matrix",
+      "HSE and Operations Systems"
+    ],
+    "suggested_chips": [
+      "Start my PC-9 lockout module",
+      "Why was this assigned to me?",
+      "Renew my high-pressure cert"
+    ],
+    "confidence": 95,
+    "capability": "Proactive Intelligence"
+  },
+  "tech_lms": {
+    "user_query": "Show it in my LMS",
+    "ai_message": "This is the same course in Corven Learning, the LMS you already use. I published it there as a standard SCORM package, so it sits in your Required for You list like any other course, and your completion from a minute ago is already on your transcript.\n\nIf you ever prefer to take training there, you can. It is the same course, and it is tracked in the same place either way.",
+    "data_sources_used": [
+      "Learning Management System"
+    ],
+    "suggested_chips": [
+      "Renew my high-pressure cert",
+      "Why was this assigned to me?"
+    ],
+    "confidence": 97,
+    "capability": "Automated Action",
+    "ui_components_to_render": [
+      {
+        "type": "lms_record"
+      }
+    ]
+  },
+  "tech_lms_open": {
+    "ai_message": "Yes. This is the same course in Corven Learning, the LMS you already use. I published it there as a standard SCORM package, so it sits in your Required for You list like any other course.\n\nTake it there or take it here. It is the same course, and it is tracked in the same place either way.",
+    "data_sources_used": [
+      "Learning Management System"
+    ],
+    "suggested_chips": [
+      "Start my PC-9 lockout module",
+      "Why was this assigned to me?"
+    ],
+    "confidence": 97,
+    "capability": "Automated Action",
+    "ui_components_to_render": [
+      {
+        "type": "lms_record"
+      }
+    ]
+  },
+  "tech_module": {
+    "user_query": "Start my PC-9 lockout module",
+    "ai_message": "Here it is: 12 minutes in 6 short lessons, built from the PC-9 lockout SOP and your own unit, PP-417 at the Midland yard. It is the current revision of the procedure, rev D, so the accumulator step carries the PG-3 gauge check.\n\nIt starts with the step from your May 12 near-miss, because that is the one that matters. It skips general lockout principles and pump fundamentals, because you are already rated on both. That is why it is 12 minutes and not 48.\n\nGo through it right here. If you would rather have the classic course format, open it as a full course. Your progress carries over either way.",
+    "data_sources_used": [
+      "SOP and Equipment Document Library",
+      "Competency and Skills Matrix",
+      "HSE and Operations Systems"
+    ],
+    "suggested_chips": [
+      "Open it as a full course",
+      "Take the knowledge check",
+      "Show it on my phone",
+      "Why was this assigned to me?"
+    ],
+    "confidence": 96,
+    "capability": "Automated Action",
+    "ui_components_to_render": [
+      {
+        "type": "micro_module"
+      }
+    ]
+  },
+  "tech_course": {
+    "user_query": "Open it as a full course",
+    "ai_message": "Same training, full screen: 15 slides with narration, on-screen text, back and next, one practice exercise and the knowledge check at the end. It is the same six lessons from the same SOP, so anything you finish here counts there.\n\nYou can also ask a question about whichever slide you are on.\n\nClose it whenever you like. You can take the knowledge check in the course or right here in the conversation.",
+    "data_sources_used": [
+      "SOP and Equipment Document Library",
+      "Learning Management System"
+    ],
+    "suggested_chips": [
+      "Take the knowledge check",
+      "Submit my knowledge check",
+      "Why was this assigned to me?"
+    ],
+    "confidence": 96,
+    "capability": "Converged Conversation",
+    "ui_components_to_render": [
+      {
+        "type": "course_launch"
+      }
+    ]
+  },
+  "tech_why": {
+    "user_query": "Why was this assigned to me?",
+    "ai_message": "Four things in your records point at the same gap:\n- **Skills matrix.** The PC-9 control system is required for your role, and you've never been rated on it.\n- **HSE.** The May 12 near-miss on PP-417: control power isolated before the accumulator was bled. No injury.\n- **Field data.** 3 of your 17 PC-9 jobs needed rework. Your crew averages 1 in 11.\n- **LMS.** Your High-Pressure cert expires August 12, and 2 courses are overdue.\n\nNobody's grading you on this. You were moved onto new equipment without being trained on it. That's on the process, not on you.",
+    "data_sources_used": [
+      "Competency and Skills Matrix",
+      "HSE and Operations Systems",
+      "Quality and Field Data",
+      "Learning Management System"
+    ],
+    "suggested_chips": [
+      "Take the knowledge check",
+      "Start my PC-9 lockout module"
+    ],
+    "confidence": 94,
+    "capability": "Friction Observability",
+    "ui_components_to_render": [
+      {
+        "type": "why_assigned"
+      }
+    ]
+  },
+  "tech_check": {
+    "user_query": "Take the knowledge check",
+    "ai_message": "Three questions, straight from the lessons. Pick an answer on each. It tells you right away whether you have it, and why. You need all three to pass, and you can retry as often as you like.",
+    "data_sources_used": [
+      "SOP and Equipment Document Library"
+    ],
+    "suggested_chips": [
+      "Submit my knowledge check"
+    ],
+    "confidence": 97,
+    "capability": "Converged Conversation",
+    "ui_components_to_render": [
+      {
+        "type": "knowledge_check"
+      }
+    ]
+  },
+  "tech_passed": {
+    "user_query": "Submit my knowledge check",
+    "ai_message": "Passed, 3 of 3. It is recorded in the LMS against your name, with the score and today's date, so there is nothing to enter anywhere else.\n\nYour PC-9 lockout is now pending field verification. Dana will watch you run steps 4 and 5 at tomorrow's 6:30 AM safety meeting and sign you off. Then it is rated Proficient in the skills matrix.\n\nThe 48-minute vendor PC-9 intro is cleared from your overdue list. That leaves 1 overdue item, not 2.",
+    "data_sources_used": [
+      "Learning Management System",
+      "Competency and Skills Matrix"
+    ],
+    "suggested_chips": [
+      "Show it in my LMS",
+      "Renew my high-pressure cert"
+    ],
+    "confidence": 97,
+    "capability": "Automated Action",
+    "ui_components_to_render": [
+      {
+        "type": "passed"
+      }
+    ]
+  },
+  "tech_check_retry": {
+    "ai_message": "Not yet. Lockout is a critical task, so the pass mark is 3 of 3, and at least one answer is still open or wrong. The card shows which. Change it and submit again.",
+    "data_sources_used": [
+      "SOP and Equipment Document Library"
+    ],
+    "suggested_chips": [
+      "Submit my knowledge check"
+    ],
+    "confidence": 97,
+    "capability": "Converged Conversation",
+    "ui_components_to_render": [
+      {
+        "type": "knowledge_check",
+        "variant": "retry"
+      }
+    ]
+  },
+  "tech_cert": {
+    "user_query": "Renew my high-pressure cert",
+    "ai_message": "Your High-Pressure Equipment Safety cert expires August 12, 58 days from today.\n\nThe standard renewal is 120 minutes. Yours is 36: four 9-minute lessons, one a week from June 29, because three topics are credited from your PC-9 module. Then a field evaluation with Dana on July 24.\n\nThat finishes your renewal 19 days before the cert lapses, not the week of. Because this one is a certification, it is tracked in the LMS. You can take each lesson here or there.",
+    "data_sources_used": [
+      "Learning Management System",
+      "Competency and Skills Matrix"
+    ],
+    "suggested_chips": [
+      "Add it to my calendar"
+    ],
+    "confidence": 96,
+    "capability": "Predictive Intelligence",
+    "ui_components_to_render": [
+      {
+        "type": "cert_renewal"
+      }
+    ]
+  },
+  "tech_scheduled": {
+    "user_query": "Add it to my calendar",
+    "ai_message": "Done. Four lessons are on your calendar for Monday mornings starting June 29, and the July 24 evaluation is booked with Dana. You will get a reminder on your phone the morning of each one.",
+    "data_sources_used": [
+      "Learning Management System"
+    ],
+    "suggested_chips": [
+      "Why was this assigned to me?"
+    ],
+    "confidence": 97,
+    "capability": "Automated Action",
+    "ui_components_to_render": [
+      {
+        "type": "cert_renewal",
+        "variant": "scheduled"
+      }
+    ]
+  },
+  "tech_phone": {
+    "user_query": "Show it on my phone",
+    "ai_message": "On your phone it is the same module, sized for the screen you are holding. A notification brings you straight to lesson 1, and your progress syncs when you are back in coverage.",
+    "data_sources_used": [
+      "Learning Management System",
+      "SOP and Equipment Document Library"
+    ],
+    "suggested_chips": [
+      "Take the knowledge check",
+      "Open it as a full course"
+    ],
+    "confidence": 96,
+    "capability": "Proactive Intelligence"
+  },
+  "tech_greeting_passed": {
+    "ai_message": "Good afternoon, Marcus. Your PC-9 lockout is passed, 3 of 3, and it is on your LMS transcript. That leaves 2 required items, and 1 of them is overdue.\n\n[1] Your High-Pressure Equipment Safety cert expires August 12, 58 days left. A 36-minute renewal is lined up.\n[2] Hand and Finger Injury Prevention refresher. 20 minutes, 15 days overdue.\n\nField verification with Dana is tomorrow at the 6:30 AM safety meeting. Her sign-off is what rates you Proficient.",
+    "data_sources_used": [
+      "Learning Management System",
+      "Competency and Skills Matrix"
+    ],
+    "suggested_chips": [
+      "Renew my high-pressure cert",
+      "Show it in my LMS",
+      "Why was this assigned to me?"
+    ],
+    "confidence": 95,
+    "capability": "Proactive Intelligence"
+  },
+  "tech_greeting_scheduled": {
+    "ai_message": "Good afternoon, Marcus. Your PC-9 lockout is passed, 3 of 3, and it is on your LMS transcript. That leaves 2 required items, and 1 of them is overdue.\n\n[1] Your High-Pressure Equipment Safety renewal is on your calendar: four 9-minute lessons from June 29, then the field evaluation with Dana on July 24. The cert expires August 12, 58 days left.\n[2] Hand and Finger Injury Prevention refresher. 20 minutes, 15 days overdue.\n\nField verification with Dana is tomorrow at the 6:30 AM safety meeting. Her sign-off is what rates you Proficient.",
+    "data_sources_used": [
+      "Learning Management System",
+      "Competency and Skills Matrix"
+    ],
+    "suggested_chips": [
+      "Show it in my LMS",
+      "Why was this assigned to me?"
+    ],
+    "confidence": 95,
+    "capability": "Proactive Intelligence"
+  },
+  "__default__": {
+    "ai_message": "I didn't catch that one.\n\nI can open your PC-9 lockout module, run the knowledge check, show it in your LMS, explain why it was assigned to you, or set up your cert renewal.",
+    "suggested_chips": [
+      "Start my PC-9 lockout module",
+      "Why was this assigned to me?",
+      "Renew my high-pressure cert"
+    ],
+    "confidence": 55,
+    "capability": "Converged Conversation"
+  }
+}

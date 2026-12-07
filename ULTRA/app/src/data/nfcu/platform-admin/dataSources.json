@@ -1,0 +1,74 @@
+[
+  {
+    "id": "ds-pa-01",
+    "name": "Routing Log (Postgres)",
+    "status": "connected",
+    "description": "Per-turn routing decisions: the field-level sensitivity tag applied at Gate 1, the capability decision at Gate 2, and the outcome for every field and task. The source of truth for the Field Sovereignty Ledger — it is what proves member data resolved in-environment and that zero PII reached the frontier model.",
+    "icon": "database",
+    "lastSync": "2026-04-23T09:00:00",
+    "recordCount": 1840000
+  },
+  {
+    "id": "ds-pa-02",
+    "name": "LLM Usage Log",
+    "status": "connected",
+    "description": "Which tasks ran on the in-environment SLM and which escalated to the frontier model, with the justification for each escalation. Behind the frontier task share, the 88/12 token split, and the monthly usage view.",
+    "icon": "brain",
+    "lastSync": "2026-04-23T09:00:00",
+    "recordCount": 1120000
+  },
+  {
+    "id": "ds-pa-03",
+    "name": "KAG Knowledge Graph (Neo4j)",
+    "status": "connected",
+    "description": "The governance graph: field nodes, source-system nodes, and policy nodes (rules like DG-04 and DG-07) with their relationships. Decides what is sensitive and where it originates — classification by meaning, not keyword matching — and feeds the Gate 1 sovereignty decision.",
+    "icon": "shield",
+    "lastSync": "2026-04-23T08:55:00",
+    "recordCount": 128000
+  },
+  {
+    "id": "ds-pa-04",
+    "name": "LiteLLM Gateway",
+    "status": "connected",
+    "description": "The unified model gateway in front of the in-environment SLM and the frontier model (Claude Sonnet on Azure). Emits token counts, the SLM/frontier split, and per-task cost as each request is routed.",
+    "icon": "cpu",
+    "lastSync": "2026-04-23T09:00:00",
+    "recordCount": 2470000
+  },
+  {
+    "id": "ds-pa-05",
+    "name": "LiteLLM Cost Records (Postgres)",
+    "status": "connected",
+    "description": "Per-task and per-session cost with the SLM versus frontier split, plus the modelled all-frontier counterfactual used to measure what routing saves. Governs cost across every persona on the platform.",
+    "icon": "database",
+    "lastSync": "2026-04-23T09:00:00",
+    "recordCount": 2470000
+  },
+  {
+    "id": "ds-pa-06",
+    "name": "Agent Observability Log",
+    "status": "connected",
+    "description": "Per-turn record of every agent action: the query, the response, the context it used, its chain of thought, and the policy or business rule that governed it. Powers the single-pane observability view.",
+    "icon": "monitor",
+    "lastSync": "2026-04-23T09:00:00",
+    "recordCount": 512000
+  },
+  {
+    "id": "ds-pa-07",
+    "name": "Grafana (via API)",
+    "status": "connected",
+    "description": "Agent health and platform telemetry behind the observability dashboard.",
+    "icon": "monitor",
+    "lastSync": "2026-04-23T09:00:00",
+    "recordCount": 96000
+  },
+  {
+    "id": "ds-pa-08",
+    "name": "Model Registry",
+    "status": "connected",
+    "description": "The two models in production: the in-environment SLM (Azure) and the frontier model, Claude Sonnet (Azure), with versions, deployment environment, and routing eligibility.",
+    "icon": "cog",
+    "lastSync": "2026-04-23T06:00:00",
+    "recordCount": 2
+  }
+]

@@ -1,0 +1,137 @@
+[
+  {
+    "id": "ds-mdr-01",
+    "name": "Revenue Mart",
+    "status": "connected",
+    "description": "Deposits by tax type and fiscal period, conformed across legacy-era records and Tax Connect. The source of the revenue figure on the executive strip.",
+    "icon": "database",
+    "freshness": "Today, 6:15 AM",
+    "vendorAgnostic": true
+  },
+  {
+    "id": "ds-mdr-02",
+    "name": "Refund Mart",
+    "status": "connected",
+    "description": "The system of record for refunds issued: both systems, deduplicated for returns reissued during the transition.",
+    "icon": "database",
+    "freshness": "Today, 6:15 AM",
+    "vendorAgnostic": true
+  },
+  {
+    "id": "ds-mdr-03",
+    "name": "Collections Mart",
+    "status": "connected",
+    "description": "Open balances, payment plans, and contact history behind accounts receivable.",
+    "icon": "trending-up",
+    "freshness": "Today, 2:30 AM",
+    "vendorAgnostic": true
+  },
+  {
+    "id": "ds-mdr-04",
+    "name": "Legacy-Era Records (SMART, CACS)",
+    "status": "connected",
+    "description": "Records from the systems Tax Connect replaced on September 1, 2026: frozen and read-only, aligned to one taxpayer and one return in the conformed layer.",
+    "icon": "cog",
+    "freshness": "Frozen Aug 31",
+    "vendorAgnostic": true
+  },
+  {
+    "id": "ds-mdr-05",
+    "name": "Tax Connect Feed",
+    "status": "connected",
+    "description": "Returns, payments, and refunds from the Integrated Tax System, loaded hourly with contract tests on every release.",
+    "icon": "monitor",
+    "freshness": "Today, 6:10 AM",
+    "vendorAgnostic": true
+  },
+  {
+    "id": "ds-mdr-06",
+    "name": "COMStat Snapshot",
+    "status": "connected",
+    "description": "The figures in Friday's COMStat deck, kept so a reported number can be traced back to the load it came from.",
+    "icon": "file-text",
+    "freshness": "Friday, 2:00 PM",
+    "vendorAgnostic": true
+  },
+  {
+    "id": "ds-mdr-07",
+    "name": "Revenue Estimates Forecast",
+    "status": "connected",
+    "description": "The Bureau of Revenue Estimates' plan by tax type, the baseline for plan versus actual.",
+    "icon": "trending-up",
+    "freshness": "Friday",
+    "vendorAgnostic": true
+  },
+  {
+    "id": "ds-mdr-08",
+    "name": "Load Monitor",
+    "status": "connected",
+    "description": "Freshness and completeness checks on all 23 feeds, with dependent actions paused when a check fails.",
+    "icon": "shield-check",
+    "freshness": "Live",
+    "vendorAgnostic": true
+  },
+  {
+    "id": "ds-mdr-09",
+    "name": "Taxpayer Services Contact Data",
+    "status": "connected",
+    "description": "MyCOMConnect contacts on delinquent balances, the input to the early-contact lever in the receivables forecast.",
+    "icon": "users",
+    "freshness": "Today, 6:00 AM",
+    "vendorAgnostic": true
+  },
+  {
+    "id": "ds-mdr-10",
+    "name": "Payment History",
+    "status": "connected",
+    "description": "Payments on delinquent balances by age of balance, the history behind the receivables forecast and its confidence band.",
+    "icon": "trending-up",
+    "freshness": "Today, 2:30 AM",
+    "vendorAgnostic": true
+  },
+  {
+    "id": "ds-mdr-11",
+    "name": "Audit Log",
+    "status": "connected",
+    "description": "Who viewed, published, or changed a reported figure, and when. A published figure carries its source and its approver.",
+    "icon": "shield",
+    "freshness": "Live",
+    "vendorAgnostic": true
+  },
+  {
+    "id": "ds-mdr-12",
+    "name": "Finance Mart (FMIS)",
+    "status": "connected",
+    "description": "Spending, payments, and the ledger from FMIS, the state's accounting system of record: the R*STARS general ledger and ADPICS procurement and payments, conformed for spend against budget and the duplicate payment check. It stays the finance source until the new statewide ERP replaces FMIS.",
+    "icon": "database",
+    "freshness": "Today, 5:30 AM",
+    "vendorAgnostic": true
+  },
+  {
+    "id": "ds-mdr-13",
+    "name": "Budget Plan",
+    "status": "connected",
+    "description": "Each agency's annual appropriation and spending plan, the baseline for spend against budget.",
+    "icon": "file-text",
+    "freshness": "Fiscal year",
+    "vendorAgnostic": true
+  },
+  {
+    "id": "ds-mdr-14",
+    "name": "Vendor Records",
+    "status": "connected",
+    "description": "Vendor master records from ADPICS, checked for duplicates, inactivity, and missing tax IDs or addresses before they move to the new ERP.",
+    "icon": "users",
+    "freshness": "Today, 2:00 AM",
+    "vendorAgnostic": true
+  },
+  {
+    "id": "ds-mdr-15",
+    "name": "Data Catalog and Quality Rules",
+    "status": "connected",
+    "description": "Owners, lineage, and quality rules for each data area, the basis of the ERP data readiness score.",
+    "icon": "shield-check",
+    "freshness": "Today, 6:00 AM",
+    "vendorAgnostic": true
+  }
+]

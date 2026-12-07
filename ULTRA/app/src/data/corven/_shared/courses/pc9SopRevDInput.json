@@ -1,0 +1,418 @@
+{
+  "change": "pc9-sop-114-rev-d",
+  "procedure": {
+    "id": "CES-PP-SOP-114",
+    "title": "PC-9 Lockout/Tagout, Pressure-Pumping Units",
+    "issued": "Today, 9:12 AM by Pressure-Pumping Engineering",
+    "reason": "Issued after the Bakken near-miss review found a gauge-less bleed-down left residual pressure.",
+    "revC": [
+      {
+        "step": 1,
+        "text": "Notify the crew and the treater that the unit is coming down"
+      },
+      {
+        "step": 2,
+        "text": "Stop the pump from the PC-9 console and confirm zero rate"
+      },
+      {
+        "step": 3,
+        "text": "Close and lock the suction and discharge valves"
+      },
+      {
+        "step": 4,
+        "text": "Bleed the high-rate accumulator to zero before isolating control power."
+      },
+      {
+        "step": 5,
+        "text": "Isolate control power at the PC-9 cabinet disconnect"
+      },
+      {
+        "step": 6,
+        "text": "Isolate the engine"
+      },
+      {
+        "step": 7,
+        "text": "Apply your personal lock and tag at every isolation point"
+      },
+      {
+        "step": 8,
+        "text": "Try-out: attempt a start from the console and confirm no response"
+      }
+    ],
+    "revD": [
+      {
+        "step": 1,
+        "text": "Notify the crew and the treater that the unit is coming down"
+      },
+      {
+        "step": 2,
+        "text": "Stop the pump from the PC-9 console and confirm zero rate"
+      },
+      {
+        "step": 3,
+        "text": "Close and lock the suction and discharge valves"
+      },
+      {
+        "step": 4,
+        "text": "Bleed the high-rate accumulator to zero and confirm 0 psi on gauge PG-3 before isolating control power. Units with the high-rate accumulator package only."
+      },
+      {
+        "step": 5,
+        "text": "Isolate control power at the PC-9 cabinet disconnect"
+      },
+      {
+        "step": 6,
+        "text": "Isolate the engine"
+      },
+      {
+        "step": 7,
+        "text": "Apply your personal lock and tag at every isolation point"
+      },
+      {
+        "step": 8,
+        "text": "Try-out: attempt a start from the console and confirm no response"
+      }
+    ]
+  },
+  "course": {
+    "id": "pc9-lockout-tech",
+    "title": "PC-9 Lockout/Tagout, PP-417",
+    "version": "1.0",
+    "builtFrom": "CES-PP-SOP-114 rev C",
+    "lessons": [
+      {
+        "lesson": 1,
+        "title": "The step that matters"
+      },
+      {
+        "lesson": 2,
+        "title": "Your unit: PP-417 panel tour"
+      },
+      {
+        "lesson": 3,
+        "title": "Bleed the accumulator before control power"
+      },
+      {
+        "lesson": 4,
+        "title": "The full 8-step lockout"
+      },
+      {
+        "lesson": 5,
+        "title": "Tag, then try-out"
+      },
+      {
+        "lesson": 6,
+        "title": "Knowledge check"
+      }
+    ],
+    "slides": [
+      {
+        "id": "pc9-s01",
+        "lesson": 0,
+        "kind": "title",
+        "heading": "PC-9 Lockout/Tagout on your unit, PP-417",
+        "body": [
+          "12 minutes, 6 lessons",
+          "Built from CES-PP-SOP-114 rev C and the Midland yard PC-9",
+          "Starts with the step from May 12"
+        ],
+        "source": "CES-PP-SOP-114, rev C"
+      },
+      {
+        "id": "pc9-s02",
+        "lesson": 0,
+        "kind": "objectives",
+        "heading": "Three things you will be able to do",
+        "body": [
+          "Lock out the PC-9 in the right order, with the accumulator bled before control power",
+          "Prove the accumulator is bled before control power is isolated",
+          "Tag every isolation point and run a clean try-out"
+        ],
+        "source": "Course, Generated from lessons 1 to 5"
+      },
+      {
+        "id": "pc9-s03",
+        "lesson": 1,
+        "kind": "sequence",
+        "heading": "The step that matters",
+        "body": [
+          "May 12, PP-417, in the order it happened"
+        ],
+        "callout": "The right order is the other way round: bleed the accumulator, then isolate control power.",
+        "steps": [
+          {
+            "text": "Pump stopped, both valves closed and locked"
+          },
+          {
+            "n": 5,
+            "text": "Isolate control power at the PC-9 cabinet disconnect",
+            "fromSop": true
+          },
+          {
+            "n": 4,
+            "text": "Bleed the high-rate accumulator"
+          },
+          {
+            "text": "Residual pressure found on the valve actuators at try-out. Nobody was hurt."
+          }
+        ],
+        "source": "HSE-NM-2026-0512, CES-HSE-STD-009 section 3.1"
+      },
+      {
+        "id": "pc9-s04",
+        "lesson": 1,
+        "kind": "content",
+        "heading": "Why order matters on the PC-9",
+        "body": [
+          "The PC-9 vents the high-rate accumulator through its own control system",
+          "With control power off, the accumulator cannot vent",
+          "Stored pressure stays on the valve actuators"
+        ],
+        "callout": "Bleed first. Power second.",
+        "source": "PC-9-OM-07, section 7.4"
+      },
+      {
+        "id": "pc9-s05",
+        "lesson": 2,
+        "kind": "hotspot",
+        "heading": "Your unit: the five isolation points on PP-417",
+        "body": [
+          "Select each point, in the order you will use them"
+        ],
+        "hotspots": [
+          {
+            "n": 2,
+            "label": "Console",
+            "detail": "Stop the pump here and confirm zero rate. This is also where you run try-out."
+          },
+          {
+            "n": 3,
+            "label": "Valves",
+            "detail": "Suction and discharge. Close both and lock them."
+          },
+          {
+            "n": 4,
+            "label": "Accumulator",
+            "detail": "Bleed to zero. Do this before the cabinet."
+          },
+          {
+            "n": 5,
+            "label": "Disconnect",
+            "detail": "The PC-9 cabinet disconnect. Isolate control power only after the accumulator is bled."
+          },
+          {
+            "n": 6,
+            "label": "Engine",
+            "detail": "Isolate the engine last of the five."
+          }
+        ],
+        "source": "PC-9-OM-07, section 7.2, unit PP-417 photo set"
+      },
+      {
+        "id": "pc9-s06",
+        "lesson": 3,
+        "kind": "gauge",
+        "heading": "Bleed the accumulator, then control power",
+        "callout": "Bleed first. Power second.",
+        "steps": [
+          {
+            "n": 4,
+            "text": "Bleed the high-rate accumulator to zero before isolating control power.",
+            "fromSop": true
+          },
+          {
+            "n": 5,
+            "text": "Isolate control power at the PC-9 cabinet disconnect",
+            "fromSop": true
+          }
+        ],
+        "source": "CES-PP-SOP-114, step 4"
+      },
+      {
+        "id": "pc9-s07",
+        "lesson": 3,
+        "kind": "ordering",
+        "heading": "Practice: put steps 3 to 6 in order",
+        "body": [
+          "Select the steps in the order you would do them on the unit. Not scored."
+        ],
+        "steps": [
+          {
+            "n": 5,
+            "text": "Isolate control power at the PC-9 cabinet disconnect",
+            "fromSop": true
+          },
+          {
+            "n": 3,
+            "text": "Close and lock the suction and discharge valves",
+            "fromSop": true
+          },
+          {
+            "n": 6,
+            "text": "Isolate the engine",
+            "fromSop": true
+          },
+          {
+            "n": 4,
+            "text": "Bleed the high-rate accumulator to zero before isolating control power.",
+            "fromSop": true
+          }
+        ],
+        "source": "CES-PP-SOP-114, steps 3 to 6"
+      },
+      {
+        "id": "pc9-s08",
+        "lesson": 4,
+        "kind": "sequence",
+        "heading": "The full 8-step lockout",
+        "steps": [
+          {
+            "n": 1,
+            "text": "Notify the crew and the treater that the unit is coming down",
+            "fromSop": true
+          },
+          {
+            "n": 2,
+            "text": "Stop the pump from the PC-9 console and confirm zero rate",
+            "fromSop": true
+          },
+          {
+            "n": 3,
+            "text": "Close and lock the suction and discharge valves",
+            "fromSop": true
+          },
+          {
+            "n": 4,
+            "text": "Bleed the high-rate accumulator to zero before isolating control power.",
+            "fromSop": true
+          },
+          {
+            "n": 5,
+            "text": "Isolate control power at the PC-9 cabinet disconnect",
+            "fromSop": true
+          },
+          {
+            "n": 6,
+            "text": "Isolate the engine",
+            "fromSop": true
+          },
+          {
+            "n": 7,
+            "text": "Apply your personal lock and tag at every isolation point",
+            "fromSop": true
+          },
+          {
+            "n": 8,
+            "text": "Try-out: attempt a start from the console and confirm no response",
+            "fromSop": true
+          }
+        ],
+        "source": "CES-PP-SOP-114, steps 1 to 8"
+      },
+      {
+        "id": "pc9-s09",
+        "lesson": 5,
+        "kind": "content",
+        "heading": "Tag every isolation point, then try-out",
+        "body": [
+          "Your personal lock and tag go on every isolation point: valves, accumulator, cabinet and engine",
+          "Try-out: attempt a start from the console",
+          "No response means zero energy"
+        ],
+        "callout": "Locks and tags show what you did. Try-out shows it worked.",
+        "source": "CES-PP-SOP-114, steps 7 to 8"
+      },
+      {
+        "id": "pc9-s10",
+        "lesson": 5,
+        "kind": "content",
+        "heading": "If try-out fails",
+        "body": [
+          "If the console responds, stop work.",
+          "Keep everyone clear and call your crew supervisor before anyone attempts the lockout again.",
+          "Every isolation point is re-checked before the next try-out."
+        ],
+        "callout": "A response at the console means energy is still present somewhere.",
+        "source": "CES-PP-SOP-114, step 8, CES-HSE-STD-009 section 5"
+      },
+      {
+        "id": "pc9-s11",
+        "lesson": 5,
+        "kind": "summary",
+        "heading": "Three things to remember",
+        "body": [
+          "Bleed the accumulator before control power. Always in that order.",
+          "A quiet pump is not a bled accumulator.",
+          "Try-out is the proof. If the console responds, stop and call your supervisor."
+        ],
+        "source": "Course, Generated from lessons 1 to 5"
+      },
+      {
+        "id": "pc9-s12",
+        "lesson": 6,
+        "kind": "quiz",
+        "heading": "Question 1",
+        "question": 1,
+        "source": "Knowledge check, Generated from lessons 1 to 5"
+      },
+      {
+        "id": "pc9-s13",
+        "lesson": 6,
+        "kind": "quiz",
+        "heading": "Question 2",
+        "question": 2,
+        "source": "Knowledge check, Generated from lessons 1 to 5"
+      },
+      {
+        "id": "pc9-s14",
+        "lesson": 6,
+        "kind": "quiz",
+        "heading": "Question 3",
+        "question": 3,
+        "source": "Knowledge check, Generated from lessons 1 to 5"
+      },
+      {
+        "id": "pc9-s15",
+        "lesson": 6,
+        "kind": "result",
+        "heading": "Your result",
+        "source": "Learning Management System, Completion record"
+      }
+    ],
+    "knowledgeCheck": [
+      {
+        "question": 1,
+        "q": "You have stopped the pump and closed both valves. What comes next on the PC-9?",
+        "options": [
+          "Isolate control power at the cabinet",
+          "Bleed the high-rate accumulator to zero",
+          "Apply your lock and tag"
+        ],
+        "answer": 1,
+        "why": "With control power off the PC-9 cannot vent the accumulator, so stored pressure stays on the valve actuators."
+      },
+      {
+        "question": 2,
+        "q": "On PP-417, which isolation point comes straight after the suction and discharge valves?",
+        "options": [
+          "The PC-9 cabinet disconnect",
+          "The high-rate accumulator",
+          "The engine"
+        ],
+        "answer": 1,
+        "why": "Step 4 is the accumulator. Control power at the cabinet is step 5, after it."
+      },
+      {
+        "question": 3,
+        "q": "Try-out fails: the console still responds. What do you do?",
+        "options": [
+          "Stop, keep everyone clear and re-check each isolation point",
+          "Pull the tag and restart the sequence",
+          "Carry on, the valves are closed"
+        ],
+        "answer": 0,
+        "why": "A console response means energy is still present somewhere. Nobody works on the unit until try-out is clean."
+      }
+    ]
+  }
+}

@@ -1,0 +1,405 @@
+{
+  "scl_greeting": {
+    "ai_message": "Four things since your last look. Status and next steps leads the illustrative Family Law feedback. 13 of the 32 Court Experience Index measures have data at the Court today, and three sources wait on access. 11 of 33 feedback signals have no owner. And posted information at Stanley Mosk does not match what people find.",
+    "data_sources_used": [
+      "KPI values",
+      "KPI dictionary",
+      "S04 Kiosk feedback",
+      "S05 Text survey",
+      "S16 Public reviews",
+      "S15 Field audits"
+    ],
+    "suggested_chips": [
+      "Which KPIs are below target this month?",
+      "What is the loudest pain point in Family Law across all sources in the last three weeks?",
+      "What can't you answer yet?"
+    ],
+    "capability": "Proactive Intelligence"
+  },
+  "scl_s1": {
+    "user_query": "Which KPIs are below target this month?",
+    "ai_message": "Good morning, Mina. In the preview for September 2026, three of the KPIs that have a target sit below it. Under Accessibility and User Experience, the access index is 3.84 against a target of 4.1, and next-step clarity is 69.2% against a provisional 80%. Under Public Trust and Confidence, the feedback review rate is 59.3% against 90%. All three values are illustrative: none of these KPIs has a Court source yet, so they show what the scorecard will carry, not how the Court is performing. Their preview baselines were 3.54, 56.9% and 21.4%. Six other KPIs have preview values and no target yet. Want a slide for the SET update?",
+    "data_sources_used": [
+      "KPI values (Seed_KPI_Values)",
+      "KPI dictionary",
+      "Strategic Plan map"
+    ],
+    "suggested_chips": [
+      "Prepare a slide for the SET update",
+      "Where does next-step clarity come from?",
+      "Show me the trend by courthouse"
+    ],
+    "capability": "Converged Conversation"
+  },
+  "scl_a1_slide": {
+    "user_query": "Prepare a slide for the SET update",
+    "ai_message": "Drafted in PowerPoint layout: readiness first, then the three KPIs below target in the preview, labelled illustrative, and the six still waiting for a target. Nothing is saved until you approve; on approval it goes to the KPI project channel in Teams. One more thing, which you didn't ask about: I picked up a theme spike in Family Law.",
+    "data_sources_used": [
+      "KPI values (Seed_KPI_Values)",
+      "KPI dictionary",
+      "Strategic Plan map"
+    ],
+    "suggested_chips": [
+      "What is the loudest pain point in Family Law across all sources in the last three weeks?",
+      "Show the audit trail"
+    ],
+    "capability": "Automated Action"
+  },
+  "scl_s2": {
+    "user_query": "What is the loudest pain point in Family Law across all sources in the last three weeks?",
+    "ai_message": "Alert first: I picked up a spike before you asked. Since September 21 there are 16 illustrative Family Law feedback signals across three proposed channels (kiosk, a post-visit text survey and public reviews), and the loudest theme is status and next steps, with 6 of the 16. Four of those came through the kiosk, one by text and one in a public review. Wayfinding and signage is second with 4. This is the same theme the Phase 1 research found most often: people need to know their status and what happens next. Should I draft an email to the Family Law lead with the evidence attached?",
+    "data_sources_used": [
+      "S04 Kiosk feedback button",
+      "S05 Post-visit text survey",
+      "S16 Public reviews"
+    ],
+    "suggested_chips": [
+      "Draft the email to the Family Law lead",
+      "Where is next-step clarity lowest?",
+      "Show me the comments"
+    ],
+    "capability": "Proactive Intelligence"
+  },
+  "scl_a2_email": {
+    "user_query": "Draft the email to the Family Law lead",
+    "ai_message": "Drafted, with the six signals on this theme and the theme chart attached. It sends from Outlook only when you approve.",
+    "data_sources_used": [
+      "S04 Kiosk feedback button",
+      "S05 Post-visit text survey",
+      "S16 Public reviews"
+    ],
+    "suggested_chips": [
+      "Where is next-step clarity lowest, and what are people saying there?",
+      "Show the audit trail"
+    ],
+    "capability": "Automated Action"
+  },
+  "scl_s3": {
+    "user_query": "Where is next-step clarity lowest, and what are people saying there?",
+    "ai_message": "In the preview, Stanley Mosk reads 66.0% in September, against 69.2% across the four sample courthouses and a provisional 80% target. Here is what stands out, as a hypothesis to check rather than a finding: Mosk is also the fastest to serve, with a 39-minute median self-help wait, and has the lowest filing rejection rate at 13.7%. Speed may not be turning into clarity. People there say things like \"The letter says to wait for a hearing date but I never got one\" and \"Nobody explained proof of service until I was in front of the judge.\" Across the sample, the most repeated comment is \"I filed my papers and nobody told me what happens next.\" Every value and comment here is illustrative. Want me to set up a meeting with the Mosk self-help lead?",
+    "data_sources_used": [
+      "KPI values (K05, K11, K12)",
+      "S04 Kiosk feedback button",
+      "S05 Post-visit text survey"
+    ],
+    "suggested_chips": [
+      "Schedule a meeting with the Mosk self-help lead",
+      "Which feedback has no owner yet?",
+      "Compare Mosk to Long Beach"
+    ],
+    "capability": "Anomaly Detection"
+  },
+  "scl_a3_meeting": {
+    "user_query": "Schedule a meeting with the Mosk self-help lead",
+    "ai_message": "Drafted a 30-minute meeting with the Stanley Mosk self-help lead, with an agenda built from the numbers and the comments. The Outlook invite goes out when you approve.",
+    "data_sources_used": [
+      "KPI values (K05, K11, K12)",
+      "S04 Kiosk feedback button",
+      "S05 Post-visit text survey"
+    ],
+    "suggested_chips": [
+      "Which feedback has no owner yet?",
+      "Show the audit trail"
+    ],
+    "capability": "Automated Action"
+  },
+  "scl_s4": {
+    "user_query": "Which feedback has no owner yet?",
+    "ai_message": "11 of the 33 illustrative signals are still New, meaning nobody has reviewed or owned them. Four of the 11 are about wait times, and none of the wait-time signals has been picked up at all. That is why the feedback review rate preview sits at 59.3% against a 90% target. I can open a ServiceNow ticket for the wait-time theme, assign it to the self-help managing attorney, and draft a \"you said, we did\" note for when it is resolved. The ticket will carry the four signals, the KPI it affects and you as the approver.",
+    "data_sources_used": [
+      "S04 Kiosk feedback button",
+      "S05 Post-visit text survey",
+      "S16 Public reviews",
+      "Action log (fact_feedback_action)",
+      "S11 ServiceNow"
+    ],
+    "suggested_chips": [
+      "Open the ServiceNow ticket",
+      "Draft the \"you said, we did\" note",
+      "Show the audit trail"
+    ],
+    "capability": "Automated Action"
+  },
+  "scl_a4_ticket": {
+    "user_query": "Open the ServiceNow ticket",
+    "ai_message": "Approved and opened. SIM-0001 is assigned to the self-help managing attorney and carries the four wait-time signals, the KPI it affects (K32, feedback review rate) and you as the approver. The audit trail has the entry.",
+    "data_sources_used": [
+      "S04 Kiosk feedback button",
+      "S05 Post-visit text survey",
+      "S16 Public reviews",
+      "S11 ServiceNow"
+    ],
+    "suggested_chips": [
+      "Do our posted hours and room listings match reality?",
+      "Draft the \"you said, we did\" note",
+      "Show the audit trail"
+    ],
+    "capability": "Automated Action"
+  },
+  "scl_a4_note": {
+    "user_query": "Draft the \"you said, we did\" note",
+    "ai_message": "Drafted for status and next steps, citing the five signals on that theme that are already closed. The \"we did\" line is left for the theme owner: nothing is published until they confirm what changed. Approving saves the draft for them.",
+    "data_sources_used": [
+      "S04 Kiosk feedback button",
+      "S05 Post-visit text survey",
+      "S16 Public reviews",
+      "Action log (fact_feedback_action)"
+    ],
+    "suggested_chips": [
+      "Do our posted hours and room listings match reality?",
+      "Open the ServiceNow ticket",
+      "Show the audit trail"
+    ],
+    "capability": "Automated Action"
+  },
+  "scl_audit": {
+    "user_query": "Show the audit trail",
+    "ai_message": "Here is the audit trail: every action you approved in this session, with the evidence behind it and the KPI it affects. Drafts you have not approved are not on it, because nothing ran.",
+    "data_sources_used": [
+      "Action log (fact_feedback_action)"
+    ],
+    "suggested_chips": [
+      "Which feedback has no owner yet?",
+      "What can't you answer yet?"
+    ],
+    "capability": "Automated Action"
+  },
+  "scl_s5": {
+    "user_query": "Do our posted hours and room listings match reality?",
+    "ai_message": "Mostly, but not everywhere. Public information accuracy is the share of what the Court tells the public (website, phone, counter and signage) that is correct and current, checked by field audit. Audits are not run on a schedule yet, so these values are illustrative: 85.9% across the four sample courthouses in the latest quarter, Stanley Mosk 82.1% and Long Beach 90.4%. Field observation gives a Court example: restroom signage contradicted itself, and one room answered to five different service names. In the illustrative feedback, two people said the posted hours did not match, and two said the room on their notice was not on the directory screen. Want me to create a field audit task for Mosk?",
+    "data_sources_used": [
+      "S15 Field audits",
+      "S04 Kiosk feedback button",
+      "S05 Post-visit text survey",
+      "S16 Public reviews"
+    ],
+    "suggested_chips": [
+      "Create a field audit task for Mosk",
+      "Which data is waiting on access?",
+      "Which items failed most?"
+    ],
+    "capability": "Friction Observability"
+  },
+  "scl_a5_audit": {
+    "user_query": "Create a field audit task for Mosk",
+    "ai_message": "Drafted the field audit task for Stanley Mosk: posted hours on every door against the website, and every courtroom on a hearing notice against the directory screen. It is assigned to the CX program's field audit team when you approve.",
+    "data_sources_used": [
+      "S15 Field audits",
+      "S04 Kiosk feedback button",
+      "S05 Post-visit text survey",
+      "S16 Public reviews"
+    ],
+    "suggested_chips": [
+      "Which data is waiting on access?",
+      "Show the audit trail"
+    ],
+    "capability": "Automated Action"
+  },
+  "scl_s6": {
+    "user_query": "Which data is waiting on access?",
+    "ai_message": "Three sources exist but are not shared yet. Kiosk feedback and the data warehouse are controlled by IT, and judicial officer data needs a liaison agreement. Across the Court Experience Index, 13 of 32 measures have data at the Court, 13 exist but are not shared or need confirming, and 6 are not collected. You are the accountable owner for the KPI program; every system owner beneath you is still to be confirmed. Should I draft an access request to IT for the kiosk and warehouse data?",
+    "data_sources_used": [
+      "Data source registry",
+      "Court Experience Index measures"
+    ],
+    "suggested_chips": [
+      "Request access from IT",
+      "Which KPIs are early warnings for case delay risk?",
+      "How much of the index rests on data today?"
+    ],
+    "capability": "Friction Observability"
+  },
+  "scl_a6_access": {
+    "user_query": "Request access from IT",
+    "ai_message": "Drafted a request to IT for read access to the kiosk feedback export and the data warehouse, naming the KPIs and index measures each would feed and you as the accountable owner. It sends from Outlook when you approve.",
+    "data_sources_used": [
+      "Data source registry"
+    ],
+    "suggested_chips": [
+      "Which KPIs are early warnings for case delay risk?",
+      "Show the audit trail"
+    ],
+    "capability": "Automated Action"
+  },
+  "scl_s7": {
+    "user_query": "Which KPIs are early warnings for case delay risk?",
+    "ai_message": "Four KPIs in the dictionary are paired with case delay risk: next-step clarity, repeat visit rate, filing rejection rate and trial date certainty. Two have preview values. Next-step clarity would be the strongest early signal because it moves before a hearing is missed: when people do not know what happens next, they miss steps like service of process, which self-help staff describe. Filing rejections read 15.5% in the illustrative preview, from each division's case management system. Repeat visit rate and trial date certainty are in the model but not yet in the data. Want me to add this pairing to the next risk register review?",
+    "data_sources_used": [
+      "KPI dictionary",
+      "S18 Enterprise risk register"
+    ],
+    "suggested_chips": [
+      "Add the pairing to the risk register review",
+      "Show all KPI to KRI pairings",
+      "What can't you answer yet?"
+    ],
+    "capability": "Predictive Intelligence"
+  },
+  "scl_a7_risk": {
+    "user_query": "Add the pairing to the risk register review",
+    "ai_message": "Drafted an agenda item for the next risk register review that pairs the four KPIs with case delay risk, two seeded and two still to collect. It is added when you approve.",
+    "data_sources_used": [
+      "KPI dictionary",
+      "S18 Enterprise risk register"
+    ],
+    "suggested_chips": [
+      "What can't you answer yet?",
+      "Show the audit trail"
+    ],
+    "capability": "Automated Action"
+  },
+  "scl_s8": {
+    "user_query": "What can't you answer yet?",
+    "ai_message": "Here is the edge of my evidence. Nothing systematic captures court user feedback yet: the post-visit survey and the Access and Fairness survey do not run, so next-step clarity, satisfaction and the access index carry illustrative previews. Kiosk feedback exists but is not shared, because IT controls it. Field audits are not run on a schedule. Public phone lines, LACourtConnect and the Court Commons outreach logs are still to be confirmed. Of the 38 KPIs in the dictionary, 14 have data that exists today, 4 partially, 12 have no source yet and 8 are to be confirmed. I can add the missing sources to the data roadmap.",
+    "data_sources_used": [
+      "Data source registry (Data_Sources)",
+      "KPI dictionary"
+    ],
+    "suggested_chips": [
+      "Add the missing sources to the data roadmap",
+      "Who owns the kiosk data?",
+      "Export the registry"
+    ],
+    "capability": "Friction Observability"
+  },
+  "scl_a8_roadmap": {
+    "user_query": "Add the missing sources to the data roadmap",
+    "ai_message": "Drafted the roadmap entry for the sources the Court does not collect yet, has not confirmed, or cannot reach yet, each with its owner to be confirmed under you. It is saved to the KPI project workspace when you approve. Ask me about any KPI in the dictionary: I will answer with its source, or tell you plainly that I can't.",
+    "data_sources_used": [
+      "Data source registry (Data_Sources)",
+      "KPI dictionary"
+    ],
+    "suggested_chips": [
+      "What's next-step clarity at Long Beach?",
+      "How has the feedback review rate trended?",
+      "Show the audit trail"
+    ],
+    "capability": "Automated Action"
+  },
+  "scl_trend_courthouse": {
+    "user_query": "Show me the trend by courthouse",
+    "ai_message": "Here are the three KPIs below target in the preview, by sample courthouse over the last twelve months. It is an illustrative trend, so I won't read a direction into it; the lines show what the Court will be able to see once the sources exist.",
+    "data_sources_used": [
+      "KPI values (Seed_KPI_Values)",
+      "KPI dictionary"
+    ],
+    "suggested_chips": [
+      "Prepare a slide for the SET update",
+      "What is the loudest pain point in Family Law across all sources in the last three weeks?"
+    ],
+    "capability": "Converged Conversation"
+  },
+  "scl_comments": {
+    "user_query": "Show me the comments",
+    "ai_message": "Here are the 16 illustrative Family Law signals since September 21, newest first. Six are about status and next steps.",
+    "data_sources_used": [
+      "S04 Kiosk feedback button",
+      "S05 Post-visit text survey",
+      "S16 Public reviews"
+    ],
+    "suggested_chips": [
+      "Draft the email to the Family Law lead",
+      "Where is next-step clarity lowest, and what are people saying there?"
+    ],
+    "capability": "Proactive Intelligence"
+  },
+  "scl_compare": {
+    "user_query": "Compare Mosk to Long Beach",
+    "ai_message": "Side by side for September, as a prompt for discussion. In the preview, Long Beach reads higher on next-step clarity (71.3% against Mosk's 66.0%) and information accuracy (90.4% against 82.1%); Mosk serves faster and rejects fewer filings. One hypothesis to check is what people are told after they file. Long Beach also has a practice worth sharing: its public and employee entry lanes move at the same time. All values are illustrative.",
+    "data_sources_used": [
+      "KPI values (Seed_KPI_Values)"
+    ],
+    "suggested_chips": [
+      "Schedule a meeting with the Mosk self-help lead",
+      "Which feedback has no owner yet?"
+    ],
+    "capability": "Anomaly Detection"
+  },
+  "scl_failed_items": {
+    "user_query": "Which items failed most?",
+    "ai_message": "I can't rank audit items yet: the field audit seed records accuracy per courthouse, not per item. The comments point at two item types, posted hours (two comments) and room listings on the directory screen (two comments). An item-level checklist in the Mosk audit would answer this properly.",
+    "data_sources_used": [
+      "S15 Field audits",
+      "S04 Kiosk feedback button",
+      "S05 Post-visit text survey",
+      "S16 Public reviews"
+    ],
+    "suggested_chips": [
+      "Create a field audit task for Mosk",
+      "Which data is waiting on access?"
+    ],
+    "capability": "Friction Observability"
+  },
+  "scl_coverage": {
+    "user_query": "How much of the index rests on data today?",
+    "ai_message": "Less than half, which is why the overall score is a preview. 13 of the 32 measures have data at the Court today, 13 exist but are not shared or need confirming, and 6 are not collected. In this prototype, one input is Court data (every one of the EPMO's 114 projects is tied to a focus area) and the other 12 values are illustrative. The digital voice has no data yet at all.",
+    "data_sources_used": [
+      "Court Experience Index measures",
+      "Data source registry"
+    ],
+    "suggested_chips": [
+      "Which data is waiting on access?",
+      "Export the registry"
+    ],
+    "capability": "Friction Observability"
+  },
+  "scl_all_pairings": {
+    "user_query": "Show all KPI to KRI pairings",
+    "ai_message": "Here is every risk indicator the dictionary pairs with a KPI, and whether each KPI's data exists today. Most pairings lean on data the Court does not collect yet, which is why the roadmap matters.",
+    "data_sources_used": [
+      "KPI dictionary",
+      "S18 Enterprise risk register"
+    ],
+    "suggested_chips": [
+      "Add the pairing to the risk register review",
+      "What can't you answer yet?"
+    ],
+    "capability": "Predictive Intelligence"
+  },
+  "scl_kiosk_owner": {
+    "user_query": "Who owns the kiosk data?",
+    "ai_message": "Nobody is named yet. Kiosk feedback exists but is not shared: IT controls the data. It is a digital measure in the Court Experience Index, and its owner is to be confirmed under you. A read-only export would let real kiosk feedback replace the illustrative signals.",
+    "data_sources_used": [
+      "Data source registry (Data_Sources)"
+    ],
+    "suggested_chips": [
+      "Request access from IT",
+      "Export the registry"
+    ],
+    "capability": "Friction Observability"
+  },
+  "scl_export": {
+    "user_query": "Export the registry",
+    "ai_message": "The registry export is ready: all 24 sources, grouped by department, with owner, status and the KPIs each one feeds.",
+    "data_sources_used": [
+      "Data source registry (Data_Sources)"
+    ],
+    "suggested_chips": [
+      "Add the missing sources to the data roadmap",
+      "Show the audit trail"
+    ],
+    "capability": "Automated Action"
+  },
+  "scl_restart": {
+    "user_query": "Start the demo again",
+    "ai_message": "Starting over. Every draft and approval from the last run is cleared. Four things since your last look: status and next steps leads the illustrative Family Law feedback, 13 of 32 index measures have data today, 11 of 33 feedback signals have no owner, and posted information at Stanley Mosk does not match what people find.",
+    "data_sources_used": [
+      "KPI values",
+      "KPI dictionary"
+    ],
+    "suggested_chips": [
+      "Which KPIs are below target this month?",
+      "What can't you answer yet?"
+    ],
+    "capability": "Proactive Intelligence"
+  },
+  "__default__": {
+    "ai_message": "I can't answer that from today's data. I can answer for any KPI in the dictionary: its value at each sample courthouse, its trend, its target, and where it comes from. Or start with one of these.",
+    "data_sources_used": [],
+    "suggested_chips": [
+      "Which KPIs are below target this month?",
+      "Where does next-step clarity come from?",
+      "What can't you answer yet?"
+    ]
+  }
+}

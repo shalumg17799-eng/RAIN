@@ -1,0 +1,1213 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`shared pages render identically per persona > amisa/amisa_director 1`] = `
+{
+  "actionDiagram": "bd317f6f4a",
+  "agentInventory": "fc48bf85ea",
+  "agentObservability": "d20ba27473",
+  "anomalyDiagram": "99ccdb4b30",
+  "dataSources": "1f01b4af7c",
+  "governance": "ad1a510b97",
+  "journey": "38e3fb3ec3",
+  "myReports": "27c75c1240",
+  "predictiveDiagram": "8d1b4d680d",
+  "proactiveDiagram": "d0f19d48b9",
+  "risk": "d2d4c6de52",
+  "segmentationDiagram": "1154e8f636",
+  "stats": "12bad8ce3f",
+  "talkToDataDiagram": "25f534a261",
+}
+`;
+
+exports[`shared pages render identically per persona > amisa/amisa_hr 1`] = `
+{
+  "actionDiagram": "bd317f6f4a",
+  "agentInventory": "fc48bf85ea",
+  "agentObservability": "d20ba27473",
+  "anomalyDiagram": "99ccdb4b30",
+  "dataSources": "66ddbe812a",
+  "governance": "ad1a510b97",
+  "journey": "38e3fb3ec3",
+  "myReports": "aa776c8e0f",
+  "predictiveDiagram": "8d1b4d680d",
+  "proactiveDiagram": "d0f19d48b9",
+  "risk": "d2d4c6de52",
+  "segmentationDiagram": "1154e8f636",
+  "stats": "da39a3ee5e",
+  "talkToDataDiagram": "25f534a261",
+}
+`;
+
+exports[`shared pages render identically per persona > aramco/aramco_complex_manager 1`] = `
+{
+  "actionDiagram": "91b9ab1a38",
+  "agentInventory": "fc48bf85ea",
+  "agentObservability": "d20ba27473",
+  "anomalyDiagram": "c99f4681d4",
+  "dataSources": "d95848bd72",
+  "governance": "ad1a510b97",
+  "journey": "38e3fb3ec3",
+  "myReports": "aa776c8e0f",
+  "predictiveDiagram": "4980a9a2bf",
+  "proactiveDiagram": "6d3e9ab04f",
+  "risk": "d2d4c6de52",
+  "segmentationDiagram": "843c2b03b7",
+  "stats": "1a94940804",
+  "talkToDataDiagram": "f6995ab2b9",
+}
+`;
+
+exports[`shared pages render identically per persona > aramco/aramco_hse_gm 1`] = `
+{
+  "actionDiagram": "91b9ab1a38",
+  "agentInventory": "fc48bf85ea",
+  "agentObservability": "d20ba27473",
+  "anomalyDiagram": "c99f4681d4",
+  "dataSources": "d95848bd72",
+  "governance": "ad1a510b97",
+  "journey": "38e3fb3ec3",
+  "myReports": "aa776c8e0f",
+  "predictiveDiagram": "4980a9a2bf",
+  "proactiveDiagram": "6d3e9ab04f",
+  "risk": "d2d4c6de52",
+  "segmentationDiagram": "843c2b03b7",
+  "stats": "d6f780e570",
+  "talkToDataDiagram": "f6995ab2b9",
+}
+`;
+
+exports[`shared pages render identically per persona > aramco/aramco_permit_issuer 1`] = `
+{
+  "actionDiagram": "91b9ab1a38",
+  "agentInventory": "fc48bf85ea",
+  "agentObservability": "d20ba27473",
+  "anomalyDiagram": "c99f4681d4",
+  "dataSources": "d95848bd72",
+  "governance": "ad1a510b97",
+  "journey": "38e3fb3ec3",
+  "myReports": "aa776c8e0f",
+  "predictiveDiagram": "4980a9a2bf",
+  "proactiveDiagram": "6d3e9ab04f",
+  "risk": "d2d4c6de52",
+  "segmentationDiagram": "843c2b03b7",
+  "stats": "7aa83e0ccb",
+  "talkToDataDiagram": "f6995ab2b9",
+}
+`;
+
+exports[`shared pages render identically per persona > aramco/aramco_shift_supervisor 1`] = `
+{
+  "actionDiagram": "91b9ab1a38",
+  "agentInventory": "fc48bf85ea",
+  "agentObservability": "d20ba27473",
+  "anomalyDiagram": "c99f4681d4",
+  "dataSources": "d95848bd72",
+  "governance": "ad1a510b97",
+  "journey": "38e3fb3ec3",
+  "myReports": "aa776c8e0f",
+  "predictiveDiagram": "4980a9a2bf",
+  "proactiveDiagram": "6d3e9ab04f",
+  "risk": "d2d4c6de52",
+  "segmentationDiagram": "843c2b03b7",
+  "stats": "76760688c3",
+  "talkToDataDiagram": "f6995ab2b9",
+}
+`;
+
+exports[`shared pages render identically per persona > att/att_billing_operator 1`] = `
+{
+  "actionDiagram": "1bc8f09dc6",
+  "agentInventory": "fc48bf85ea",
+  "agentObservability": "d20ba27473",
+  "anomalyDiagram": "be65de7eaf",
+  "dataSources": "5a34c84106",
+  "governance": "ad1a510b97",
+  "journey": "38e3fb3ec3",
+  "myReports": "aa776c8e0f",
+  "predictiveDiagram": "0f6d97d473",
+  "proactiveDiagram": "388631f0e5",
+  "risk": "d2d4c6de52",
+  "segmentationDiagram": "44b869eb49",
+  "stats": "f109d7133f",
+  "talkToDataDiagram": "bcb7e74506",
+}
+`;
+
+exports[`shared pages render identically per persona > att/att_platform_admin 1`] = `
+{
+  "actionDiagram": "1bc8f09dc6",
+  "agentInventory": "fc48bf85ea",
+  "agentObservability": "4a98d73bb7",
+  "anomalyDiagram": "be65de7eaf",
+  "dataSources": "5a34c84106",
+  "governance": "ad1a510b97",
+  "journey": "38e3fb3ec3",
+  "myReports": "aa776c8e0f",
+  "predictiveDiagram": "0f6d97d473",
+  "proactiveDiagram": "388631f0e5",
+  "risk": "d2d4c6de52",
+  "segmentationDiagram": "44b869eb49",
+  "stats": "368cb39f20",
+  "talkToDataDiagram": "bcb7e74506",
+}
+`;
+
+exports[`shared pages render identically per persona > corven/corven_instructional_designer 1`] = `
+{
+  "actionDiagram": "db28a22be2",
+  "agentInventory": "fc48bf85ea",
+  "agentObservability": "d20ba27473",
+  "anomalyDiagram": "0b9f545eab",
+  "dataSources": "24a866f8f0",
+  "governance": "ad1a510b97",
+  "journey": "38e3fb3ec3",
+  "myReports": "aa776c8e0f",
+  "predictiveDiagram": "d909cbd4a1",
+  "proactiveDiagram": "6182d6646f",
+  "risk": "d2d4c6de52",
+  "segmentationDiagram": "7be2d30db4",
+  "stats": "67719e3865",
+  "talkToDataDiagram": "f3d78264d1",
+}
+`;
+
+exports[`shared pages render identically per persona > corven/corven_ld_director 1`] = `
+{
+  "actionDiagram": "db28a22be2",
+  "agentInventory": "fc48bf85ea",
+  "agentObservability": "d20ba27473",
+  "anomalyDiagram": "0b9f545eab",
+  "dataSources": "24a866f8f0",
+  "governance": "ad1a510b97",
+  "journey": "38e3fb3ec3",
+  "myReports": "aa776c8e0f",
+  "predictiveDiagram": "d909cbd4a1",
+  "proactiveDiagram": "6182d6646f",
+  "risk": "d2d4c6de52",
+  "segmentationDiagram": "7be2d30db4",
+  "stats": "3335a8bab0",
+  "talkToDataDiagram": "f3d78264d1",
+}
+`;
+
+exports[`shared pages render identically per persona > corven/corven_technician 1`] = `
+{
+  "actionDiagram": "db28a22be2",
+  "agentInventory": "fc48bf85ea",
+  "agentObservability": "d20ba27473",
+  "anomalyDiagram": "0b9f545eab",
+  "dataSources": "24a866f8f0",
+  "governance": "ad1a510b97",
+  "journey": "38e3fb3ec3",
+  "myReports": "aa776c8e0f",
+  "predictiveDiagram": "d909cbd4a1",
+  "proactiveDiagram": "6182d6646f",
+  "risk": "d2d4c6de52",
+  "segmentationDiagram": "7be2d30db4",
+  "stats": "da39a3ee5e",
+  "talkToDataDiagram": "f3d78264d1",
+}
+`;
+
+exports[`shared pages render identically per persona > doit/doit_admin 1`] = `
+{
+  "actionDiagram": "64dd41f59c",
+  "agentInventory": "fc48bf85ea",
+  "agentObservability": "d20ba27473",
+  "anomalyDiagram": "96fb696258",
+  "dataSources": "52f2e2ba1e",
+  "governance": "ad1a510b97",
+  "journey": "38e3fb3ec3",
+  "myReports": "1ea45982f8",
+  "predictiveDiagram": "219003c00e",
+  "proactiveDiagram": "f0e5f09822",
+  "risk": "d2d4c6de52",
+  "segmentationDiagram": "296649611b",
+  "stats": "041f8db8f1",
+  "talkToDataDiagram": "59708b5648",
+}
+`;
+
+exports[`shared pages render identically per persona > doit/doit_author 1`] = `
+{
+  "actionDiagram": "64dd41f59c",
+  "agentInventory": "fc48bf85ea",
+  "agentObservability": "d20ba27473",
+  "anomalyDiagram": "96fb696258",
+  "dataSources": "52f2e2ba1e",
+  "governance": "ad1a510b97",
+  "journey": "38e3fb3ec3",
+  "myReports": "6ce6f21936",
+  "predictiveDiagram": "219003c00e",
+  "proactiveDiagram": "f0e5f09822",
+  "risk": "d2d4c6de52",
+  "segmentationDiagram": "296649611b",
+  "stats": "f5e587ae85",
+  "talkToDataDiagram": "59708b5648",
+}
+`;
+
+exports[`shared pages render identically per persona > doit/doit_resident 1`] = `
+{
+  "actionDiagram": "64dd41f59c",
+  "agentInventory": "fc48bf85ea",
+  "agentObservability": "d20ba27473",
+  "anomalyDiagram": "96fb696258",
+  "dataSources": "440a4ff7c8",
+  "governance": "ad1a510b97",
+  "journey": "38e3fb3ec3",
+  "myReports": "aa776c8e0f",
+  "predictiveDiagram": "219003c00e",
+  "proactiveDiagram": "f0e5f09822",
+  "risk": "d2d4c6de52",
+  "segmentationDiagram": "296649611b",
+  "stats": "da39a3ee5e",
+  "talkToDataDiagram": "59708b5648",
+}
+`;
+
+exports[`shared pages render identically per persona > esfcu/esfcu_ceo 1`] = `
+{
+  "actionDiagram": "436f9fbdd0",
+  "agentInventory": "fc48bf85ea",
+  "agentObservability": "d20ba27473",
+  "anomalyDiagram": "539cdbf67a",
+  "dataSources": "c40d10d36c",
+  "governance": "ad1a510b97",
+  "journey": "92040ae6fc",
+  "myReports": "aa776c8e0f",
+  "predictiveDiagram": "de0292c455",
+  "proactiveDiagram": "3c64eddc90",
+  "risk": "b049639356",
+  "segmentationDiagram": "10bd872d97",
+  "stats": "efa7c86a88",
+  "talkToDataDiagram": "3cc4641a72",
+}
+`;
+
+exports[`shared pages render identically per persona > esfcu/esfcu_cro 1`] = `
+{
+  "actionDiagram": "436f9fbdd0",
+  "agentInventory": "fc48bf85ea",
+  "agentObservability": "d20ba27473",
+  "anomalyDiagram": "539cdbf67a",
+  "dataSources": "bfc86a3bac",
+  "governance": "ad1a510b97",
+  "journey": "38e3fb3ec3",
+  "myReports": "aa776c8e0f",
+  "predictiveDiagram": "de0292c455",
+  "proactiveDiagram": "3c64eddc90",
+  "risk": "cafcbd7600",
+  "segmentationDiagram": "10bd872d97",
+  "stats": "2a35c05416",
+  "talkToDataDiagram": "3cc4641a72",
+}
+`;
+
+exports[`shared pages render identically per persona > financial_services/cx 1`] = `
+{
+  "actionDiagram": "87ab604f96",
+  "agentInventory": "fc48bf85ea",
+  "agentObservability": "d20ba27473",
+  "anomalyDiagram": "8a04fd6ab5",
+  "contextPanel1": "be2c606c96",
+  "contextPanel2": "146871a13b",
+  "dataSources": "e7c1f6a53d",
+  "governance": "ad1a510b97",
+  "journey": "100c2205a3",
+  "myReports": "aa776c8e0f",
+  "predictiveDiagram": "80c84cf1ad",
+  "proactiveDiagram": "2cd6c570ab",
+  "risk": "85f325aa8b",
+  "segmentationDiagram": "6042e204d0",
+  "stats": "04d32dd2d1",
+  "talkToDataDiagram": "a302ecc6da",
+}
+`;
+
+exports[`shared pages render identically per persona > financial_services/ops 1`] = `
+{
+  "actionDiagram": "87ab604f96",
+  "agentInventory": "fc48bf85ea",
+  "agentObservability": "d20ba27473",
+  "anomalyDiagram": "8a04fd6ab5",
+  "contextPanel1": "b0bde0afb8",
+  "contextPanel2": "87935e8df7",
+  "contextPanel3": "ca699d77c8",
+  "contextPanel4": "b8e51f579a",
+  "dataSources": "6292abac37",
+  "governance": "ad1a510b97",
+  "journey": "100c2205a3",
+  "myReports": "aa776c8e0f",
+  "predictiveDiagram": "80c84cf1ad",
+  "proactiveDiagram": "2cd6c570ab",
+  "risk": "85f325aa8b",
+  "segmentationDiagram": "6042e204d0",
+  "stats": "15f993bb67",
+  "talkToDataDiagram": "a302ecc6da",
+}
+`;
+
+exports[`shared pages render identically per persona > financial_services/retention 1`] = `
+{
+  "actionDiagram": "87ab604f96",
+  "agentInventory": "fc48bf85ea",
+  "agentObservability": "d20ba27473",
+  "anomalyDiagram": "8a04fd6ab5",
+  "contextPanel1": "2ace9d979f",
+  "contextPanel2": "6e85320462",
+  "dataSources": "eded5408cf",
+  "governance": "ad1a510b97",
+  "journey": "100c2205a3",
+  "myReports": "aa776c8e0f",
+  "predictiveDiagram": "80c84cf1ad",
+  "proactiveDiagram": "2cd6c570ab",
+  "risk": "85f325aa8b",
+  "segmentationDiagram": "6042e204d0",
+  "stats": "a2c7f73fd1",
+  "talkToDataDiagram": "a302ecc6da",
+}
+`;
+
+exports[`shared pages render identically per persona > financial_services/risk 1`] = `
+{
+  "actionDiagram": "87ab604f96",
+  "agentInventory": "fc48bf85ea",
+  "agentObservability": "d20ba27473",
+  "anomalyDiagram": "8a04fd6ab5",
+  "contextPanel1": "1cf6e298d5",
+  "contextPanel2": "321bec7629",
+  "dataSources": "e520f4f2aa",
+  "governance": "ad1a510b97",
+  "journey": "100c2205a3",
+  "myReports": "aa776c8e0f",
+  "predictiveDiagram": "80c84cf1ad",
+  "proactiveDiagram": "2cd6c570ab",
+  "risk": "85f325aa8b",
+  "segmentationDiagram": "6042e204d0",
+  "stats": "b45b460d01",
+  "talkToDataDiagram": "a302ecc6da",
+}
+`;
+
+exports[`shared pages render identically per persona > lyte_fiber/lyte_cx 1`] = `
+{
+  "actionDiagram": "957533fded",
+  "agentInventory": "fc48bf85ea",
+  "agentObservability": "d20ba27473",
+  "anomalyDiagram": "e02874f8d7",
+  "dataSources": "6a1397d181",
+  "governance": "ad1a510b97",
+  "journey": "38e3fb3ec3",
+  "myReports": "aa776c8e0f",
+  "predictiveDiagram": "532b766d90",
+  "proactiveDiagram": "29316595f9",
+  "risk": "d2d4c6de52",
+  "segmentationDiagram": "6e74fc7e1b",
+  "stats": "bcf6a42d64",
+  "talkToDataDiagram": "d8c65f88f8",
+}
+`;
+
+exports[`shared pages render identically per persona > lyte_fiber/lyte_planning 1`] = `
+{
+  "actionDiagram": "957533fded",
+  "agentInventory": "fc48bf85ea",
+  "agentObservability": "d20ba27473",
+  "anomalyDiagram": "e02874f8d7",
+  "dataSources": "6a1397d181",
+  "governance": "ad1a510b97",
+  "journey": "38e3fb3ec3",
+  "myReports": "aa776c8e0f",
+  "predictiveDiagram": "532b766d90",
+  "proactiveDiagram": "29316595f9",
+  "risk": "d2d4c6de52",
+  "segmentationDiagram": "6e74fc7e1b",
+  "stats": "b1b8ff9565",
+  "talkToDataDiagram": "d8c65f88f8",
+}
+`;
+
+exports[`shared pages render identically per persona > lyte_fiber/lyte_revenue 1`] = `
+{
+  "actionDiagram": "957533fded",
+  "agentInventory": "fc48bf85ea",
+  "agentObservability": "d20ba27473",
+  "anomalyDiagram": "e02874f8d7",
+  "dataSources": "6a1397d181",
+  "governance": "ad1a510b97",
+  "journey": "38e3fb3ec3",
+  "myReports": "aa776c8e0f",
+  "predictiveDiagram": "532b766d90",
+  "proactiveDiagram": "29316595f9",
+  "risk": "d2d4c6de52",
+  "segmentationDiagram": "6e74fc7e1b",
+  "stats": "2a7b6eb26e",
+  "talkToDataDiagram": "d8c65f88f8",
+}
+`;
+
+exports[`shared pages render identically per persona > md_comptroller/md_comptroller_comms 1`] = `
+{
+  "actionDiagram": "6df6f38424",
+  "agentInventory": "fc48bf85ea",
+  "agentObservability": "d20ba27473",
+  "anomalyDiagram": "8006a4d0f4",
+  "dataSources": "9c8339afd1",
+  "governance": "ad1a510b97",
+  "journey": "38e3fb3ec3",
+  "myReports": "aa776c8e0f",
+  "predictiveDiagram": "c002d26dfd",
+  "proactiveDiagram": "9a47f51f4a",
+  "risk": "d2d4c6de52",
+  "segmentationDiagram": "e18867233b",
+  "stats": "152873ecd7",
+  "talkToDataDiagram": "40bb7b4335",
+}
+`;
+
+exports[`shared pages render identically per persona > md_comptroller/md_comptroller_fraud 1`] = `
+{
+  "actionDiagram": "11fb8494d6",
+  "agentInventory": "fc48bf85ea",
+  "agentObservability": "d20ba27473",
+  "anomalyDiagram": "395f3d9e54",
+  "dataSources": "e59eb494f5",
+  "governance": "ad1a510b97",
+  "journey": "38e3fb3ec3",
+  "myReports": "aa776c8e0f",
+  "predictiveDiagram": "6651c162ce",
+  "proactiveDiagram": "132df46d2f",
+  "risk": "d2d4c6de52",
+  "segmentationDiagram": "904f172a12",
+  "stats": "b70c5ef597",
+  "talkToDataDiagram": "303f667a46",
+}
+`;
+
+exports[`shared pages render identically per persona > md_comptroller/md_comptroller_revops 1`] = `
+{
+  "actionDiagram": "660ee33bf3",
+  "agentInventory": "fc48bf85ea",
+  "agentObservability": "d20ba27473",
+  "anomalyDiagram": "81346ce24e",
+  "dataSources": "a63960c5a0",
+  "governance": "ad1a510b97",
+  "journey": "38e3fb3ec3",
+  "myReports": "aa776c8e0f",
+  "predictiveDiagram": "2f942457db",
+  "proactiveDiagram": "7bf9295c9f",
+  "risk": "d2d4c6de52",
+  "segmentationDiagram": "131139fea8",
+  "stats": "af8d89e77c",
+  "talkToDataDiagram": "1a1949bf6c",
+}
+`;
+
+exports[`shared pages render identically per persona > mdh/mdh_cio 1`] = `
+{
+  "actionDiagram": "5748c6429a",
+  "agentInventory": "fc48bf85ea",
+  "agentObservability": "d20ba27473",
+  "anomalyDiagram": "48d224792f",
+  "dataSources": "69354f457e",
+  "governance": "ad1a510b97",
+  "journey": "69cf1866de",
+  "myReports": "aa776c8e0f",
+  "predictiveDiagram": "55c67c66a8",
+  "proactiveDiagram": "eb97736685",
+  "risk": "3046d31c8f",
+  "segmentationDiagram": "3b10a99bf8",
+  "stats": "bf339652be",
+  "talkToDataDiagram": "2b6019aa14",
+}
+`;
+
+exports[`shared pages render identically per persona > mdh/mdh_ltss 1`] = `
+{
+  "actionDiagram": "5748c6429a",
+  "agentInventory": "fc48bf85ea",
+  "agentObservability": "d20ba27473",
+  "anomalyDiagram": "48d224792f",
+  "dataSources": "69354f457e",
+  "governance": "ad1a510b97",
+  "journey": "9ee51715aa",
+  "myReports": "aa776c8e0f",
+  "predictiveDiagram": "55c67c66a8",
+  "proactiveDiagram": "eb97736685",
+  "risk": "40afcc5d97",
+  "segmentationDiagram": "3b10a99bf8",
+  "stats": "f5c4506f1c",
+  "talkToDataDiagram": "2b6019aa14",
+}
+`;
+
+exports[`shared pages render identically per persona > newfold_digital/newfold_director 1`] = `
+{
+  "actionDiagram": "a4796aa3d6",
+  "agentInventory": "fc48bf85ea",
+  "agentObservability": "d20ba27473",
+  "anomalyDiagram": "32a799b9a3",
+  "dataSources": "5d87969252",
+  "governance": "ad1a510b97",
+  "journey": "ecbd77c613",
+  "myReports": "aa776c8e0f",
+  "predictiveDiagram": "926b06269b",
+  "proactiveDiagram": "8646479832",
+  "risk": "492ca462d8",
+  "segmentationDiagram": "fabcd2c1a4",
+  "stats": "38959d8377",
+  "talkToDataDiagram": "007625e501",
+}
+`;
+
+exports[`shared pages render identically per persona > newfold_digital/newfold_ops 1`] = `
+{
+  "actionDiagram": "a4796aa3d6",
+  "agentInventory": "fc48bf85ea",
+  "agentObservability": "d20ba27473",
+  "anomalyDiagram": "32a799b9a3",
+  "dataSources": "5d87969252",
+  "governance": "ad1a510b97",
+  "journey": "ecbd77c613",
+  "myReports": "aa776c8e0f",
+  "predictiveDiagram": "926b06269b",
+  "proactiveDiagram": "8646479832",
+  "risk": "492ca462d8",
+  "segmentationDiagram": "fabcd2c1a4",
+  "stats": "e53b1f8760",
+  "talkToDataDiagram": "007625e501",
+}
+`;
+
+exports[`shared pages render identically per persona > nfcu/nfcu_agent 1`] = `
+{
+  "actionDiagram": "e156263597",
+  "agentInventory": "fc48bf85ea",
+  "agentObservability": "d20ba27473",
+  "anomalyDiagram": "ba84585196",
+  "dataSources": "a439531267",
+  "governance": "ad1a510b97",
+  "journey": "6839f19e17",
+  "myReports": "aa776c8e0f",
+  "predictiveDiagram": "efc374d9c4",
+  "proactiveDiagram": "880a9f04e4",
+  "risk": "1ac06d390d",
+  "segmentationDiagram": "6046bbc592",
+  "stats": "55dcbe4b72",
+  "talkToDataDiagram": "2183369eed",
+}
+`;
+
+exports[`shared pages render identically per persona > nfcu/nfcu_analyst 1`] = `
+{
+  "actionDiagram": "e156263597",
+  "agentInventory": "fc48bf85ea",
+  "agentObservability": "d20ba27473",
+  "anomalyDiagram": "ba84585196",
+  "contextPanel1": "0df3c83694",
+  "contextPanel2": "d1411a6d62",
+  "dataSources": "1655d4ca1e",
+  "governance": "c8ed8dd171",
+  "journey": "6839f19e17",
+  "myReports": "aa776c8e0f",
+  "predictiveDiagram": "efc374d9c4",
+  "proactiveDiagram": "880a9f04e4",
+  "risk": "5416e78b23",
+  "segmentationDiagram": "6046bbc592",
+  "stats": "be5a07a5aa",
+  "talkToDataDiagram": "2183369eed",
+}
+`;
+
+exports[`shared pages render identically per persona > nfcu/nfcu_director 1`] = `
+{
+  "actionDiagram": "e156263597",
+  "agentInventory": "fc48bf85ea",
+  "agentObservability": "d20ba27473",
+  "anomalyDiagram": "ba84585196",
+  "dataSources": "010baa5079",
+  "governance": "752f0ba920",
+  "journey": "6839f19e17",
+  "myReports": "aa776c8e0f",
+  "predictiveDiagram": "efc374d9c4",
+  "proactiveDiagram": "880a9f04e4",
+  "risk": "e028ae284b",
+  "segmentationDiagram": "6046bbc592",
+  "stats": "dadf269878",
+  "talkToDataDiagram": "2183369eed",
+}
+`;
+
+exports[`shared pages render identically per persona > nfcu/nfcu_member 1`] = `
+{
+  "actionDiagram": "e156263597",
+  "agentInventory": "fc48bf85ea",
+  "agentObservability": "d20ba27473",
+  "anomalyDiagram": "ba84585196",
+  "dataSources": "801bc1c42a",
+  "governance": "ad1a510b97",
+  "journey": "6839f19e17",
+  "myReports": "aa776c8e0f",
+  "predictiveDiagram": "efc374d9c4",
+  "proactiveDiagram": "880a9f04e4",
+  "risk": "1ac06d390d",
+  "segmentationDiagram": "6046bbc592",
+  "stats": "bb4331118b",
+  "talkToDataDiagram": "2183369eed",
+}
+`;
+
+exports[`shared pages render identically per persona > nfcu/nfcu_platform_admin 1`] = `
+{
+  "actionDiagram": "e156263597",
+  "agentInventory": "5d4b22c72b",
+  "agentObservability": "5281836f20",
+  "anomalyDiagram": "ba84585196",
+  "dataSources": "56e07d65e0",
+  "governance": "4d4568edd2",
+  "journey": "6839f19e17",
+  "myReports": "aa776c8e0f",
+  "predictiveDiagram": "efc374d9c4",
+  "proactiveDiagram": "880a9f04e4",
+  "risk": "1ac06d390d",
+  "segmentationDiagram": "6046bbc592",
+  "stats": "9d2258c35c",
+  "talkToDataDiagram": "2183369eed",
+}
+`;
+
+exports[`shared pages render identically per persona > nfcu/nfcu_platform_admin 2`] = `
+{
+  "actionDiagram": "e156263597",
+  "agentInventory": "5d4b22c72b",
+  "agentObservability": "5281836f20",
+  "anomalyDiagram": "ba84585196",
+  "dataSources": "56e07d65e0",
+  "governance": "4d4568edd2",
+  "journey": "6839f19e17",
+  "myReports": "aa776c8e0f",
+  "predictiveDiagram": "efc374d9c4",
+  "proactiveDiagram": "880a9f04e4",
+  "risk": "1ac06d390d",
+  "segmentationDiagram": "6046bbc592",
+  "stats": "9d2258c35c",
+  "talkToDataDiagram": "2183369eed",
+}
+`;
+
+exports[`shared pages render identically per persona > nfcu/nfcu_supervisor 1`] = `
+{
+  "actionDiagram": "e156263597",
+  "agentInventory": "fc48bf85ea",
+  "agentObservability": "d20ba27473",
+  "anomalyDiagram": "ba84585196",
+  "dataSources": "f528584767",
+  "governance": "a43f561c1f",
+  "journey": "6839f19e17",
+  "myReports": "aa776c8e0f",
+  "predictiveDiagram": "efc374d9c4",
+  "proactiveDiagram": "880a9f04e4",
+  "risk": "7c0c74ac78",
+  "segmentationDiagram": "6046bbc592",
+  "stats": "aee5ec6ba1",
+  "talkToDataDiagram": "2183369eed",
+}
+`;
+
+exports[`shared pages render identically per persona > nfcu/nfcu_workforce 1`] = `
+{
+  "actionDiagram": "e156263597",
+  "agentInventory": "fc48bf85ea",
+  "agentObservability": "d20ba27473",
+  "anomalyDiagram": "ba84585196",
+  "contextPanel1": "4e23d1d4f4",
+  "contextPanel2": "9dc3d28f06",
+  "dataSources": "5892e53e32",
+  "governance": "65b936f8cd",
+  "journey": "6839f19e17",
+  "myReports": "aa776c8e0f",
+  "predictiveDiagram": "efc374d9c4",
+  "proactiveDiagram": "880a9f04e4",
+  "risk": "1ac06d390d",
+  "segmentationDiagram": "6046bbc592",
+  "stats": "5308ec49cc",
+  "talkToDataDiagram": "2183369eed",
+}
+`;
+
+exports[`shared pages render identically per persona > penfed/cx 1`] = `
+{
+  "actionDiagram": "af950d580c",
+  "agentInventory": "fc48bf85ea",
+  "agentObservability": "d20ba27473",
+  "anomalyDiagram": "a3577c03aa",
+  "contextPanel1": "be2c606c96",
+  "contextPanel2": "146871a13b",
+  "dataSources": "e7c1f6a53d",
+  "governance": "ad1a510b97",
+  "journey": "d3751e406c",
+  "myReports": "aa776c8e0f",
+  "predictiveDiagram": "c710ffaccf",
+  "proactiveDiagram": "684c98fba1",
+  "risk": "85f325aa8b",
+  "segmentationDiagram": "744363f7d5",
+  "stats": "04d32dd2d1",
+  "talkToDataDiagram": "a791032c9f",
+}
+`;
+
+exports[`shared pages render identically per persona > penfed/ops 1`] = `
+{
+  "actionDiagram": "af950d580c",
+  "agentInventory": "fc48bf85ea",
+  "agentObservability": "d20ba27473",
+  "anomalyDiagram": "a3577c03aa",
+  "contextPanel1": "b0bde0afb8",
+  "contextPanel2": "87935e8df7",
+  "contextPanel3": "ca699d77c8",
+  "contextPanel4": "b8e51f579a",
+  "dataSources": "470cc46415",
+  "governance": "ad1a510b97",
+  "journey": "d3751e406c",
+  "myReports": "aa776c8e0f",
+  "predictiveDiagram": "c710ffaccf",
+  "proactiveDiagram": "684c98fba1",
+  "risk": "85f325aa8b",
+  "segmentationDiagram": "744363f7d5",
+  "stats": "15f993bb67",
+  "talkToDataDiagram": "a791032c9f",
+}
+`;
+
+exports[`shared pages render identically per persona > penfed/penfed_capmarkets 1`] = `
+{
+  "actionDiagram": "af950d580c",
+  "agentInventory": "fc48bf85ea",
+  "agentObservability": "d20ba27473",
+  "anomalyDiagram": "a3577c03aa",
+  "dataSources": "6f7556bff7",
+  "governance": "ad1a510b97",
+  "journey": "d3751e406c",
+  "myReports": "aa776c8e0f",
+  "predictiveDiagram": "c710ffaccf",
+  "proactiveDiagram": "684c98fba1",
+  "risk": "85f325aa8b",
+  "segmentationDiagram": "744363f7d5",
+  "stats": "77c96eb5cb",
+  "talkToDataDiagram": "a791032c9f",
+}
+`;
+
+exports[`shared pages render identically per persona > penfed/retention 1`] = `
+{
+  "actionDiagram": "af950d580c",
+  "agentInventory": "fc48bf85ea",
+  "agentObservability": "d20ba27473",
+  "anomalyDiagram": "a3577c03aa",
+  "contextPanel1": "2ace9d979f",
+  "contextPanel2": "6e85320462",
+  "dataSources": "6824824421",
+  "governance": "ad1a510b97",
+  "journey": "d3751e406c",
+  "myReports": "aa776c8e0f",
+  "predictiveDiagram": "c710ffaccf",
+  "proactiveDiagram": "684c98fba1",
+  "risk": "85f325aa8b",
+  "segmentationDiagram": "744363f7d5",
+  "stats": "a2c7f73fd1",
+  "talkToDataDiagram": "a791032c9f",
+}
+`;
+
+exports[`shared pages render identically per persona > penfed/risk 1`] = `
+{
+  "actionDiagram": "af950d580c",
+  "agentInventory": "fc48bf85ea",
+  "agentObservability": "d20ba27473",
+  "anomalyDiagram": "a3577c03aa",
+  "contextPanel1": "1cf6e298d5",
+  "contextPanel2": "321bec7629",
+  "dataSources": "e520f4f2aa",
+  "governance": "ad1a510b97",
+  "journey": "d3751e406c",
+  "myReports": "aa776c8e0f",
+  "predictiveDiagram": "c710ffaccf",
+  "proactiveDiagram": "684c98fba1",
+  "risk": "85f325aa8b",
+  "segmentationDiagram": "744363f7d5",
+  "stats": "b45b460d01",
+  "talkToDataDiagram": "a791032c9f",
+}
+`;
+
+exports[`shared pages render identically per persona > rain/rain_access 1`] = `
+{
+  "actionDiagram": "8748283504",
+  "agentInventory": "fc48bf85ea",
+  "agentObservability": "d20ba27473",
+  "anomalyDiagram": "bcf79192ed",
+  "dataSources": "da39a3ee5e",
+  "governance": "ad1a510b97",
+  "journey": "38e3fb3ec3",
+  "myReports": "aa776c8e0f",
+  "predictiveDiagram": "5a8e0bc63b",
+  "proactiveDiagram": "5b26a53f14",
+  "risk": "d2d4c6de52",
+  "segmentationDiagram": "84dde0d376",
+  "stats": "7521368d8c",
+  "talkToDataDiagram": "913de68857",
+}
+`;
+
+exports[`shared pages render identically per persona > rain/rain_chw 1`] = `
+{
+  "actionDiagram": "8748283504",
+  "agentInventory": "fc48bf85ea",
+  "agentObservability": "d20ba27473",
+  "anomalyDiagram": "bcf79192ed",
+  "dataSources": "da39a3ee5e",
+  "governance": "ad1a510b97",
+  "journey": "38e3fb3ec3",
+  "myReports": "aa776c8e0f",
+  "predictiveDiagram": "5a8e0bc63b",
+  "proactiveDiagram": "5b26a53f14",
+  "risk": "d2d4c6de52",
+  "segmentationDiagram": "84dde0d376",
+  "stats": "0191859f9e",
+  "talkToDataDiagram": "913de68857",
+}
+`;
+
+exports[`shared pages render identically per persona > rain/rain_cio 1`] = `
+{
+  "actionDiagram": "689dff91b6",
+  "agentInventory": "fc48bf85ea",
+  "agentObservability": "d20ba27473",
+  "anomalyDiagram": "b5ad345101",
+  "dataSources": "!error window.matchMedia is not a function",
+  "governance": "ad1a510b97",
+  "journey": "38e3fb3ec3",
+  "myReports": "aa776c8e0f",
+  "predictiveDiagram": "ff52729749",
+  "proactiveDiagram": "1012417d77",
+  "risk": "d2d4c6de52",
+  "segmentationDiagram": "b3a6157702",
+  "stats": "11cc11bec5",
+  "talkToDataDiagram": "b7c6bd129a",
+}
+`;
+
+exports[`shared pages render identically per persona > rain/rain_cmo 1`] = `
+{
+  "actionDiagram": "689dff91b6",
+  "agentInventory": "fc48bf85ea",
+  "agentObservability": "d20ba27473",
+  "anomalyDiagram": "b5ad345101",
+  "dataSources": "da39a3ee5e",
+  "governance": "ad1a510b97",
+  "journey": "38e3fb3ec3",
+  "myReports": "aa776c8e0f",
+  "predictiveDiagram": "ff52729749",
+  "proactiveDiagram": "1012417d77",
+  "risk": "d2d4c6de52",
+  "segmentationDiagram": "b3a6157702",
+  "stats": "56da1f6666",
+  "talkToDataDiagram": "b7c6bd129a",
+}
+`;
+
+exports[`shared pages render identically per persona > rain/rain_patient 1`] = `
+{
+  "actionDiagram": "8748283504",
+  "agentInventory": "fc48bf85ea",
+  "agentObservability": "d20ba27473",
+  "anomalyDiagram": "bcf79192ed",
+  "dataSources": "c40ddd78cf",
+  "governance": "ad1a510b97",
+  "journey": "38e3fb3ec3",
+  "myReports": "aa776c8e0f",
+  "predictiveDiagram": "5a8e0bc63b",
+  "proactiveDiagram": "5b26a53f14",
+  "risk": "d2d4c6de52",
+  "segmentationDiagram": "84dde0d376",
+  "stats": "da39a3ee5e",
+  "talkToDataDiagram": "913de68857",
+}
+`;
+
+exports[`shared pages render identically per persona > rain/rain_state 1`] = `
+{
+  "actionDiagram": "689dff91b6",
+  "agentInventory": "fc48bf85ea",
+  "agentObservability": "d20ba27473",
+  "anomalyDiagram": "b5ad345101",
+  "dataSources": "da39a3ee5e",
+  "governance": "ad1a510b97",
+  "journey": "38e3fb3ec3",
+  "myReports": "aa776c8e0f",
+  "predictiveDiagram": "ff52729749",
+  "proactiveDiagram": "1012417d77",
+  "risk": "d2d4c6de52",
+  "segmentationDiagram": "b3a6157702",
+  "stats": "fef44fafa7",
+  "talkToDataDiagram": "b7c6bd129a",
+}
+`;
+
+exports[`shared pages render identically per persona > riverside_health/care_ops 1`] = `
+{
+  "actionDiagram": "17d7391107",
+  "agentInventory": "fc48bf85ea",
+  "agentObservability": "d20ba27473",
+  "anomalyDiagram": "2517a54790",
+  "dataSources": "f3d8ea6fab",
+  "governance": "ad1a510b97",
+  "journey": "38e3fb3ec3",
+  "myReports": "aa776c8e0f",
+  "predictiveDiagram": "4593a3ec1c",
+  "proactiveDiagram": "127c18072d",
+  "risk": "d2d4c6de52",
+  "segmentationDiagram": "e9c00e7e42",
+  "stats": "fb649d45c5",
+  "talkToDataDiagram": "083c0324a9",
+}
+`;
+
+exports[`shared pages render identically per persona > sclac/sclac_cx 1`] = `
+{
+  "actionDiagram": "00c292a05b",
+  "agentInventory": "fc48bf85ea",
+  "agentObservability": "d20ba27473",
+  "anomalyDiagram": "e5368ca538",
+  "dataSources": "da39a3ee5e",
+  "governance": "ad1a510b97",
+  "journey": "da39a3ee5e",
+  "myReports": "aa776c8e0f",
+  "predictiveDiagram": "a25de2f95d",
+  "proactiveDiagram": "5e875d8a3d",
+  "risk": "d2d4c6de52",
+  "segmentationDiagram": "78b2bcfa4c",
+  "stats": "da39a3ee5e",
+  "talkToDataDiagram": "10ee4989c3",
+}
+`;
+
+exports[`shared pages render identically per persona > sclac/sclac_jeff 1`] = `
+{
+  "actionDiagram": "00c292a05b",
+  "agentInventory": "fc48bf85ea",
+  "agentObservability": "d20ba27473",
+  "anomalyDiagram": "e5368ca538",
+  "dataSources": "da39a3ee5e",
+  "governance": "ad1a510b97",
+  "journey": "da39a3ee5e",
+  "myReports": "aa776c8e0f",
+  "predictiveDiagram": "a25de2f95d",
+  "proactiveDiagram": "5e875d8a3d",
+  "risk": "d2d4c6de52",
+  "segmentationDiagram": "78b2bcfa4c",
+  "stats": "da39a3ee5e",
+  "talkToDataDiagram": "10ee4989c3",
+}
+`;
+
+exports[`shared pages render identically per persona > sclac/sclac_nancy 1`] = `
+{
+  "actionDiagram": "00c292a05b",
+  "agentInventory": "fc48bf85ea",
+  "agentObservability": "d20ba27473",
+  "anomalyDiagram": "e5368ca538",
+  "dataSources": "da39a3ee5e",
+  "governance": "ad1a510b97",
+  "journey": "da39a3ee5e",
+  "myReports": "aa776c8e0f",
+  "predictiveDiagram": "a25de2f95d",
+  "proactiveDiagram": "5e875d8a3d",
+  "risk": "d2d4c6de52",
+  "segmentationDiagram": "78b2bcfa4c",
+  "stats": "da39a3ee5e",
+  "talkToDataDiagram": "10ee4989c3",
+}
+`;
+
+exports[`shared pages render identically per persona > ussfcu/cx 1`] = `
+{
+  "actionDiagram": "24e61c4aa2",
+  "agentInventory": "fc48bf85ea",
+  "agentObservability": "d20ba27473",
+  "anomalyDiagram": "eac616af8f",
+  "contextPanel1": "be2c606c96",
+  "contextPanel2": "146871a13b",
+  "dataSources": "e7c1f6a53d",
+  "governance": "ad1a510b97",
+  "journey": "100c2205a3",
+  "myReports": "aa776c8e0f",
+  "predictiveDiagram": "0f0358dca3",
+  "proactiveDiagram": "ddaceb3791",
+  "risk": "85f325aa8b",
+  "segmentationDiagram": "eb4da82aca",
+  "stats": "04d32dd2d1",
+  "talkToDataDiagram": "f1eba0c52c",
+}
+`;
+
+exports[`shared pages render identically per persona > ussfcu/ops 1`] = `
+{
+  "actionDiagram": "24e61c4aa2",
+  "agentInventory": "fc48bf85ea",
+  "agentObservability": "d20ba27473",
+  "anomalyDiagram": "eac616af8f",
+  "contextPanel1": "b0bde0afb8",
+  "contextPanel2": "87935e8df7",
+  "contextPanel3": "ca699d77c8",
+  "contextPanel4": "b8e51f579a",
+  "dataSources": "6292abac37",
+  "governance": "ad1a510b97",
+  "journey": "100c2205a3",
+  "myReports": "aa776c8e0f",
+  "predictiveDiagram": "0f0358dca3",
+  "proactiveDiagram": "ddaceb3791",
+  "risk": "85f325aa8b",
+  "segmentationDiagram": "eb4da82aca",
+  "stats": "15f993bb67",
+  "talkToDataDiagram": "f1eba0c52c",
+}
+`;
+
+exports[`shared pages render identically per persona > ussfcu/retention 1`] = `
+{
+  "actionDiagram": "24e61c4aa2",
+  "agentInventory": "fc48bf85ea",
+  "agentObservability": "d20ba27473",
+  "anomalyDiagram": "eac616af8f",
+  "contextPanel1": "2ace9d979f",
+  "contextPanel2": "6e85320462",
+  "dataSources": "eded5408cf",
+  "governance": "ad1a510b97",
+  "journey": "100c2205a3",
+  "myReports": "aa776c8e0f",
+  "predictiveDiagram": "0f0358dca3",
+  "proactiveDiagram": "ddaceb3791",
+  "risk": "85f325aa8b",
+  "segmentationDiagram": "eb4da82aca",
+  "stats": "a2c7f73fd1",
+  "talkToDataDiagram": "f1eba0c52c",
+}
+`;
+
+exports[`shared pages render identically per persona > ussfcu/risk 1`] = `
+{
+  "actionDiagram": "24e61c4aa2",
+  "agentInventory": "fc48bf85ea",
+  "agentObservability": "d20ba27473",
+  "anomalyDiagram": "eac616af8f",
+  "contextPanel1": "1cf6e298d5",
+  "contextPanel2": "321bec7629",
+  "dataSources": "e520f4f2aa",
+  "governance": "ad1a510b97",
+  "journey": "100c2205a3",
+  "myReports": "aa776c8e0f",
+  "predictiveDiagram": "0f0358dca3",
+  "proactiveDiagram": "ddaceb3791",
+  "risk": "85f325aa8b",
+  "segmentationDiagram": "eb4da82aca",
+  "stats": "b45b460d01",
+  "talkToDataDiagram": "f1eba0c52c",
+}
+`;
+
+exports[`shared pages render identically per persona > ussfcu/ussfcu_ceo 1`] = `
+{
+  "actionDiagram": "24e61c4aa2",
+  "agentInventory": "fc48bf85ea",
+  "agentObservability": "d20ba27473",
+  "anomalyDiagram": "eac616af8f",
+  "dataSources": "e19d51e29a",
+  "governance": "ad1a510b97",
+  "journey": "19673bc952",
+  "myReports": "aa776c8e0f",
+  "predictiveDiagram": "0f0358dca3",
+  "proactiveDiagram": "ddaceb3791",
+  "risk": "7c842ac58e",
+  "segmentationDiagram": "eb4da82aca",
+  "stats": "c4578fc2a9",
+  "talkToDataDiagram": "f1eba0c52c",
+}
+`;
+
+exports[`shared pages render identically per persona > ussfcu/ussfcu_cfo 1`] = `
+{
+  "actionDiagram": "9e75b1c781",
+  "agentInventory": "fc48bf85ea",
+  "agentObservability": "d20ba27473",
+  "anomalyDiagram": "0fe5a49f5f",
+  "dataSources": "c30f304d96",
+  "governance": "ad1a510b97",
+  "journey": "9865d1b051",
+  "myReports": "aa776c8e0f",
+  "predictiveDiagram": "41856d602d",
+  "proactiveDiagram": "0f811bf38b",
+  "risk": "a653d1fe61",
+  "segmentationDiagram": "f0377cbc60",
+  "stats": "adb1c73f71",
+  "talkToDataDiagram": "7b32ecb8e9",
+}
+`;
+
+exports[`shared pages render identically per persona > ussfcu/ussfcu_evelyn 1`] = `
+{
+  "actionDiagram": "24e61c4aa2",
+  "agentInventory": "fc48bf85ea",
+  "agentObservability": "d20ba27473",
+  "anomalyDiagram": "eac616af8f",
+  "dataSources": "02eeda4e44",
+  "governance": "ad1a510b97",
+  "journey": "d94801fe38",
+  "myReports": "aa776c8e0f",
+  "predictiveDiagram": "0f0358dca3",
+  "proactiveDiagram": "ddaceb3791",
+  "risk": "899d2fac48",
+  "segmentationDiagram": "eb4da82aca",
+  "stats": "e1d0460c81",
+  "talkToDataDiagram": "f1eba0c52c",
+}
+`;
+
+exports[`shared pages render identically per persona > ussfcu/ussfcu_finance 1`] = `
+{
+  "actionDiagram": "edeaec2c39",
+  "agentInventory": "fc48bf85ea",
+  "agentObservability": "d20ba27473",
+  "anomalyDiagram": "b39ee516af",
+  "dataSources": "b20fbbce25",
+  "governance": "ad1a510b97",
+  "journey": "38e3fb3ec3",
+  "myReports": "aa776c8e0f",
+  "predictiveDiagram": "28751ad026",
+  "proactiveDiagram": "62ba02a498",
+  "risk": "d2d4c6de52",
+  "segmentationDiagram": "deb988420c",
+  "stats": "31b0255d6f",
+  "talkToDataDiagram": "546c567aeb",
+}
+`;
+
+exports[`shared pages render identically per persona > ussfcu/ussfcu_nadia 1`] = `
+{
+  "actionDiagram": "24e61c4aa2",
+  "agentInventory": "fc48bf85ea",
+  "agentObservability": "d20ba27473",
+  "anomalyDiagram": "eac616af8f",
+  "dataSources": "f141a50f50",
+  "governance": "ad1a510b97",
+  "journey": "ff60749e40",
+  "myReports": "aa776c8e0f",
+  "predictiveDiagram": "0f0358dca3",
+  "proactiveDiagram": "ddaceb3791",
+  "risk": "25c67f294d",
+  "segmentationDiagram": "eb4da82aca",
+  "stats": "ecdacf2c45",
+  "talkToDataDiagram": "f1eba0c52c",
+}
+`;

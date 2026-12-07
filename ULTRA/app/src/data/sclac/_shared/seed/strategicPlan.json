@@ -1,0 +1,71 @@
+{
+ "focusAreas": [
+  {
+   "id": "FA1",
+   "name": "Enhancing Accessibility and User Experience",
+   "description": "Redesigning the court experience to be more user-focused, inclusive and responsive to all court users. Named initiatives include generative AI help for self-represented and limited-English-proficient litigants and Court Commons mobile outreach.",
+   "kpisPrimary": 14,
+   "kpisSecondary": 9,
+   "mvpKpis": 5
+  },
+  {
+   "id": "FA2",
+   "name": "Building Public Trust and Confidence",
+   "description": "Upholding high ethical standards, staying accountable, being transparent about processes and resource use, and engaging the community through outreach and education.",
+   "kpisPrimary": 8,
+   "kpisSecondary": 3,
+   "mvpKpis": 3
+  },
+  {
+   "id": "FA3",
+   "name": "Streamlining Case Resolution and Modernizing Court Operations",
+   "description": "Improving efficiency and case management through the strategic use of technology. Named initiative: the redesigned LACourtConnect remote appearance platform.",
+   "kpisPrimary": 11,
+   "kpisSecondary": 3,
+   "mvpKpis": 2
+  },
+  {
+   "id": "FA4",
+   "name": "Fostering Innovation and Agility",
+   "description": "Building a dynamic framework that can adapt quickly to change and lead in judicial innovation.",
+   "kpisPrimary": 3,
+   "kpisSecondary": 3,
+   "mvpKpis": 1
+  },
+  {
+   "id": "FA5",
+   "name": "Empowering a Future-Ready Judiciary and Workforce",
+   "description": "Supporting and developing a skilled workforce that helps judicial officers meet evolving court service demands and public needs. Includes recruiting judicial officers, updating HR policies, market-aligned pay and leadership development.",
+   "kpisPrimary": 2,
+   "kpisSecondary": 2,
+   "mvpKpis": 1
+  }
+ ],
+ "coreValues": [
+  {
+   "name": "People Focused",
+   "description": "Court users, employees and judicial officers. Jeff Rinard calls it the number one core value.",
+   "kpis": 16
+  },
+  {
+   "name": "Transformation Through Innovation",
+   "description": "New tools and ways of working, including the generative AI and remote appearance initiatives.",
+   "kpis": 4
+  },
+  {
+   "name": "Data-Informed Decision-Making",
+   "description": "The direct mandate for the KPI project: decisions grounded in measured evidence.",
+   "kpis": 8
+  },
+  {
+   "name": "Collaboration",
+   "description": "Cross-unit work, including the feedback loop and the IT and CTS partnership.",
+   "kpis": 3
+  },
+  {
+   "name": "Stewards of Public Trust",
+   "description": "Ethics, transparency and accountability for resources.",
+   "kpis": 8
+  }
+ ]
+}

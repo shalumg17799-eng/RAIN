@@ -1,0 +1,306 @@
+{
+  "package": "Maryland Tax Connect comms package v2 (illustrative draft)",
+  "files": [
+    {
+      "asset": "1 web-article",
+      "file": "01_web-article_EN.html",
+      "format": "html",
+      "lang": "en",
+      "size": 172500
+    },
+    {
+      "asset": "1 web-article",
+      "file": "01_web-article_ES.html",
+      "format": "html",
+      "lang": "es",
+      "size": 173381
+    },
+    {
+      "asset": "1 web-article",
+      "file": "01_web-article_EN.pdf",
+      "format": "pdf",
+      "lang": "en",
+      "size": 134742
+    },
+    {
+      "asset": "1 web-article",
+      "file": "01_web-article_ES.pdf",
+      "format": "pdf",
+      "lang": "es",
+      "size": 137167
+    },
+    {
+      "asset": "2 video",
+      "file": "02_video_60s_EN.mp4",
+      "format": "mp4",
+      "lang": "en",
+      "size": 6409989
+    },
+    {
+      "asset": "2 video",
+      "file": "02_video_60s_EN_1080x1350.mp4",
+      "format": "mp4",
+      "lang": "en",
+      "size": 6234822
+    },
+    {
+      "asset": "2 video",
+      "file": "02_video_60s_EN.srt",
+      "format": "srt",
+      "lang": "en",
+      "size": 912
+    },
+    {
+      "asset": "2 video",
+      "file": "02_video_60s_ES.srt",
+      "format": "srt",
+      "lang": "es",
+      "size": 998
+    },
+    {
+      "asset": "2 video",
+      "file": "02_video_60s_EN.vtt",
+      "format": "vtt",
+      "lang": "en",
+      "size": 865
+    },
+    {
+      "asset": "2 video",
+      "file": "02_video_60s_ES.vtt",
+      "format": "vtt",
+      "lang": "es",
+      "size": 950
+    },
+    {
+      "asset": "3 social",
+      "file": "03_social_linkedin_1200x627.png",
+      "format": "png",
+      "lang": "en",
+      "size": 99174
+    },
+    {
+      "asset": "3 social",
+      "file": "03_social_facebook_1200x630.png",
+      "format": "png",
+      "lang": "en",
+      "size": 97556
+    },
+    {
+      "asset": "3 social",
+      "file": "03_social_instagram_1080x1350_1.png",
+      "format": "png",
+      "lang": "en",
+      "size": 116677
+    },
+    {
+      "asset": "3 social",
+      "file": "03_social_instagram_1080x1350_2.png",
+      "format": "png",
+      "lang": "en",
+      "size": 88841
+    },
+    {
+      "asset": "3 social",
+      "file": "03_social_instagram_1080x1350_3.png",
+      "format": "png",
+      "lang": "en",
+      "size": 82417
+    },
+    {
+      "asset": "3 social",
+      "file": "03_social_x_1600x900.png",
+      "format": "png",
+      "lang": "en",
+      "size": 132067
+    },
+    {
+      "asset": "3 social",
+      "file": "03_social_copy_EN-ES.docx",
+      "format": "docx",
+      "lang": "en+es",
+      "size": 631573
+    },
+    {
+      "asset": "4 email",
+      "file": "04_email_individuals_EN.html",
+      "format": "html",
+      "lang": "en",
+      "size": 158035
+    },
+    {
+      "asset": "4 email",
+      "file": "04_email_individuals_ES.html",
+      "format": "html",
+      "lang": "es",
+      "size": 158288
+    },
+    {
+      "asset": "4 email",
+      "file": "04_email_business_EN.html",
+      "format": "html",
+      "lang": "en",
+      "size": 155611
+    },
+    {
+      "asset": "4 email",
+      "file": "04_email_business_ES.html",
+      "format": "html",
+      "lang": "es",
+      "size": 155856
+    },
+    {
+      "asset": "4 email",
+      "file": "04_email_individuals_EN.pdf",
+      "format": "pdf",
+      "lang": "en",
+      "size": 123280
+    },
+    {
+      "asset": "4 email",
+      "file": "04_email_individuals_ES.pdf",
+      "format": "pdf",
+      "lang": "es",
+      "size": 129141
+    },
+    {
+      "asset": "4 email",
+      "file": "04_email_business_EN.pdf",
+      "format": "pdf",
+      "lang": "en",
+      "size": 105659
+    },
+    {
+      "asset": "4 email",
+      "file": "04_email_business_ES.pdf",
+      "format": "pdf",
+      "lang": "es",
+      "size": 111137
+    },
+    {
+      "asset": "5 mailer",
+      "file": "05_mailer_6x11_EN.pdf",
+      "format": "pdf",
+      "lang": "en",
+      "size": 155337
+    },
+    {
+      "asset": "5 mailer",
+      "file": "05_mailer_6x11_ES.pdf",
+      "format": "pdf",
+      "lang": "es",
+      "size": 156232
+    },
+    {
+      "asset": "5 mailer",
+      "file": "05_mailer_front_EN.png",
+      "format": "png",
+      "lang": "en",
+      "size": 201330
+    },
+    {
+      "asset": "5 mailer",
+      "file": "05_mailer_back_EN.png",
+      "format": "png",
+      "lang": "en",
+      "size": 208473
+    },
+    {
+      "asset": "6 preparer-bulletin",
+      "file": "06_preparer-bulletin_EN.pdf",
+      "format": "pdf",
+      "lang": "en",
+      "size": 112853
+    },
+    {
+      "asset": "6 preparer-bulletin",
+      "file": "06_preparer-bulletin_EN.html",
+      "format": "html",
+      "lang": "en",
+      "size": 157756
+    },
+    {
+      "asset": "7 legislator-onepager",
+      "file": "07_legislator-onepager_EN.pdf",
+      "format": "pdf",
+      "lang": "en",
+      "size": 61333
+    },
+    {
+      "asset": "7 legislator-onepager",
+      "file": "07_legislator-onepager_EN.html",
+      "format": "html",
+      "lang": "en",
+      "size": 154330
+    },
+    {
+      "asset": "7 legislator-onepager",
+      "file": "07_legislator-onepager_EN_draft-flagged.pdf",
+      "format": "pdf",
+      "lang": "en",
+      "size": 68231
+    },
+    {
+      "asset": "7 legislator-onepager",
+      "file": "07_legislator-onepager_EN_draft-flagged.html",
+      "format": "html",
+      "lang": "en",
+      "size": 154690
+    },
+    {
+      "asset": "1 web-article",
+      "file": "thumb_01.png",
+      "format": "png",
+      "lang": "en",
+      "size": 459252
+    },
+    {
+      "asset": "2 video",
+      "file": "thumb_02.png",
+      "format": "png",
+      "lang": "en",
+      "size": 370691
+    },
+    {
+      "asset": "3 social",
+      "file": "thumb_03.png",
+      "format": "png",
+      "lang": "en",
+      "size": 599468
+    },
+    {
+      "asset": "4 email",
+      "file": "thumb_04.png",
+      "format": "png",
+      "lang": "en",
+      "size": 527199
+    },
+    {
+      "asset": "5 mailer",
+      "file": "thumb_05.png",
+      "format": "png",
+      "lang": "en",
+      "size": 541347
+    },
+    {
+      "asset": "6 preparer-bulletin",
+      "file": "thumb_06.png",
+      "format": "png",
+      "lang": "en",
+      "size": 596291
+    },
+    {
+      "asset": "7 legislator-onepager",
+      "file": "thumb_07.png",
+      "format": "png",
+      "lang": "en",
+      "size": 583082
+    },
+    {
+      "asset": "package",
+      "file": "BRAND-NOTES.md",
+      "format": "md",
+      "lang": "en",
+      "size": 11254
+    }
+  ]
+}

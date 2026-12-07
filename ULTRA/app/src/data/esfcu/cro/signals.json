@@ -1,0 +1,194 @@
+[
+  {
+    "id": "SIG-ESFCU-CRO-001",
+    "type": "scam_surge",
+    "primary": true,
+    "title": "Impersonation and Push-Payment Scam Surge",
+    "description": "A spike in member-reported impersonation scams (vishing and smishing) is driving authorized push-payment transfers across digital banking and ACH. The pattern is climbing week over week and the transfers clear before the usual controls fire. (Illustrative surge on ESFCU's real, publicly documented threat.)",
+    "impact": "high",
+    "severity": "critical",
+    "metric_text": "148 cases in 30 days · climbing",
+    "sources": [
+      "Digital Banking Alerts",
+      "ACH Monitoring",
+      "Member-Services Fraud Reports"
+    ],
+    "timestamp": "2026-02-10T06:00:00",
+    "trend": "worsening",
+    "real": false,
+    "data_note": "ESFCU publicly warns members about impersonation across phone, text and email — that threat is real and sourced. The surge volume, case counts and loss figures are illustrative.",
+    "metrics": {
+      "cases_30d": 148,
+      "cases_prior_30d": 94,
+      "net_loss_ytd_usd": 612000,
+      "authorized_share_pct": 78,
+      "caught_before_loss_pct": 71,
+      "time_to_detect_days": 2.4
+    },
+    "confidence": {
+      "score": 93,
+      "rationale": "Case counts reconcile across digital-banking alerts, ACH monitoring and the member-services fraud log, with duplicate reports de-duplicated by member and date. Confidence is held below 100 because the Howard University division is not yet scored, so the true denominator may be larger.",
+      "signals_used": [
+        "Digital Banking Alerts",
+        "ACH Monitoring",
+        "Member-Services Fraud Reports",
+        "Core Banking"
+      ],
+      "threshold": 80,
+      "model_version": "fraud-scam-surge-v1.0",
+      "validated_at": "2026-02-10T05:58:00"
+    },
+    "action": "Launch a targeted member warning, tighten transfer step-up verification, and open cases on the linked accounts.",
+    "source_text": "Digital-banking alerts + ACH monitoring + member-services fraud reports."
+  },
+  {
+    "id": "SIG-ESFCU-CRO-002",
+    "type": "coverage_gap",
+    "primary": false,
+    "title": "Cross-Channel Fraud Silo and Howard University Coverage Gap",
+    "description": "A card-flagged fraud ring is not visible in the core or ACH view, and the merged Howard University accounts are not yet scored by the fraud model, so part of the book is effectively unmonitored. Reconcile before you brief the committee or the examiner. (Illustrative.)",
+    "impact": "high",
+    "severity": "warning",
+    "metric_text": "88% scored · 11,240 accounts unmonitored",
+    "sources": [
+      "Card Fraud System",
+      "Core Banking",
+      "Fraud-Scoring Model"
+    ],
+    "timestamp": "2026-02-10T06:02:00",
+    "trend": "pending",
+    "real": false,
+    "data_note": "The merger is real (Howard University Employees FCU, effective Nov 30, 2024). The coverage percentage and the account counts are illustrative — the division's fraud-model integration status is an open follow-up.",
+    "metrics": {
+      "coverage_pct": 88,
+      "accounts_in_scope": 112400,
+      "accounts_scored": 98912,
+      "accounts_unscored": 13488,
+      "hu_accounts_unscored": 11240,
+      "ring_accounts_card_only": 7
+    },
+    "confidence": {
+      "score": 68,
+      "rationale": "The scored population reconciles cleanly against the account master. The unscored remainder does not resolve to a single owner system, and the card-flagged ring has no matching core records, so the true exposure inside the gap cannot be stated — only its size.",
+      "signals_used": [
+        "Fraud-Scoring Model",
+        "Account Master",
+        "Card Fraud System",
+        "Core Banking"
+      ],
+      "threshold": 80,
+      "model_version": "fraud-coverage-v1.0",
+      "validated_at": "2026-02-10T06:02:00"
+    },
+    "action": "Reconcile the channels and bring the Howard University book into fraud-model scope.",
+    "source_text": "Card fraud system vs core vs fraud-scoring model."
+  },
+  {
+    "id": "SIG-ESFCU-CRO-003",
+    "type": "mule_synthetic_cluster",
+    "primary": false,
+    "title": "Mule and Synthetic-Identity Onboarding Cluster",
+    "description": "A cluster of newer accounts, some on the expanded post-merger surface, shows mule-like fast-in-fast-out behavior and onboarding attributes consistent with synthetic identity. (Illustrative.)",
+    "impact": "high",
+    "severity": "warning",
+    "metric_text": "14 accounts · 9 repeating receivers",
+    "sources": [
+      "Account Onboarding",
+      "Transaction Monitoring"
+    ],
+    "timestamp": "2026-02-10T06:01:00",
+    "trend": "worsening",
+    "real": false,
+    "data_note": "Illustrative cluster. Synthetic identity and mule accounts on instant payments are a real, documented industry threat (Abrigo, America's Credit Unions).",
+    "metrics": {
+      "cluster_accounts": 14,
+      "repeating_receivers": 9,
+      "median_hold_hours": 6,
+      "opened_last_90d": 11
+    },
+    "confidence": {
+      "score": 84,
+      "rationale": "The fast-in-fast-out pattern and the repeat-receiver overlap across unrelated victim cases are both strong signals. Synthetic-identity attribution is weaker: it rests on onboarding attributes, not confirmed identity fraud, so the cluster is flagged for review rather than asserted.",
+      "signals_used": [
+        "Transaction Monitoring",
+        "Account Onboarding"
+      ],
+      "threshold": 80,
+      "model_version": "fraud-cluster-v1.0",
+      "validated_at": "2026-02-10T06:01:00"
+    },
+    "action": "Place holds, review the cluster, and tune onboarding identity checks.",
+    "source_text": "Account onboarding + transaction monitoring."
+  },
+  {
+    "id": "SIG-ESFCU-CRO-004",
+    "type": "false_positive_load",
+    "primary": false,
+    "title": "False-Positive Load on a Lean Team",
+    "description": "A high share of the current alert queue is false positive, consuming the team's limited hours and pushing real cases down the line. (Illustrative.)",
+    "impact": "medium",
+    "severity": "info",
+    "metric_text": "62% of the queue is noise",
+    "sources": [
+      "Fraud Alert & Scoring System"
+    ],
+    "timestamp": "2026-02-10T06:00:00",
+    "trend": "improving",
+    "real": false,
+    "data_note": "Illustrative rate on a real, well-documented industry problem for lean credit-union fraud teams.",
+    "metrics": {
+      "false_positive_pct": 62,
+      "queue_open": 214,
+      "queue_false_positive": 133,
+      "analyst_headcount": 3
+    },
+    "confidence": {
+      "score": 90,
+      "rationale": "The rate is measured against dispositioned alerts over the trailing quarter, so it is backward-looking but well evidenced. Re-ranking changes the order the queue is worked, not the underlying rate.",
+      "signals_used": [
+        "Fraud Alert & Scoring System",
+        "Case Management"
+      ],
+      "threshold": 80,
+      "model_version": "fraud-queue-v1.0",
+      "validated_at": "2026-02-10T05:57:00"
+    },
+    "action": "Reprioritize the queue with AI scoring so the team works the real cases first.",
+    "source_text": "Fraud alert and scoring system."
+  },
+  {
+    "id": "SIG-ESFCU-CRO-005",
+    "type": "sar_exam_readiness",
+    "primary": false,
+    "title": "SAR Deadlines and Exam Readiness",
+    "description": "Several open SAR cases are approaching their filing deadlines, and the next NCUA and BSA exam window is on the calendar. (Illustrative.)",
+    "impact": "medium",
+    "severity": "info",
+    "metric_text": "9 open · 96% on-time · 2 due within 7 days",
+    "sources": [
+      "BSA & AML Case Management"
+    ],
+    "timestamp": "2026-02-10T06:00:00",
+    "trend": "stable",
+    "real": false,
+    "data_note": "Illustrative SAR counts, deadlines and exam window. The 30-day SAR filing clock is a real regulatory requirement.",
+    "metrics": {
+      "open_sars": 9,
+      "on_time_pct": 96,
+      "due_within_7_days": 2,
+      "exam_window": "Q4 2026"
+    },
+    "confidence": {
+      "score": 95,
+      "rationale": "SAR counts and filing dates come directly from the BSA case system, which is the system of record for the deadline clock. No cross-source reconciliation is required.",
+      "signals_used": [
+        "BSA & AML Case Management"
+      ],
+      "threshold": 80,
+      "model_version": "bsa-readiness-v1.0",
+      "validated_at": "2026-02-10T05:56:00"
+    },
+    "action": "Prioritize the filings and keep the lineage that makes each one exam-defensible.",
+    "source_text": "BSA and AML case management."
+  }
+]

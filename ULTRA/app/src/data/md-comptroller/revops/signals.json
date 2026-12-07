@@ -1,0 +1,50 @@
+[
+  {
+    "id": "SIG-MDR-001",
+    "type": "figure_mismatch",
+    "title": "Refund figures disagree across systems",
+    "description": "Refunds issued fiscal year to date differ between the legacy report, the Tax Connect dashboard, and the COMStat deck (illustrative).",
+    "impact": "high",
+    "severity": "warning",
+    "affected_count": 3,
+    "sources": [
+      "Refund Mart",
+      "Legacy Extract",
+      "Tax Connect Feed"
+    ],
+    "timestamp": "Today, 6:15 AM",
+    "trend": "Before the 10 AM briefing",
+    "primary": true,
+    "metric_text": "Publish one reconciled figure"
+  },
+  {
+    "id": "SIG-MDR-002",
+    "type": "feed_failure",
+    "title": "One data feed failed overnight",
+    "description": "This month's death-record match did not load. Fraud Detection and BI has paused the refunds it would have checked (illustrative).",
+    "impact": "high",
+    "severity": "critical",
+    "affected_count": 1,
+    "sources": [
+      "Load Monitor"
+    ],
+    "timestamp": "Today, 5:40 AM",
+    "trend": "Faye's team is on it",
+    "metric_text": "22 of 23 feeds healthy"
+  },
+  {
+    "id": "SIG-MDR-003",
+    "type": "queue_growth",
+    "title": "Fraud adjudication queue up 40%",
+    "description": "1,240 returns are waiting for review, up 40% from last week. About 59% score as likely legitimate (illustrative).",
+    "impact": "medium",
+    "severity": "info",
+    "affected_count": 1240,
+    "sources": [
+      "Adjudication Queue"
+    ],
+    "timestamp": "Today, 6:00 AM",
+    "trend": "Honest filers wait longer",
+    "metric_text": "1,240 returns waiting"
+  }
+]

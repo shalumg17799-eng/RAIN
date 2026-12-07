@@ -1,0 +1,123 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`scripted flows are wired end to end > amisa/amisa_director 1`] = `[]`;
+
+exports[`scripted flows are wired end to end > amisa/amisa_hr 1`] = `[]`;
+
+exports[`scripted flows are wired end to end > aramco/aramco_complex_manager 1`] = `[]`;
+
+exports[`scripted flows are wired end to end > aramco/aramco_hse_gm 1`] = `[]`;
+
+exports[`scripted flows are wired end to end > aramco/aramco_permit_issuer 1`] = `[]`;
+
+exports[`scripted flows are wired end to end > aramco/aramco_shift_supervisor 1`] = `[]`;
+
+exports[`scripted flows are wired end to end > att/att_billing_operator 1`] = `[]`;
+
+exports[`scripted flows are wired end to end > att/att_platform_admin 1`] = `[]`;
+
+exports[`scripted flows are wired end to end > corven/corven_instructional_designer 1`] = `[]`;
+
+exports[`scripted flows are wired end to end > corven/corven_ld_director 1`] = `[]`;
+
+exports[`scripted flows are wired end to end > corven/corven_technician 1`] = `[]`;
+
+exports[`scripted flows are wired end to end > doit/doit_admin 1`] = `[]`;
+
+exports[`scripted flows are wired end to end > doit/doit_author 1`] = `[]`;
+
+exports[`scripted flows are wired end to end > doit/doit_resident 1`] = `[]`;
+
+exports[`scripted flows are wired end to end > esfcu/esfcu_ceo 1`] = `[]`;
+
+exports[`scripted flows are wired end to end > esfcu/esfcu_cro 1`] = `[]`;
+
+exports[`scripted flows are wired end to end > financial_services/cx 1`] = `[]`;
+
+exports[`scripted flows are wired end to end > financial_services/ops 1`] = `[]`;
+
+exports[`scripted flows are wired end to end > financial_services/retention 1`] = `[]`;
+
+exports[`scripted flows are wired end to end > financial_services/risk 1`] = `[]`;
+
+exports[`scripted flows are wired end to end > lyte_fiber/lyte_cx 1`] = `[]`;
+
+exports[`scripted flows are wired end to end > lyte_fiber/lyte_planning 1`] = `[]`;
+
+exports[`scripted flows are wired end to end > lyte_fiber/lyte_revenue 1`] = `[]`;
+
+exports[`scripted flows are wired end to end > md_comptroller/md_comptroller_comms 1`] = `[]`;
+
+exports[`scripted flows are wired end to end > md_comptroller/md_comptroller_fraud 1`] = `[]`;
+
+exports[`scripted flows are wired end to end > md_comptroller/md_comptroller_revops 1`] = `[]`;
+
+exports[`scripted flows are wired end to end > mdh/mdh_cio 1`] = `[]`;
+
+exports[`scripted flows are wired end to end > mdh/mdh_ltss 1`] = `[]`;
+
+exports[`scripted flows are wired end to end > newfold_digital/newfold_director 1`] = `[]`;
+
+exports[`scripted flows are wired end to end > newfold_digital/newfold_ops 1`] = `[]`;
+
+exports[`scripted flows are wired end to end > nfcu/nfcu_agent 1`] = `[]`;
+
+exports[`scripted flows are wired end to end > nfcu/nfcu_analyst 1`] = `[]`;
+
+exports[`scripted flows are wired end to end > nfcu/nfcu_director 1`] = `[]`;
+
+exports[`scripted flows are wired end to end > nfcu/nfcu_member 1`] = `[]`;
+
+exports[`scripted flows are wired end to end > nfcu/nfcu_platform_admin 1`] = `[]`;
+
+exports[`scripted flows are wired end to end > nfcu/nfcu_supervisor 1`] = `[]`;
+
+exports[`scripted flows are wired end to end > nfcu/nfcu_workforce 1`] = `[]`;
+
+exports[`scripted flows are wired end to end > penfed/cx 1`] = `[]`;
+
+exports[`scripted flows are wired end to end > penfed/ops 1`] = `[]`;
+
+exports[`scripted flows are wired end to end > penfed/penfed_capmarkets 1`] = `[]`;
+
+exports[`scripted flows are wired end to end > penfed/retention 1`] = `[]`;
+
+exports[`scripted flows are wired end to end > penfed/risk 1`] = `[]`;
+
+exports[`scripted flows are wired end to end > rain/rain_access 1`] = `[]`;
+
+exports[`scripted flows are wired end to end > rain/rain_chw 1`] = `[]`;
+
+exports[`scripted flows are wired end to end > rain/rain_cio 1`] = `[]`;
+
+exports[`scripted flows are wired end to end > rain/rain_cmo 1`] = `[]`;
+
+exports[`scripted flows are wired end to end > rain/rain_patient 1`] = `[]`;
+
+exports[`scripted flows are wired end to end > rain/rain_state 1`] = `[]`;
+
+exports[`scripted flows are wired end to end > riverside_health/care_ops 1`] = `[]`;
+
+exports[`scripted flows are wired end to end > sclac/sclac_cx 1`] = `[]`;
+
+exports[`scripted flows are wired end to end > sclac/sclac_jeff 1`] = `[]`;
+
+exports[`scripted flows are wired end to end > sclac/sclac_nancy 1`] = `[]`;
+
+exports[`scripted flows are wired end to end > ussfcu/cx 1`] = `[]`;
+
+exports[`scripted flows are wired end to end > ussfcu/ops 1`] = `[]`;
+
+exports[`scripted flows are wired end to end > ussfcu/retention 1`] = `[]`;
+
+exports[`scripted flows are wired end to end > ussfcu/risk 1`] = `[]`;
+
+exports[`scripted flows are wired end to end > ussfcu/ussfcu_ceo 1`] = `[]`;
+
+exports[`scripted flows are wired end to end > ussfcu/ussfcu_cfo 1`] = `[]`;
+
+exports[`scripted flows are wired end to end > ussfcu/ussfcu_evelyn 1`] = `[]`;
+
+exports[`scripted flows are wired end to end > ussfcu/ussfcu_finance 1`] = `[]`;
+
+exports[`scripted flows are wired end to end > ussfcu/ussfcu_nadia 1`] = `[]`;

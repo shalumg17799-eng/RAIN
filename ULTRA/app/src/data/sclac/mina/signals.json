@@ -1,0 +1,69 @@
+[
+  {
+    "id": "SIG-SCL-001",
+    "type": "theme_spike",
+    "title": "Status and next steps leads Family Law feedback",
+    "description": "6 of 16 illustrative Family Law signals since Sept 21 are about not knowing case status or what happens next, across three proposed channels. Wayfinding is second with 4.",
+    "severity": "critical",
+    "impact": "high",
+    "affected_count": 6,
+    "sources": [
+      "S04 Kiosk feedback",
+      "S05 Text survey",
+      "S16 Public reviews"
+    ],
+    "timestamp": "Today, 7:00 AM",
+    "metric_text": "6 of 16 signals since Sep 21 · illustrative",
+    "primary": true,
+    "badgeLabel": "Theme spike"
+  },
+  {
+    "id": "SIG-SCL-002",
+    "type": "coverage",
+    "badgeLabel": "Coverage",
+    "title": "13 of 32 index measures have data today",
+    "description": "13 exist but are not shared or need confirming; 6 are not collected. Kiosk data, the data warehouse and judicial officer data wait on access.",
+    "severity": "warning",
+    "impact": "high",
+    "affected_count": 19,
+    "sources": [
+      "Court Experience Index",
+      "Data source registry"
+    ],
+    "timestamp": "Today, 7:00 AM",
+    "metric_text": "3 sources need access"
+  },
+  {
+    "id": "SIG-SCL-003",
+    "type": "no_owner",
+    "title": "11 of 33 feedback signals have no owner",
+    "description": "11 illustrative signals are still New, and all 4 wait-time signals are among them. The review-rate preview is 59.3% against a 90% target.",
+    "severity": "warning",
+    "impact": "high",
+    "affected_count": 11,
+    "sources": [
+      "S04",
+      "S05",
+      "S16",
+      "Action log"
+    ],
+    "timestamp": "Today, 7:00 AM",
+    "metric_text": "Review rate preview 59.3% vs 90%",
+    "badgeLabel": "No owner"
+  },
+  {
+    "id": "SIG-SCL-004",
+    "type": "info_mismatch",
+    "title": "Posted information does not match at Stanley Mosk",
+    "description": "In the preview, 85.9% of audited public information items are accurate across the four sample courthouses; Stanley Mosk reads 82.1%.",
+    "severity": "info",
+    "impact": "medium",
+    "affected_count": 1,
+    "sources": [
+      "S15 Field audits"
+    ],
+    "timestamp": "Today, 7:00 AM",
+    "metric_text": "Mosk 82.1% · sample 85.9% · illustrative",
+    "badgeLabel": "Mismatch"
+  }
+]

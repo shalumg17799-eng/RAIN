@@ -1,0 +1,6 @@
+node_modules/
+.cache/
+audio/*.wav
+audio/*.png
+audio/*.json
+audio/.elevenlabs-cache/

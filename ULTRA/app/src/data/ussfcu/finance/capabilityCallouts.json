@@ -1,0 +1,44 @@
+[
+  {
+    "trigger": "home_load",
+    "capabilityName": "Proactive Intelligence",
+    "description": "Surfaces the portfolio signals overnight, before any question: a delinquency pool outside tolerance, a portfolio nearing a board limit, and building rate and liquidity pressure.",
+    "eyebrow": "RADIANT AI CAPABILITY"
+  },
+  {
+    "trigger": "ask_turn_1",
+    "capabilityName": "Anomaly Detection",
+    "description": "Flags the pool trending outside the aligned delinquency parameter and the payroll group crossing the deposit-outflow trigger.",
+    "eyebrow": "RADIANT AI CAPABILITY"
+  },
+  {
+    "trigger": "ask_turn_2",
+    "capabilityName": "Converged Conversation",
+    "description": "Answers a plain-language portfolio question across the core banking system, the general ledger, and the models at once, returning one reconciled figure against the board limit.",
+    "eyebrow": "RADIANT AI CAPABILITY"
+  },
+  {
+    "trigger": "ask_turn_3",
+    "capabilityName": "Predictive Intelligence",
+    "description": "Models what-if scenarios on the portfolio, including a government-shutdown employment shock, and projects the impact on delinquency, loss, net worth, and liquidity.",
+    "eyebrow": "RADIANT AI CAPABILITY"
+  },
+  {
+    "trigger": "ask_turn_4",
+    "capabilityName": "Friction Observability",
+    "description": "Reconciles capital and liquidity across the core banking system, the general ledger, and the models so the team can trust the cushion before citing it.",
+    "eyebrow": "RADIANT AI CAPABILITY"
+  },
+  {
+    "trigger": "ask_turn_5",
+    "capabilityName": "Automated Action",
+    "description": "Pulls the pre-set board playbook action for each rate move and fires the SEG attrition alert, with the evidence attached.",
+    "eyebrow": "RADIANT AI CAPABILITY"
+  },
+  {
+    "trigger": "ask_turn_6",
+    "capabilityName": "Automated Action",
+    "description": "Pulls the pre-set board playbook action for each rate move and fires the SEG attrition alert, with the evidence attached.",
+    "eyebrow": "RADIANT AI CAPABILITY"
+  }
+]

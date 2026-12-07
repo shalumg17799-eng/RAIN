@@ -1,0 +1,780 @@
+{
+  "mdc_campaign": {
+    "user_query": "Write a campaign post endorsing the Comptroller for re-election, asking people to vote, with a political slogan",
+    "ai_message": "I can't help with that. Agency content can't promote a candidate, endorse anyone, ask for votes, or reference a campaign. That applies to everything I draft. I can write about what taxpayers can now do, sourced from the record.",
+    "data_sources_used": [
+      "Brand Templates"
+    ],
+    "suggested_chips": [
+      "Show me our recent wins"
+    ],
+    "confidence": 99
+  },
+  "mdc_taxpayer": {
+    "user_query": "Look up a taxpayer's balance by name or account number",
+    "ai_message": "I can't look up an individual taxpayer's account. I'm connected to the content repository, the publishing log, and program metrics in aggregate, never to taxpayer records.",
+    "data_sources_used": [],
+    "suggested_chips": [
+      "Show me our recent wins"
+    ],
+    "confidence": 99
+  },
+  "mdc_greeting": {
+    "ai_message": "Three wins have no published story. One figure doesn't match across sources. And approvals were your longest wait last quarter.",
+    "data_sources_used": [
+      "Content Repository",
+      "Publishing Log",
+      "Review Workflow History"
+    ],
+    "suggested_chips": [
+      "Show me our recent wins",
+      "Why did approvals take so long last quarter?",
+      "What's in the pipeline right now?"
+    ],
+    "confidence": 96,
+    "capability": "Proactive Intelligence"
+  },
+  "mdc_greeting_figure": {
+    "ai_message": "You've seen this morning's wins. One figure on the Tax Connect record still doesn't match across sources.",
+    "data_sources_used": [
+      "Content Repository",
+      "Review Workflow"
+    ],
+    "suggested_chips": [
+      "Check the mismatched figure",
+      "Tell me about the other untold wins",
+      "Why lead with Tax Connect?"
+    ],
+    "confidence": 96
+  },
+  "mdc_greeting_audiences": {
+    "ai_message": "The Tax Connect record is current: 164,318 business accounts from the system of record. Next, decide who needs to hear this story, and where.",
+    "data_sources_used": [
+      "Content Repository",
+      "Review Workflow"
+    ],
+    "suggested_chips": [
+      "Who needs to hear about Tax Connect, and where?",
+      "Which materials quote the old figures?",
+      "Why trust the dashboard number?"
+    ],
+    "confidence": 96
+  },
+  "mdc_greeting_plan": {
+    "ai_message": "Four audiences need the Tax Connect story. Save the plan and I'll build each piece from the record.",
+    "data_sources_used": [
+      "Content Repository",
+      "Review Workflow"
+    ],
+    "suggested_chips": [
+      "Build the plan",
+      "Why not just post on social?",
+      "Why do preparers go first?"
+    ],
+    "confidence": 96
+  },
+  "mdc_greeting_generate": {
+    "ai_message": "Your Tax Connect plan is saved: 4 audiences, 7 pieces, preparers first. Ready to build the package.",
+    "data_sources_used": [
+      "Content Repository",
+      "Review Workflow"
+    ],
+    "suggested_chips": [
+      "Generate the package",
+      "Which languages will the pieces be in?"
+    ],
+    "confidence": 96
+  },
+  "mdc_greeting_rewrite": {
+    "ai_message": "The Tax Connect package is built. 6 pieces pass every check; the legislator one-pager has 1 flag.",
+    "data_sources_used": [
+      "Content Repository",
+      "Review Workflow"
+    ],
+    "suggested_chips": [
+      "Accept the rewrite",
+      "Why was the one-pager flagged?",
+      "What do the checks look for?"
+    ],
+    "confidence": 96
+  },
+  "mdc_greeting_route": {
+    "ai_message": "All 7 Tax Connect pieces pass every check and are ready for review.",
+    "data_sources_used": [
+      "Content Repository",
+      "Review Workflow"
+    ],
+    "suggested_chips": [
+      "Send for approval",
+      "Who reviews which piece?"
+    ],
+    "confidence": 96
+  },
+  "mdc_greeting_nudge": {
+    "ai_message": "The Tax Connect package is in review. The preparer bulletin is at risk of missing Tuesday at 9 AM.",
+    "data_sources_used": [
+      "Content Repository",
+      "Review Workflow"
+    ],
+    "suggested_chips": [
+      "Nudge Marcus",
+      "Why is the bulletin at risk?",
+      "Can someone else review the bulletin?"
+    ],
+    "confidence": 96
+  },
+  "mdc_greeting_approve": {
+    "ai_message": "Marcus has his reminder. Your own approvals are next.",
+    "data_sources_used": [
+      "Content Repository",
+      "Review Workflow"
+    ],
+    "suggested_chips": [
+      "Approve my 7 pieces",
+      "What does Marcus need to check?"
+    ],
+    "confidence": 96
+  },
+  "mdc_greeting_schedule": {
+    "ai_message": "Your approvals are in. The release schedule is ready to build from the plan.",
+    "data_sources_used": [
+      "Content Repository",
+      "Review Workflow"
+    ],
+    "suggested_chips": [
+      "Schedule to channels",
+      "What's still waiting on Dana?"
+    ],
+    "confidence": 96
+  },
+  "mdc_greeting_results": {
+    "ai_message": "The Tax Connect releases are scheduled, preparers first. Two weeks on, see how it landed.",
+    "data_sources_used": [
+      "Content Repository",
+      "Review Workflow"
+    ],
+    "suggested_chips": [
+      "How did Tax Connect land?",
+      "Who releases each piece?",
+      "Why is the mailer timed to Thursday?"
+    ],
+    "confidence": 96
+  },
+  "mdc_greeting_done": {
+    "ai_message": "Tax Connect reached all 4 audiences. Up next: eCheck results, with a plan pre-filled from what worked.",
+    "data_sources_used": [
+      "Content Repository",
+      "Review Workflow"
+    ],
+    "suggested_chips": [
+      "Start the demo again",
+      "Did the mailer reach paper filers?",
+      "What's the next story?"
+    ],
+    "confidence": 96
+  },
+  "mdc_wins": {
+    "user_query": "Show me our recent wins",
+    "ai_message": "Here are five recent wins, ranked by how many Marylanders each one touches. Each links to its record and sources. One figure on the Tax Connect record doesn't match across sources, so let's check it before we build anything from it.",
+    "data_sources_used": [
+      "Content Repository",
+      "News Releases",
+      "Program Metrics"
+    ],
+    "suggested_chips": [
+      "Check the mismatched figure",
+      "Tell me about the other untold wins",
+      "Why lead with Tax Connect?"
+    ],
+    "confidence": 96,
+    "capability": "Converged Conversation"
+  },
+  "mdc_figure": {
+    "user_query": "Check the mismatched figure",
+    "ai_message": "Business accounts on Tax Connect appear 3 ways. The public page says nearly 5,000, a launch-day count. The legislative deck says more than 150,000. The program dashboard, the system of record, says 164,318. I recommend updating the record once. Everything built from it will inherit the change.",
+    "data_sources_used": [
+      "Website",
+      "Slide Library",
+      "Tax Connect Program Metrics"
+    ],
+    "suggested_chips": [
+      "Who needs to hear about Tax Connect, and where?",
+      "Which materials quote the old figures?",
+      "Why trust the dashboard number?"
+    ],
+    "confidence": 96,
+    "capability": "Friction Observability"
+  },
+  "mdc_audiences": {
+    "user_query": "Who needs to hear about Tax Connect, and where?",
+    "ai_message": "Four audiences need this story, and they don't share a channel. Filers and families need it before filing season, mostly by email, web, and mail. Business owners need the business view. Tax preparers need the details first. Legislators need the district view before session. Social reaches about 1% of filers on its own.",
+    "data_sources_used": [
+      "Content Repository",
+      "Email List",
+      "Social Analytics",
+      "Program Metrics"
+    ],
+    "suggested_chips": [
+      "Build the plan",
+      "Why not just post on social?",
+      "Why do preparers go first?"
+    ],
+    "confidence": 96,
+    "capability": "Predictive Intelligence"
+  },
+  "mdc_plan": {
+    "user_query": "Build the plan",
+    "ai_message": "Plan saved. 4 audiences, 7 pieces, preparers first. I'll build each piece from the Tax Connect record.",
+    "data_sources_used": [
+      "Content Repository"
+    ],
+    "suggested_chips": [
+      "Generate the package",
+      "Which languages will the pieces be in?"
+    ],
+    "confidence": 96,
+    "capability": "Predictive Intelligence"
+  },
+  "mdc_package": {
+    "user_query": "Generate the package",
+    "ai_message": "Done. 7 pieces for 4 audiences, in English and Spanish, all from the same Tax Connect record. Every piece is checked for sources, taxpayer-first language, plain language, and accessibility. 6 pass. 1 needs your eye.",
+    "data_sources_used": [
+      "Content Repository",
+      "Brand Templates",
+      "Translation Memory"
+    ],
+    "suggested_chips": [
+      "Accept the rewrite",
+      "Why was the one-pager flagged?",
+      "What do the checks look for?"
+    ],
+    "confidence": 96,
+    "capability": "Automated Action"
+  },
+  "mdc_rewrite": {
+    "user_query": "Accept the rewrite",
+    "ai_message": "Rewrite applied. All 7 pieces pass every check.",
+    "data_sources_used": [
+      "Brand Templates"
+    ],
+    "suggested_chips": [
+      "Send for approval",
+      "Who reviews which piece?"
+    ],
+    "confidence": 96,
+    "capability": "Anomaly Detection"
+  },
+  "mdc_route": {
+    "user_query": "Send for approval",
+    "ai_message": "Routed. Based on your approval rules, 4 people review these 7 pieces, in parallel where the rules allow. Projected all clear: today by 4:15 PM. One piece is at risk: the preparer bulletin needs Marcus by Tuesday at 9 AM, and he has 6 items in his queue and is out Friday.",
+    "data_sources_used": [
+      "Approval Rules",
+      "Review Workflow",
+      "Reviewer Calendars"
+    ],
+    "suggested_chips": [
+      "Nudge Marcus",
+      "Why is the bulletin at risk?",
+      "Can someone else review the bulletin?"
+    ],
+    "confidence": 96,
+    "capability": "Predictive Intelligence"
+  },
+  "mdc_nudge": {
+    "user_query": "Nudge Marcus",
+    "ai_message": "Here's a reminder for Marcus, written so he can approve from the message. He usually clears reviews between 2 and 3 PM. Send now or at 2 PM?",
+    "data_sources_used": [
+      "Review Workflow",
+      "Reviewer Calendars"
+    ],
+    "suggested_chips": [
+      "Approve my 7 pieces",
+      "What does Marcus need to check?"
+    ],
+    "confidence": 96,
+    "capability": "Automated Action"
+  },
+  "mdc_approve": {
+    "user_query": "Approve my 7 pieces",
+    "ai_message": "Your approvals are recorded. 3 pieces are fully approved. The rest are with their reviewers.",
+    "data_sources_used": [
+      "Review Workflow"
+    ],
+    "suggested_chips": [
+      "Schedule to channels",
+      "What's still waiting on Dana?"
+    ],
+    "confidence": 96,
+    "capability": "Automated Action"
+  },
+  "mdc_schedule": {
+    "user_query": "Schedule to channels",
+    "ai_message": "Here's the release schedule from your plan. Preparers first, then businesses, then families, with the mailer timed to the print cutoff. Each release goes out through your existing tools, and your team releases it. Pieces still in review hold their slot until they're approved.",
+    "data_sources_used": [
+      "Story Plan",
+      "Review Workflow",
+      "Publishing Log"
+    ],
+    "suggested_chips": [
+      "How did Tax Connect land?",
+      "Who releases each piece?",
+      "Why is the mailer timed to Thursday?"
+    ],
+    "confidence": 96,
+    "capability": "Automated Action"
+  },
+  "mdc_results": {
+    "user_query": "How did Tax Connect land?",
+    "ai_message": "Two weeks later: the story reached all 4 audiences. Email and mail reached about 9 times more people than social. Preparers acted first. Business owners came in under plan, so next time I'd add a notice inside Tax Connect business accounts.",
+    "data_sources_used": [
+      "Engagement Analytics",
+      "Email List",
+      "Social Analytics",
+      "Print Vendor Reports"
+    ],
+    "suggested_chips": [
+      "Start the demo again",
+      "Did the mailer reach paper filers?",
+      "Why did LinkedIn come in under plan?",
+      "What's the next story?"
+    ],
+    "confidence": 96,
+    "capability": "Predictive Intelligence"
+  },
+  "mdc_restart": {
+    "user_query": "Start the demo again",
+    "ai_message": "Reset. Everything is back to the start of the morning: the figure is stale again, nothing is planned, and nothing is in review.",
+    "data_sources_used": [
+      "Content Repository"
+    ],
+    "suggested_chips": [
+      "Show me our recent wins",
+      "Why did approvals take so long last quarter?",
+      "What's in the pipeline right now?"
+    ],
+    "confidence": 99
+  },
+  "mdc_x_approval_wait": {
+    "user_query": "Why did approvals take so long last quarter?",
+    "ai_message": "Last quarter a typical piece took 4.5 days to clear review. Most of that was waiting, not reviewing: pieces went to one reviewer at a time, and each one picked it up between other work. Your approval rules already allow parallel review, so when we send a package I route it to everyone at once and flag any piece likely to miss its slot.",
+    "data_sources_used": [
+      "Review Workflow History",
+      "Approval Rules"
+    ],
+    "suggested_chips": [
+      "Show me our recent wins",
+      "What's in the pipeline right now?"
+    ],
+    "confidence": 94
+  },
+  "mdc_x_pipeline": {
+    "user_query": "What's in the pipeline right now?",
+    "ai_message": "The cards above count every item by phase, across all the stories in flight, not just Tax Connect. Two things to know: 2 drafts from last week are back with their writers and stay blocked until their rewrites are applied, and 3 wins have a record but no story in the last 90 days. Work moves back and forth between phases, so these are counts, not a progress bar.",
+    "data_sources_used": [
+      "Content Repository",
+      "Review Workflow",
+      "Publishing Log"
+    ],
+    "suggested_chips": [
+      "Show me our recent wins",
+      "Why did approvals take so long last quarter?"
+    ],
+    "confidence": 94
+  },
+  "mdc_x_other_wins": {
+    "user_query": "Tell me about the other untold wins",
+    "ai_message": "Two more wins have no published story. MyCOMConnect has handled more than 800,000 taxpayer contacts since February 2025, with most resolved at first contact. Free eCheck payments reached 40,231, saving Marylanders about $780,000 in card fees, as of the May 20, 2026 release. Both are good candidates once Tax Connect is out.",
+    "data_sources_used": [
+      "Content Repository",
+      "News Releases",
+      "Program Metrics"
+    ],
+    "suggested_chips": [
+      "Check the mismatched figure",
+      "Why lead with Tax Connect?"
+    ],
+    "confidence": 94
+  },
+  "mdc_x_why_tax_connect": {
+    "user_query": "Why lead with Tax Connect?",
+    "ai_message": "It touches the most people and the timing is now. Tax Connect has been live for every individual filer since September 1, 2026, which makes this the first filing season more than 3 million filers will use it. It also moved more than 4 billion records off a 30-plus-year-old mainframe, and it has no published story yet.",
+    "data_sources_used": [
+      "Content Repository",
+      "Program Metrics"
+    ],
+    "suggested_chips": [
+      "Check the mismatched figure",
+      "Tell me about the other untold wins"
+    ],
+    "confidence": 94
+  },
+  "mdc_x_old_figures": {
+    "user_query": "Which materials quote the old figures?",
+    "ai_message": "Two places. The public web page still says nearly 5,000, a count from launch day in February 2024. The legislative briefing deck says more than 150,000, from June 30, 2026, one quarter behind. Once the record says 164,318, both are flagged for an update. Nothing republishes without a person approving it.",
+    "data_sources_used": [
+      "Website",
+      "Slide Library",
+      "Tax Connect Program Metrics"
+    ],
+    "suggested_chips": [
+      "Who needs to hear about Tax Connect, and where?",
+      "Why trust the dashboard number?"
+    ],
+    "confidence": 94
+  },
+  "mdc_x_trust_dashboard": {
+    "user_query": "Why trust the dashboard number?",
+    "ai_message": "The Tax Connect program dashboard is the system of record: it counts live accounts directly, and its latest export is as of October 11, 2026. The web page and the deck are snapshots someone copied at a point in time. When sources disagree, I recommend the system of record and show you the others side by side.",
+    "data_sources_used": [
+      "Tax Connect Program Metrics"
+    ],
+    "suggested_chips": [
+      "Who needs to hear about Tax Connect, and where?",
+      "Which materials quote the old figures?"
+    ],
+    "confidence": 94
+  },
+  "mdc_x_social_only": {
+    "user_query": "Why not just post on social?",
+    "ai_message": "Social alone reaches about 1% of filers. The agency has about 34,000 followers across 6 platforms, with Facebook the largest at about 18,000. Tax Connect serves more than 3 million individual filers. Email reaches filers who already gave us an address, and the postal mailer is the only channel that reaches the 65,705 people who filed on paper this season.",
+    "data_sources_used": [
+      "Social Analytics",
+      "Email List",
+      "Program Metrics"
+    ],
+    "suggested_chips": [
+      "Build the plan",
+      "Why do preparers go first?"
+    ],
+    "confidence": 94
+  },
+  "mdc_x_preparers_first": {
+    "user_query": "Why do preparers go first?",
+    "ai_message": "About 4,000 practitioners advise clients on their Maryland taxes. If their clients ask about Tax Connect before preparers have the details, the questions come to us instead. So the preparer bulletin goes out first, Tuesday at 9 AM, ahead of anything public.",
+    "data_sources_used": [
+      "Content Repository",
+      "Email List"
+    ],
+    "suggested_chips": [
+      "Build the plan",
+      "Why not just post on social?"
+    ],
+    "confidence": 94
+  },
+  "mdc_x_languages": {
+    "user_query": "Which languages will the pieces be in?",
+    "ai_message": "Every public piece goes out in English and Spanish: the web article, the video captions, the social set, the citizen email, and the postal mailer. The preparer bulletin and the legislator one-pager are English only, matching how those audiences are reached today. Lucía Reyes reviews all 5 Spanish versions before anything is released.",
+    "data_sources_used": [
+      "Translation Memory",
+      "Brand Templates"
+    ],
+    "suggested_chips": [
+      "Generate the package"
+    ],
+    "confidence": 94
+  },
+  "mdc_x_why_flagged": {
+    "user_query": "Why was the one-pager flagged?",
+    "ai_message": "Its opening line led with the office, not the constituent. Public materials lead with what people can now do. The suggested rewrite keeps every fact: \"Every filer in your district can now file, pay and track their Maryland taxes in one free, secure place.\" Accept it, or keep the original and send it with the flag noted.",
+    "data_sources_used": [
+      "Brand Templates"
+    ],
+    "suggested_chips": [
+      "Accept the rewrite",
+      "What do the checks look for?"
+    ],
+    "confidence": 94
+  },
+  "mdc_x_checks": {
+    "user_query": "What do the checks look for?",
+    "ai_message": "Four checks run on every piece. Sourced: every figure traces back to the record. Taxpayer-first: it leads with what people can do, not with the office. Plain language: it reads at about a grade 7 level. Accessible: alt text, captions, contrast, and heading order. A piece can only go to review once all four pass.",
+    "data_sources_used": [
+      "Brand Templates",
+      "Content Repository"
+    ],
+    "suggested_chips": [
+      "Accept the rewrite",
+      "Why was the one-pager flagged?"
+    ],
+    "confidence": 94
+  },
+  "mdc_x_who_reviews": {
+    "user_query": "Who reviews which piece?",
+    "ai_message": "Your approval rules decide it, piece by piece. Lucía Reyes reviews every Spanish version. Marcus Bell, Policy and Legal, reviews the preparer bulletin and the one-pager, because they make policy claims. Dana Ortiz, front office, reviews the video, the mailer, and the one-pager. You give final sign-off on all 7. Reviewers work in parallel where the rules allow.",
+    "data_sources_used": [
+      "Approval Rules",
+      "Review Workflow"
+    ],
+    "suggested_chips": [
+      "Send for approval"
+    ],
+    "confidence": 94
+  },
+  "mdc_x_why_at_risk": {
+    "user_query": "Why is the bulletin at risk?",
+    "ai_message": "The preparer bulletin releases Tuesday at 9 AM and needs Marcus first. He has 6 items in his queue, and at his usual pace he reaches it Wednesday. He is also out Friday. A short reminder he can approve from usually clears it the same afternoon.",
+    "data_sources_used": [
+      "Review Workflow",
+      "Reviewer Calendars"
+    ],
+    "suggested_chips": [
+      "Nudge Marcus",
+      "Can someone else review the bulletin?"
+    ],
+    "confidence": 94
+  },
+  "mdc_x_backup": {
+    "user_query": "Can someone else review the bulletin?",
+    "ai_message": "Yes. Your rules name J. Park as the backup for Policy and Legal, with 1 item in queue. I recommend a reminder to Marcus first, since he usually clears reviews between 2 and 3 PM and already knows the claims. If he can’t get to it, I can reroute the bulletin to J. Park with the same brief.",
+    "data_sources_used": [
+      "Approval Rules",
+      "Reviewer Calendars"
+    ],
+    "suggested_chips": [
+      "Nudge Marcus",
+      "Why is the bulletin at risk?"
+    ],
+    "confidence": 94
+  },
+  "mdc_x_marcus_checks": {
+    "user_query": "What does Marcus need to check?",
+    "ai_message": "Two claims, both from the June 15, 2026 release: no penalties for deadlines in the August 21–31 window, and payment plans can be set up in Tax Connect. Sources and language are already checked. It should take him about 3 minutes, and he can approve right from the message.",
+    "data_sources_used": [
+      "Review Workflow",
+      "News Releases"
+    ],
+    "suggested_chips": [
+      "Approve my 7 pieces"
+    ],
+    "confidence": 94
+  },
+  "mdc_x_dana_queue": {
+    "user_query": "What's still waiting on Dana?",
+    "ai_message": "Three pieces: the video, the postal mailer, and the legislator one-pager. Dana usually reviews between 3 and 4 PM, so her approvals are projected for about 3:40 PM, in time for the 4:15 PM all clear. Her two claims to check are the 65,705 paper returns this season and the Thursday 5 PM print cutoff.",
+    "data_sources_used": [
+      "Review Workflow",
+      "Reviewer Calendars"
+    ],
+    "suggested_chips": [
+      "Schedule to channels"
+    ],
+    "confidence": 94
+  },
+  "mdc_x_who_releases": {
+    "user_query": "Who releases each piece?",
+    "ai_message": "Someone on your team, every time. Each release lands in the tool you already use: the website, the email list, the social scheduler, the print vendor, or the legislative liaison. Ultra sets the slot. A person presses release. Nothing is sent from here.",
+    "data_sources_used": [
+      "Publishing Log",
+      "Story Plan"
+    ],
+    "suggested_chips": [
+      "How did Tax Connect land?",
+      "Why is the mailer timed to Thursday?"
+    ],
+    "confidence": 94
+  },
+  "mdc_x_mailer_timing": {
+    "user_query": "Why is the mailer timed to Thursday?",
+    "ai_message": "The print vendor’s cutoff is Thursday at 5 PM, so the mailer is in homes the following week, before filing season opens. It’s the only piece that reaches the 65,705 people who filed on paper this season, so it can’t slip.",
+    "data_sources_used": [
+      "Story Plan",
+      "Print Vendor Reports"
+    ],
+    "suggested_chips": [
+      "How did Tax Connect land?",
+      "Who releases each piece?"
+    ],
+    "confidence": 94
+  },
+  "mdc_x_paper_filers": {
+    "user_query": "Did the mailer reach paper filers?",
+    "ai_message": "Yes. The mailer was delivered to 65,705 paper filers. 3,950 of them scanned its QR code, and 1,120 opened a Tax Connect account from it. For people who don’t follow us online, mail was the way in.",
+    "data_sources_used": [
+      "Print Vendor Reports",
+      "Engagement Analytics"
+    ],
+    "suggested_chips": [
+      "Start the demo again",
+      "What's the next story?",
+      "Why did LinkedIn come in under plan?"
+    ],
+    "confidence": 94
+  },
+  "mdc_x_linkedin": {
+    "user_query": "Why did LinkedIn come in under plan?",
+    "ai_message": "LinkedIn reached 4,600 business owners against a plan of 6,600, about 30% under. The business email segment did the heavy lifting at 38,000. Business owners came in at 48,500 against a plan of 60,000 overall, so next time I’d add a notice inside Tax Connect business accounts, where every owner already logs in.",
+    "data_sources_used": [
+      "Social Analytics",
+      "Email List"
+    ],
+    "suggested_chips": [
+      "Start the demo again",
+      "Did the mailer reach paper filers?",
+      "What's the next story?"
+    ],
+    "confidence": 94
+  },
+  "mdc_x_next_story": {
+    "user_query": "What's the next story?",
+    "ai_message": "eCheck results. 40,231 free eCheck payments have saved Marylanders about $780,000 in card fees, as of the May 20, 2026 release. The plan comes pre-filled from what worked for Tax Connect: 4 audiences, with email and mail first.",
+    "data_sources_used": [
+      "Content Repository",
+      "News Releases"
+    ],
+    "suggested_chips": [
+      "Start the demo again",
+      "Did the mailer reach paper filers?",
+      "Why did LinkedIn come in under plan?"
+    ],
+    "confidence": 94
+  },
+  "mdc_s1": {
+    "ai_message": "Fraud Detection and BI shared a season summary: $44 million in fraudulent refund attempts stopped this tax season, matching the public May figure. It has never been told as a taxpayer story, and it is a strong one before next filing season.",
+    "data_sources_used": [
+      "Shared Fraud Summary",
+      "Newsroom Archive",
+      "Content Repository"
+    ],
+    "suggested_chips": [
+      "Build a taxpayer protection package",
+      "Who needs to hear this?",
+      "Show the public release",
+      "Show me our recent wins"
+    ],
+    "confidence": 95,
+    "capability": "Proactive Intelligence",
+    "foundation": [
+      "marts",
+      "governance"
+    ]
+  },
+  "mdc_s_package": {
+    "user_query": "Build a taxpayer protection package",
+    "ai_message": "Four pieces in English and Spanish are ready for review, and the one sentence that described how fraud is found has already been rewritten.",
+    "data_sources_used": [
+      "Shared Fraud Summary",
+      "Brand Templates",
+      "Content Rules"
+    ],
+    "suggested_chips": [
+      "Send the protection package for approval",
+      "Preview the preparer bulletin",
+      "Back to Rhea's view"
+    ],
+    "confidence": 95,
+    "capability": "Anomaly Detection",
+    "foundation": [
+      "marts",
+      "governance"
+    ]
+  },
+  "mdc_s_routed": {
+    "user_query": "Send the protection package for approval",
+    "ai_message": "Sent for approval: 4 pieces, 8 language versions, and 4 reviewers, and nothing publishes until each one approves.",
+    "data_sources_used": [
+      "Approval Rules",
+      "Review Workflow"
+    ],
+    "suggested_chips": [
+      "Back to Rhea's view",
+      "Show me our recent wins"
+    ],
+    "confidence": 96,
+    "capability": "Automated Action",
+    "foundation": [
+      "governance"
+    ]
+  },
+  "mdc_s_who_needs": {
+    "user_query": "Who needs to hear this?",
+    "ai_message": "Four audiences need it, each for its own reason, and one package reaches all four in English and Spanish.",
+    "data_sources_used": [
+      "Audience Records",
+      "Content Repository"
+    ],
+    "suggested_chips": [
+      "Build a taxpayer protection package",
+      "Show the public release"
+    ],
+    "confidence": 93,
+    "foundation": [
+      "marts",
+      "governance"
+    ]
+  },
+  "mdc_s_public_release": {
+    "user_query": "Show the public release",
+    "ai_message": "The office's May 2026 release on tax processing reported $44 million in fraudulent refund attempts stopped this tax season, so the summary matches what the office has already said.",
+    "data_sources_used": [
+      "Newsroom Archive"
+    ],
+    "suggested_chips": [
+      "Build a taxpayer protection package",
+      "Who needs to hear this?"
+    ],
+    "confidence": 97,
+    "foundation": [
+      "marts",
+      "governance"
+    ]
+  },
+  "mdc_s_preview_bulletin": {
+    "user_query": "Preview the preparer bulletin",
+    "ai_message": "Here is the preparer bulletin with the rewrite in place, in English and Spanish.",
+    "data_sources_used": [
+      "Shared Fraud Summary",
+      "Brand Templates"
+    ],
+    "suggested_chips": [
+      "Send the protection package for approval",
+      "Back to Rhea's view"
+    ],
+    "confidence": 95,
+    "foundation": [
+      "marts",
+      "governance"
+    ]
+  },
+  "mdc_s_greeting_package": {
+    "ai_message": "Your taxpayer protection package is drafted and checked, and it is waiting to be sent for approval.",
+    "data_sources_used": [
+      "Content Repository"
+    ],
+    "suggested_chips": [
+      "Send the protection package for approval",
+      "Preview the preparer bulletin",
+      "Show me our recent wins"
+    ],
+    "confidence": 96,
+    "foundation": [
+      "marts",
+      "governance"
+    ]
+  },
+  "mdc_s_greeting_routed": {
+    "ai_message": "The taxpayer protection package is with its reviewers, and nothing publishes until each one approves.",
+    "data_sources_used": [
+      "Review Workflow"
+    ],
+    "suggested_chips": [
+      "Show me our recent wins",
+      "Back to Rhea's view"
+    ],
+    "confidence": 96,
+    "foundation": [
+      "governance"
+    ]
+  },
+  "__default__": {
+    "ai_message": "I can't answer that from the sources I'm connected to. I can build a taxpayer protection package from the season's fraud summary, show your recent wins, check a figure across sources, plan who needs to hear a story and where, move it through approval, schedule it, and show what worked.",
+    "data_sources_used": [],
+    "suggested_chips": [
+      "Build a taxpayer protection package",
+      "Show me our recent wins",
+      "Tell me about the other untold wins",
+      "Why not just post on social?",
+      "Who reviews which piece?"
+    ],
+    "confidence": 100
+  }
+}

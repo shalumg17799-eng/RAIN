@@ -1,0 +1,68 @@
+{
+  "note": "The drafted board briefing — the Automated Action turn. Owner names are illustrative placeholders: ESFCU's internal technology sponsor and finance contacts are an open follow-up.",
+  "title": "Board Briefing — Funding and Liquidity",
+  "subtitle": "The position, the issue, the merger and seasonality effects, and the recommended move",
+  "prepared_for": "Board of Directors",
+  "as_of": "Dec 31, 2025 close · assembled Feb 10, 2026",
+  "confidence": 92,
+  "confidence_line": "92% of figures current, validated and traceable · Howard University division pending",
+  "sections": [
+    {
+      "id": "position",
+      "label": "The position",
+      "text": "Well capitalized at a 9.62% net worth ratio, ≈$1.36B in assets, ≈84,000 members across 13 Maryland branches and the Howard University division."
+    },
+    {
+      "id": "issue",
+      "label": "The issue",
+      "text": "Loan-to-share is near 89% and rising — loans up 6.4% year over year against shares up 3.1%. On-hand liquidity is around 11.2% and drifting."
+    },
+    {
+      "id": "merger",
+      "label": "The merger effect",
+      "text": "Howard University division balances have not fully reconciled into the enterprise totals. The enterprise figure is safe to cite; the consolidated figure is not, yet."
+    },
+    {
+      "id": "seasonality",
+      "label": "The seasonality effect",
+      "text": "The education field of membership drives a summer deposit drawdown and payroll-cycle inflows. The next favorable inflow window is the timing lever."
+    },
+    {
+      "id": "recommendation",
+      "label": "The recommendation",
+      "text": "Launch a targeted education-community deposit campaign timed to the fall inflow window, and arrange a standby funding line as a buffer."
+    }
+  ],
+  "recommended_actions": [
+    {
+      "id": "ACT-ESFCU-CEO-001",
+      "order": 1,
+      "title": "Launch the education-community deposit campaign",
+      "description": "Target the education field of membership and the newly merged Howard University members, sequenced to land ahead of the fall payroll-cycle inflow window.",
+      "owner": "Marketing & Member Growth",
+      "owner_note": "Illustrative owner set — pending the ESFCU leadership roster",
+      "timeframe": "Approve now · launch by August",
+      "system": "Radiant Intelligence Layer"
+    },
+    {
+      "id": "ACT-ESFCU-CEO-002",
+      "order": 2,
+      "title": "Arrange the standby funding line",
+      "description": "Put a committed facility in place as a buffer so the ratio holds through Q1 even if campaign uptake lands at the low edge of the seasonality band.",
+      "owner": "Finance & ALM",
+      "owner_note": "Illustrative owner set — pending the ESFCU leadership roster",
+      "timeframe": "Board approval at the next meeting",
+      "system": "Finance & ALM"
+    },
+    {
+      "id": "ACT-ESFCU-CEO-003",
+      "order": 3,
+      "title": "Close the Howard University division reconciliation",
+      "description": "Restore the stalled nightly mapping and confirm the consolidated deposit and membership figures before they are cited to the board or an examiner.",
+      "owner": "Data Governance",
+      "owner_note": "Illustrative owner set — pending the ESFCU technology sponsor",
+      "timeframe": "Before the next board pre-read",
+      "system": "Governance & Lineage Layer"
+    }
+  ]
+}

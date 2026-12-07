@@ -4,19 +4,22 @@
 #
 #   docker compose up -d --build
 #
-# Prerequisites (all local files, never baked into images):
+# Prerequisites (all local files, never baked into images, never committed -- see PROJECT_SETUP_AND_HANDOFF.md):
 #   rain-api/.env                 host secrets (ANTHROPIC_API_KEY, PG_*, NEO4J_*) - mounted
 #   apps/keys.local.yaml          the /api/v2 bearer keys - mounted
 #   deploy/initdb/*.sql           regenerate from a live DB with deploy/scripts/make_pg_seed.ps1
 #   frontend/rain-app/Dockerfile  bakes VITE_ULTRA_API_MODE=http + VITE_ULTRA_API_BASE=/api/v3/ui
 #                                 (same-origin through nginx), overriding any .env.local
 #
+# ULTRA/app is vendored directly into this repo (see ULTRA/VENDORED.md) -- no second clone of the
+# ULTRA platform repo is needed to build or run anything below.
+#
 # URLs: frontend http://localhost:8181 - Ultra (ULTRA/app, RAIN + every other client) http://localhost:8191
 #       - backend http://localhost:8000 - neo4j http://localhost:17474
 #
 # The old standalone RAIN-only Ultra UI (frontend/ultra-rain-v2) has been retired and removed: RAIN
 # now ships as a client of ULTRA/app (the `ultra` service below), which is what gets deployed.
-# Postgres is on host port 55433 (the container seeds itself on FIRST start; reset: compose down -v).
+# Postgres and Neo4j both self-seed on FIRST start once deploy/initdb/*.sql is in place (reset: compose down -v).
 name: rain
 
 services:

@@ -1,0 +1,37 @@
+[
+  {
+    "id": "SIG-CORVEN-LD-001",
+    "type": "skill_gap",
+    "title": "214 technicians are running the PC-9 without being rated on it",
+    "description": "Six regions, 65% coverage. Near-misses concentrate where coverage is lowest: 7 of the 11 since the rollout are in Bakken and the Permian Basin.",
+    "impact": "high",
+    "severity": "critical",
+    "affected_count": 214,
+    "sources": ["Competency and Skills Matrix", "HSE and Operations Systems"],
+    "timestamp": "Today, 5:30 AM",
+    "trend": "gap unchanged for 6 weeks",
+    "primary": true,
+    "confidence": {
+      "score": 92,
+      "rationale": "The gap is a fact from the skills matrix. The link to near-misses is a correlation across regions, not a proven cause."
+    },
+    "metric_text": "214 techs · 6 regions"
+  },
+  {
+    "id": "SIG-CORVEN-LD-002",
+    "type": "certification",
+    "title": "438 High-Pressure certs lapse between July 1 and September 30",
+    "description": "Most holders were certified in the same 2023 push, and the cert is valid for three years. August alone has 187.",
+    "impact": "high",
+    "severity": "warning",
+    "affected_count": 438,
+    "sources": ["Learning Management System"],
+    "timestamp": "Today, 4:10 AM",
+    "trend": "first lapses in 16 days",
+    "confidence": {
+      "score": 97,
+      "rationale": "Expiry dates are recorded facts in the LMS."
+    },
+    "metric_text": "438 certs · Q3"
+  }
+]
