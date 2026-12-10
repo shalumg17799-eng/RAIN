@@ -6,7 +6,7 @@
  * never disagree. Used in answers and on the workbenches alike.
  */
 import { Bar as RBar, BarChart, CartesianGrid, Cell, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
-import { CONTRACT, LOW_VALUE, LV_MEASURES, MEASURES, SITES, isMet, num } from '@/data/rain/_shared/constants';
+import { BP, CONTRACT, LOW_VALUE, LV_MEASURES, MEASURES, SITES, isMet, num } from '@/data/rain/_shared/constants';
 import { Meter, ValueBasedCareCard, Pill } from '@/components/value-based-care/shell/valueBasedCareKit';
 import { categoryAxis, useWidth } from '@/components/value-based-care/shell/useWidth';
 
@@ -108,7 +108,7 @@ export function QualityTracker({ points, onSelect, selected, projected = false }
               <span className="min-w-0 text-[13px] font-semibold text-text">
                 {m.name} <span className="font-normal text-text-subtle">({m.id}{m.higherIsBetter ? '' : ', lower is better'})</span>
               </span>
-              <Pill tone={ok ? 'good' : 'critical'}>{ok ? 'Met' : m.id === 'CMS165' ? 'Not met: about 180 more' : `Not met: ${gapPts} pts`}</Pill>
+              <Pill tone={ok ? 'good' : 'critical'}>{ok ? 'Met' : m.id === 'CMS165' ? `Not met: about ${num(BP.needed)} more` : `Not met: ${gapPts} pts`}</Pill>
               <span className="col-span-2">
                 <Meter
                   className="h-2.5"
