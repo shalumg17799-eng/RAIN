@@ -50,7 +50,7 @@ function LaunchFollower() {
   return null;
 }
 
-/** A new provider instance means a new sign-in (unless it is the return from the patient view): the demo starts from the morning. */
+/** A new provider instance means a new sign-in (unless it is the return from the member view): the demo starts from the morning. */
 let lastSession: Session | null = null;
 
 function SessionGuard() {

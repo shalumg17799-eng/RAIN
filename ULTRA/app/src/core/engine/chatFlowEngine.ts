@@ -15,6 +15,11 @@
  * Rungs 3 and 4 fail OPEN: they will find something for almost any input. A
  * persona that would rather admit it did not understand sets `strictMatch` on
  * its ChatFlowConfig, which raises both bars — see the notes at each rung.
+ *
+ * A persona whose turns have side effects sets `exactOnly`, which removes
+ * rungs 3 and 4 altogether: the ladder is then 1, 2, 2b, 5, so input that is
+ * not a known label goes straight to `__default__` (or to nothing when the
+ * persona has no default).
  */
 
 import type { ChatFlowConfig } from '../types';
@@ -64,6 +69,13 @@ export function resolveFlowKey(config: ChatFlowConfig, input: string): ResolveRe
   // 2b. persona-supplied parser (opt-in; see ChatFlowConfig.matchUtterance)
   const parsed = config.matchUtterance?.(input);
   if (parsed && chatFlows[parsed]) return { flowKey: parsed, isSignal: config.signalSequence.includes(parsed) };
+
+  // `exactOnly` (opt-in; see ChatFlowConfig.exactOnly): the fuzzy rungs 3 and 4
+  // do not run. Input that reached this line is not a known label, so it gets
+  // rung 5, the persona's default, or nothing when there is none.
+  if (config.exactOnly === true) {
+    return { flowKey: chatFlows[DEFAULT_FLOW_KEY] ? DEFAULT_FLOW_KEY : null, isSignal: false };
+  }
 
   // 3. substring match (requires a non-empty user_query on both sides)
   //

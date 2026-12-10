@@ -1,0 +1,4340 @@
+{
+ "clientId": "rain_ultra_v2",
+ "about": "Version 2 (care management) of the Ultra UI for RAIN, served by rain-api/ui2_v4.py at /api/v4/ui2 on top of the computed v0.4 data. sections: configuration and templates only (every number a placeholder), loaded into rain_v4.ui_v4.dataset under client_id rain_ultra_v2. definition: the illustrative care plan rows for rain_v4.synthetic. Built by scripts/e2e/templatize_ultra_v2.py; loaded by deploy/scripts/apply_ultra_v2.py.",
+ "sections": {
+  "config": {
+   "personas": {
+    "drop": [
+     "linda"
+    ],
+    "patientId": "rain_patient"
+   },
+   "linda": {
+    "clinic": "Winnemucca",
+    "languages": "English or Spanish, her choice",
+    "goal": {
+     "sys": 140,
+     "dia": 90
+    },
+    "earlier": {
+     "sys": 152,
+     "dia": 94
+    },
+    "home": {
+     "sys": 142,
+     "dia": 88
+    },
+    "visitReading": {
+     "sys": 136,
+     "dia": 84
+    },
+    "urgent": {
+     "sys": 180,
+     "dia": 110
+    },
+    "refill": {
+     "drug": "metformin",
+     "due": "Sunday, Nov 8",
+     "arrives": "Saturday"
+    },
+    "mobileClinic": {
+     "day": "Tuesday",
+     "date": "Nov 10",
+     "time": "10:00 AM",
+     "driveMin": 10
+    },
+    "site": "mycare.sierrabasin.example"
+   },
+   "synthetic_sources": [
+    {
+     "id": "rain-mobileClinic",
+     "name": "Synthetic mobile clinic calendar",
+     "provides": "Mobile clinic days and stops by town",
+     "usedFor": "Member visit options",
+     "description": "Mobile clinic days and stops by town",
+     "freshness": "This month",
+     "recordCount": 64,
+     "status": "connected",
+     "kind": "Synthetic",
+     "icon": "database"
+    },
+    {
+     "id": "rain-rides",
+     "name": "Synthetic ride benefit (non-emergency medical transport)",
+     "provides": "Covered rides through the health plan",
+     "usedFor": "Member visit options",
+     "description": "Covered rides through the health plan",
+     "freshness": "Today",
+     "recordCount": 1180,
+     "status": "connected",
+     "kind": "Synthetic",
+     "icon": "database"
+    },
+    {
+     "id": "rain-pharmacy",
+     "name": "Synthetic pharmacy and mail-order refills",
+     "provides": "Refill dates, dose changes and shipment status",
+     "usedFor": "Member refills and medicine changes",
+     "description": "Refill dates, dose changes and shipment status",
+     "freshness": "Today",
+     "recordCount": 21600,
+     "status": "connected",
+     "kind": "Synthetic",
+     "icon": "database"
+    },
+    {
+     "id": "rain-avs",
+     "name": "Synthetic after-visit summaries",
+     "provides": "Clinician-written instructions in English and Spanish",
+     "usedFor": "Member care plan after a visit",
+     "description": "Clinician-written instructions in English and Spanish",
+     "freshness": "Today",
+     "recordCount": 7450,
+     "status": "connected",
+     "kind": "Synthetic",
+     "icon": "database"
+    }
+   ],
+   "source_text": {
+    "rain-zcta": {
+     "usedFor": "Member ZIP to county"
+    },
+    "rain-synthea": {
+     "provides": "Synthetic members for Nevada counties",
+     "usedFor": "All member-level records",
+     "description": "Synthetic members for Nevada counties"
+    },
+    "rain-ehr": {
+     "provides": "Conditions, vitals, labs, medicines and orders",
+     "usedFor": "Quality engine, care plans",
+     "description": "Conditions, vitals, labs, medicines and orders"
+    },
+    "rain-benchmark": {
+     "provides": "Quality gate measures and targets",
+     "usedFor": "The quality gate",
+     "description": "Quality gate measures and targets"
+    },
+    "rain-costModel": {
+     "provides": "Cost and use by county, aggregated",
+     "usedFor": "State view (Value Insights)",
+     "description": "Cost and use by county, aggregated"
+    }
+   },
+   "pc_trend": {
+    "months": [
+     "Jan",
+     "Feb",
+     "Mar",
+     "Apr",
+     "May",
+     "Jun",
+     "Jul",
+     "Aug",
+     "Sep"
+    ],
+    "landerPershing": [
+     100,
+     97,
+     95,
+     93,
+     91,
+     89,
+     88,
+     87,
+     "{{ 100 - constants.STATE.pcVisitDropPct | native }}"
+    ],
+    "otherFour": [
+     100,
+     99,
+     98,
+     98,
+     97,
+     97,
+     97,
+     96,
+     "{{ 100 + sum(constants.COUNTIES[id!=lander,id!=pershing].pcVisitChangePct) / count(constants.COUNTIES[id!=lander,id!=pershing]) | round | native }}"
+    ]
+   },
+   "segment_actions": {
+    "highNeed": "Intensive care management"
+   },
+   "clinician": {
+    "titleEs": "Dra.",
+    "role": {
+     "en": "your primary care doctor",
+     "es": "su doctora de cabecera"
+    }
+   },
+   "ceo_handoff": {
+    "from": "Gregory Haskins",
+    "role": "Chief Executive Officer",
+    "at": "Today, 6:05 AM",
+    "summary": "Our Q3 contract review is done: cost is running {{ constants.CONTRACT.abovePct | pct }} above expected, and we meet {{ constants.CONTRACT.gateMet }} of {{ constants.CONTRACT.gateMeasures }} quality goals with {{ constants.CONTRACT.daysLeft }} days left. Please lead the care response.",
+    "goals": [
+     "Reach a {{ constants.CONTRACT.gateMet + 1 | ordinal }} quality goal by December 31: blood pressure control is the closest.",
+     "Start care management for our {{ constants.COHORT.topRanked }} rising-risk members, ranked by who can most improve."
+    ]
+   }
+  },
+  "templates": {
+   "contracts": {
+    "cmo": {
+     "signals": [
+      {
+       "id": "SIG-CMO-1",
+       "title": "BP Control Short of Target",
+       "severity": "critical",
+       "description": "{{ constants.MEASURES[id=CMS165].current | pct }} vs a {{ constants.MEASURES[id=CMS165].target | pct }} target. About {{ constants.BP.needed }} more needed; {{ constants.BP.nearControl }} are within 10 points.",
+       "metric": "{{ constants.MEASURES[id=CMS165].current | pct }} · target {{ constants.MEASURES[id=CMS165].target | pct }}",
+       "sources": [
+        "EHR (FHIR)",
+        "eCQM Engine"
+       ],
+       "chip": "Show me the {{ constants.BP.nearControl }} closest to control",
+       "primary": true
+      },
+      {
+       "id": "SIG-CMO-2",
+       "title": "Low-Value Imaging Cluster",
+       "severity": "warning",
+       "description": "Low back pain imaging at {{ constants.SITES[id=winnemucca].imagingPct | pct }} of eligible visits since the {{ constants.LOW_VALUE.rotationMonth }} locum rotation; network {{ constants.LOW_VALUE.networkRatePct | pct }}.",
+       "metric": "{{ constants.SITES[id=winnemucca].imagingPct | pct }} · network {{ constants.LOW_VALUE.networkRatePct | pct }}",
+       "sources": [
+        "Claims",
+        "EHR Orders"
+       ],
+       "chip": "What is happening at Winnemucca?"
+      },
+      {
+       "id": "SIG-CMO-3",
+       "title": "Care Management Hand-off from the CEO",
+       "severity": "info",
+       "description": "{{ constants.CEO_HANDOFF.from }} asked you to start care management for the {{ constants.COHORT.topRanked }} rising-risk members.",
+       "metric": "{{ constants.COHORT.topRanked }} members · new",
+       "sources": [
+        "Impactability Score"
+       ],
+       "chip": "Who are the {{ constants.COHORT.topRanked }} rising-risk members?"
+      }
+     ],
+     "kpis": [
+      {
+       "id": "gate",
+       "label": "Quality Measures Met",
+       "value": "{{ constants.CONTRACT.gateMet }} of {{ constants.CONTRACT.gateMeasures }}",
+       "source": "eCQM engine",
+       "icon": "target",
+       "tone": "critical",
+       "chip": "How close are we to each quality target?"
+      },
+      {
+       "id": "bp",
+       "label": "BP Control (CMS165)",
+       "value": "{{ constants.MEASURES[id=CMS165].current | pct }}",
+       "detail": "Target {{ constants.MEASURES[id=CMS165].target | pct }}",
+       "source": "EHR + remote readings",
+       "icon": "heart-pulse",
+       "tone": "critical",
+       "chip": "Show me the {{ constants.BP.nearControl }} closest to control"
+      },
+      {
+       "id": "a1c",
+       "label": "HbA1c >9% (CMS122)",
+       "value": "{{ constants.MEASURES[id=CMS122].current | pct }}",
+       "detail": "Target {{ constants.MEASURES[id=CMS122].target | pct }} or lower",
+       "source": "EHR labs",
+       "icon": "activity",
+       "tone": "warning"
+      },
+      {
+       "id": "crc",
+       "label": "Colorectal Screening (CMS130)",
+       "value": "{{ constants.MEASURES[id=CMS130].current | pct }}",
+       "detail": "Target {{ constants.MEASURES[id=CMS130].target | pct }}",
+       "source": "EHR + claims",
+       "icon": "clipboard-check",
+       "tone": "warning"
+      },
+      {
+       "id": "lowValue",
+       "label": "Low-Value Services",
+       "value": "{{ constants.LOW_VALUE.services | num }}",
+       "source": "Low-value care library",
+       "icon": "alert-triangle",
+       "tone": "warning",
+       "chip": "Show low-value care by site"
+      },
+      {
+       "id": "rising",
+       "label": "Rising-Risk Care Management",
+       "value": "{{ constants.COHORT.topRanked }} members",
+       "source": "Impactability score",
+       "icon": "users",
+       "tone": "info",
+       "chip": "Who are the {{ constants.COHORT.topRanked }} rising-risk members?",
+       "detail": "From the CEO hand-off"
+      },
+      {
+       "id": "social",
+       "label": "Social Needs Screened",
+       "value": "{{ constants.MODEL.socialScreenedPct | pct }} of members",
+       "source": "Screening tool",
+       "icon": "users",
+       "tone": "neutral"
+      }
+     ],
+     "steps": {
+      "cmo_brief": {
+       "step": 1,
+       "capability": "Proactive Intelligence",
+       "ai": "Good morning, Dr. Castellanos. Gregory Haskins sent you the contract review, and blood pressure is the goal within reach.",
+       "points": [
+        "BP control is {{ constants.MEASURES[id=CMS165].current | pct }} and needs {{ constants.MEASURES[id=CMS165].target | pct }} in {{ constants.CONTRACT.daysLeft }} days.",
+        "{{ constants.BP.nearControl }} hypertensive members are within 10 points of control, so the target is reachable.",
+        "Gregory also asked you to start care management for the {{ constants.COHORT.topRanked }} rising-risk members.",
+        "Also: an imaging pattern at Winnemucca."
+       ],
+       "sources": [
+        "EHR (FHIR)",
+        "eCQM Engine",
+        "Low-Value Care Library"
+       ],
+       "chips": [
+        "Show me the {{ constants.BP.nearControl }} closest to control",
+        "Who are the {{ constants.COHORT.topRanked }} rising-risk members?",
+        "What is happening at Winnemucca?"
+       ],
+       "next": "What is happening at Winnemucca?",
+       "viz": [
+        "v_ceo_handoff",
+        "v_gate"
+       ]
+      },
+      "cmo_winnemucca": {
+       "step": 2,
+       "capability": "Anomaly Detection",
+       "asks": [
+        "What is happening at Winnemucca?"
+       ],
+       "ai": "At Winnemucca, low back pain imaging has run at {{ constants.SITES[id=winnemucca].imagingPct | pct }} of eligible visits since April, against {{ constants.LOW_VALUE.networkRatePct | pct }} across the network.",
+       "points": [
+        "Winnemucca orders this imaging at {{ constants.SITES[id=winnemucca].imagingPct / constants.LOW_VALUE.networkRatePct | round | words }} times the network rate.",
+        "No red-flag diagnoses were coded in the flagged cases.",
+        "{{ constants.LOW_VALUE.clinicians | words | cap }} rotating clinicians order at the same rate: a missing order set, not one provider."
+       ],
+       "sources": [
+        "Claims",
+        "EHR Orders",
+        "Provider Directory (NPPES)",
+        "Low-Value Care Library"
+       ],
+       "chips": [
+        "Which gaps can we close in {{ constants.CONTRACT.daysLeft }} days?",
+        "Draft a Choosing Wisely feedback note for Winnemucca",
+        "Open in Low-Value Care"
+       ],
+       "next": "Which gaps can we close in {{ constants.CONTRACT.daysLeft }} days?",
+       "viz": [
+        "v_imaging_sites",
+        "v_winnemucca_trend",
+        "v_lvc_top"
+       ]
+      },
+      "cmo_close": {
+       "step": 3,
+       "capability": "Predictive Intelligence",
+       "asks": [
+        "Which gaps can we close in {{ constants.CONTRACT.daysLeft }} days?",
+        "Project our measures to December 31"
+       ],
+       "ai": "Blood pressure is the one to win.",
+       "points": [
+        "About {{ constants.BP.projected }} of the {{ constants.BP.nearControl }} should reach control; {{ constants.BP.needed }} gets you to {{ constants.MEASURES[id=CMS165].target | pct }}.",
+        "{{ constants.BP.telehealth }} drive over an hour: a telehealth recheck with a home cuff counts for CMS165.",
+        "Mailed FIT kits add about {{ constants.FIT.gainPts }} points to colorectal screening: worth starting, though short of the gate this year.",
+        "HbA1c will not move enough in {{ constants.CONTRACT.daysLeft }} days: plan it for Q1."
+       ],
+       "sources": [
+        "EHR (FHIR)",
+        "Remote BP Readings",
+        "Travel Time (OpenStreetMap)",
+        "FCC Broadband",
+        "eCQM Engine"
+       ],
+       "chips": [
+        "Launch the BP campaign",
+        "Start the FIT kit mailing",
+        "Plan HbA1c for Q1"
+       ],
+       "next": "Launch the BP campaign",
+       "viz": [
+        "v_projection",
+        "v_mode_split"
+       ]
+      },
+      "cmo_campaign": {
+       "step": 4,
+       "capability": "Automated Action",
+       "asks": [
+        "Launch the BP campaign"
+       ],
+       "ai": "Here is the blood pressure campaign: the {{ constants.BP.nearControl }} members ranked by likelihood of reaching control, with a recommended visit mode for each.",
+       "points": [
+        "{{ constants.BP.inPerson }} in person, {{ constants.BP.telehealth }} telehealth with a home cuff ({{ constants.BP.cuffsToShip }} need a cuff shipped).",
+        "Standing orders and a Winnemucca feedback note are ready for review.",
+        "Approving sends the campaign and the rising-risk list to the care team's Worklist."
+       ],
+       "sources": [
+        "EHR (FHIR)",
+        "Care Plan Templates",
+        "Low-Value Care Library"
+       ],
+       "chips": [
+        "Approve and send to the Worklist",
+        "Review standing orders",
+        "Edit the provider note"
+       ],
+       "next": "Approve and send to the Worklist",
+       "launch": {
+        "workbench": "qualityGate",
+        "filter": "bp412",
+        "label": "Quality Gate and Campaigns",
+        "detail": "filtered to the {{ constants.BP.nearControl }} near-control members"
+       },
+       "viz": [
+        "v_campaign",
+        "v_launch_campaign"
+       ]
+      },
+      "cmo_approve": {
+       "capability": "Automated Action",
+       "asks": [
+        "Approve and send to the Worklist"
+       ],
+       "ai": "Approved: the {{ constants.BP.nearControl }}-member BP campaign is on the care team's Worklist, with Teresa's {{ constants.CARE.teresaTop }} flagged as top priority this week, and the {{ constants.COHORT.topRanked }} rising-risk members are queued for care management after it.",
+       "sources": [
+        "Impactability Score",
+        "EHR (FHIR)"
+       ],
+       "chips": [
+        "Explain this ranking",
+        "Review standing orders",
+        "How close are we to each quality target?"
+       ],
+       "action": "approve:bp412,outreach300",
+       "viz": [
+        "v_handoff_bp"
+       ]
+      },
+      "cmo_targets": {
+       "capability": "Converged Conversation",
+       "asks": [
+        "How close are we to each quality target?"
+       ],
+       "ai": "{{ constants.CONTRACT.gateMet | words | cap }} measures are met: BP is {{ constants.BP.shortPts }} points short, HbA1c poor control {{ constants.MEASURES[id=CMS122].current - constants.MEASURES[id=CMS122].target }} points high, and colorectal screening {{ constants.MEASURES[id=CMS130].target - constants.MEASURES[id=CMS130].current }} points short.",
+       "sources": [
+        "eCQM Engine",
+        "EHR (FHIR)"
+       ],
+       "chips": [
+        "Which gaps can we close in {{ constants.CONTRACT.daysLeft }} days?",
+        "Show me the {{ constants.BP.nearControl }} closest to control"
+       ],
+       "next": "Which gaps can we close in {{ constants.CONTRACT.daysLeft }} days?",
+       "viz": [
+        "v_gate"
+       ]
+      },
+      "cmo_412": {
+       "capability": "Predictive Intelligence",
+       "asks": [
+        "Show me the {{ constants.BP.nearControl }} closest to control",
+        "Which members are closest to BP control?"
+       ],
+       "ai": "These are the ten of the {{ constants.BP.nearControl }} near-control members most likely to reach control.",
+       "sources": [
+        "EHR (FHIR)",
+        "Remote BP Readings",
+        "Impactability Score"
+       ],
+       "chips": [
+        "Launch the BP campaign",
+        "Which gaps can we close in {{ constants.CONTRACT.daysLeft }} days?",
+        "Explain this ranking"
+       ],
+       "next": "Which gaps can we close in {{ constants.CONTRACT.daysLeft }} days?",
+       "viz": [
+        "v_top10"
+       ],
+       "action": "highlight:campaignTop10"
+      },
+      "cmo_note": {
+       "capability": "Automated Action",
+       "asks": [
+        "Draft a Choosing Wisely feedback note for Winnemucca",
+        "Draft a provider feedback note",
+        "Edit the provider note",
+        "Draft a note to this provider"
+       ],
+       "ai": "Here is a draft feedback note for the Winnemucca clinicians, framed as a protocol fix rather than individual feedback.",
+       "sources": [
+        "Low-Value Care Library",
+        "EHR Orders"
+       ],
+       "chips": [
+        "Which gaps can we close in {{ constants.CONTRACT.daysLeft }} days?",
+        "Which providers order the most low-value imaging?"
+       ],
+       "next": "Which gaps can we close in {{ constants.CONTRACT.daysLeft }} days?",
+       "viz": [
+        "v_note"
+       ]
+      },
+      "cmo_orders": {
+       "capability": "Automated Action",
+       "asks": [
+        "Review standing orders"
+       ],
+       "ai": "Two standing orders cover the campaign: a recheck by video or in person, and a titration step when a reading stays at 140/90 or higher.",
+       "sources": [
+        "Care Plan Templates",
+        "EHR (FHIR)"
+       ],
+       "chips": [
+        "Approve and send to the Worklist",
+        "Edit the provider note"
+       ],
+       "next": "Approve and send to the Worklist",
+       "viz": [
+        "v_orders"
+       ]
+      },
+      "cmo_fit": {
+       "capability": "Predictive Intelligence",
+       "asks": [
+        "Start the FIT kit mailing"
+       ],
+       "ai": "Mailed FIT kits could add about {{ constants.FIT.gainPts }} points to colorectal screening; drafted to start now, for next year.",
+       "sources": [
+        "EHR (FHIR)",
+        "Claims"
+       ],
+       "chips": [
+        "Launch the BP campaign",
+        "Plan HbA1c for Q1"
+       ],
+       "next": "Launch the BP campaign",
+       "viz": [
+        "v_fit"
+       ]
+      },
+      "cmo_a1c": {
+       "capability": "Predictive Intelligence",
+       "asks": [
+        "Plan HbA1c for Q1"
+       ],
+       "ai": "HbA1c poor control is {{ constants.MEASURES[id=CMS122].current }} percent against a {{ constants.MEASURES[id=CMS122].target }} percent ceiling and will not move enough in {{ constants.CONTRACT.daysLeft }} days, so it is planned for Q1.",
+       "sources": [
+        "EHR Labs",
+        "eCQM Engine"
+       ],
+       "chips": [
+        "Launch the BP campaign",
+        "Start the FIT kit mailing"
+       ],
+       "next": "Launch the BP campaign",
+       "viz": [
+        "v_a1c"
+       ]
+      },
+      "cmo_sites": {
+       "capability": "Anomaly Detection",
+       "asks": [
+        "Show low-value care by site"
+       ],
+       "ai": "Winnemucca has the highest low back pain imaging rate of the {{ len(constants.SITES) | words }} sites: {{ constants.SITES[id=winnemucca].imagingPct | pct }} of eligible visits against {{ constants.LOW_VALUE.networkRatePct | pct }} network-wide.",
+       "sources": [
+        "Claims",
+        "Low-Value Care Library"
+       ],
+       "chips": [
+        "What is happening at Winnemucca?",
+        "Which providers order the most low-value imaging?"
+       ],
+       "next": "What is happening at Winnemucca?",
+       "viz": [
+        "v_lv_sites"
+       ]
+      },
+      "cmo_providers": {
+       "capability": "Anomaly Detection",
+       "asks": [
+        "Which providers order the most low-value imaging?"
+       ],
+       "ai": "The {{ constants.LOW_VALUE.clinicians | words }} rotating clinicians at Winnemucca order imaging at {{ min(constants.LOCUMS.ratePct) }} to {{ max(constants.LOCUMS.ratePct) | pct }}, against {{ constants.LOW_VALUE.networkRatePct | pct }} network-wide.",
+       "sources": [
+        "EHR Orders",
+        "Provider Directory (NPPES)"
+       ],
+       "chips": [
+        "Draft a Choosing Wisely feedback note for Winnemucca",
+        "What is happening at Winnemucca?"
+       ],
+       "next": "What is happening at Winnemucca?",
+       "viz": [
+        "v_locums"
+       ]
+      },
+      "cmo_open_lvc": {
+       "capability": "Anomaly Detection",
+       "asks": [
+        "Open in Low-Value Care"
+       ],
+       "ai": "Opening Low-Value Care on Winnemucca; select a measure or provider to ask me about it.",
+       "sources": [
+        "Low-Value Care Library"
+       ],
+       "chips": [
+        "Which gaps can we close in {{ constants.CONTRACT.daysLeft }} days?",
+        "Draft a Choosing Wisely feedback note for Winnemucca"
+       ],
+       "next": "Which gaps can we close in {{ constants.CONTRACT.daysLeft }} days?",
+       "launch": {
+        "workbench": "lowValueCare",
+        "filter": "winnemucca",
+        "label": "Low-Value Care",
+        "detail": "filtered to Winnemucca",
+        "auto": true
+       },
+       "viz": [
+        "v_launch_lvc"
+       ]
+      },
+      "cmo_ctx_rank": {
+       "capability": "Predictive Intelligence",
+       "asks": [
+        "Explain this ranking",
+        "Why is this member ranked here?"
+       ],
+       "ai": "Here is what puts this member where they are on the campaign list.",
+       "sources": [
+        "Impactability Score",
+        "EHR (FHIR)"
+       ],
+       "chips": [
+        "Approve and send to the Worklist",
+        "Review standing orders"
+       ],
+       "viz": [
+        "v_ctx_rank"
+       ]
+      },
+      "cmo_ctx_measure": {
+       "capability": "Converged Conversation",
+       "asks": [
+        "Explain this measure"
+       ],
+       "ai": "Here is where this measure stands against its target and what would move it.",
+       "sources": [
+        "eCQM Engine"
+       ],
+       "chips": [
+        "Which gaps can we close in {{ constants.CONTRACT.daysLeft }} days?",
+        "Launch the BP campaign"
+       ],
+       "viz": [
+        "v_ctx_measure"
+       ]
+      },
+      "cmo_ctx_lvm": {
+       "capability": "Anomaly Detection",
+       "asks": [
+        "Explain this low-value measure"
+       ],
+       "ai": "Here is what this measure counts and where it happens.",
+       "sources": [
+        "Low-Value Care Library",
+        "Claims"
+       ],
+       "chips": [
+        "Draft a Choosing Wisely feedback note for Winnemucca",
+        "Show low-value care by site"
+       ],
+       "viz": [
+        "v_ctx_lvm"
+       ]
+      },
+      "cmo_ctx_feature": {
+       "capability": "Anomaly Detection",
+       "asks": [
+        "Explain this feature"
+       ],
+       "ai": "Here is what this model feature reads and how it treats frontier members.",
+       "sources": [
+        "Model Card"
+       ],
+       "chips": [
+        "Which gaps can we close in {{ constants.CONTRACT.daysLeft }} days?"
+       ],
+       "viz": [
+        "v_ctx_feature"
+       ]
+      },
+      "cmo_ctx_site": {
+       "capability": "Converged Conversation",
+       "asks": [
+        "Explain this site"
+       ],
+       "ai": "Here is how this site compares with the network on members and low back pain imaging.",
+       "sources": [
+        "Claims",
+        "MCO Eligibility"
+       ],
+       "chips": [
+        "Show low-value care by site",
+        "What is happening at Winnemucca?"
+       ],
+       "viz": [
+        "v_ctx_site"
+       ]
+      },
+      "__default__": {
+       "ai": "I can answer on the quality gate, the BP campaign, the rising-risk list, and low-value care by site and provider.",
+       "sources": [],
+       "chips": [
+        "How close are we to each quality target?",
+        "Who are the {{ constants.COHORT.topRanked }} rising-risk members?",
+        "What is happening at Winnemucca?"
+       ]
+      },
+      "cmo_rising": {
+       "capability": "Converged Conversation",
+       "asks": [
+        "Who are the {{ constants.COHORT.topRanked }} rising-risk members?",
+        "Show the rising-risk list"
+       ],
+       "ai": "These are the {{ constants.COHORT.topRanked }} rising-risk members Gregory asked you to bring into care management, ranked by who can most improve.",
+       "points": [
+        "Most have uncontrolled hypertension or diabetes and no primary care visit in six months.",
+        "The care team works them after the BP campaign, starting with a care-management call."
+       ],
+       "sources": [
+        "Impactability Score",
+        "EHR (FHIR)",
+        "Claims"
+       ],
+       "chips": [
+        "Show me the {{ constants.BP.nearControl }} closest to control",
+        "Which gaps can we close in {{ constants.CONTRACT.daysLeft }} days?"
+       ],
+       "next": "Show me the {{ constants.BP.nearControl }} closest to control",
+       "viz": [
+        "v_rising"
+       ]
+      }
+     },
+     "queries": [
+      "How close are we to each quality target?",
+      "Which members are closest to BP control?",
+      "Show low-value care by site",
+      "Which providers order the most low-value imaging?",
+      "Who are the {{ constants.COHORT.topRanked }} rising-risk members?",
+      "Project our measures to December 31",
+      "Draft a provider feedback note"
+     ],
+     "viz": {
+      "v_gate": {
+       "type": "stack",
+       "props": {
+        "dataset": "quality_gate"
+       }
+      },
+      "v_imaging_sites": {
+       "type": "chart",
+       "props": {
+        "dataset": "site_imaging"
+       }
+      },
+      "v_winnemucca_trend": {
+       "type": "stack",
+       "props": {
+        "dataset": "winnemucca_trend"
+       }
+      },
+      "v_lvc_top": {
+       "type": "data_table",
+       "props": {
+        "dataset": "lv_top5"
+       }
+      },
+      "v_projection": {
+       "type": "chart",
+       "props": {
+        "dataset": "measure_projection"
+       }
+      },
+      "v_mode_split": {
+       "type": "grid",
+       "props": {
+        "dataset": "mode_split"
+       }
+      },
+      "v_campaign": {
+       "type": "rain.campaign_preview",
+       "props": {}
+      },
+      "v_launch_campaign": {
+       "type": "rain.launch_card",
+       "props": {
+        "step": "cmo_campaign"
+       }
+      },
+      "v_launch_lvc": {
+       "type": "rain.launch_card",
+       "props": {
+        "step": "cmo_open_lvc"
+       }
+      },
+      "v_handoff_bp": {
+       "type": "rain.handoff_cards",
+       "props": {
+        "ids": [
+         "bp412",
+         "outreach300"
+        ]
+       }
+      },
+      "v_top10": {
+       "type": "data_table",
+       "props": {
+        "dataset": "campaign_top10"
+       }
+      },
+      "v_note": {
+       "type": "rain.brief_preview",
+       "props": {
+        "kind": "note",
+        "editable": true
+       }
+      },
+      "v_orders": {
+       "type": "data_table",
+       "props": {
+        "caption": "Standing orders for the BP campaign, for CMO review",
+        "columns": [
+         {
+          "key": "order",
+          "label": "Standing order"
+         },
+         {
+          "key": "who",
+          "label": "Applies to"
+         },
+         {
+          "key": "state",
+          "label": "Status",
+          "kind": "status"
+         }
+        ],
+        "rows": [
+         {
+          "order": "BP recheck by video with a home cuff reading, or in person",
+          "who": "All {{ constants.BP.nearControl }} members",
+          "state": "Awaiting review"
+         },
+         {
+          "order": "Titrate per protocol when a reading stays at 140/90 or higher",
+          "who": "Members not at control after recheck",
+          "state": "Awaiting review"
+         },
+         {
+          "order": "Ship a validated home cuff before the visit",
+          "who": "{{ constants.BP.cuffsToShip }} telehealth members without a cuff",
+          "state": "Awaiting review"
+         }
+        ]
+       }
+      },
+      "v_fit": {
+       "type": "grid",
+       "props": {
+        "columns": 3,
+        "children": [
+         {
+          "type": "stat",
+          "props": {
+           "label": "Colorectal screening now",
+           "value": "{{ constants.MEASURES[id=CMS130].current | pct }}",
+           "caption": "Target {{ constants.MEASURES[id=CMS130].target | pct }}",
+           "status": "warning"
+          }
+         },
+         {
+          "type": "stat",
+          "props": {
+           "label": "Expected gain",
+           "value": "About {{ constants.FIT.gainPts }} points",
+           "caption": "Mailed FIT kits",
+           "status": "info"
+          }
+         },
+         {
+          "type": "stat",
+          "props": {
+           "label": "Gate impact this year",
+           "value": "{{ constants.MEASURES[id=CMS130].current | pct }} to about {{ constants.MEASURES[id=CMS130].projected | pct }}",
+           "caption": "Short of the {{ constants.MEASURES[id=CMS130].target | pct }} target",
+           "status": "neutral"
+          }
+         }
+        ]
+       }
+      },
+      "v_a1c": {
+       "type": "callout",
+       "props": {
+        "title": "HbA1c poor control: planned for Q1",
+        "body": "{{ constants.MEASURES[id=CMS122].current }} percent against a ceiling of {{ constants.MEASURES[id=CMS122].target }} percent. A new HbA1c reflects about three months of treatment, so {{ constants.CONTRACT.daysLeft }} days is too short to move it.",
+        "status": "info"
+       }
+      },
+      "v_lv_sites": {
+       "type": "chart",
+       "props": {
+        "dataset": "site_imaging"
+       }
+      },
+      "v_locums": {
+       "type": "data_table",
+       "props": {
+        "caption": "Winnemucca ordering clinicians since April, de-identified",
+        "columns": [
+         {
+          "key": "who",
+          "label": "Clinician"
+         },
+         {
+          "key": "rate",
+          "label": "Imaging rate",
+          "align": "right"
+         },
+         {
+          "key": "orders",
+          "label": "Orders",
+          "kind": "number"
+         },
+         {
+          "key": "network",
+          "label": "Network rate",
+          "align": "right"
+         }
+        ],
+        "rows": [
+         {
+          "who": "Locum clinician 1",
+          "rate": "{{ constants.LOCUMS[id=Locum clinician 1].ratePct | pct }}",
+          "orders": "{{ constants.LOCUMS[id=Locum clinician 1].orders | native }}",
+          "network": "{{ constants.LOW_VALUE.networkRatePct | pct }}"
+         },
+         {
+          "who": "Locum clinician 2",
+          "rate": "{{ constants.LOCUMS[id=Locum clinician 2].ratePct | pct }}",
+          "orders": "{{ constants.LOCUMS[id=Locum clinician 2].orders | native }}",
+          "network": "{{ constants.LOW_VALUE.networkRatePct | pct }}"
+         },
+         {
+          "who": "Locum clinician 3",
+          "rate": "{{ constants.LOCUMS[id=Locum clinician 3].ratePct | pct }}",
+          "orders": "{{ constants.LOCUMS[id=Locum clinician 3].orders | native }}",
+          "network": "{{ constants.LOW_VALUE.networkRatePct | pct }}"
+         }
+        ]
+       }
+      },
+      "v_ctx_rank": {
+       "type": "context",
+       "props": {
+        "kind": "rank"
+       }
+      },
+      "v_ctx_measure": {
+       "type": "context",
+       "props": {
+        "kind": "measure"
+       }
+      },
+      "v_ctx_lvm": {
+       "type": "context",
+       "props": {
+        "kind": "lvMeasure"
+       }
+      },
+      "v_ctx_feature": {
+       "type": "context",
+       "props": {
+        "kind": "feature"
+       }
+      },
+      "v_ctx_site": {
+       "type": "context",
+       "props": {
+        "kind": "site"
+       }
+      },
+      "v_ceo_handoff": {
+       "type": "stack",
+       "props": {
+        "dataset": "ceo_handoff"
+       }
+      },
+      "v_rising": {
+       "type": "stack",
+       "props": {
+        "dataset": "rising_300"
+       }
+      }
+     },
+     "handoffs": [
+      {
+       "id": "bp412",
+       "title": "BP campaign ({{ constants.BP.nearControl }}) to the Worklist",
+       "count": "{{ constants.BP.nearControl | native }}",
+       "to": "Care team",
+       "workbench": "worklist",
+       "detail": "Ranked by likelihood of reaching control, with visit mode and cuff status"
+      },
+      {
+       "id": "outreach300",
+       "title": "Rising-risk care management ({{ constants.COHORT.topRanked }}) to the care team",
+       "count": "{{ constants.COHORT.topRanked | native }}",
+       "to": "Care team",
+       "workbench": "worklist",
+       "detail": "Top {{ constants.COHORT.topRanked }} rising-risk members, ranked, with reasons; worked after the BP campaign"
+      }
+     ],
+     "workbenches": [
+      {
+       "id": "qualityGate",
+       "access": "full"
+      },
+      {
+       "id": "lowValueCare",
+       "access": "full"
+      },
+      {
+       "id": "modelGovernance",
+       "access": "cosign"
+      },
+      {
+       "id": "worklist",
+       "access": "view"
+      }
+     ]
+    },
+    "cio": {
+     "signals": [
+      {
+       "id": "SIG-CIO-1",
+       "title": "Risk Model Under-Ranks Frontier Members",
+       "severity": "critical",
+       "description": "Frontier ZIPs rank {{ constants.MODEL.frontierGapPct | pct }} lower than similar town members; {{ constants.MODEL.missingFromTop }} high-need miss the top {{ constants.COHORT.topRanked }}.",
+       "metric": "{{ constants.MODEL.frontierGapPct | pct }} gap · {{ constants.MODEL.missingFromTop }} missing",
+       "sources": [
+        "Model Card",
+        "HRSA FORHP"
+       ],
+       "chip": "Show me the subgroup result",
+       "primary": true
+      },
+      {
+       "id": "SIG-CIO-2",
+       "title": "Claims Feed Lag",
+       "severity": "warning",
+       "description": "Claims arrive {{ constants.CONTRACT.claimsLagDays }} days late. The near real-time ADT feed can fill the ED gap.",
+       "metric": "{{ constants.CONTRACT.claimsLagDays }} days · ADT {{ constants.MODEL.adtLag | lower }}",
+       "sources": [
+        "Pipeline Monitor",
+        "HIE ADT"
+       ],
+       "chip": "How stale is our data?"
+      },
+      {
+       "id": "SIG-CIO-3",
+       "title": "Social Needs Data Coverage",
+       "severity": "warning",
+       "description": "Only {{ constants.MODEL.socialScreenedPct | pct }} of members screened, which limits transport and housing signals.",
+       "metric": "{{ constants.MODEL.socialScreenedPct | pct }} screened",
+       "sources": [
+        "Screening Tool"
+       ],
+       "chip": "Show me social needs coverage"
+      }
+     ],
+     "kpis": [
+      {
+       "id": "sources",
+       "label": "Connected Sources",
+       "value": "{{constants.MODEL.publicSources}} public + {{constants.MODEL.syntheticSources}} synthetic",
+       "source": "Data Sources registry",
+       "icon": "database",
+       "tone": "neutral",
+       "chip": "How fresh is each data source?"
+      },
+      {
+       "id": "claimsLag",
+       "label": "Claims Lag",
+       "value": "{{ constants.CONTRACT.claimsLagDays }} days",
+       "source": "Pipeline monitor",
+       "icon": "clock",
+       "tone": "warning",
+       "chip": "How stale is our data?"
+      },
+      {
+       "id": "adtLag",
+       "label": "ADT Lag",
+       "value": "{{ constants.MODEL.adtLag }}",
+       "source": "HIE feed",
+       "icon": "timer",
+       "tone": "good"
+      },
+      {
+       "id": "subgroup",
+       "label": "Subgroup Check",
+       "value": "Failed",
+       "detail": "Frontier ZIPs",
+       "source": "Model card",
+       "icon": "shield-alert",
+       "tone": "critical",
+       "chip": "Show me the subgroup result"
+      },
+      {
+       "id": "missing",
+       "label": "Members Missing from Top {{ constants.COHORT.topRanked }}",
+       "value": "{{ constants.MODEL.missingFromTop }}",
+       "source": "Subgroup check",
+       "icon": "users",
+       "tone": "critical",
+       "chip": "Show the {{ constants.MODEL.missingFromTop }} members"
+      },
+      {
+       "id": "social",
+       "label": "Social Needs Coverage",
+       "value": "{{ constants.MODEL.socialScreenedPct | pct }}",
+       "source": "Screening tool",
+       "icon": "clipboard-check",
+       "tone": "warning",
+       "chip": "Show me social needs coverage"
+      },
+      {
+       "id": "freshness",
+       "label": "Data Freshness",
+       "value": "Q3 claims, ADT today",
+       "source": "All views",
+       "icon": "calendar-clock",
+       "tone": "neutral"
+      }
+     ],
+     "steps": {
+      "cio_brief": {
+       "step": 1,
+       "capability": "Proactive Intelligence",
+       "ai": "Good morning, Raj. Before the care team starts outreach, one thing needs your attention: the impactability model failed its subgroup check.",
+       "points": [
+        "Frontier ZIPs rank {{ constants.MODEL.frontierGapPct | pct }} lower than similar town members; {{ constants.MODEL.missingFromTop }} high-need frontier members miss the top {{ constants.COHORT.topRanked }}.",
+        "Also: the usual {{ constants.CONTRACT.claimsLagDays }}-day claims lag and low social needs coverage."
+       ],
+       "sources": [
+        "Model Card",
+        "Claims",
+        "EHR (FHIR)",
+        "HIE ADT",
+        "USDA RUCC",
+        "HRSA FORHP Rural Areas"
+       ],
+       "chips": [
+        "Show me the subgroup result",
+        "How stale is our data?",
+        "Show me social needs coverage"
+       ],
+       "next": "Show me the subgroup result",
+       "viz": [
+        "v_model_card",
+        "v_freshness"
+       ]
+      },
+      "cio_subgroup": {
+       "step": 2,
+       "capability": "Anomaly Detection",
+       "asks": [
+        "Show me the subgroup result",
+        "Did the risk model pass its subgroup check?"
+       ],
+       "ai": "The model uses past utilization as a main input, so frontier members are ranked lower in every condition group.",
+       "points": [
+        "Frontier members have {{ constants.MODEL.fewerVisitsPct | pct }} fewer primary care visits: a {{ constants.MODEL.medianDriveMin }}-minute median drive, and {{ constants.MODEL.noBroadband }} have no broadband.",
+        "Fewer visits mean fewer claims, which the model reads as lower risk.",
+        "Same conditions and labs, ranked lower in every group: the known cost-as-proxy bias."
+       ],
+       "sources": [
+        "Model Card",
+        "Claims",
+        "EHR (FHIR)",
+        "Travel Time (OpenStreetMap)",
+        "FCC Broadband",
+        "Census ZCTA"
+       ],
+       "chips": [
+        "What changes if we fix it?",
+        "Which features cause it?",
+        "Show the {{ constants.MODEL.missingFromTop }} members"
+       ],
+       "next": "What changes if we fix it?",
+       "launch": {
+        "workbench": "modelGovernance",
+        "filter": "subgroup",
+        "label": "Model Governance",
+        "detail": "on the subgroup check"
+       },
+       "viz": [
+        "v_subgroup",
+        "v_scatter",
+        "v_zip_map",
+        "v_launch_mg"
+       ]
+      },
+      "cio_fix": {
+       "step": 3,
+       "capability": "Predictive Intelligence",
+       "asks": [
+        "What changes if we fix it?"
+       ],
+       "ai": "Access-adjusted features bring the frontier gap from {{ constants.MODEL.frontierGapPct | pct }} to {{ constants.MODEL.frontierGapAfterPct | pct }}, inside the release threshold.",
+       "points": [
+        "{{ constants.MODEL.missingFromTop }} frontier members enter the top {{ constants.COHORT.topRanked }}; {{ count(governance.swaps[direction=Leaves top 300]) }} lower-need town members leave.",
+        "{{ constants.MODEL.inBpDenominator }} of the {{ constants.MODEL.missingFromTop }} are in the BP denominator, which helps the quality gate.",
+        "Ranking accuracy holds steady."
+       ],
+       "sources": [
+        "Model Card",
+        "HRSA HPSA",
+        "FCC Broadband",
+        "Travel Time (OpenStreetMap)",
+        "eCQM Engine"
+       ],
+       "chips": [
+        "Generate the governance packet",
+        "Notify Dr. Castellanos",
+        "Set a data freshness banner"
+       ],
+       "next": "Generate the governance packet",
+       "action": "preview:fix",
+       "viz": [
+        "v_before_after",
+        "v_swaps"
+       ]
+      },
+      "cio_packet": {
+       "step": 4,
+       "capability": "Automated Action",
+       "asks": [
+        "Generate the governance packet"
+       ],
+       "ai": "Here is the governance packet: the updated model card, the subgroup results before and after, the feature change log and a sign-off page for you and Dr. Castellanos.",
+       "points": [
+        "Until you sign, the care team sees the current ranking with a pending-fix banner.",
+        "Also drafted: ADT-based ED alerts to cover the {{ constants.CONTRACT.claimsLagDays }}-day claims lag."
+       ],
+       "sources": [
+        "Model Card",
+        "Data Quality Monitor",
+        "HIE ADT"
+       ],
+       "chips": [
+        "Sign off and release",
+        "Send to Dr. Castellanos for co-sign",
+        "Request ADT alerts"
+       ],
+       "next": "Sign off and release",
+       "viz": [
+        "v_packet",
+        "v_banner"
+       ]
+      },
+      "cio_signoff": {
+       "capability": "Automated Action",
+       "asks": [
+        "Sign off and release"
+       ],
+       "ai": "Signed: the release now waits only on Dr. Castellanos's co-sign, and the care team keeps the pending-fix banner until then.",
+       "sources": [
+        "Model Card"
+       ],
+       "chips": [
+        "Send to Dr. Castellanos for co-sign",
+        "Request ADT alerts",
+        "How fresh is each data source?"
+       ],
+       "action": "sign:cio",
+       "viz": [
+        "v_signoff"
+       ]
+      },
+      "cio_cosign": {
+       "capability": "Automated Action",
+       "asks": [
+        "Send to Dr. Castellanos for co-sign",
+        "Notify Dr. Castellanos"
+       ],
+       "ai": "Sent to Dr. Castellanos for co-sign in Model Governance.",
+       "sources": [
+        "Model Card"
+       ],
+       "chips": [
+        "Sign off and release",
+        "Request ADT alerts"
+       ],
+       "next": "Sign off and release",
+       "action": "request:cosign",
+       "viz": [
+        "v_signoff"
+       ]
+      },
+      "cio_adt": {
+       "capability": "Automated Action",
+       "asks": [
+        "Request ADT alerts"
+       ],
+       "ai": "Drafted: a request to route HIE ADT events into the ED signal, so new ED visits show the same day.",
+       "sources": [
+        "HIE ADT",
+        "Pipeline Monitor"
+       ],
+       "chips": [
+        "Sign off and release",
+        "How fresh is each data source?"
+       ],
+       "next": "Sign off and release",
+       "viz": [
+        "v_adt"
+       ]
+      },
+      "cio_stale": {
+       "capability": "Friction Observability",
+       "asks": [
+        "How stale is our data?",
+        "How fresh is each data source?"
+       ],
+       "ai": "Claims trail by {{ constants.CONTRACT.claimsLagDays }} days; the ADT feed is under an hour old and can fill the ED gap.",
+       "sources": [
+        "Pipeline Monitor",
+        "HIE ADT",
+        "Data Sources Registry"
+       ],
+       "chips": [
+        "Request ADT alerts",
+        "Show me the subgroup result",
+        "Open Data Sources"
+       ],
+       "next": "Show me the subgroup result",
+       "viz": [
+        "v_feeds"
+       ]
+      },
+      "cio_social": {
+       "capability": "Friction Observability",
+       "asks": [
+        "Show me social needs coverage",
+        "Which members are missing social needs screening?"
+       ],
+       "ai": "Only {{ constants.MODEL.socialScreenedPct | pct }} of members have a social needs screening, which limits transport and housing signals.",
+       "sources": [
+        "Screening Tool",
+        "EHR (FHIR)"
+       ],
+       "chips": [
+        "Show me the subgroup result",
+        "How fresh is each data source?"
+       ],
+       "next": "Show me the subgroup result",
+       "viz": [
+        "v_social"
+       ]
+      },
+      "cio_features": {
+       "capability": "Anomaly Detection",
+       "asks": [
+        "Which features cause it?"
+       ],
+       "ai": "Prior-year cost and primary care visits carry {{ (governance.FEATURES[id=cost].weight + governance.FEATURES[id=pcVisits].weight) * 100 | round:0 }} percent of the weight, and both read thin claims history as low risk.",
+       "sources": [
+        "Model Card"
+       ],
+       "chips": [
+        "What changes if we fix it?",
+        "Show the {{ constants.MODEL.missingFromTop }} members"
+       ],
+       "next": "What changes if we fix it?",
+       "viz": [
+        "v_features"
+       ]
+      },
+      "cio_57": {
+       "capability": "Converged Conversation",
+       "asks": [
+        "Show the {{ constants.MODEL.missingFromTop }} members"
+       ],
+       "ai": "These are the {{ constants.MODEL.missingFromTop }} high-need frontier members the current model leaves out of the top {{ constants.COHORT.topRanked }}, de-identified.",
+       "sources": [
+        "Model Card",
+        "Claims",
+        "EHR (FHIR)"
+       ],
+       "chips": [
+        "What changes if we fix it?",
+        "Generate the governance packet"
+       ],
+       "next": "What changes if we fix it?",
+       "viz": [
+        "v_swaps_in"
+       ]
+      },
+      "cio_banner": {
+       "capability": "Automated Action",
+       "asks": [
+        "Set a data freshness banner"
+       ],
+       "ai": "Done: every view now shows that claims run through Q3 with a {{ constants.CONTRACT.claimsLagDays }}-day lag and ADT is current to today.",
+       "sources": [
+        "Pipeline Monitor"
+       ],
+       "chips": [
+        "Generate the governance packet",
+        "How fresh is each data source?"
+       ],
+       "next": "Generate the governance packet",
+       "action": "banner:on",
+       "viz": [
+        "v_freshness_banner"
+       ]
+      },
+      "cio_card": {
+       "capability": "Converged Conversation",
+       "asks": [
+        "Show the model card"
+       ],
+       "ai": "The impactability score ranks rising-risk members for outreach, and version 1.3 failed its subgroup check on frontier ZIP codes.",
+       "sources": [
+        "Model Card"
+       ],
+       "chips": [
+        "Show me the subgroup result",
+        "Which features cause it?"
+       ],
+       "next": "Show me the subgroup result",
+       "viz": [
+        "v_model_card"
+       ]
+      },
+      "cio_public": {
+       "capability": "Converged Conversation",
+       "asks": [
+        "What public data feeds the county view?"
+       ],
+       "ai": "Six public sources feed the county view: PLACES, SVI, HRSA shortage areas, FCC broadband, USDA rural codes and Census boundaries.",
+       "sources": [
+        "Data Sources Registry"
+       ],
+       "chips": [
+        "How fresh is each data source?",
+        "Open Data Sources"
+       ],
+       "next": "How fresh is each data source?",
+       "viz": [
+        "v_public"
+       ]
+      },
+      "cio_match": {
+       "capability": "Friction Observability",
+       "asks": [
+        "Show records that failed member matching"
+       ],
+       "ai": "{{ constants.MODEL.unmatchedRecords }} records failed member matching this month, and they are queued for review rather than dropped.",
+       "sources": [
+        "Data Quality Monitor",
+        "MCO Eligibility",
+        "EHR (FHIR)"
+       ],
+       "chips": [
+        "How fresh is each data source?",
+        "Show me the subgroup result"
+       ],
+       "next": "Show me the subgroup result",
+       "viz": [
+        "v_match"
+       ]
+      },
+      "cio_open_ds": {
+       "capability": "Converged Conversation",
+       "asks": [
+        "Open Data Sources"
+       ],
+       "ai": "Opening Data Sources, where you can check each feed's freshness and select one to ask about it.",
+       "sources": [
+        "Data Sources Registry"
+       ],
+       "chips": [
+        "How stale is our data?",
+        "Show me the subgroup result"
+       ],
+       "launch": {
+        "workbench": "dataSources",
+        "filter": "all",
+        "label": "Data Sources",
+        "detail": "every source with freshness and label",
+        "auto": true
+       },
+       "viz": [
+        "v_launch_ds"
+       ]
+      },
+      "cio_ctx_feature": {
+       "capability": "Anomaly Detection",
+       "asks": [
+        "Explain this feature"
+       ],
+       "ai": "Here is what this model feature reads and how it treats frontier members.",
+       "sources": [
+        "Model Card"
+       ],
+       "chips": [
+        "What changes if we fix it?",
+        "Which features cause it?"
+       ],
+       "viz": [
+        "v_ctx_feature"
+       ]
+      },
+      "cio_ctx_source": {
+       "capability": "Friction Observability",
+       "asks": [
+        "Explain this source"
+       ],
+       "ai": "Here is what this source provides, how fresh it is and what reads it.",
+       "sources": [
+        "Data Sources Registry"
+       ],
+       "chips": [
+        "How fresh is each data source?",
+        "What public data feeds the county view?"
+       ],
+       "viz": [
+        "v_ctx_source"
+       ]
+      },
+      "__default__": {
+       "ai": "I can answer on the risk model and its subgroup check, data freshness, social needs coverage, member matching and the public sources.",
+       "sources": [],
+       "chips": [
+        "Show me the subgroup result",
+        "How stale is our data?",
+        "Show the model card"
+       ]
+      }
+     },
+     "queries": [
+      "Show the model card",
+      "Did the risk model pass its subgroup check?",
+      "How fresh is each data source?",
+      "Which members are missing social needs screening?",
+      "What public data feeds the county view?",
+      "Show records that failed member matching",
+      "Generate the governance packet"
+     ],
+     "viz": {
+      "v_model_card": {
+       "type": "rain.model_card",
+       "props": {}
+      },
+      "v_freshness": {
+       "type": "grid",
+       "props": {
+        "columns": 3,
+        "children": [
+         {
+          "type": "stat",
+          "props": {
+           "label": "Claims (MCO)",
+           "value": "{{ constants.CONTRACT.claimsLagDays }} days",
+           "caption": "Through Q3",
+           "status": "warning"
+          }
+         },
+         {
+          "type": "stat",
+          "props": {
+           "label": "HIE ADT",
+           "value": "{{ constants.MODEL.adtLag }}",
+           "caption": "Near real time",
+           "status": "good"
+          }
+         },
+         {
+          "type": "stat",
+          "props": {
+           "label": "EHR (FHIR R4)",
+           "value": "Today",
+           "caption": "Nightly",
+           "status": "good"
+          }
+         }
+        ]
+       }
+      },
+      "v_subgroup": {
+       "type": "chart",
+       "props": {
+        "dataset": "subgroup"
+       }
+      },
+      "v_scatter": {
+       "type": "rain.drive_scatter",
+       "props": {}
+      },
+      "v_zip_map": {
+       "type": "rain.county_map",
+       "props": {
+        "mode": "frontier"
+       }
+      },
+      "v_launch_mg": {
+       "type": "rain.launch_card",
+       "props": {
+        "step": "cio_subgroup"
+       }
+      },
+      "v_before_after": {
+       "type": "grid",
+       "props": {
+        "dataset": "before_after"
+       }
+      },
+      "v_swaps": {
+       "type": "data_table",
+       "props": {
+        "dataset": "swaps"
+       }
+      },
+      "v_swaps_in": {
+       "type": "data_table",
+       "props": {
+        "dataset": "swaps_in"
+       }
+      },
+      "v_packet": {
+       "type": "rain.brief_preview",
+       "props": {
+        "kind": "packet"
+       }
+      },
+      "v_banner": {
+       "type": "stack",
+       "props": {
+        "dataset": "banner_pending_fix"
+       }
+      },
+      "v_freshness_banner": {
+       "type": "stack",
+       "props": {
+        "dataset": "banner_freshness"
+       }
+      },
+      "v_signoff": {
+       "type": "rain.signoff",
+       "props": {}
+      },
+      "v_adt": {
+       "type": "rain.brief_preview",
+       "props": {
+        "kind": "adt"
+       }
+      },
+      "v_feeds": {
+       "type": "data_table",
+       "props": {
+        "caption": "Key feeds and their lag",
+        "columns": [
+         {
+          "key": "feed",
+          "label": "Feed"
+         },
+         {
+          "key": "lag",
+          "label": "Lag"
+         },
+         {
+          "key": "affects",
+          "label": "What it delays"
+         },
+         {
+          "key": "state",
+          "label": "Status",
+          "kind": "status"
+         }
+        ],
+        "rows": [
+         {
+          "feed": "MCO claims",
+          "lag": "{{ constants.CONTRACT.claimsLagDays }} days",
+          "affects": "ED, low-value care, cost",
+          "state": "Warning"
+         },
+         {
+          "feed": "HIE ADT",
+          "lag": "{{ constants.MODEL.adtLag }}",
+          "affects": "ED visits (same day)",
+          "state": "Good"
+         },
+         {
+          "feed": "EHR (FHIR R4)",
+          "lag": "Nightly",
+          "affects": "Quality measures, vitals, labs",
+          "state": "Good"
+         },
+         {
+          "feed": "Remote BP readings",
+          "lag": "Hourly",
+          "affects": "CMS165 closure",
+          "state": "Good"
+         },
+         {
+          "feed": "MCO eligibility",
+          "lag": "Monthly",
+          "affects": "Attribution",
+          "state": "Good"
+         }
+        ]
+       }
+      },
+      "v_social": {
+       "type": "chart",
+       "props": {
+        "dataset": "site_social"
+       }
+      },
+      "v_features": {
+       "type": "data_table",
+       "props": {
+        "dataset": "features"
+       }
+      },
+      "v_public": {
+       "type": "data_table",
+       "props": {
+        "caption": "Public sources behind the county view",
+        "columns": [
+         {
+          "key": "source",
+          "label": "Source"
+         },
+         {
+          "key": "layer",
+          "label": "Used for"
+         }
+        ],
+        "rows": [
+         {
+          "source": "CDC PLACES (2025 release)",
+          "layer": "Hypertension and diabetes prevalence"
+         },
+         {
+          "source": "CDC/ATSDR SVI (2022)",
+          "layer": "Social vulnerability layer"
+         },
+         {
+          "source": "HRSA Health Professional Shortage Areas",
+          "layer": "Shortage-area layer"
+         },
+         {
+          "source": "FCC National Broadband Map",
+          "layer": "Broadband layer"
+         },
+         {
+          "source": "USDA Rural-Urban Continuum Codes (2023)",
+          "layer": "Rural filter and frontier definition"
+         },
+         {
+          "source": "Census cartographic boundary files (2024)",
+          "layer": "Map geometry"
+         }
+        ]
+       }
+      },
+      "v_match": {
+       "type": "data_table",
+       "props": {
+        "caption": "Records that failed member matching this month ({{ constants.MODEL.unmatchedRecords }})",
+        "columns": [
+         {
+          "key": "reason",
+          "label": "Reason"
+         },
+         {
+          "key": "count",
+          "label": "Records",
+          "kind": "number"
+         },
+         {
+          "key": "next",
+          "label": "Next step"
+         }
+        ],
+        "rows": [
+         {
+          "reason": "Missing date of birth",
+          "count": 92,
+          "next": "Request from the plan file"
+         },
+         {
+          "reason": "Address changed",
+          "count": 61,
+          "next": "Match on name and date of birth"
+         },
+         {
+          "reason": "Name spelling differs",
+          "count": 38,
+          "next": "Steward review"
+         },
+         {
+          "reason": "Duplicate member ID",
+          "count": 23,
+          "next": "Merge review"
+         }
+        ]
+       }
+      },
+      "v_launch_ds": {
+       "type": "rain.launch_card",
+       "props": {
+        "step": "cio_open_ds"
+       }
+      },
+      "v_ctx_feature": {
+       "type": "context",
+       "props": {
+        "kind": "feature"
+       }
+      },
+      "v_ctx_source": {
+       "type": "context",
+       "props": {
+        "kind": "source"
+       }
+      }
+     },
+     "handoffs": [],
+     "workbenches": [
+      {
+       "id": "modelGovernance",
+       "access": "full"
+      },
+      {
+       "id": "dataSources",
+       "access": "full"
+      }
+     ]
+    },
+    "state": {
+     "signals": [
+      {
+       "id": "SIG-ST-1",
+       "title": "Primary Care Visits Down Since January",
+       "severity": "critical",
+       "description": "Down {{ constants.STATE.pcVisitDropPct | pct }} in Lander and Pershing after the managed care move, while avoidable ED rose.",
+       "metric": "-{{ constants.STATE.pcVisitDropPct | pct }} in 2 counties",
+       "sources": [
+        "Aggregated Claims",
+        "HRSA HPSA"
+       ],
+       "chip": "Show me the county view",
+       "primary": true
+      },
+      {
+       "id": "SIG-ST-2",
+       "title": "Low-Value Care Across Networks",
+       "severity": "warning",
+       "description": "About {{ constants.STATE.lowValue | usdM:1 }} a year across {{ constants.STATE.networks }} networks ({{ constants.STATE.sites }} sites), with the same imaging pattern at locum sites.",
+       "metric": "{{ constants.STATE.lowValue | usdM:1 }} a year",
+       "sources": [
+        "Aggregated Claims"
+       ],
+       "chip": "Where is low-value care concentrated?"
+      },
+      {
+       "id": "SIG-ST-3",
+       "title": "Telehealth Limited by Broadband",
+       "severity": "warning",
+       "description": "{{ constants.STATE.lowBroadbandZips | words | cap }} frontier ZIP codes under 40% video-ready broadband: plan a phone or mobile fallback.",
+       "metric": "{{ constants.STATE.lowBroadbandZips }} ZIP areas under 40%",
+       "sources": [
+        "FCC Broadband"
+       ],
+       "chip": "Where does broadband block telehealth?"
+      }
+     ],
+     "kpis": [
+      {
+       "id": "networks",
+       "label": "Participating Networks",
+       "value": "{{ constants.STATE.networks }} ({{ constants.STATE.sites }} sites)",
+       "source": "Grantee registry",
+       "icon": "building",
+       "tone": "neutral",
+       "chip": "Compare networks on quality"
+      },
+      {
+       "id": "members",
+       "label": "Members in View",
+       "value": "{{ constants.STATE.members | num }}",
+       "detail": "De-identified",
+       "source": "Aggregated MCO data",
+       "icon": "users",
+       "tone": "neutral"
+      },
+      {
+       "id": "counties",
+       "label": "Counties",
+       "value": "{{ constants.STATE.counties }} rural",
+       "source": "USDA RUCC",
+       "icon": "layers",
+       "tone": "neutral",
+       "chip": "Show me the county view"
+      },
+      {
+       "id": "hpsa",
+       "label": "Primary Care Shortage Counties",
+       "value": "{{ constants.STATE.hpsaCounties }} of {{ constants.STATE.counties }}",
+       "source": "HRSA HPSA",
+       "icon": "alert-triangle",
+       "tone": "critical"
+      },
+      {
+       "id": "ed",
+       "label": "Avoidable ED per 1,000",
+       "value": "{{ constants.STATE.edPer1000 }}",
+       "source": "Aggregated claims",
+       "icon": "activity",
+       "tone": "warning"
+      },
+      {
+       "id": "lowValue",
+       "label": "Low-Value Care (annualized)",
+       "value": "{{ constants.STATE.lowValue | usdM:1 }}",
+       "source": "Low-value care library",
+       "icon": "dollar-sign",
+       "tone": "warning",
+       "chip": "Where is low-value care concentrated?"
+      },
+      {
+       "id": "suppressed",
+       "label": "Suppressed Cells",
+       "value": "Counts under 11",
+       "source": "Privacy rule",
+       "icon": "shield-check",
+       "tone": "neutral"
+      }
+     ],
+     "steps": {
+      "st_brief": {
+       "step": 1,
+       "capability": "Proactive Intelligence",
+       "ai": "Good morning, Dr. Pike. Across your {{ constants.STATE.networks | words }} participating networks I have three signals.",
+       "points": [
+        "Primary care visits fell {{ constants.STATE.pcVisitDropPct | pct }} in Lander and Pershing after the managed care move, while avoidable ED rose.",
+        "About {{ constants.STATE.lowValue | usdM:1 }} a year in low-value care; broadband limits telehealth in {{ constants.STATE.lowBroadbandZips | words }} frontier ZIP codes."
+       ],
+       "sources": [
+        "Aggregated Claims",
+        "CDC PLACES",
+        "HRSA HPSA",
+        "USDA RUCC",
+        "Census Boundaries"
+       ],
+       "chips": [
+        "Show me the county view",
+        "Where is low-value care concentrated?",
+        "Where does broadband block telehealth?"
+       ],
+       "next": "Show me the county view",
+       "viz": [
+        "v_map_ed"
+       ]
+      },
+      "st_county": {
+       "step": 2,
+       "capability": "Converged Conversation",
+       "asks": [
+        "Show me the county view",
+        "Show county need side by side"
+       ],
+       "ai": "Here is each county side by side; Lander and Pershing stand out.",
+       "points": [
+        "Lander and Pershing: high hypertension, full shortage areas, the largest visit drop and the most avoidable ED.",
+        "Cells under 11 members are suppressed."
+       ],
+       "sources": [
+        "CDC PLACES",
+        "CDC SVI",
+        "HRSA HPSA",
+        "FCC Broadband",
+        "Census ACS",
+        "Aggregated Claims"
+       ],
+       "chips": [
+        "Where should Outcomes Accelerator funds go first?",
+        "Compare networks on quality",
+        "Show the trend since January"
+       ],
+       "next": "Where should Outcomes Accelerator funds go first?",
+       "launch": {
+        "workbench": "countyExplorer",
+        "filter": "need",
+        "label": "County Explorer",
+        "detail": "the map with layer toggles and the county table"
+       },
+       "viz": [
+        "v_county_table",
+        "v_launch_ce"
+       ]
+      },
+      "st_funds": {
+       "step": 3,
+       "capability": "Predictive Intelligence",
+       "asks": [
+        "Where should Outcomes Accelerator funds go first?",
+        "Model funding options for the Outcomes Accelerator"
+       ],
+       "ai": "I modeled {{ len(constants.OPTIONS) | words }} options, and I would fund A and C together and run B as a no-cost data service.",
+       "points": [
+        "A: care coordinators and telehealth rechecks in Lander and Pershing; avoidable ED down about {{ constants.STATE.optionAEdCutPct | pct }} within a year.",
+        "B: shared low-value care feedback across all {{ constants.STATE.networks | words }} networks; cuts about a third of the {{ constants.STATE.lowValue | usdM:1 }}.",
+        "C: mobile clinic days for the {{ constants.STATE.lowBroadbandZips | words }} low-broadband ZIP codes."
+       ],
+       "sources": [
+        "Aggregated Claims",
+        "CDC PLACES",
+        "HRSA HPSA",
+        "FCC Broadband",
+        "RAIN Cost Model"
+       ],
+       "chips": [
+        "Generate the CMS progress summary",
+        "Model a 12-month outcome",
+        "Share with participating networks"
+       ],
+       "next": "Generate the CMS progress summary",
+       "action": "target:lander,pershing",
+       "viz": [
+        "v_options",
+        "v_options_rec",
+        "v_map_target"
+       ]
+      },
+      "st_summary": {
+       "step": 4,
+       "capability": "Automated Action",
+       "asks": [
+        "Generate the CMS progress summary"
+       ],
+       "ai": "Here is the RHTP progress summary: people served, services and outcomes by county, sourced and suppressed.",
+       "points": [
+        "Includes the funding options and county charts, ready as PDF or CSV."
+       ],
+       "sources": [
+        "All aggregated sources"
+       ],
+       "chips": [
+        "Export PDF",
+        "Export CSV",
+        "Share with grantees"
+       ],
+       "next": "Export PDF",
+       "viz": [
+        "v_cms"
+       ]
+      },
+      "st_pdf": {
+       "capability": "Automated Action",
+       "asks": [
+        "Export PDF"
+       ],
+       "ai": "The PDF is ready to save.",
+       "sources": [
+        "All aggregated sources"
+       ],
+       "chips": [
+        "Export CSV",
+        "Share with grantees"
+       ],
+       "viz": [
+        "v_export_pdf"
+       ]
+      },
+      "st_csv": {
+       "capability": "Automated Action",
+       "asks": [
+        "Export CSV"
+       ],
+       "ai": "Here is the CSV of people served, services and outcomes by county, with suppressed cells shown as a dash.",
+       "sources": [
+        "All aggregated sources"
+       ],
+       "chips": [
+        "Export PDF",
+        "Share with grantees"
+       ],
+       "next": "Share with grantees",
+       "viz": [
+        "v_export_csv"
+       ]
+      },
+      "st_share": {
+       "capability": "Automated Action",
+       "asks": [
+        "Share with grantees",
+        "Share with participating networks"
+       ],
+       "ai": "Drafted for the {{ constants.STATE.networks | words }} participating networks, and it sends when you approve.",
+       "sources": [
+        "Grantee Registry"
+       ],
+       "chips": [
+        "Export PDF",
+        "Export CSV"
+       ],
+       "next": "Export PDF",
+       "viz": [
+        "v_handoff_share"
+       ]
+      },
+      "st_lvc": {
+       "capability": "Anomaly Detection",
+       "asks": [
+        "Where is low-value care concentrated?"
+       ],
+       "ai": "{{ constants.STATE.lowValue | usdM:1 }} a year across the {{ constants.STATE.networks | words }} networks, with the same imaging pattern at sites using locum coverage.",
+       "sources": [
+        "Aggregated Claims",
+        "Low-Value Care Library"
+       ],
+       "chips": [
+        "Show me the county view",
+        "Where should Outcomes Accelerator funds go first?"
+       ],
+       "next": "Show me the county view",
+       "viz": [
+        "v_lv_counties"
+       ]
+      },
+      "st_bb": {
+       "capability": "Friction Observability",
+       "asks": [
+        "Where does broadband block telehealth?",
+        "Where does broadband limit telehealth?"
+       ],
+       "ai": "{{ constants.STATE.lowBroadbandZips | words | cap }} frontier ZIP codes have under 40% video-ready broadband, so rechecks there need a phone or mobile fallback.",
+       "sources": [
+        "FCC Broadband",
+        "USDA RUCC",
+        "Census ZCTA"
+       ],
+       "chips": [
+        "Where should Outcomes Accelerator funds go first?",
+        "Show me the county view"
+       ],
+       "next": "Show me the county view",
+       "viz": [
+        "v_map_bb"
+       ]
+      },
+      "st_networks": {
+       "capability": "Converged Conversation",
+       "asks": [
+        "Compare networks on quality",
+        "Compare participating networks on quality"
+       ],
+       "ai": "Ruby Valley leads on blood pressure control at {{ constants.NETWORKS[id=rvfh].bpControlPct }} percent, and Humboldt River is lowest at {{ constants.NETWORKS[id=hrhp].bpControlPct }} percent.",
+       "sources": [
+        "Aggregated Claims",
+        "eCQM Engine",
+        "Grantee Registry"
+       ],
+       "chips": [
+        "Where should Outcomes Accelerator funds go first?",
+        "Show the trend since January"
+       ],
+       "next": "Where should Outcomes Accelerator funds go first?",
+       "viz": [
+        "v_networks"
+       ]
+      },
+      "st_trend": {
+       "capability": "Converged Conversation",
+       "asks": [
+        "Show the trend since January",
+        "Which counties lost primary care visits after January?"
+       ],
+       "ai": "Lander and Pershing lost {{ constants.STATE.pcVisitDropPct }} percent of primary care visits since January, while the other {{ count(constants.COUNTIES[id!=lander,id!=pershing]) | words }} counties lost {{ max(constants.COUNTIES[id!=lander,id!=pershing].pcVisitChangePct) | abs }} to {{ min(constants.COUNTIES[id!=lander,id!=pershing].pcVisitChangePct) | abs }} percent.",
+       "sources": [
+        "Aggregated Claims",
+        "MCO Eligibility"
+       ],
+       "chips": [
+        "Where should Outcomes Accelerator funds go first?",
+        "Show me the county view"
+       ],
+       "next": "Where should Outcomes Accelerator funds go first?",
+       "viz": [
+        "v_trend"
+       ]
+      },
+      "st_12m": {
+       "capability": "Predictive Intelligence",
+       "asks": [
+        "Model a 12-month outcome"
+       ],
+       "ai": "With A and C funded and B running, avoidable ED falls about {{ constants.STATE.optionAEdCutPct | pct }} in a year in Lander and Pershing, and low-value spend by a third.",
+       "sources": [
+        "RAIN Cost Model",
+        "Aggregated Claims"
+       ],
+       "chips": [
+        "Generate the CMS progress summary",
+        "Share with participating networks"
+       ],
+       "next": "Generate the CMS progress summary",
+       "viz": [
+        "v_12m"
+       ]
+      },
+      "st_ctx_elko": {
+       "capability": "Converged Conversation",
+       "asks": [
+        "Elko County: what changed since January?"
+       ],
+       "ai": "Elko County lost {{ constants.COUNTIES[id=elko].pcVisitChangePct | abs }} percent of primary care visits since January, and avoidable ED sits at {{ constants.COUNTIES[id=elko].edPer1000 }} per 1,000.",
+       "sources": [
+        "Aggregated Claims",
+        "CDC PLACES"
+       ],
+       "chips": [
+        "Where should Outcomes Accelerator funds go first?",
+        "Show the trend since January"
+       ],
+       "viz": [
+        "v_ctx_county"
+       ]
+      },
+      "st_ctx_humboldt": {
+       "capability": "Converged Conversation",
+       "asks": [
+        "Humboldt County: what changed since January?"
+       ],
+       "ai": "Humboldt County lost {{ constants.COUNTIES[id=humboldt].pcVisitChangePct | abs }} percent of primary care visits since January, and avoidable ED sits at {{ constants.COUNTIES[id=humboldt].edPer1000 }} per 1,000.",
+       "sources": [
+        "Aggregated Claims",
+        "CDC PLACES"
+       ],
+       "chips": [
+        "Where should Outcomes Accelerator funds go first?",
+        "Show the trend since January"
+       ],
+       "viz": [
+        "v_ctx_county"
+       ]
+      },
+      "st_ctx_lander": {
+       "capability": "Converged Conversation",
+       "asks": [
+        "Lander County: what changed since January?"
+       ],
+       "ai": "Lander County lost {{ constants.COUNTIES[id=lander].pcVisitChangePct | abs }} percent of primary care visits since January while avoidable ED rose to {{ constants.COUNTIES[id=lander].edPer1000 }} per 1,000, the highest of the {{ constants.STATE.counties | words }}.",
+       "sources": [
+        "Aggregated Claims",
+        "CDC PLACES",
+        "HRSA HPSA"
+       ],
+       "chips": [
+        "Where should Outcomes Accelerator funds go first?",
+        "Show the trend since January"
+       ],
+       "viz": [
+        "v_ctx_county"
+       ]
+      },
+      "st_ctx_pershing": {
+       "capability": "Converged Conversation",
+       "asks": [
+        "Pershing County: what changed since January?"
+       ],
+       "ai": "Pershing County lost {{ constants.COUNTIES[id=pershing].pcVisitChangePct | abs }} percent of primary care visits since January while avoidable ED rose to {{ constants.COUNTIES[id=pershing].edPer1000 }} per 1,000.",
+       "sources": [
+        "Aggregated Claims",
+        "CDC PLACES",
+        "HRSA HPSA"
+       ],
+       "chips": [
+        "Where should Outcomes Accelerator funds go first?",
+        "Show the trend since January"
+       ],
+       "viz": [
+        "v_ctx_county"
+       ]
+      },
+      "st_ctx_whitePine": {
+       "capability": "Converged Conversation",
+       "asks": [
+        "White Pine County: what changed since January?"
+       ],
+       "ai": "White Pine County lost {{ constants.COUNTIES[id=whitePine].pcVisitChangePct | abs }} percent of primary care visits since January, and avoidable ED sits at {{ constants.COUNTIES[id=whitePine].edPer1000 }} per 1,000.",
+       "sources": [
+        "Aggregated Claims",
+        "CDC PLACES"
+       ],
+       "chips": [
+        "Where should Outcomes Accelerator funds go first?",
+        "Show the trend since January"
+       ],
+       "viz": [
+        "v_ctx_county"
+       ]
+      },
+      "st_ctx_churchill": {
+       "capability": "Converged Conversation",
+       "asks": [
+        "Churchill County: what changed since January?"
+       ],
+       "ai": "Churchill County lost {{ constants.COUNTIES[id=churchill].pcVisitChangePct | abs }} percent of primary care visits since January, and avoidable ED sits at {{ constants.COUNTIES[id=churchill].edPer1000 }} per 1,000.",
+       "sources": [
+        "Aggregated Claims",
+        "CDC PLACES"
+       ],
+       "chips": [
+        "Where should Outcomes Accelerator funds go first?",
+        "Show the trend since January"
+       ],
+       "viz": [
+        "v_ctx_county"
+       ]
+      },
+      "__default__": {
+       "ai": "I can answer on county need, primary care access since January, low-value care, broadband, network quality and the funding options.",
+       "sources": [],
+       "chips": [
+        "Show me the county view",
+        "Where should Outcomes Accelerator funds go first?",
+        "Compare networks on quality"
+       ]
+      }
+     },
+     "queries": [
+      "Show county need side by side",
+      "Which counties lost primary care visits after January?",
+      "Compare participating networks on quality",
+      "Where is low-value care concentrated?",
+      "Where does broadband limit telehealth?",
+      "Model funding options for the Outcomes Accelerator",
+      "Generate the CMS progress summary"
+     ],
+     "viz": {
+      "v_map_ed": {
+       "type": "rain.county_map",
+       "props": {
+        "mode": "ed"
+       }
+      },
+      "v_county_table": {
+       "type": "rain.county_table",
+       "props": {}
+      },
+      "v_launch_ce": {
+       "type": "rain.launch_card",
+       "props": {
+        "step": "st_county"
+       }
+      },
+      "v_options": {
+       "type": "data_table",
+       "props": {
+        "dataset": "options"
+       }
+      },
+      "v_map_target": {
+       "type": "rain.county_map",
+       "props": {
+        "mode": "target"
+       }
+      },
+      "v_cms": {
+       "type": "rain.brief_preview",
+       "props": {
+        "kind": "cms"
+       }
+      },
+      "v_export_pdf": {
+       "type": "rain.export_card",
+       "props": {
+        "format": "pdf"
+       }
+      },
+      "v_export_csv": {
+       "type": "rain.export_card",
+       "props": {
+        "format": "csv"
+       }
+      },
+      "v_handoff_share": {
+       "type": "rain.handoff_cards",
+       "props": {
+        "ids": [
+         "shareNetworks"
+        ]
+       }
+      },
+      "v_lv_counties": {
+       "type": "chart",
+       "props": {
+        "dataset": "county_lowvalue"
+       }
+      },
+      "v_map_bb": {
+       "type": "rain.county_map",
+       "props": {
+        "mode": "broadband"
+       }
+      },
+      "v_networks": {
+       "type": "data_table",
+       "props": {
+        "dataset": "networks"
+       }
+      },
+      "v_trend": {
+       "type": "stack",
+       "props": {
+        "dataset": "pc_trend"
+       }
+      },
+      "v_12m": {
+       "type": "chart",
+       "props": {
+        "dataset": "ed_projection"
+       }
+      },
+      "v_ctx_county": {
+       "type": "context",
+       "props": {
+        "kind": "county"
+       }
+      },
+      "v_options_rec": {
+       "type": "callout",
+       "props": {
+        "title": "Recommendation: fund A and C, run B as a data service",
+        "body": "A has the largest health impact, B has the fastest cost return, and C is the access floor A depends on.",
+        "status": "info"
+       }
+      }
+     },
+     "handoffs": [
+      {
+       "id": "shareNetworks",
+       "title": "Progress summary to the {{ constants.STATE.networks | words }} participating networks",
+       "count": "{{ constants.STATE.networks | native }}",
+       "to": "Participating networks",
+       "workbench": "rhtpReporting",
+       "detail": "Aggregated, de-identified, small cells suppressed"
+      }
+     ],
+     "workbenches": [
+      {
+       "id": "countyExplorer",
+       "access": "full"
+      },
+      {
+       "id": "valueInsights",
+       "access": "full"
+      },
+      {
+       "id": "rhtpReporting",
+       "access": "full"
+      }
+     ]
+    },
+    "chw": {
+     "signals": [],
+     "kpis": [
+      {
+       "id": "top",
+       "label": "Top priority this week",
+       "value": "{{ constants.CARE.teresaTop }}",
+       "detail": "Winnemucca and Battle Mountain",
+       "source": "BP campaign worklist",
+       "icon": "target",
+       "tone": "warning",
+       "chip": "Open my worklist"
+      },
+      {
+       "id": "campaign",
+       "label": "BP campaign members",
+       "value": "{{ constants.BP.nearControl }}",
+       "detail": "From Dr. Castellanos",
+       "source": "Worklist hand-off",
+       "icon": "users",
+       "tone": "neutral"
+      },
+      {
+       "id": "noCallback",
+       "label": "No callback yet",
+       "value": "{{ constants.CARE.teresaNoCallback }}",
+       "detail": "Called yesterday",
+       "source": "Contact log",
+       "icon": "phone-off",
+       "tone": "warning",
+       "chip": "Who has not answered reminders?"
+      },
+      {
+       "id": "open",
+       "label": "Open members",
+       "value": "{{ constants.CARE.teresaOpen }}",
+       "source": "Care team panel",
+       "icon": "clipboard-check",
+       "tone": "neutral"
+      },
+      {
+       "id": "booked",
+       "label": "Booked",
+       "value": "{{ constants.CARE.booked }} of {{ constants.BP.nearControl }}",
+       "source": "Scheduling",
+       "icon": "calendar",
+       "tone": "good"
+      },
+      {
+       "id": "controlled",
+       "label": "Controlled",
+       "value": "{{ constants.CARE.controlled }}",
+       "source": "EHR + remote readings",
+       "icon": "heart-pulse",
+       "tone": "good"
+      }
+     ],
+     "steps": {
+      "chw_brief": {
+       "ai": "Good morning, Teresa. Dr. Castellanos sent you the blood pressure campaign: {{ constants.BP.nearControl }} members, {{ constants.CARE.teresaTop }} of them at your {{ len(constants.TERESA_SITES) | words }} sites marked top priority this week.",
+       "sources": [
+        "BP Campaign Worklist",
+        "Contact Log"
+       ],
+       "chips": [
+        "Open my worklist",
+        "Who is closest to BP control?",
+        "Who has not answered reminders?"
+       ],
+       "next": "Open my worklist",
+       "viz": [
+        "v_tasks"
+       ]
+      },
+      "chw_open": {
+       "asks": [
+        "Open my worklist",
+        "Start with the top priority list"
+       ],
+       "ai": "Opening your Worklist, filtered to your {{ constants.CARE.teresaTop }} top-priority members.",
+       "sources": [
+        "BP Campaign Worklist"
+       ],
+       "chips": [
+        "Why is she ranked first?",
+        "Give me talking points in Spanish for this member",
+        "Who has not answered reminders?"
+       ],
+       "launch": {
+        "workbench": "worklist",
+        "filter": "teresa46",
+        "label": "Worklist",
+        "detail": "your {{ constants.CARE.teresaTop }} top-priority members",
+        "auto": true
+       },
+       "viz": [
+        "v_launch_worklist"
+       ]
+      },
+      "chw_closest": {
+       "asks": [
+        "Who is closest to BP control?"
+       ],
+       "ai": "These five of your members are the most likely to reach control with one recheck.",
+       "sources": [
+        "BP Campaign Worklist",
+        "Remote BP Readings"
+       ],
+       "chips": [
+        "Open my worklist",
+        "Who has not answered reminders?"
+       ],
+       "next": "Open my worklist",
+       "viz": [
+        "v_closest"
+       ],
+       "action": "highlight:teresaTop5"
+      },
+      "chw_noreply": {
+       "asks": [
+        "Who has not answered reminders?",
+        "Who has not called back?"
+       ],
+       "ai": "{{ count(records.reminders[status=No reply yet]) | words | cap }} members with visits tomorrow have not answered their reminder, and {{ constants.CARE.teresaNoCallback | words }} you called yesterday have not called back, so call both groups today.",
+       "sources": [
+        "Contact Log",
+        "SMS Reminders"
+       ],
+       "chips": [
+        "Open my worklist",
+        "Who is closest to BP control?"
+       ],
+       "next": "Open my worklist",
+       "viz": [
+        "v_noreply_rem",
+        "v_noreply"
+       ]
+      },
+      "chw_progress": {
+       "asks": [
+        "How is the campaign going?"
+       ],
+       "ai": "Here is the campaign so far: bookings and controlled readings update as visits happen.",
+       "sources": [
+        "Scheduling",
+        "EHR (FHIR)",
+        "Remote BP Readings"
+       ],
+       "chips": [
+        "Open my worklist",
+        "Who is closest to BP control?"
+       ],
+       "next": "Open my worklist",
+       "viz": [
+        "v_progress"
+       ]
+      },
+      "chw_ctx_talk": {
+       "asks": [
+        "Give me talking points in Spanish for this member"
+       ],
+       "ai": "Here are short talking points in Spanish for this member, with the English beside them.",
+       "sources": [
+        "EHR (FHIR)",
+        "Contact Log"
+       ],
+       "chips": [
+        "Why is she ranked first?",
+        "Book a visit for this member"
+       ],
+       "viz": [
+        "v_ctx_talk"
+       ]
+      },
+      "chw_ctx_rank": {
+       "asks": [
+        "Why is she ranked first?",
+        "Why is this member ranked here?",
+        "Explain this ranking"
+       ],
+       "ai": "Here is what puts this member where they are on your list.",
+       "sources": [
+        "Impactability Score",
+        "EHR (FHIR)"
+       ],
+       "chips": [
+        "Give me talking points in Spanish for this member",
+        "Book a visit for this member"
+       ],
+       "viz": [
+        "v_ctx_rank"
+       ]
+      },
+      "chw_ctx_book": {
+       "asks": [
+        "Book a visit for this member"
+       ],
+       "ai": "Opening Scheduling for this member, so you can choose a slot while you have them on the phone.",
+       "sources": [
+        "Scheduling"
+       ],
+       "chips": [
+        "Who is closest to BP control?",
+        "Open my worklist"
+       ],
+       "launch": {
+        "workbench": "scheduling",
+        "filter": "selected",
+        "label": "Scheduling",
+        "detail": "for this member",
+        "auto": true
+       },
+       "viz": [
+        "v_launch_scheduling"
+       ]
+      },
+      "chw_ctx_mode": {
+       "asks": [
+        "Why telehealth for this member?",
+        "Why this visit mode?"
+       ],
+       "ai": "Here is why this visit mode fits this member.",
+       "sources": [
+        "Travel Time (OpenStreetMap)",
+        "FCC Broadband",
+        "Eligibility (270/271)"
+       ],
+       "chips": [
+        "What other slots work for an {{ records.campaignMembers[id=M-40107].driveMin }}-minute drive?",
+        "Open my worklist"
+       ],
+       "viz": [
+        "v_ctx_mode"
+       ]
+      },
+      "chw_ctx_slots": {
+       "asks": [
+        "What other slots work for an {{ records.campaignMembers[id=M-40107].driveMin }}-minute drive?",
+        "What other slots work for this drive?"
+       ],
+       "ai": "Here are the other slots that work for this member's drive, sorted by drive time.",
+       "sources": [
+        "EHR Schedule",
+        "HRSA Health Center Sites",
+        "Travel Time (OpenStreetMap)"
+       ],
+       "chips": [
+        "Why telehealth for this member?",
+        "Open my worklist"
+       ],
+       "viz": [
+        "v_ctx_slots"
+       ]
+      },
+      "chw_ctx_plan": {
+       "asks": [
+        "Explain the reminder plan"
+       ],
+       "ai": "Here is the reminder plan and why it is timed this way.",
+       "sources": [
+        "SMS Reminders",
+        "Contact Log"
+       ],
+       "chips": [
+        "Why telehealth for this member?",
+        "Open my worklist"
+       ],
+       "viz": [
+        "v_ctx_plan"
+       ]
+      },
+      "__default__": {
+       "ai": "I can help with today's calls: your worklist, who is closest to control, who has not called back, care-management calls and talking points for a member.",
+       "sources": [],
+       "chips": [
+        "Open my worklist",
+        "Who is closest to BP control?",
+        "Who has not answered reminders?"
+       ]
+      },
+      "chw_cm_call": {
+       "capability": "Converged Conversation",
+       "asks": [
+        "Start a care-management call",
+        "Start a care-management call with this member"
+       ],
+       "ai": "Here is a care-management call guide for {{ constants.LINDA.name }}: what to ask, what she said, and a note for {{ constants.CLINICIAN.name }} before {{ constants.LINDA.visit.day }}'s video visit.",
+       "points": [
+        "Barriers: an {{ constants.LINDA.driveMin }}-minute drive and a shared family phone, best {{ records.campaignMembers[id=M-40107].bestTime | uncap }}.",
+        "Medicines: {{ constants.CARE_PLAN.drug }} {{ constants.CARE_PLAN.before.mg }} mg {{ constants.CARE_PLAN.before.when.en }}, missed two or three times a week.",
+        "{{ constants.CLINICIAN.short }} decides any change to her medicines; you send the note."
+       ],
+       "sources": [
+        "EHR (FHIR)",
+        "Contact Log",
+        "Screening Tool"
+       ],
+       "chips": [
+        "Send the pre-visit summary to {{ constants.CLINICIAN.short }}",
+        "Book a visit for this member"
+       ],
+       "next": "Send the pre-visit summary to {{ constants.CLINICIAN.short }}",
+       "viz": [
+        "v_cm_call"
+       ]
+      },
+      "chw_previsit": {
+       "capability": "Automated Action",
+       "asks": [
+        "Send the pre-visit summary to {{ constants.CLINICIAN.short }}"
+       ],
+       "ai": "Sent: {{ constants.CLINICIAN.name }} has Linda's pre-visit summary for {{ constants.LINDA.visit.day }}'s video visit: her readings, the missed evening doses, the drive and the shared family phone.",
+       "sources": [
+        "Worklist Hand-off",
+        "EHR (FHIR)"
+       ],
+       "chips": [
+        "Book a visit for this member",
+        "Open my worklist"
+       ],
+       "next": "Book a visit for this member",
+       "action": "approve:previsit",
+       "viz": [
+        "v_previsit"
+       ]
+      },
+      "chw_careplan": {
+       "capability": "Converged Conversation",
+       "asks": [
+        "Show Linda's care plan",
+        "Show the care plan"
+       ],
+       "ai": "Here is Linda's care plan from {{ constants.CLINICIAN.name }} after {{ constants.LINDA.visit.day }}'s visit, and who does what next.",
+       "sources": [
+        "EHR (FHIR)",
+        "Care Plan Templates"
+       ],
+       "chips": [
+        "Log the day-7 check-in",
+        "Open my worklist"
+       ],
+       "viz": [
+        "v_care_plan"
+       ],
+       "untilVisit": "chw_before_visit"
+      },
+      "chw_checkin": {
+       "capability": "Automated Action",
+       "asks": [
+        "Log the day-7 check-in"
+       ],
+       "ai": "Logged for {{ constants.CARE_PLAN.checkIn.day }}, {{ constants.CARE_PLAN.checkIn.date }}: Linda takes {{ constants.CARE_PLAN.drug }} {{ constants.CARE_PLAN.after.mg }} mg every morning, feels no dizziness and reads {{ constants.CARE_PLAN_STATE.checkIn.sys }} over {{ constants.CARE_PLAN_STATE.checkIn.dia }}, close to her goal.",
+       "sources": [
+        "Contact Log",
+        "Remote BP Readings"
+       ],
+       "chips": [
+        "Show Linda's care plan",
+        "Who is closest to BP control?"
+       ],
+       "action": "approve:checkin7",
+       "viz": [
+        "v_checkin"
+       ],
+       "untilVisit": "chw_before_visit"
+      },
+      "chw_before_visit": {
+       "capability": "Converged Conversation",
+       "ai": "Linda's care plan and her check-in start after her video visit with {{ constants.CLINICIAN.name }} on {{ constants.LINDA.visit.day }}, {{ constants.LINDA.visit.date }}. Before then, send {{ constants.CLINICIAN.short }} her pre-visit summary.",
+       "sources": [
+        "Worklist Hand-off"
+       ],
+       "chips": [
+        "Send the pre-visit summary to {{ constants.CLINICIAN.short }}",
+        "Open my worklist"
+       ]
+      }
+     },
+     "queries": [
+      "Open my worklist",
+      "Who is closest to BP control?",
+      "Who has not answered reminders?",
+      "How is the campaign going?"
+     ],
+     "viz": {
+      "v_tasks": {
+       "type": "rain.task_briefing",
+       "props": {
+        "role": "chw"
+       }
+      },
+      "v_launch_worklist": {
+       "type": "rain.launch_card",
+       "props": {
+        "step": "chw_open"
+       }
+      },
+      "v_launch_scheduling": {
+       "type": "rain.launch_card",
+       "props": {
+        "step": "chw_ctx_book"
+       }
+      },
+      "v_closest": {
+       "type": "data_table",
+       "props": {
+        "dataset": "teresa_top5"
+       }
+      },
+      "v_noreply": {
+       "type": "data_table",
+       "props": {
+        "dataset": "teresa_noreply"
+       }
+      },
+      "v_progress": {
+       "type": "rain.campaign_progress",
+       "props": {}
+      },
+      "v_ctx_talk": {
+       "type": "context",
+       "props": {
+        "kind": "talk"
+       }
+      },
+      "v_ctx_rank": {
+       "type": "context",
+       "props": {
+        "kind": "rank"
+       }
+      },
+      "v_ctx_mode": {
+       "type": "context",
+       "props": {
+        "kind": "mode"
+       }
+      },
+      "v_ctx_slots": {
+       "type": "context",
+       "props": {
+        "kind": "slots"
+       }
+      },
+      "v_ctx_plan": {
+       "type": "context",
+       "props": {
+        "kind": "plan"
+       }
+      },
+      "v_noreply_rem": {
+       "type": "data_table",
+       "props": {
+        "dataset": "reminders_unconfirmed"
+       }
+      },
+      "v_cm_call": {
+       "type": "stack",
+       "props": {
+        "dataset": "cm_call"
+       }
+      },
+      "v_previsit": {
+       "type": "callout",
+       "props": {
+        "status": "good",
+        "title": "Pre-visit summary sent to {{ constants.CLINICIAN.name }}",
+        "body": "It is in her visit notes for {{ constants.LINDA.visit.day }} at {{ constants.LINDA.visit.time }}. Any change to Linda’s medicines is {{ constants.CLINICIAN.short }}’s decision."
+       }
+      },
+      "v_care_plan": {
+       "type": "stack",
+       "props": {
+        "dataset": "care_plan"
+       }
+      },
+      "v_checkin": {
+       "type": "callout",
+       "props": {
+        "status": "good",
+        "title": "Day-7 check-in logged",
+        "body": "No side effects reported. If a reading reaches {{ constants.LINDA.urgent.sys }} over {{ constants.LINDA.urgent.dia }}, or she feels dizzy or faint, call {{ constants.CLINICIAN.short }} the same day."
+       }
+      }
+     },
+     "handoffs": [],
+     "workbenches": [
+      {
+       "id": "worklist",
+       "access": "full"
+      },
+      {
+       "id": "scheduling",
+       "access": "full"
+      }
+     ]
+    },
+    "access": {
+     "signals": [],
+     "kpis": [
+      {
+       "id": "bookings",
+       "label": "Bookings waiting",
+       "value": "{{ constants.CARE.brandonBookings }}",
+       "detail": "From Teresa's worklist",
+       "source": "Worklist hand-off",
+       "icon": "calendar",
+       "tone": "warning",
+       "chip": "Start bookings"
+      },
+      {
+       "id": "unconfirmed",
+       "label": "Unconfirmed tomorrow",
+       "value": "{{ constants.CARE.brandonUnconfirmed }}",
+       "source": "SMS reminders",
+       "icon": "clock",
+       "tone": "warning",
+       "chip": "Show unconfirmed visits for tomorrow"
+      },
+      {
+       "id": "rReplies",
+       "label": "Replied R",
+       "value": "{{ constants.CARE.brandonRReplies }}",
+       "detail": "Need new slots",
+       "source": "SMS reminders",
+       "icon": "message-square",
+       "tone": "warning",
+       "chip": "Handle the R replies"
+      },
+      {
+       "id": "sites",
+       "label": "Booking for",
+       "value": "{{ len(constants.SITES) }} sites",
+       "detail": "Plus {{ constants.CARE.telehealthProviders }} telehealth providers",
+       "source": "EHR schedule",
+       "icon": "building",
+       "tone": "neutral"
+      }
+     ],
+     "steps": {
+      "acc_brief": {
+       "ai": "Good morning, Brandon. {{ constants.CARE.brandonBookings }} bookings are waiting from Teresa's worklist, {{ constants.CARE.brandonUnconfirmed }} visits tomorrow are still unconfirmed, and {{ constants.CARE.brandonRReplies }} members replied R and need new slots.",
+       "sources": [
+        "Worklist Hand-off",
+        "SMS Reminders",
+        "EHR Schedule"
+       ],
+       "chips": [
+        "Start bookings",
+        "Show unconfirmed visits for tomorrow",
+        "Handle the R replies"
+       ],
+       "next": "Start bookings",
+       "viz": [
+        "v_tasks"
+       ]
+      },
+      "acc_start": {
+       "asks": [
+        "Start bookings",
+        "Start with the bookings"
+       ],
+       "ai": "Opening Scheduling at your first booking, Linda Garcia's telehealth BP recheck with {{ constants.CLINICIAN.name }}, so you can choose a slot and confirm.",
+       "sources": [
+        "Worklist Hand-off",
+        "EHR Schedule"
+       ],
+       "chips": [
+        "Why telehealth for this member?",
+        "What other slots work for an {{ records.campaignMembers[id=M-40107].driveMin }}-minute drive?",
+        "Explain the reminder plan"
+       ],
+       "launch": {
+        "workbench": "scheduling",
+        "filter": "next",
+        "label": "Scheduling",
+        "detail": "starting with your first booking",
+        "auto": true
+       },
+       "viz": [
+        "v_launch_scheduling"
+       ]
+      },
+      "acc_unconfirmed": {
+       "asks": [
+        "Show unconfirmed visits for tomorrow"
+       ],
+       "ai": "{{ constants.CARE.brandonUnconfirmed }} visits tomorrow have no reply yet, so each now has a call task back on Teresa's worklist.",
+       "sources": [
+        "SMS Reminders",
+        "EHR Schedule"
+       ],
+       "chips": [
+        "Handle the R replies",
+        "Start bookings",
+        "Open Reminders"
+       ],
+       "next": "Start bookings",
+       "viz": [
+        "v_unconfirmed"
+       ]
+      },
+      "acc_r": {
+       "asks": [
+        "Handle the R replies"
+       ],
+       "ai": "{{ constants.CARE.brandonRReplies }} members replied R, so each gets three new slots by SMS and the first reply books it.",
+       "sources": [
+        "SMS Reminders",
+        "EHR Schedule"
+       ],
+       "chips": [
+        "Start bookings",
+        "Show unconfirmed visits for tomorrow",
+        "Open Reminders"
+       ],
+       "next": "Start bookings",
+       "viz": [
+        "v_rreplies"
+       ]
+      },
+      "acc_open_reminders": {
+       "asks": [
+        "Open Reminders"
+       ],
+       "ai": "Opening Reminders with every member's plan and SMS log.",
+       "sources": [
+        "SMS Reminders"
+       ],
+       "chips": [
+        "Start bookings",
+        "Handle the R replies"
+       ],
+       "launch": {
+        "workbench": "reminders",
+        "filter": "all",
+        "label": "Reminders",
+        "detail": "plans and SMS logs",
+        "auto": true
+       },
+       "viz": [
+        "v_launch_reminders"
+       ]
+      },
+      "acc_ctx_mode": {
+       "asks": [
+        "Why telehealth for this member?",
+        "Why this visit mode?"
+       ],
+       "ai": "Here is why this visit mode fits this member.",
+       "sources": [
+        "Travel Time (OpenStreetMap)",
+        "FCC Broadband",
+        "Eligibility (270/271)"
+       ],
+       "chips": [
+        "What other slots work for an {{ records.campaignMembers[id=M-40107].driveMin }}-minute drive?",
+        "Explain the reminder plan"
+       ],
+       "viz": [
+        "v_ctx_mode"
+       ]
+      },
+      "acc_ctx_slots": {
+       "asks": [
+        "What other slots work for an {{ records.campaignMembers[id=M-40107].driveMin }}-minute drive?",
+        "What other slots work for this drive?"
+       ],
+       "ai": "Here are the other slots that work for this member's drive, sorted by drive time.",
+       "sources": [
+        "EHR Schedule",
+        "HRSA Health Center Sites",
+        "Travel Time (OpenStreetMap)"
+       ],
+       "chips": [
+        "Why telehealth for this member?",
+        "Explain the reminder plan"
+       ],
+       "viz": [
+        "v_ctx_slots"
+       ]
+      },
+      "acc_ctx_plan": {
+       "asks": [
+        "Explain the reminder plan"
+       ],
+       "ai": "Here is the reminder plan and why it is timed this way.",
+       "sources": [
+        "SMS Reminders",
+        "Contact Log"
+       ],
+       "chips": [
+        "Why telehealth for this member?",
+        "What other slots work for an {{ records.campaignMembers[id=M-40107].driveMin }}-minute drive?"
+       ],
+       "viz": [
+        "v_ctx_plan"
+       ]
+      },
+      "__default__": {
+       "ai": "I can help with today's bookings, tomorrow's unconfirmed visits, the R replies and each member's reminder plan.",
+       "sources": [],
+       "chips": [
+        "Start bookings",
+        "Show unconfirmed visits for tomorrow",
+        "Handle the R replies"
+       ]
+      }
+     },
+     "queries": [
+      "Start bookings",
+      "Show unconfirmed visits for tomorrow",
+      "Handle the R replies",
+      "Open Reminders"
+     ],
+     "viz": {
+      "v_tasks": {
+       "type": "rain.task_briefing",
+       "props": {
+        "role": "access"
+       }
+      },
+      "v_launch_scheduling": {
+       "type": "rain.launch_card",
+       "props": {
+        "step": "acc_start"
+       }
+      },
+      "v_launch_reminders": {
+       "type": "rain.launch_card",
+       "props": {
+        "step": "acc_open_reminders"
+       }
+      },
+      "v_unconfirmed": {
+       "type": "data_table",
+       "props": {
+        "dataset": "reminders_unconfirmed"
+       }
+      },
+      "v_rreplies": {
+       "type": "data_table",
+       "props": {
+        "dataset": "reminders_r"
+       }
+      },
+      "v_ctx_mode": {
+       "type": "context",
+       "props": {
+        "kind": "mode"
+       }
+      },
+      "v_ctx_slots": {
+       "type": "context",
+       "props": {
+        "kind": "slots"
+       }
+      },
+      "v_ctx_plan": {
+       "type": "context",
+       "props": {
+        "kind": "plan"
+       }
+      }
+     },
+     "handoffs": [],
+     "workbenches": [
+      {
+       "id": "scheduling",
+       "access": "full"
+      },
+      {
+       "id": "reminders",
+       "access": "full"
+      }
+     ]
+    },
+    "patient": {
+     "signals": [
+      {
+       "id": "wk_bp",
+       "icon": "heart-pulse",
+       "title": {
+        "en": "Take your blood pressure",
+        "es": "Tómese la presión"
+       },
+       "when": {
+        "en": "Today",
+        "es": "Hoy"
+       },
+       "text": {
+        "en": "Your care team asked for a reading before Thursday.",
+        "es": "Su equipo de salud pidió una lectura antes del jueves."
+       },
+       "chip": "pt_bp"
+      },
+      {
+       "id": "wk_visit",
+       "icon": "video",
+       "title": {
+        "en": "Video visit",
+        "es": "Cita por video"
+       },
+       "when": {
+        "en": "{{constants.LINDA.visit.day}}, {{constants.LINDA.visit.date}}, {{constants.LINDA.visit.time}}",
+        "es": "{{constants.LINDA.visit.esDay | cap}} {{constants.LINDA.visit.esDate}}, {{constants.LINDA.visit.time}}"
+       },
+       "text": {
+        "en": "With {{ constants.CLINICIAN.name }}. Join from this phone. No drive needed.",
+        "es": "Con la {{ constants.CLINICIAN.nameEs }}. Entre desde este teléfono. No tiene que manejar."
+       },
+       "chip": "pt_visit"
+      },
+      {
+       "id": "wk_refill",
+       "icon": "pill",
+       "title": {
+        "en": "Metformin refill",
+        "es": "Renovar metformina"
+       },
+       "when": {
+        "en": "Due Sunday, Nov 8",
+        "es": "Vence el domingo 8 de nov."
+       },
+       "text": {
+        "en": "We can mail it to you.",
+        "es": "Se la podemos mandar por correo."
+       },
+       "chip": "pt_refill"
+      }
+     ],
+     "kpis": [],
+     "steps": {
+      "pt_week": {
+       "step": 1,
+       "label": {
+        "en": "What is coming up this week?",
+        "es": "¿Qué tengo esta semana?"
+       },
+       "asks": [
+        "this week",
+        "esta semana",
+        "to do",
+        "pendientes"
+       ],
+       "ai": {
+        "en": "Hi Linda! Here is what is coming up this week: 1) Take your blood pressure today. 2) Video visit with {{ constants.CLINICIAN.name }}, {{ constants.CLINICIAN.role.en }}, on {{ constants.LINDA.visit.day }} at {{ constants.LINDA.visit.time }}. No drive needed. 3) Your metformin refill is due Sunday. What would you like to do first?",
+        "es": "¡Hola Linda! Esto es lo que tiene esta semana: 1) Tómese la presión hoy. 2) Cita por video con la {{ constants.CLINICIAN.nameEs }}, {{ constants.CLINICIAN.role.es }}, el {{ constants.LINDA.visit.esDay }} a las {{ constants.LINDA.visit.time }}. No tiene que manejar. 3) Su metformina se renueva el domingo. ¿Qué quiere hacer primero?"
+       },
+       "card": "week",
+       "sources": [
+        "Scheduling",
+        "Reminders",
+        "Pharmacy (synthetic)"
+       ],
+       "chips": [
+        "pt_bp",
+        "pt_visit",
+        "pt_refill"
+       ],
+       "connects": [
+        "c_read"
+       ]
+      },
+      "pt_bp": {
+       "step": 2,
+       "label": {
+        "en": "Add my blood pressure",
+        "es": "Agregar mi presión"
+       },
+       "asks": [
+        "blood pressure",
+        "add a reading",
+        "my reading",
+        "presión",
+        "presion",
+        "agregar"
+       ],
+       "ai": {
+        "en": "Please type the two numbers from your cuff, top number first. Or tap Sync my cuff.",
+        "es": "Escriba los dos números de su monitor, primero el de arriba. O toque Sincronizar mi monitor."
+       },
+       "card": "bpForm",
+       "sources": [
+        "Remote BP Readings",
+        "EHR (synthetic)"
+       ],
+       "chips": []
+      },
+      "pt_bp_result": {
+       "step": 2,
+       "label": {
+        "en": "My reading",
+        "es": "Mi lectura"
+       },
+       "asks": [],
+       "ai": {
+        "en": "Thank you, Linda. Your reading is 142 over 88. That is better than your last one in {{constants.LINDA.last.month.en}} ({{constants.LINDA.last.sys}} over {{constants.LINDA.last.dia}}). Your goal is under 140 over 90, so you are close. Your care team will see this before your video visit on Thursday.",
+        "es": "Gracias, Linda. Su presión es 142 sobre 88. Está mejor que la última vez en {{constants.LINDA.last.month.es}} ({{constants.LINDA.last.sys}} sobre {{constants.LINDA.last.dia}}). Su meta es menos de 140 sobre 90, así que está cerca. Su equipo de salud la verá antes de su cita del jueves."
+       },
+       "card": "bpResult",
+       "sources": [
+        "Remote BP Readings",
+        "EHR (synthetic)"
+       ],
+       "chips": [
+        "pt_drive",
+        "pt_readings",
+        "pt_refill"
+       ],
+       "connects": [
+        "c_reading",
+        "c_alert"
+       ]
+      },
+      "pt_drive": {
+       "step": 3,
+       "label": {
+        "en": "Can I see the doctor without driving?",
+        "es": "¿Puedo ver al doctor sin manejar?"
+       },
+       "asks": [
+        "without driving",
+        "without a drive",
+        "no drive",
+        "drive",
+        "sin manejar",
+        "manejar",
+        "mobile clinic",
+        "clínica móvil",
+        "clinica movil"
+       ],
+       "ai": {
+        "en": "Yes. You already have a video visit on {{constants.LINDA.visit.day}} at {{constants.LINDA.visit.time}}, and you can join from this phone. If you would rather see someone in person, the mobile clinic is in Battle Mountain next Tuesday, about 10 minutes from you. If you need to go to the clinic in Winnemucca, your health plan covers a free ride. Do you want to keep Thursday, switch to the mobile clinic, or ask for a ride?",
+        "es": "Sí. Ya tiene una cita por video el {{constants.LINDA.visit.esDay}} a las {{constants.LINDA.visit.time}} y puede entrar desde este teléfono. Si prefiere ver a alguien en persona, la clínica móvil estará en Battle Mountain el próximo martes, a unos 10 minutos de usted. Si necesita ir a la clínica en Winnemucca, su plan de salud cubre un viaje gratis. ¿Quiere mantener la cita del jueves, cambiar a la clínica móvil o pedir un viaje?"
+       },
+       "card": "options",
+       "sources": [
+        "Scheduling",
+        "Mobile Clinic Calendar",
+        "Ride Benefit (synthetic)",
+        "Travel Time (OpenStreetMap)"
+       ],
+       "chips": [
+        "pt_keep",
+        "pt_mobile",
+        "pt_ride"
+       ]
+      },
+      "pt_keep": {
+       "step": 3,
+       "label": {
+        "en": "Keep Thursday",
+        "es": "Mantener el jueves"
+       },
+       "asks": [
+        "keep thursday",
+        "keep my visit",
+        "mantener"
+       ],
+       "ai": {
+        "en": "Done. Your video visit stays on {{constants.LINDA.visit.day}} at {{constants.LINDA.visit.time}}. Your care team can see that you confirmed.",
+        "es": "Listo. Su cita por video sigue el {{constants.LINDA.visit.esDay}} a las {{constants.LINDA.visit.time}}. Su equipo de salud ya sabe que usted confirmó."
+       },
+       "sources": [
+        "Scheduling"
+       ],
+       "chips": [
+        "pt_join",
+        "pt_refill",
+        "pt_readings"
+       ],
+       "connects": [
+        "c_visit"
+       ]
+      },
+      "pt_mobile": {
+       "step": 3,
+       "label": {
+        "en": "Switch to the mobile clinic",
+        "es": "Cambiar a la clínica móvil"
+       },
+       "asks": [
+        "switch",
+        "cambiar"
+       ],
+       "ai": {
+        "en": "I asked the clinic to move your visit to the mobile clinic in Battle Mountain on Tuesday, Nov 10 at 10:00 AM. The clinic will text you when it is confirmed.",
+        "es": "Le pedí a la clínica cambiar su cita a la clínica móvil en Battle Mountain el martes 10 de nov. a las 10:00 AM. La clínica le mandará un texto cuando esté confirmada."
+       },
+       "sources": [
+        "Scheduling",
+        "Mobile Clinic Calendar"
+       ],
+       "chips": [
+        "pt_keep",
+        "pt_refill",
+        "pt_care"
+       ],
+       "connects": [
+        "c_visit"
+       ]
+      },
+      "pt_ride": {
+       "step": 3,
+       "label": {
+        "en": "Ask for a ride",
+        "es": "Pedir un viaje"
+       },
+       "asks": [
+        "ride",
+        "i need a ride",
+        "viaje",
+        "necesito un viaje"
+       ],
+       "ai": {
+        "en": "I asked for a free ride to the clinic in Winnemucca. Your health plan covers it. The clinic will call you to set the day and time.",
+        "es": "Pedí un viaje gratis a la clínica en Winnemucca. Su plan de salud lo cubre. La clínica le llamará para fijar el día y la hora."
+       },
+       "sources": [
+        "Scheduling",
+        "Ride Benefit (synthetic)"
+       ],
+       "chips": [
+        "pt_keep",
+        "pt_refill",
+        "pt_care"
+       ],
+       "connects": [
+        "c_visit"
+       ]
+      },
+      "pt_after": {
+       "step": 4,
+       "label": {
+        "en": "After my visit",
+        "es": "Después de mi cita"
+       },
+       "asks": [],
+       "ai": {
+        "en": "Thank you for your visit, Linda. Here is your care plan from {{ constants.CLINICIAN.name }}: 1) Your blood pressure medicine changes: take {{ constants.CARE_PLAN.drug }} {{ constants.CARE_PLAN.after.mg }} mg {{ constants.CARE_PLAN.after.when.en }}, instead of {{ constants.CARE_PLAN.before.mg }} mg {{ constants.CARE_PLAN.before.when.en }}. The new dose comes by mail on {{ constants.LINDA.refill.arrives }}; until then, keep taking your {{ constants.CARE_PLAN.before.mg }} mg. 2) Take your blood pressure every day for {{ constants.CARE_PLAN.dailyReadingDays / 7 | round | words }} weeks and add it here. 3) Use less salt. 4) A quick blood test at {{ constants.CARE_PLAN.lab.where }} on {{ constants.CARE_PLAN.lab.day }}, {{ constants.CARE_PLAN.lab.date }}. If you feel dizzy or faint, call your care team. Teresa will call you on {{ constants.CARE_PLAN.checkIn.day }}, {{ constants.CARE_PLAN.checkIn.date }} to see how it is going.",
+        "es": "Gracias por su cita, Linda. Este es su plan de cuidado de la {{ constants.CLINICIAN.nameEs }}: 1) Cambia su medicina para la presión: tome losartán de {{ constants.CARE_PLAN.after.mg }} mg {{ constants.CARE_PLAN.after.when.es }}, en lugar de {{ constants.CARE_PLAN.before.mg }} mg {{ constants.CARE_PLAN.before.when.es }}. La nueva dosis le llega por correo el sábado; hasta entonces, siga tomando su losartán de {{ constants.CARE_PLAN.before.mg }} mg. 2) Tómese la presión todos los días por dos semanas y anótela aquí. 3) Use menos sal. 4) Un análisis de sangre rápido {{ constants.CARE_PLAN_STATE.lab.whereEs }} {{ constants.CARE_PLAN_STATE.lab.dateEs }} Si se siente mareada o siente que se va a desmayar, llame a su equipo de salud. Teresa le va a llamar {{ constants.CARE_PLAN.checkIn.es }} para ver cómo va."
+       },
+       "card": "summary",
+       "sources": [
+        "EHR Visit Summary",
+        "Pharmacy",
+        "Reminders (synthetic)"
+       ],
+       "chips": [
+        "pt_meds",
+        "pt_next",
+        "pt_care"
+       ],
+       "connects": [
+        "c_plan"
+       ]
+      },
+      "pt_visit": {
+       "label": {
+        "en": "About my video visit",
+        "es": "Sobre mi cita por video"
+       },
+       "asks": [
+        "video visit",
+        "my visit",
+        "cita por video",
+        "mi cita"
+       ],
+       "ai": {
+        "en": "Your video visit is {{ constants.LINDA.visit.day }}, {{ constants.LINDA.visit.date }} at {{ constants.LINDA.visit.time }} with {{ constants.CLINICIAN.name }}, {{ constants.CLINICIAN.role.en }}. You can join from this phone. No drive needed. Have your blood pressure cuff with you.",
+        "es": "Su cita por video es {{ constants.LINDA.visit.es }} con la {{ constants.CLINICIAN.nameEs }}, {{ constants.CLINICIAN.role.es }}. Puede entrar desde este teléfono. No tiene que manejar. Tenga a mano su monitor de presión."
+       },
+       "sources": [
+        "Scheduling"
+       ],
+       "chips": [
+        "pt_join",
+        "pt_drive",
+        "pt_bp"
+       ]
+      },
+      "pt_join": {
+       "label": {
+        "en": "How do I join my video visit?",
+        "es": "¿Cómo entro a mi cita por video?"
+       },
+       "asks": [
+        "join",
+        "how do i join",
+        "cómo entro",
+        "como entro",
+        "entrar"
+       ],
+       "ai": {
+        "en": "At {{constants.LINDA.visit.time}} on {{constants.LINDA.visit.day}}, tap the link in your text or open this page. The video starts in this browser. You do not need an app.",
+        "es": "El {{constants.LINDA.visit.esDay}} a las {{constants.LINDA.visit.time}}, toque el enlace de su texto o abra esta página. El video empieza en este navegador. No necesita una aplicación."
+       },
+       "sources": [
+        "Scheduling"
+       ],
+       "chips": [
+        "pt_bp",
+        "pt_refill",
+        "pt_care"
+       ]
+      },
+      "pt_next": {
+       "label": {
+        "en": "When is my next visit?",
+        "es": "¿Cuándo es mi próxima cita?"
+       },
+       "asks": [
+        "next visit",
+        "when is my",
+        "próxima cita",
+        "proxima cita",
+        "cuándo",
+        "cuando"
+       ],
+       "ai": {
+        "en": "Your next visit is a video visit with {{ constants.CLINICIAN.name }} on {{ constants.LINDA.visit.day }}, {{ constants.LINDA.visit.date }} at {{ constants.LINDA.visit.time }}. You can join from this phone.",
+        "es": "Su próxima cita es por video con la {{ constants.CLINICIAN.nameEs }} {{ constants.LINDA.visit.es }}. Puede entrar desde este teléfono."
+       },
+       "aiAfter": {
+        "en": "{{ constants.CLINICIAN.short }} will look at your readings again in {{ constants.CARE_PLAN.dailyReadingDays / 7 | round | words }} weeks. Until then, take your blood pressure every day and add it here. Teresa from your care team will call you on {{ constants.CARE_PLAN.checkIn.day }}, {{ constants.CARE_PLAN.checkIn.date }}.",
+        "es": "La {{ constants.CLINICIAN.shortEs }} va a revisar sus lecturas otra vez en dos semanas. Mientras tanto, tómese la presión todos los días y anótela aquí. Teresa, de su equipo de salud, le va a llamar {{ constants.CARE_PLAN.checkIn.es }}"
+       },
+       "sources": [
+        "Scheduling"
+       ],
+       "chips": [
+        "pt_join",
+        "pt_readings",
+        "pt_care"
+       ],
+       "aiMobile": {
+        "en": "Your next visit is at the mobile clinic in Battle Mountain on Tuesday, Nov 10 at 10:00 AM. It is about 10 minutes from you.",
+        "es": "Su próxima cita es en la clínica móvil en Battle Mountain el martes 10 de nov. a las 10:00 AM. Está a unos 10 minutos de usted."
+       },
+       "aiFollowUp": {
+        "en": "{{ constants.CLINICIAN.short }} will see you by video in three months. Keep taking your blood pressure once a week and add it here. We will remind you.",
+        "es": "La {{ constants.CLINICIAN.shortEs }} la verá por video en tres meses. Siga tomándose la presión una vez por semana y anótela aquí. Le vamos a recordar."
+       }
+      },
+      "pt_refill": {
+       "label": {
+        "en": "Refill my medicine",
+        "es": "Renovar mi medicina"
+       },
+       "asks": [
+        "refill",
+        "medicine",
+        "metformin",
+        "renovar",
+        "medicina",
+        "metformina"
+       ],
+       "ai": {
+        "en": "Your metformin refill is due Sunday, Nov 8. We will mail it to you, so you do not need to make a trip. It should arrive Saturday.",
+        "es": "Su metformina se renueva el domingo 8 de nov. Se la mandamos por correo, así no tiene que hacer un viaje. Debe llegar el sábado."
+       },
+       "aiAfter": {
+        "en": "Your new {{ constants.CARE_PLAN.drug }} {{ constants.CARE_PLAN.after.mg }} mg and your {{ constants.LINDA.refill.drug }} refill are on their way by mail and should arrive {{ constants.LINDA.refill.arrives }}.",
+        "es": "Su nuevo losartán de {{ constants.CARE_PLAN.after.mg }} mg y su metformina ya van en camino por correo y deben llegar el sábado."
+       },
+       "card": "refill",
+       "sources": [
+        "Pharmacy (synthetic)"
+       ],
+       "chips": [
+        "pt_bp",
+        "pt_visit",
+        "pt_care"
+       ]
+      },
+      "pt_readings": {
+       "label": {
+        "en": "Show my readings",
+        "es": "Ver mis lecturas"
+       },
+       "asks": [
+        "readings",
+        "show my",
+        "lecturas",
+        "ver mis"
+       ],
+       "ai": {
+        "en": "Here are your recent blood pressure readings. Your goal is under 140 over 90.",
+        "es": "Estas son sus lecturas recientes de presión. Su meta es menos de 140 sobre 90."
+       },
+       "card": "readings",
+       "sources": [
+        "Remote BP Readings",
+        "EHR (synthetic)"
+       ],
+       "chips": [
+        "pt_bp",
+        "pt_next",
+        "pt_care"
+       ]
+      },
+      "pt_care": {
+       "label": {
+        "en": "Talk to my care team",
+        "es": "Hablar con mi equipo de salud"
+       },
+       "asks": [
+        "care team",
+        "talk to",
+        "call me",
+        "equipo de salud",
+        "hablar"
+       ],
+       "ai": {
+        "en": "I sent your message to your care team at Sierra Basin. They will call you back. If this is an emergency, call 911.",
+        "es": "Mandé su mensaje a su equipo de salud en Sierra Basin. Le van a llamar. Si es una emergencia, llame al 911."
+       },
+       "sources": [
+        "Care team inbox (synthetic)"
+       ],
+       "chips": [
+        "pt_next",
+        "pt_readings",
+        "pt_refill"
+       ],
+       "connects": [
+        "c_message"
+       ]
+      },
+      "pt_clinical": {
+       "label": {
+        "en": "A question for my care team",
+        "es": "Una pregunta para mi equipo de salud"
+       },
+       "asks": [],
+       "ai": {
+        "en": "That is a good question for your care team. I sent it to them, and they will call you. I cannot give medical advice.",
+        "es": "Esa es una buena pregunta para su equipo de salud. Se la mandé y le van a llamar. Yo no puedo dar consejos médicos."
+       },
+       "sources": [
+        "Care team inbox (synthetic)"
+       ],
+       "chips": [
+        "pt_next",
+        "pt_readings",
+        "pt_refill"
+       ],
+       "connects": [
+        "c_message"
+       ]
+      },
+      "pt_fallback": {
+       "label": {
+        "en": "Something else",
+        "es": "Otra cosa"
+       },
+       "asks": [],
+       "ai": {
+        "en": "I can help with your visits, your blood pressure readings and your refills. For anything else, I can send a message to your care team.",
+        "es": "Le puedo ayudar con sus citas, sus lecturas de presión y sus medicinas. Para otra cosa, puedo mandar un mensaje a su equipo de salud."
+       },
+       "sources": [],
+       "chips": [
+        "pt_next",
+        "pt_bp",
+        "pt_care"
+       ]
+      },
+      "pt_followup": {
+       "step": 5,
+       "label": {
+        "en": "{{ constants.CARE_PLAN.dailyReadingDays / 7 | round | words | cap }} weeks later",
+        "es": "Dos semanas después"
+       },
+       "asks": [],
+       "ai": {
+        "en": "Great news, Linda. Your blood pressure today is {{ constants.FOLLOW_UP_READING.sys }} over {{ constants.FOLLOW_UP_READING.dia }}. That meets your goal of under {{ constants.LINDA.goal.sys }} over {{ constants.LINDA.goal.dia }}. Since {{ constants.CLINICIAN.short }} changed your medicine, your readings have come down: {{ constants.LINDA.home.sys }} over {{ constants.LINDA.home.dia }} before your visit, {{ constants.CARE_PLAN_STATE.checkIn.sys }} over {{ constants.CARE_PLAN_STATE.checkIn.dia }} last week, and {{ constants.FOLLOW_UP_READING.sys }} over {{ constants.FOLLOW_UP_READING.dia }} today. {{ constants.CLINICIAN.short }}'s plan stays the same: {{ constants.CARE_PLAN.drug }} {{ constants.CARE_PLAN.after.mg }} mg every morning. {{ constants.CLINICIAN.short }} and your care team can see your readings.",
+        "es": "Buenas noticias, Linda. Su presión hoy es {{ constants.FOLLOW_UP_READING.sys }} sobre {{ constants.FOLLOW_UP_READING.dia }}. Eso cumple su meta de menos de {{ constants.LINDA.goal.sys }} sobre {{ constants.LINDA.goal.dia }}. Desde que la {{ constants.CLINICIAN.shortEs }} cambió su medicina, sus lecturas han bajado: {{ constants.LINDA.home.sys }} sobre {{ constants.LINDA.home.dia }} antes de su cita, {{ constants.CARE_PLAN_STATE.checkIn.sys }} sobre {{ constants.CARE_PLAN_STATE.checkIn.dia }} la semana pasada y {{ constants.FOLLOW_UP_READING.sys }} sobre {{ constants.FOLLOW_UP_READING.dia }} hoy. El plan de la {{ constants.CLINICIAN.shortEs }} sigue igual: losartán de {{ constants.CARE_PLAN.after.mg }} mg cada mañana. La {{ constants.CLINICIAN.shortEs }} y su equipo de salud pueden ver sus lecturas."
+       },
+       "card": "readings",
+       "sources": [
+        "Remote BP Readings",
+        "EHR (synthetic)"
+       ],
+       "chips": [
+        "pt_meds",
+        "pt_next",
+        "pt_care"
+       ],
+       "connects": [
+        "c_gap"
+       ]
+      },
+      "pt_meds": {
+       "label": {
+        "en": "My medicines",
+        "es": "Mis medicinas"
+       },
+       "asks": [
+        "my medicines",
+        "my medications",
+        "losartan",
+        "losartán",
+        "medicine change",
+        "mis medicinas",
+        "cambio de medicina"
+       ],
+       "ai": {
+        "en": "You take {{ constants.CARE_PLAN.drug }} {{ constants.CARE_PLAN.before.mg }} mg {{ constants.CARE_PLAN.before.when.en }} for your blood pressure, and {{ constants.LINDA.refill.drug }} for your blood sugar. Your {{ constants.LINDA.refill.drug }} refill is due Sunday. Bring your questions to {{ constants.CLINICIAN.short }} on {{ constants.LINDA.visit.day }}.",
+        "es": "Usted toma losartán de {{ constants.CARE_PLAN.before.mg }} mg {{ constants.CARE_PLAN.before.when.es }} para la presión, y metformina para el azúcar. Su metformina se renueva el domingo. Traiga sus preguntas a la {{ constants.CLINICIAN.shortEs }} el {{ constants.LINDA.visit.esDay }}."
+       },
+       "aiAfter": {
+        "en": "{{ constants.CLINICIAN.short }} changed your blood pressure medicine at your visit: {{ constants.CARE_PLAN.drug }} {{ constants.CARE_PLAN.after.mg }} mg {{ constants.CARE_PLAN.after.when.en }}, instead of {{ constants.CARE_PLAN.before.mg }} mg {{ constants.CARE_PLAN.before.when.en }}. {{ constants.CLINICIAN.short }} says the higher dose works better for you, and a morning dose is easier to remember. Keep taking {{ constants.LINDA.refill.drug }} the same way. If you feel dizzy or faint, call your care team.",
+        "es": "La {{ constants.CLINICIAN.shortEs }} cambió su medicina para la presión en su cita: losartán de {{ constants.CARE_PLAN.after.mg }} mg {{ constants.CARE_PLAN.after.when.es }}, en lugar de {{ constants.CARE_PLAN.before.mg }} mg {{ constants.CARE_PLAN.before.when.es }}. La {{ constants.CLINICIAN.shortEs }} dice que la dosis más alta le funciona mejor, y una dosis en la mañana es más fácil de recordar. Siga tomando la metformina igual. Si se siente mareada o siente que se va a desmayar, llame a su equipo de salud."
+       },
+       "card": "meds",
+       "sources": [
+        "EHR Medication List",
+        "Pharmacy (synthetic)"
+       ],
+       "chips": [
+        "pt_refill",
+        "pt_readings",
+        "pt_care"
+       ],
+       "aiMobile": {
+        "en": "You take {{ constants.CARE_PLAN.drug }} {{ constants.CARE_PLAN.before.mg }} mg {{ constants.CARE_PLAN.before.when.en }} for your blood pressure, and {{ constants.LINDA.refill.drug }} for your blood sugar. Your {{ constants.LINDA.refill.drug }} refill is due Sunday. Bring your questions to your visit at the mobile clinic on {{ constants.LINDA.mobileClinic.day }}.",
+        "es": "Usted toma losartán de {{ constants.CARE_PLAN.before.mg }} mg {{ constants.CARE_PLAN.before.when.es }} para la presión, y metformina para el azúcar. Su metformina se renueva el domingo. Traiga sus preguntas a su cita en la clínica móvil el martes."
+       }
+      }
+     },
+     "queries": [
+      {
+       "en": "When is my next visit?",
+       "es": "¿Cuándo es mi próxima cita?",
+       "to": "pt_next"
+      },
+      {
+       "en": "How do I join my video visit?",
+       "es": "¿Cómo entro a mi cita por video?",
+       "to": "pt_join"
+      },
+      {
+       "en": "I need a ride",
+       "es": "Necesito un viaje",
+       "to": "pt_drive"
+      },
+      {
+       "en": "My medicines",
+       "es": "Mis medicinas",
+       "to": "pt_meds"
+      },
+      {
+       "en": "Refill my medicine",
+       "es": "Renovar mi medicina",
+       "to": "pt_refill"
+      },
+      {
+       "en": "Show my blood pressure readings",
+       "es": "Ver mis lecturas de presión",
+       "to": "pt_readings"
+      },
+      {
+       "en": "Talk to my care team",
+       "es": "Hablar con mi equipo de salud",
+       "to": "pt_care"
+      }
+     ],
+     "viz": {
+      "week": {
+       "type": "rain.patient_week",
+       "props": {
+        "cards": [
+         "wk_bp",
+         "wk_visit",
+         "wk_refill"
+        ]
+       }
+      },
+      "readings": {
+       "type": "rain.patient_readings",
+       "props": {
+        "goal": "140/90",
+        "count": 3
+       }
+      }
+     },
+     "handoffs": [
+      {
+       "id": "c_read",
+       "title": "72-hour reminder read",
+       "count": 1,
+       "to": "Brandon Kee",
+       "workbench": "reminders",
+       "detail": "Opening the link marks Linda's 72-hour reminder as read."
+      },
+      {
+       "id": "c_reading",
+       "title": "New home reading",
+       "count": 1,
+       "to": "Teresa Lopez, CHW",
+       "workbench": "worklist",
+       "detail": "Linda's home reading shows on her Worklist row. 142 over 88 does not close her BP gap."
+      },
+      {
+       "id": "c_alert",
+       "title": "High reading alert",
+       "count": 1,
+       "to": "Teresa Lopez, CHW",
+       "workbench": "worklist",
+       "detail": "A reading of 180 over 110 or higher alerts the care team on the Worklist."
+      },
+      {
+       "id": "c_visit",
+       "title": "Visit confirmed or changed",
+       "count": 1,
+       "to": "Brandon Kee",
+       "workbench": "scheduling",
+       "detail": "Keeping {{ constants.LINDA.visit.day }} shows Confirmed by member. A mobile clinic switch or a ride waits for staff approval."
+      },
+      {
+       "id": "c_message",
+       "title": "Message for the care team",
+       "count": 1,
+       "to": "Teresa Lopez, CHW",
+       "workbench": "worklist",
+       "detail": "Linda asked her care team to call her back."
+      },
+      {
+       "id": "c_plan",
+       "title": "Care plan from {{ constants.CLINICIAN.short }}",
+       "count": 1,
+       "to": "Teresa Lopez, CHW",
+       "workbench": "worklist",
+       "detail": "After the visit, Linda's care plan ({{ constants.CARE_PLAN.drug }} {{ constants.CARE_PLAN.after.mg }} mg every morning, daily readings) and her day-7 check-in show on her Worklist row."
+      },
+      {
+       "id": "c_gap",
+       "title": "BP gap closed",
+       "count": 1,
+       "to": "Dr. Naomi Castellanos",
+       "workbench": "qualityGate",
+       "detail": "The {{ constants.FOLLOW_UP_READING.sys }} over {{ constants.FOLLOW_UP_READING.dia }} home reading, {{ constants.CARE_PLAN.dailyReadingDays / 7 | round | words }} weeks after {{ constants.CLINICIAN.short }} changed her medicine, closes Linda's CMS165 gap: Teresa's campaign and the quality tracker go up by one."
+      }
+     ],
+     "workbenches": []
+    }
+   },
+   "personas": {
+    "cmo": {
+     "identity": {
+      "name": "Dr. Naomi Castellanos",
+      "initials": "NC",
+      "role": "Chief Medical Officer and Value-Based Care Quality Lead",
+      "greeting": "Dr. Castellanos"
+     },
+     "inputPlaceholder": "Ask about the quality gate, the BP campaign, the rising-risk list or low-value care…",
+     "greetingSubtitle": "Your morning briefing: Gregory's hand-off and two quality signals need your call.",
+     "notifications": [
+      {
+       "id": "rm-n0",
+       "unread": true,
+       "title": "Contract review from {{ constants.CEO_HANDOFF.from }}",
+       "detail": "Goals for the care team: BP control and {{ constants.COHORT.topRanked }} rising-risk members.",
+       "at": "{{ constants.CEO_HANDOFF.at }}",
+       "tone": "info"
+      },
+      {
+       "id": "rm-n1",
+       "unread": true,
+       "title": "Quality gate at {{ constants.CONTRACT.gateMet }} of {{ constants.CONTRACT.gateMeasures }}",
+       "detail": "Blood pressure control is {{ constants.BP.shortPts }} points short.",
+       "at": "Today, 6:15 AM",
+       "tone": "warning"
+      },
+      {
+       "id": "rm-n2",
+       "unread": false,
+       "title": "Model co-sign may be requested",
+       "detail": "The CIO's governance packet lands in Model Governance.",
+       "at": "Today, 6:20 AM",
+       "tone": "info"
+      }
+     ]
+    },
+    "cio": {
+     "identity": {
+      "name": "Raj Malhotra",
+      "initials": "RM",
+      "role": "Chief Information Officer and Data and AI Governance Lead",
+      "greeting": "Raj"
+     },
+     "inputPlaceholder": "Ask about the risk model, data freshness, social needs coverage or member matching…",
+     "greetingSubtitle": "Your morning briefing: one item needs you before outreach starts.",
+     "notifications": [
+      {
+       "id": "ri-n1",
+       "unread": true,
+       "title": "Subgroup check failed",
+       "detail": "Frontier ZIPs ranked {{ constants.MODEL.frontierGapPct | pct }} lower than similar members in town.",
+       "at": "Today, 5:40 AM",
+       "tone": "warning"
+      },
+      {
+       "id": "ri-n2",
+       "unread": false,
+       "title": "Claims feed landed",
+       "detail": "Q3 claims, {{ constants.CONTRACT.claimsLagDays }} days after service.",
+       "at": "Today, 4:00 AM",
+       "tone": "info"
+      }
+     ]
+    },
+    "chw": {
+     "identity": {
+      "name": "Teresa Lopez, CHW",
+      "initials": "TL",
+      "role": "Community Health Worker and Care Coordinator",
+      "greeting": "Teresa"
+     },
+     "inputPlaceholder": "Ask about your worklist, a member, or who has not called back…",
+     "greetingSubtitle": "Your morning briefing: {{ constants.CARE.teresaTop }} top-priority calls and {{ constants.CARE.teresaNoCallback }} call-backs today.",
+     "notifications": [
+      {
+       "id": "rt-n1",
+       "unread": true,
+       "title": "BP campaign received",
+       "detail": "From Dr. Castellanos: {{ constants.BP.nearControl }} members, {{ constants.CARE.teresaTop }} top priority at your sites.",
+       "at": "Today, 7:05 AM",
+       "tone": "info"
+      }
+     ]
+    },
+    "access": {
+     "identity": {
+      "name": "Brandon Kee",
+      "initials": "BK",
+      "role": "Member Access Coordinator",
+      "greeting": "Brandon"
+     },
+     "inputPlaceholder": "Ask about bookings, slots, unconfirmed visits or R replies…",
+     "greetingSubtitle": "Your morning briefing: {{ constants.CARE.brandonBookings }} bookings, {{ constants.CARE.brandonUnconfirmed }} unconfirmed visits and {{ constants.CARE.brandonRReplies }} R replies.",
+     "notifications": [
+      {
+       "id": "rk-n1",
+       "unread": true,
+       "title": "{{ constants.CARE.brandonRReplies }} members replied R",
+       "detail": "Each needs three new slots by SMS.",
+       "at": "Today, 8:40 AM",
+       "tone": "warning"
+      }
+     ]
+    }
+   },
+   "patient_persona": {
+    "identity": {
+     "name": "Linda Garcia",
+     "initials": "LG",
+     "role": "Rural member",
+     "greeting": "Linda"
+    },
+    "inputPlaceholder": "Linda's conversation is on her phone.",
+    "greetingSubtitle": "Linda's experience opens on her phone.",
+    "notifications": [],
+    "dataSourceIds": [
+     "rain-ops",
+     "rain-rpm",
+     "rain-ehr",
+     "rain-mobileClinic",
+     "rain-rides",
+     "rain-pharmacy",
+     "rain-avs",
+     "rain-osm"
+    ]
+   }
+  },
+  "capabilities": {
+   "CAPABILITY_DIAGRAMS": {
+    "proactive": {
+     "sourcesLabel": "RAIN DATA SOURCES",
+     "primarySources": [
+      "Synthetic claims",
+      "Synthetic EHR (FHIR R4)",
+      "MCO eligibility",
+      "Contract benchmark"
+     ],
+     "secondarySources": [
+      "eCQM engine",
+      "Low-value care library",
+      "HIE ADT feed",
+      "CDC PLACES"
+     ],
+     "deployedAt": "Radiant Digital",
+     "deployedDesc": "Cloud-neutral prototype; the data contract maps one to one onto API endpoints",
+     "bodyText": "Each person opens the day on the signals that matter to their role, read across claims, EHR, eligibility and the quality measures.",
+     "gapText": "Payer reports arrive {{ constants.CONTRACT.claimsLagDays }} days late, and nobody can say which members are close enough to control to act on this year.",
+     "withText": "On day one: {{ constants.CONTRACT.gateMet }} of {{ constants.CONTRACT.gateMeasures }} measures, {{ constants.BP.nearControl }} members within {{ constants.BP.withinPoints }} points of BP control, {{ constants.CONTRACT.daysLeft }} days left.",
+     "predictiveAI": [
+      {
+       "name": "Quality gate monitor",
+       "desc": "eCQM results against contract targets, refreshed nightly"
+      },
+      {
+       "name": "Model fairness check",
+       "desc": "Subgroup results for the impactability score"
+      }
+     ],
+     "responsibleAI": [
+      "Synthetic-data labelling",
+      "Small-cell suppression (under {{ constants.STATE.suppressUnder }})",
+      "Human approval before any action",
+      "Subgroup check before release"
+     ]
+    },
+    "converged": {
+     "sourcesLabel": "RAIN DATA SOURCES",
+     "primarySources": [
+      "Synthetic claims",
+      "Synthetic EHR (FHIR R4)",
+      "MCO eligibility",
+      "Contract benchmark"
+     ],
+     "secondarySources": [
+      "CDC PLACES",
+      "CDC SVI",
+      "HRSA HPSA",
+      "FCC Broadband Map"
+     ],
+     "deployedAt": "Radiant Digital",
+     "deployedDesc": "Cloud-neutral prototype; the data contract maps one to one onto API endpoints",
+     "connectorDesc": "Claims, EHR, eligibility, social needs screening, {{ constants.MODEL.publicSources }} public sources",
+     "piiDesc": "Member identifiers masked; state views aggregated and de-identified",
+     "bodyText": "A plain-language question is answered across claims, EHR, eligibility, social needs and public county data at once.",
+     "gapText": "Quality, the care team and IT each hold part of the answer, in different reports on different calendars.",
+     "withText": "Each member's readings, visits, barriers and care plan in one answer, with every figure tied to its source."
+    },
+    "friction": {
+     "sourcesLabel": "RAIN DATA SOURCES",
+     "primarySources": [
+      "Synthetic claims",
+      "Synthetic EHR (FHIR R4)",
+      "MCO eligibility",
+      "Contract benchmark"
+     ],
+     "secondarySources": [
+      "OpenStreetMap drive time",
+      "FCC Broadband Map",
+      "Synthetic SMS logs",
+      "HRSA health center sites"
+     ],
+     "deployedAt": "Radiant Digital",
+     "deployedDesc": "Cloud-neutral prototype; the data contract maps one to one onto API endpoints",
+     "bodyText": "Shows where access breaks: drive time, no broadband, missed visits and unanswered reminders, member by member.",
+     "adpSubtitle": "One view of members, sites, drive times and channels",
+     "ontologyDesc": "\"Near control\" means a last reading within {{ constants.BP.withinPoints }} points of target",
+     "enrichmentDesc": "Adds drive time, broadband and language to every member",
+     "gapText": "Members who drive more than an hour miss visits at twice the rate, and nobody sees it until the slot is wasted.",
+     "withText": "{{ constants.BP.telehealth }} members routed to telehealth with a home cuff instead of an hour-plus drive."
+    },
+    "predictive": {
+     "sourcesLabel": "RAIN DATA SOURCES",
+     "primarySources": [
+      "Synthetic claims",
+      "Synthetic EHR (FHIR R4)",
+      "MCO eligibility",
+      "Contract benchmark"
+     ],
+     "secondarySources": [
+      "Impactability score",
+      "eCQM engine",
+      "Remote BP readings",
+      "RAIN cost model"
+     ],
+     "deployedAt": "Radiant Digital",
+     "deployedDesc": "Cloud-neutral prototype; the data contract maps one to one onto API endpoints",
+     "bodyText": "Projects quality gate outcomes, who is likely to reach control and county impact under each intervention before anyone commits.",
+     "predCards": [
+      {
+       "name": "Impactability score",
+       "desc": "Ranks rising-risk members on how much an intervention can still change"
+      },
+      {
+       "name": "Measure projection",
+       "desc": "Where each quality measure lands by December 31 under each plan"
+      },
+      {
+       "name": "Likelihood of control",
+       "desc": "How likely each member is to reach BP control with one recheck"
+      }
+     ],
+     "signalSubtitle": "Claims, EHR and remote readings, extended with access features",
+     "existingCard": {
+      "title": "Payer reports (existing)",
+      "desc": "Quarterly, {{ constants.CONTRACT.claimsLagDays }} days late, no member detail"
+     },
+     "agenticCardDesc": "Feeds visit results and home readings back into every projection",
+     "gapText": "Plans are made on last quarter's report, after the window to act has closed.",
+     "withText": "About {{ constants.BP.projected }} members projected to reach control; {{ constants.BP.needed }} passes the gate."
+    },
+    "anomaly": {
+     "sourcesLabel": "RAIN SIGNAL SOURCES",
+     "primarySources": [
+      "Synthetic claims",
+      "Synthetic EHR (FHIR R4)",
+      "MCO eligibility",
+      "Contract benchmark"
+     ],
+     "secondarySources": [
+      "NPPES NPI Registry",
+      "EHR orders",
+      "Low-value care library",
+      "Census ZCTA"
+     ],
+     "deployedAt": "Radiant Digital",
+     "deployedDesc": "Cloud-neutral prototype; the data contract maps one to one onto API endpoints",
+     "bodyText": "Finds deviations no single report shows: a site whose ordering jumps after a staffing change, a model that under-ranks a subgroup.",
+     "monitorAgents": [
+      {
+       "name": "Ordering monitor",
+       "desc": "Low-value services per site and ordering clinician against the network rate"
+      },
+      {
+       "name": "Subgroup monitor",
+       "desc": "Risk ranks for frontier and town members with the same conditions and labs"
+      },
+      {
+       "name": "Feed monitor",
+       "desc": "Claims and ADT lag, matching failures and coverage gaps"
+      },
+      {
+       "name": "Root cause",
+       "desc": "Names the likely cause in plain language: a missing order set, a cost proxy"
+      }
+     ],
+     "gapText": "Low-value imaging sits in claims for weeks before anyone sees the pattern.",
+     "withText": "Winnemucca flagged at {{ constants.SITES[id=winnemucca].imagingPct | pct }} against {{ constants.LOW_VALUE.networkRatePct | pct }}, as a protocol gap, not a single provider."
+    },
+    "action": {
+     "targetsLabel": "RAIN EXECUTION TARGETS",
+     "primaryTargets": [
+      "Care team worklist",
+      "Campaign builder",
+      "Care plan",
+      "Governance packet"
+     ],
+     "secondaryTargets": [
+      "Scheduling",
+      "SMS reminders",
+      "State progress summary",
+      "Provider feedback notes"
+     ],
+     "deployedAt": "Radiant Digital",
+     "deployedDesc": "Cloud-neutral prototype; the data contract maps one to one onto API endpoints",
+     "bodyText": "Drafts the worklist, campaign, care plan or packet with its evidence attached. Nothing sends, books or publishes until a person approves.",
+     "gapText": "Insights stop at a slide; outreach starts weeks later from a spreadsheet.",
+     "withText": "The {{ constants.BP.nearControl }}-member BP campaign and the {{ constants.COHORT.topRanked }} rising-risk members for care management, ready for approval the same morning."
+    }
+   },
+   "CAPABILITY_CALLOUTS": [
+    {
+     "trigger": "briefing",
+     "capabilityName": "Proactive Intelligence",
+     "eyebrow": "RADIANT AI CAPABILITY",
+     "description": "Surfaces what needs care before anyone asks: the quality gate at {{ constants.CONTRACT.gateMet }} of {{ constants.CONTRACT.gateNeeded }}, members close to blood pressure control, and model blind spots, each traced to its source."
+    },
+    {
+     "trigger": "converged",
+     "capabilityName": "Converged Conversation",
+     "eyebrow": "RADIANT AI CAPABILITY",
+     "description": "One conversation across claims, EHR, eligibility, social needs, public county data and the contract benchmark, answered as one reconciled view."
+    },
+    {
+     "trigger": "friction",
+     "capabilityName": "Friction Observability",
+     "eyebrow": "RADIANT AI CAPABILITY",
+     "description": "Shows where access breaks: drive time, no broadband, missed visits and unanswered reminders."
+    },
+    {
+     "trigger": "predictive",
+     "capabilityName": "Predictive Intelligence",
+     "eyebrow": "RADIANT AI CAPABILITY",
+     "description": "Projects quality gate outcomes, who is likely to reach control and county impact under different interventions, before anyone commits."
+    },
+    {
+     "trigger": "anomaly",
+     "capabilityName": "Anomaly Detection",
+     "eyebrow": "RADIANT AI CAPABILITY",
+     "description": "Finds outliers no single report shows: low-value imaging clustered at one site ({{ constants.SITES[id=winnemucca].imagingPct | pct }} against {{ constants.LOW_VALUE.networkRatePct | pct }}), and a risk model ranking frontier members {{ constants.MODEL.frontierGapPct | pct }} too low."
+    },
+    {
+     "trigger": "action",
+     "capabilityName": "Automated Action",
+     "eyebrow": "RADIANT AI CAPABILITY",
+     "description": "Produces worklists, campaigns, care plans, state briefs and governance packets from the conversation. Nothing sends, books or publishes until a person approves."
+    }
+   ]
+  }
+ },
+ "definition": {
+  "about": "Illustrative synthetic data: the care plan DEFINITION of the Version 2 story. The visit, the dose change, the check-in and the follow-up readings are not stored here: they are written by the flow (rain-api/flow_v4.py) during the demo.",
+  "medication": [
+   {
+    "medication_id": "MED-0002111",
+    "patient_id": "M-40107",
+    "drug_name": "losartan",
+    "dose_mg": 25,
+    "schedule": "in the evening",
+    "schedule_es": "en la noche"
+   },
+   {
+    "medication_id": "MED-0002112",
+    "patient_id": "M-40107",
+    "drug_name": "metformin",
+    "dose_mg": null,
+    "schedule": null,
+    "schedule_es": null
+   }
+  ],
+  "care_plan": [
+   {
+    "care_plan_id": "CP-M-40107",
+    "patient_id": "M-40107",
+    "provider_id": "PRV-RUIZ",
+    "measure_code": "CMS165",
+    "medication_id": "MED-0002111",
+    "new_dose_mg": 50,
+    "new_schedule": "once every morning, with breakfast",
+    "new_schedule_es": "una vez cada mañana, con el desayuno",
+    "adherence_note": "she misses the evening dose two or three times a week",
+    "adherence_note_es": "se le olvida la dosis de la noche dos o tres veces por semana",
+    "daily_reading_days": 14,
+    "advice": "Use less salt: herbs instead of the salt shaker, and fewer canned soups and chips.",
+    "advice_es": "Use menos sal: hierbas en lugar del salero, y menos sopas de lata y papitas.",
+    "lab_date": "2026-11-17",
+    "lab_where": "the mobile clinic in Battle Mountain",
+    "lab_where_es": "en la clínica móvil de Battle Mountain",
+    "checkin_date": "2026-11-12",
+    "checkin_assignee": "Teresa Lopez"
+   }
+  ],
+  "care_plan_reading": [
+   {
+    "care_plan_reading_id": "CPR-M-40107-1",
+    "care_plan_id": "CP-M-40107",
+    "seq": 1,
+    "reading_date": "2026-11-08",
+    "systolic": 141,
+    "diastolic": 88
+   },
+   {
+    "care_plan_reading_id": "CPR-M-40107-2",
+    "care_plan_id": "CP-M-40107",
+    "seq": 2,
+    "reading_date": "2026-11-12",
+    "systolic": 140,
+    "diastolic": 87
+   },
+   {
+    "care_plan_reading_id": "CPR-M-40107-3",
+    "care_plan_id": "CP-M-40107",
+    "seq": 3,
+    "reading_date": "2026-11-19",
+    "systolic": 134,
+    "diastolic": 84
+   }
+  ]
+ }
+}

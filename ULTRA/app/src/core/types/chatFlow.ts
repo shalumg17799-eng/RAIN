@@ -140,4 +140,24 @@ export interface ChatFlowConfig {
    * Absent on every other persona, so their matching is unchanged.
    */
   matchUtterance?: (input: string) => string | null;
+
+  /**
+   * End the matching ladder at the exact rungs of `resolveFlowKey`: the chip
+   * map (rung 1), an exact `user_query` (rung 2) and the persona's own
+   * `matchUtterance` (rung 2b). The substring rung (3) and the keyword rung (4)
+   * do not run, so input that is not a known label goes to `__default__`, or
+   * resolves to nothing when the persona has no default.
+   *
+   * `strictMatch` only raises the bar on rungs 3 and 4: two shared words still
+   * select a turn, and rung 4 scores the answer text as well as the question.
+   * That is too loose for a persona whose turns have side effects
+   * (`onFlowEnter`), where a sentence that merely mentions an action, or asks
+   * not to take it, would run it.
+   *
+   * Added for RAIN, whose approval and sign-off steps write to its backend
+   * when entered, so each step must be reachable only from its own label or
+   * chip. Absent or false on every other persona, so their matching is
+   * unchanged.
+   */
+  exactOnly?: boolean;
 }

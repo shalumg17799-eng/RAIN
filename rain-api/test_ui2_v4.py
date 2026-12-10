@@ -1,9 +1,11 @@
-"""/api/v4/ui2: the new Ultra UI (frontend/ultra-rain-v2) on the v0.4 data, additive to /api/v4/ui.
+"""/api/v4/ui2: the new Ultra UI on the v0.4 data, additive to /api/v4/ui.
 
-Checks that the new UI's data is the v0.4 data plus only the documented extras, that /api/v4/ui does not see the
-extras, that Linda's contract is filled from her computed record, and that every persona's briefing and scripted
-chips answer. Needs the database (rain_v4 synthetic data, the v0.4 templates and the rain_ui2 rows from
-deploy/scripts/load_ui2_data_v4.py); skipped otherwise.
+Checks that /api/v4/ui does not see the extras, that Linda's contract is filled from her computed record, and that
+every persona's briefing and scripted chips answer. The endpoint now serves Version 2 (client_id rain_ultra_v2,
+deploy/scripts/apply_ultra_v2.py; its own checks are in test_ultra_v2.py). The previous UI's extras are still stored
+under rain_ui2 (deploy/scripts/load_ui2_data_v4.py) and ui2_v4.apply_overlay still takes them: the two tests about
+"the v0.4 data plus only the documented extras" check that overlay on the same data. Needs the database; skipped
+otherwise.
 Run from rain-api/:  python -m pytest test_ui2_v4.py -q
 """
 import copy
@@ -45,12 +47,25 @@ def both():
     return v4.json()["sections"], v2.json(), v2.headers
 
 
+@pytest.fixture(scope="module")
+def previous(both):
+    """The previous UI's extras (client_id rain_ui2, as stored) applied to the same v0.4 data."""
+    extra: dict = {}
+    with ui_data_v4._conn() as conn, conn.cursor() as cur:
+        cur.execute("SELECT section, key, payload FROM ui_v4.dataset WHERE client_id = %s", (ui2_v4.PREVIOUS_OVERLAY_CLIENT_ID,))
+        for section, key, payload in cur.fetchall():
+            extra.setdefault(section, {})[key] = payload
+    if not extra:
+        pytest.skip("the previous UI's rain_ui2 rows are not loaded")
+    return ui2_v4.apply_overlay(both[0], extra)[0]
+
+
 def test_proof_headers_and_meta(both):
     _v4, body, headers = both
     for h in ("X-RAIN-Request-Id", "X-RAIN-Data-Sha256", "X-RAIN-Data-Source", "Server-Timing"):
         assert headers.get(h), h
     assert body["meta"]["ui"] == "ultra-rain-v2"
-    assert body["meta"]["database"]["uiClientId"] == "rain_ui2"
+    assert body["meta"]["database"]["uiClientId"] == ui2_v4.OVERLAY_CLIENT_ID == "rain_ultra_v2"
 
 
 def test_v4_ui_does_not_see_the_extras(both):
@@ -62,9 +77,8 @@ def test_v4_ui_does_not_see_the_extras(both):
     assert len(v4["sources"]["SYNTHETIC_SOURCES"]) == v4["constants"]["MODEL"]["syntheticSources"]
 
 
-def test_v2_is_v4_plus_only_the_documented_extras(both):
-    v4, body, _h = both
-    v2 = body["sections"]
+def test_v2_is_v4_plus_only_the_documented_extras(both, previous):
+    v4, v2 = both[0], previous
     # untouched sections are identical
     for name in ("records", "governance", "geo", "capabilities", "client"):
         assert v2[name] == v4[name], name
@@ -88,9 +102,8 @@ def test_v2_is_v4_plus_only_the_documented_extras(both):
     assert v2["constants"]["MODEL"] == model4
 
 
-def test_contracts_carry_the_new_visuals(both):
-    v4, body, _h = both
-    v2 = body["sections"]
+def test_contracts_carry_the_new_visuals(both, previous):
+    v4, v2 = both[0], previous
     assert set(v2["contracts"]) == {"cmo", "cio", "state", "chw", "access", "patient"}
     expected = {("cmo", "v_gate"): "quality_gate", ("cmo", "v_winnemucca_trend"): "winnemucca_trend",
                 ("cio", "v_banner"): "banner_pending_fix", ("cio", "v_freshness_banner"): "banner_freshness",

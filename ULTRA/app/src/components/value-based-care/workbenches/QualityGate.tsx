@@ -18,7 +18,7 @@ const PAGE = 25;
 /**
  * Quality Gate and Campaigns (P1): the five-measure tracker, the members
  * behind each gap, and the campaign builder with a visit mode per member and
- * standing orders. The CMO approves and sends; the CEO sees it view only.
+ * standing orders. The CMO approves and sends.
  */
 export default function QualityGate({ access, filter }: { access: Access; filter: string | null }) {
   const store = useRainState();
@@ -74,7 +74,7 @@ export default function QualityGate({ access, filter }: { access: Access; filter
             <CheckCircle2 className="h-3 w-3" aria-hidden="true" /> Sent to the Worklist
           </Pill>
         ) : (
-          <Button variant="primary" disabled={view} title={view ? 'View only: the CMO approves' : undefined} onClick={() => approve('bp412')}>
+          <Button variant="primary" disabled={view} title={view ? 'View only: the CMO approves' : undefined} onClick={() => approve('bp412', 'outreach300')}>
             <Send className="h-3.5 w-3.5" aria-hidden="true" /> Approve and send to the Worklist
           </Button>
         )

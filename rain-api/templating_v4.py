@@ -58,7 +58,9 @@ Filters (applied left to right to the expression value)
     abs, int   absolute value / truncate to integer; stay numbers
     lower, upper
     words      0..20 as English words (6 -> six), larger numbers as num
+    ordinal    1..12 as English ordinal words (3 -> third), larger numbers as 13th, 21st, ...
     cap        capitalise the first letter                       (six -> Six)
+    uncap      lower-case the first letter only                  (After 5 PM -> after 5 PM)
     native     only meaningful in render_obj: a string that is exactly one
                placeholder ending in "| native" renders to the raw value with
                its type (int stays int); in running text it behaves like no filter
@@ -94,6 +96,7 @@ _NUMBER = re.compile(r"\d+(?:\.\d+)?")
 _INT = re.compile(r"-?\d+")
 _WORDS = ("zero one two three four five six seven eight nine ten eleven twelve "
           "thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty").split()
+_ORDINALS = "zeroth first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth".split()
 
 
 class _Sel(list):
@@ -203,9 +206,25 @@ def _f_words(v, arg, ctx):
     return _fmt(n)
 
 
+def _f_ordinal(v, arg, ctx):
+    n = _num(v, ctx)
+    if not float(n).is_integer() or n < 1:
+        raise TemplateError(f"{ctx}: filter ordinal expects a whole number of 1 or more, got {n!r}")
+    n = int(n)
+    if n < len(_ORDINALS):
+        return _ORDINALS[n]
+    suffix = "th" if 10 <= n % 100 <= 20 else {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th")
+    return f"{n:,}{suffix}"
+
+
 def _f_cap(v, arg, ctx):
     s = _to_text(v, ctx)
     return s[:1].upper() + s[1:]
+
+
+def _f_uncap(v, arg, ctx):
+    s = _to_text(v, ctx)
+    return s[:1].lower() + s[1:]
 
 
 FILTERS: dict[str, Callable[[Any, str | None, str], Any]] = {
@@ -220,7 +239,9 @@ FILTERS: dict[str, Callable[[Any, str | None, str], Any]] = {
     "lower": lambda v, a, c: _to_text(v, c).lower(),
     "upper": lambda v, a, c: _to_text(v, c).upper(),
     "words": _f_words,
+    "ordinal": _f_ordinal,
     "cap": _f_cap,
+    "uncap": _f_uncap,
     "native": lambda v, a, c: v,
 }
 

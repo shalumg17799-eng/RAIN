@@ -2,26 +2,26 @@
 import { useEffect } from 'react';
 import type { ReactNode } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
-import { ArrowLeft, BatteryFull, BookOpen, CalendarCheck2, ChevronLeft, ChevronRight, Copy, Lock, RotateCcw, Share, Signal, Wifi } from 'lucide-react';
+import { ArrowLeft, BatteryFull, BookOpen, CalendarCheck2, ChevronLeft, ChevronRight, Copy, Lock, RotateCcw, Share, Signal, TrendingDown, Wifi } from 'lucide-react';
 import { useBranding } from '@/context/BrandingContext';
 import { usePersona } from '@/context/PersonaContext';
-import { CARE, LINDA, PATIENT_PERSONA_ID, PERSONAS, bpText } from '@/data/rain/_shared/constants';
+import { CARE, CARE_PLAN, CLINICIAN, LINDA, PATIENT_PERSONA_ID, PERSONAS, bpText } from '@/data/rain/_shared/constants';
 import { WORKBENCHES } from '@/data/rain/_shared/contract';
 import { UI } from '@/data/rain/_shared/patient';
 import { DataLabel } from '@/components/value-based-care/shell/valueBasedCareKit';
 import type { ValueBasedCareState } from '@/components/value-based-care/shell/store';
-import { lindaAfterVisit, lindaOpenLink, lindaSignedIn, markPatientVisit, restartLinda, useRainState } from '@/components/value-based-care/shell/store';
+import { lindaAfterVisit, lindaFollowUp, lindaOpenLink, lindaSignedIn, markPatientVisit, restartLinda, useRainState } from '@/components/value-based-care/shell/store';
 import PatientChat from './PatientChat';
 
 /**
- * Linda Garcia's experience (spec v2.1, Use Case C): Ask AI for patients in
+ * Linda Garcia's experience (spec v2.1, Use Case C): Ask AI for members in
  * her phone's web browser. It starts on her text messages (a secure link from
  * her clinic), shows the one-time code screen for one second, then her
  * conversation. On a laptop the phone is centred on a neutral background; on a
  * phone the page fills the screen. Beside the phone, outside it, the presenter
  * moves the story to Thursday and sees each step land in the care team's
  * workbenches. Renders inside the session but outside the app shell: the
- * patient has no navigation and no workbenches.
+ * member has no navigation and no workbenches.
  */
 
 function StatusBar() {
@@ -114,12 +114,13 @@ function careTeamUpdates(s: ValueBasedCareState): Array<{ id: string; text: stri
   if (l.visit)
     out.push({
       id: 'visit',
-      text: l.visit === 'keep' ? "Brandon's Scheduling: Confirmed by patient" : `Brandon's Scheduling: ${l.visit === 'mobile' ? 'mobile clinic switch' : 'ride request'} ${l.requestApproved ? 'approved' : 'waiting for approval'}`,
+      text: l.visit === 'keep' ? "Brandon's Scheduling: Confirmed by member" : `Brandon's Scheduling: ${l.visit === 'mobile' ? 'mobile clinic switch' : 'ride request'} ${l.requestApproved ? 'approved' : 'waiting for approval'}`,
       href: at('scheduling', PERSONAS.access),
       tone: l.visit === 'keep' || l.requestApproved ? 'good' : 'warning',
     });
   if (l.message) out.push({ id: 'message', text: "Teresa's Worklist: asked for a call back", href: at('worklist', PERSONAS.chw), tone: 'warning' });
-  if (s.lindaReading) out.push({ id: 'gap', text: `BP gap closed: campaign now ${s.campaign.controlled} controlled (was ${CARE.controlled})`, href: at('qualityGate', PERSONAS.cmo), tone: 'good' });
+  if (l.afterVisit) out.push({ id: 'plan', text: `Teresa's Worklist: care plan from ${CLINICIAN.name}, check-in due ${CARE_PLAN.checkIn.date}`, href: at('worklist', PERSONAS.chw), tone: 'good' });
+  if (s.lindaGap) out.push({ id: 'gap', text: `BP gap closed (${bpText(s.lindaGap.reading)} ${s.lindaGap.when.en}): campaign now ${s.campaign.controlled} controlled (was ${CARE.controlled})`, href: at('qualityGate', PERSONAS.cmo), tone: 'good' });
   return out;
 }
 
@@ -141,6 +142,7 @@ export default function PatientView() {
   };
   const updates = careTeamUpdates(store);
   const canJump = linda.visit === 'keep' && !linda.afterVisit;
+  const canFollowUp = linda.afterVisit && !linda.followUp;
 
   return (
     <div className="min-h-dvh overflow-x-hidden bg-surface-2 sm:px-4 sm:py-5">
@@ -177,6 +179,15 @@ export default function PatientView() {
               <CalendarCheck2 className="h-4 w-4" aria-hidden="true" /> Thursday, after the visit
             </button>
             {!linda.afterVisit && !canJump && <p className="text-[12px] text-text-muted">Available once Linda keeps her Thursday video visit.</p>}
+            <button
+              type="button"
+              onClick={lindaFollowUp}
+              disabled={!canFollowUp}
+              className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-brand px-3 py-2.5 text-[13.5px] font-semibold text-white disabled:opacity-40"
+            >
+              <TrendingDown className="h-4 w-4" aria-hidden="true" /> Two weeks later
+            </button>
+            {!linda.afterVisit && <p className="text-[12px] text-text-muted">After the visit: her home readings on the new dose.</p>}
             <button type="button" onClick={restartLinda} className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-border bg-surface px-3 py-2 text-[13px] font-semibold text-text hover:bg-surface-2">
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" /> Start her phone over
             </button>

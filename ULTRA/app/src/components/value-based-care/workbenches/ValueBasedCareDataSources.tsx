@@ -68,7 +68,7 @@ export default function ValueBasedCareDataSources() {
           ]}
         />
         <p className="mt-2 text-[12px] text-text-muted">
-          Record counts are illustrative. Synthetic datasets swap for partner feeds through the same data contract.
+          Record counts are illustrative. Synthetic datasets swap for partner feeds through the same data contract. The care plan shown (a member&rsquo;s medicine, doses, readings and dates) is illustrative and not clinical advice.
         </p>
       </ValueBasedCareCard>
     </WorkbenchLayout>

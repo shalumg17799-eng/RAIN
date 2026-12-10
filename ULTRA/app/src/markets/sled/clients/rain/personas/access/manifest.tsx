@@ -1,5 +1,5 @@
 /**
- * Persona: Patient Access Coordinator, the scheduler (Brandon Kee). Use Case B: a task briefing, then Scheduling (slots by drive time and mode, eligibility, booking, reminder plan) and Reminders.
+ * Persona: Member Access Coordinator, the scheduler (Brandon Kee). Use Case B: a task briefing, then Scheduling (slots by drive time and mode, eligibility, booking, reminder plan) and Reminders.
  *
  * The whole persona comes from the backend (GET /api/v4/ui2/data): its contract
  * (section "contracts": signals, kpis, steps, queries, viz, handoffs, workbenches)

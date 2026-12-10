@@ -1,0 +1,46 @@
+{
+ "about": "Additions to the Version 2 target (rain-api/seed/ultra_v2_target_payload.json) asked for by the front-end side on 2026-12-10, after it connected the Version 2 UI. (1) The persona copy (section personas) in Version 2 wording: the UI reads identity and copy from it. (2) constants.LINDA is a superset: the export's shape plus the fields the backend already serves. Numbers written here are the spec's or the ones the target file already shows; the backend computes them. Read by scripts/e2e/templatize_ultra_v2.py (round trip of the persona templates) and scripts/e2e/ultra_v2_align_check.py (part of the target).",
+ "personas": {
+  "set": {
+   "cmo.inputPlaceholder": "Ask about the quality gate, the BP campaign, the rising-risk list or low-value care…",
+   "cmo.greetingSubtitle": "Your morning briefing: Gregory's hand-off and two quality signals need your call.",
+   "cio.inputPlaceholder": "Ask about the risk model, data freshness, social needs coverage or member matching…",
+   "cio.notifications[0].detail": "Frontier ZIPs ranked 14% lower than similar members in town.",
+   "chw.inputPlaceholder": "Ask about your worklist, a member, or who has not called back…",
+   "chw.notifications[0].detail": "From Dr. Castellanos: 412 members, 46 top priority at your sites.",
+   "access.identity.role": "Member Access Coordinator",
+   "access.notifications[0].title": "4 members replied R",
+   "patient.identity.role": "Rural member"
+  },
+  "prepend": {
+   "cmo.notifications": {
+    "id": "rm-n0",
+    "unread": true,
+    "title": "Contract review from Gregory Haskins",
+    "detail": "Goals for the care team: BP control and 300 rising-risk members.",
+    "at": "Today, 6:05 AM",
+    "tone": "info"
+   }
+  }
+ },
+ "linda": {
+  "set": {
+   "memberId": "M-40107",
+   "visit.esDay": "jueves",
+   "visit.esDate": "5 de nov."
+  },
+  "present": [
+   "reading",
+   "readingRecorded",
+   "link",
+   "visitReading",
+   "visit.appointmentId",
+   "visit.mode"
+  ]
+ },
+ "constantsPresent": [
+  "PATIENTS",
+  "TERESA_SITES",
+  "SITE_SOCIAL"
+ ]
+}

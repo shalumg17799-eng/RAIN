@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import { EVENTS } from '@core/contract/events';
-import { CARE, LINDA } from '@/data/rain/_shared/constants';
+import { CARE, CARE_PLAN, FOLLOW_UP_READING, LINDA_MEMBER_ID } from '@/data/rain/_shared/constants';
 import { onFlow, postFlow } from '@/data/rain/_shared/flowApi';
 import type { Lang, PatientStepId, Reading } from '@/data/rain/_shared/patient';
 import { isUrgent, meetsGoal } from '@/data/rain/_shared/patient';
@@ -23,11 +23,8 @@ import { getCampaignMembers, getTeresaWorklist } from '@/data/rain/_shared/recor
  * render outside the conversation, and an approval in one persona's thread
  * has to show in another persona's workbench (the hand-off is the only data
  * link between Use Case A and B). `resetRainState` returns it to the morning.
- *
- * Every care-team action, and what Linda does on her phone, is also written to the
- * backend (flowApi → POST /api/v4/flow/*): the change is kept in rain_v4.synthetic, the
- * UI data is re-read and recomputed, so another persona, browser or a reload sees it.
- * `resetDemoData` undoes the backend changes too.
+ * Every care-team action, and what Linda does on her phone, is also written to the backend (flowApi → POST
+ * /api/v4/flow/*) and the UI data re-read, so another persona, browser or a reload sees it. `resetDemoData` undoes it.
  */
 
 export const ASK_EVENT = EVENTS.rainAsk;
@@ -73,14 +70,15 @@ export interface ValueBasedCareState {
   targetCounties: string[];
   /** A reading that meets Linda's goal has come in (closes her BP gap). */
   lindaReading: boolean;
+  /** The reading that closed her gap, and when (v3: shown the same on every screen). */
+  lindaGap: { reading: Reading; when: Record<Lang, string> } | null;
   /** Linda's own experience (Use Case C) and what it changes for the care team. */
   linda: LindaState;
   /** The operator persona Linda's view returns to. */
   lastOperator: string | null;
   briefEdits: Record<string, string>;
   sentNotes: Record<string, boolean>;
-  /** Bumped after each backend write-back once the recomputed UI data is in. */
-  dataVersion: number;
+  dataVersion: number; // bumped after each backend write-back, once the recomputed UI data is in
 }
 
 const initial = (): ValueBasedCareState => ({
@@ -101,6 +99,7 @@ const initial = (): ValueBasedCareState => ({
   freshnessBanner: false,
   targetCounties: [],
   lindaReading: false,
+  lindaGap: null,
   linda: lindaInitial(),
   lastOperator: null,
   briefEdits: {},
@@ -124,7 +123,6 @@ const subscribe = (l: () => void) => {
 
 // A write-back re-read the backend data: re-render whatever shows it.
 onFlow(() => set({ dataVersion: state.dataVersion + 1 }));
-
 export const getRainState = () => state;
 export const useRainState = () => useSyncExternalStore(subscribe, getRainState, getRainState);
 
@@ -142,7 +140,7 @@ export function selectionFor(messageId: string | number | undefined): { kind?: s
 }
 
 /**
- * The patient view renders outside the app shell, so coming back from it
+ * The member view renders outside the app shell, so coming back from it
  * remounts the shell exactly as a new sign-in would. It marks its visit so the
  * session guard keeps the demo's state (the booking and Linda's reading).
  */
@@ -199,7 +197,7 @@ export function logContact(memberId: string, status: ContactStatus) {
   void postFlow('contact', { memberId, outcome: status });
 }
 
-/** Undo a hand-logged outcome (a misclick, or the patient calls back). */
+/** Undo a hand-logged outcome (a misclick, or the member calls back). */
 export function clearContact(memberId: string) {
   if (!state.contacts[memberId]) return;
   const { [memberId]: _cleared, ...rest } = state.contacts;
@@ -221,15 +219,14 @@ export function book(memberId: string, slotId: string) {
 }
 
 /** A reading that meets Linda's goal closes her gap: one more member controlled. */
-export function recordLindaReading() {
+export function recordLindaReading(reading: Reading, when: Record<Lang, string>) {
   if (state.lindaReading) return;
-  set({ lindaReading: true, campaign: { ...state.campaign, controlled: state.campaign.controlled + 1 } });
+  set({ lindaReading: true, lindaGap: { reading, when }, campaign: { ...state.campaign, controlled: state.campaign.controlled + 1 } });
 }
 
 // ─── Linda's experience (Use Case C) ───────────────────────────────────────
 
-/** Her member id, from her own record (the backend's LINDA). */
-export const LINDA_ID = LINDA.memberId;
+export const LINDA_ID = LINDA_MEMBER_ID;
 /** Her Thursday 2:00 PM video visit (Scheduling slot S1). */
 const LINDA_SLOT = 'S1';
 const MOBILE_SLOT = 'S4';
@@ -277,10 +274,11 @@ export function lindaAsk(step: PatientStepId, raw?: string | Record<Lang, string
   if (step === 'pt_refill') patch.refillMailed = true;
   if (step === 'pt_care' || step === 'pt_clinical') patch.message = true;
   const after = l.afterVisit;
+  const followUp = l.followUp;
   // A readings answer keeps the readings as they were when she asked.
   const reading = step === 'pt_readings' ? (l.homeReading ?? undefined) : undefined;
   const mobile = l.visit === 'mobile' && l.requestApproved && !after;
-  setLinda({ ...patch, thread: [...l.thread, turn({ who: 'me', step: raw ? undefined : step, raw }), turn({ who: 'ai', step, after, reading, mobile })] });
+  setLinda({ ...patch, thread: [...l.thread, turn({ who: 'me', step: raw ? undefined : step, raw }), turn({ who: 'ai', step, after, followUp, reading, mobile })] });
 }
 
 /** One of her data questions, answered live by the backend (her records, or public data for her county). */
@@ -302,16 +300,28 @@ export function lindaShareReading(r: Reading) {
     thread: [...l.thread, turn({ who: 'me', raw: `${r.sys}/${r.dia}` }), turn({ who: 'ai', step: 'pt_bp_result', reading: r, after: l.afterVisit })],
   });
   void postFlow('reading', { memberId: LINDA_ID, systolic: r.sys, diastolic: r.dia, source: 'home cuff' });
-  if (meetsGoal(r)) recordLindaReading();
+  if (meetsGoal(r)) recordLindaReading(r, { en: 'today', es: 'hoy' });
 }
 
-/** Thursday, after the video visit: the 136/84 reading closes her gap and the summary arrives. */
+/**
+ * Thursday, after the video visit: Dr. Ruiz's care plan arrives (the dose
+ * change, daily readings). v3: the visit does not close her gap; a dose change
+ * works over weeks, so the backend is told of the visit and no reading is written.
+ */
 export function lindaAfterVisit() {
   const l = state.linda;
   if (l.afterVisit) return;
   setLinda({ afterVisit: true, refillMailed: true, thread: [...l.thread, turn({ who: 'divider' }), turn({ who: 'ai', step: 'pt_after', after: true })] });
-  recordLindaReading();
-  void postFlow('reading', { memberId: LINDA_ID, systolic: LINDA.visitReading.sys, diastolic: LINDA.visitReading.dia, source: 'video visit' });
+  void postFlow('visit', { memberId: LINDA_ID });
+}
+
+/** Two weeks later: her home readings since the dose change are in (the backend writes them), and the last one closes her gap. */
+export function lindaFollowUp() {
+  const l = state.linda;
+  if (!l.afterVisit || l.followUp) return;
+  setLinda({ followUp: true, thread: [...l.thread, turn({ who: 'divider', followUp: true }), turn({ who: 'ai', step: 'pt_followup', after: true, followUp: true })] });
+  recordLindaReading({ sys: FOLLOW_UP_READING.sys, dia: FOLLOW_UP_READING.dia }, { en: `on ${CARE_PLAN.closedOn.en}`, es: `el ${CARE_PLAN.closedOn.es}` });
+  void postFlow('followup', { memberId: LINDA_ID });
 }
 
 export const setLindaWeekly = (weekly: boolean) => setLinda({ weekly });
@@ -322,8 +332,7 @@ export function approveLindaRequest() {
   if (!l.visit || l.visit === 'keep' || l.requestApproved) return;
   if (l.visit === 'mobile') {
     set({ bookings: { ...state.bookings, [LINDA_ID]: MOBILE_SLOT } });
-    // the backend moves her booking (her earlier BP recheck is released); Reset demo undoes it
-    void postFlow('book', { memberId: LINDA_ID, slotId: MOBILE_SLOT });
+    void postFlow('book', { memberId: LINDA_ID, slotId: MOBILE_SLOT }); // her earlier slot is released; Reset demo undoes it
   }
   setLinda({ requestApproved: true });
 }
@@ -346,7 +355,6 @@ export const sendNote = (id: string) => {
   set({ sentNotes: { ...state.sentNotes, [id]: true } });
   void postFlow('note', { noteId: id });
 };
-
 /** Reset demo: undo every backend write-back too (the data goes back to the generated morning). */
 export const resetDemoData = () => postFlow('reset');
 

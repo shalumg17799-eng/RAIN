@@ -126,3 +126,96 @@ describe('matchUtterance (opt-in parser, rung 2b)', () => {
     expect(config).not.toHaveProperty('matchUtterance');
   });
 });
+
+/**
+ * `exactOnly`: opt-in, and OFF everywhere it is not declared.
+ *
+ * `strictMatch` still lets two shared words select a turn, and rung 4 scores
+ * the answer text as well as the question. A persona whose turns have side
+ * effects cannot afford that: a sentence that mentions an action, or asks not
+ * to take it, would run it. With `exactOnly` the ladder ends at the exact rungs
+ * (1, 2, 2b) and everything else falls to `__default__`. These tests pin both
+ * sides, so the tenants on the fuzzy ladder cannot be changed by accident.
+ */
+describe('exactOnly', () => {
+  const exact: ChatFlowConfig = { ...config, exactOnly: true };
+  const strictExact: ChatFlowConfig = { ...config, strictMatch: true, exactOnly: true };
+  const both = [['exactOnly alone', exact], ['exactOnly with strictMatch', strictExact]] as const;
+
+  it.each(both)('%s: still resolves the chip map, the next-signal token and an exact user_query', (_name, cfg) => {
+    expect(resolveFlowKey(cfg, 'Who are these members?')).toEqual({ flowKey: 'turn_2', isSignal: false });
+    expect(resolveFlowKey(cfg, 'Next signal')).toEqual({ flowKey: NEXT_SIGNAL_TOKEN, isSignal: true });
+    expect(resolveFlowKey(cfg, "What's driving the mortgage drop-off?")).toEqual({ flowKey: 'turn_1', isSignal: false });
+  });
+
+  it.each(both)('%s: still flags a signal reached through an exact rung', (_name, cfg) => {
+    const chipped: ChatFlowConfig = { ...cfg, chipToFlowKey: { ...cfg.chipToFlowKey, 'Open signal one': 'sig_1' } };
+    expect(resolveFlowKey(chipped, 'Open signal one')).toEqual({ flowKey: 'sig_1', isSignal: true });
+  });
+
+  it.each(both)('%s: sends substring-only input to __default__', (_name, cfg) => {
+    // Rung 3, loose direction: a stored user_query contains the input.
+    expect(resolveFlowKey(config, 'members').flowKey).toBe('turn_2');
+    expect(resolveFlowKey(cfg, 'members').flowKey).toBe('__default__');
+    // Rung 3, the direction strictMatch keeps: the input contains a whole known question.
+    expect(resolveFlowKey({ ...config, strictMatch: true }, 'so who are these members?').flowKey).toBe('turn_2');
+    expect(resolveFlowKey(cfg, 'so who are these members?').flowKey).toBe('__default__');
+    expect(resolveFlowKey(cfg, "Don't tell me what's driving the mortgage drop-off?").flowKey).toBe('__default__');
+  });
+
+  it.each(both)('%s: sends keyword-only input to __default__', (_name, cfg) => {
+    // Rung 4: three shared words clear even the strictMatch bar of two.
+    expect(resolveFlowKey(config, 'mortgage drop-off').flowKey).toBe('turn_1');
+    expect(resolveFlowKey({ ...config, strictMatch: true }, 'mortgage drop-off').flowKey).toBe('turn_1');
+    expect(resolveFlowKey(cfg, 'mortgage drop-off').flowKey).toBe('__default__');
+    // Words that only appear in an answer (ai_message) no longer select its turn.
+    expect(resolveFlowKey({ ...config, strictMatch: true }, 'never run the mortgage funnel analysis').flowKey).toBe('turn_1');
+    expect(resolveFlowKey(cfg, 'never run the mortgage funnel analysis').flowKey).toBe('__default__');
+    expect(resolveFlowKey(cfg, 'tell me about member segments').flowKey).toBe('__default__');
+  });
+
+  it.each(both)('%s: a keyword match on a signal is no longer a signal', (_name, cfg) => {
+    expect(resolveFlowKey(config, 'Signal one')).toEqual({ flowKey: 'sig_1', isSignal: true });
+    expect(resolveFlowKey(cfg, 'Signal one')).toEqual({ flowKey: '__default__', isSignal: false });
+  });
+
+  it.each(both)('%s: returns null when the input is not a known label and there is no default', (_name, cfg) => {
+    const noDefault: ChatFlowConfig = { ...cfg, chatFlows: { turn_1: config.chatFlows.turn_1 } };
+    expect(resolveFlowKey({ ...noDefault, exactOnly: false }, 'mortgage drop-off').flowKey).toBe('turn_1');
+    expect(resolveFlowKey(noDefault, 'mortgage drop-off')).toEqual({ flowKey: null, isSignal: false });
+    expect(resolveFlowKey(noDefault, "What's driving the mortgage drop-off?").flowKey).toBe('turn_1');
+  });
+
+  it('still runs the persona parser (rung 2b), and nothing after it', () => {
+    const parsed: ChatFlowConfig = {
+      ...exact,
+      matchUtterance: (t: string) => (/^who are these members$/i.test(t) ? 'turn_2' : /bogus/i.test(t) ? 'no_such_flow' : null),
+    };
+    expect(resolveFlowKey(parsed, 'WHO ARE THESE MEMBERS').flowKey).toBe('turn_2');
+    // The parser returns an unknown key, then null: neither reaches a fuzzy rung.
+    expect(resolveFlowKey(parsed, 'bogus mortgage drop-off').flowKey).toBe('__default__');
+    expect(resolveFlowKey(parsed, 'mortgage drop-off').flowKey).toBe('__default__');
+  });
+
+  it('is absent by default, and false is the same as absent', () => {
+    expect(config).not.toHaveProperty('exactOnly');
+    const probes = [
+      'Who are these members?',
+      'Next signal',
+      "What's driving the mortgage drop-off?",
+      'so who are these members?',
+      'members',
+      'mortgage',
+      'mortgage drop-off',
+      'tell me about member segments',
+      'Signal one',
+      'zxcvbnm qwerty',
+      '',
+    ];
+    for (const base of [config, { ...config, strictMatch: true }] as ChatFlowConfig[]) {
+      for (const p of probes) {
+        expect(resolveFlowKey({ ...base, exactOnly: false }, p), `"${p}"`).toEqual(resolveFlowKey(base, p));
+      }
+    }
+  });
+});

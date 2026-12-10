@@ -42,7 +42,7 @@ export interface CampaignMember {
   lastContact: string;
   status: ContactStatus;
   standingOrder: string;
-  /** In Teresa's 46 top-priority patients this week. */
+  /** In Teresa's 46 top-priority members this week. */
   teresaTop: boolean;
   frontier: boolean;
 }
@@ -52,7 +52,7 @@ export function getCampaignMembers(): CampaignMember[] {
   return rainValue<CampaignMember[]>('records', 'campaignMembers');
 }
 
-/** Teresa's 46 top-priority patients this week. */
+/** Teresa's 46 top-priority members this week (the campaign rows the backend flags `teresaTop`). */
 export const getTeresaWorklist = () => getCampaignMembers().filter((m) => m.teresaTop);
 
 export const getMember = (id: string) => getCampaignMembers().find((m) => m.id === id);
@@ -98,7 +98,7 @@ export interface ReminderRow {
   visit: string;
   language: 'English' | 'Spanish';
   plan: string;
-  status: 'Confirmed (C)' | 'Change requested (R)' | 'No reply yet' | 'Scheduled' | 'Read' | 'Confirmed by patient' | 'Change requested by patient';
+  status: 'Confirmed (C)' | 'Change requested (R)' | 'No reply yet' | 'Scheduled' | 'Read' | 'Confirmed by member' | 'Change requested by member';
   log: Array<{ at: string; dir: 'out' | 'in'; text: string }>;
 }
 

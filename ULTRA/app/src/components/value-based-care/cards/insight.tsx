@@ -1,30 +1,28 @@
 /**
  * Use Case A insight visuals: site comparisons, the low-value measure list
- * and the quality tracker. The CEO's financial visuals (PMPM trend, gap
- * waterfall, segment pyramid, scenario panel) were removed with the CEO
- * persona. Each reads the master numbers (`data/rain/_shared/constants.ts`),
- * so a card, a tile and a sentence can never disagree. Used in answers and
- * on the workbenches alike.
+ * and the quality tracker. v3 removed the CEO's financial visuals (PMPM
+ * trend, gap waterfall, segment pyramid, scenario panel). Each reads the master numbers
+ * (`data/rain/_shared/constants.ts`), so a card, a tile and a sentence can
+ * never disagree. Used in answers and on the workbenches alike.
  */
 import { Bar as RBar, BarChart, CartesianGrid, Cell, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
-import { CONTRACT, LOW_VALUE, LV_MEASURES, MEASURES, SITES, isMet, num, usdK } from '@/data/rain/_shared/constants';
+import { CONTRACT, LOW_VALUE, LV_MEASURES, MEASURES, SITES, isMet, num } from '@/data/rain/_shared/constants';
 import { Meter, ValueBasedCareCard, Pill } from '@/components/value-based-care/shell/valueBasedCareKit';
 import { categoryAxis, useWidth } from '@/components/value-based-care/shell/useWidth';
 
 const AXIS = { stroke: 'var(--color-chart-axis)', fontSize: 11, tickLine: false } as const;
 const chart = (i: number) => `var(--color-chart-${(i % 8) + 1})`;
 
-type SiteMetric = 'imaging' | 'lowValue' | 'social';
+type SiteMetric = 'imaging' | 'social';
 
 const SOCIAL: Record<string, number> = { elko: 44, wells: 31, winnemucca: 35, battleMountain: 29, lovelock: 33, ely: 41, fallon: 42 };
 
 const SITE_METRIC: Record<SiteMetric, { title: string; eyebrow: string; value: (id: string) => number; fmt: (v: number) => string; ref?: { value: number; label: string }; worst: (v: number) => boolean }> = {
   imaging: { eyebrow: 'Low back pain imaging', title: 'Imaging rate by site, share of eligible visits', value: (id) => SITES.find((s) => s.id === id)!.imagingPct, fmt: (v) => `${v}%`, ref: { value: LOW_VALUE.networkRatePct, label: `Network ${LOW_VALUE.networkRatePct}%` }, worst: (v) => v >= 20 },
-  lowValue: { eyebrow: 'Low-value care', title: 'Low-value spend by site, annualized', value: (id) => SITES.find((s) => s.id === id)!.lowValue / 1000, fmt: (v) => `$${v}K`, worst: (v) => v >= 150 },
   social: { eyebrow: 'Social needs', title: 'Members with a social needs screening, by site', value: (id) => SOCIAL[id], fmt: (v) => `${v}%`, ref: { value: 38, label: 'Network 38%' }, worst: (v) => v < 33 },
 };
 
-export function SiteCompare({ metric = 'lowValue', points, onSelect, selected }: { metric?: SiteMetric; points?: string[]; onSelect?: (id: string) => void; selected?: string | null }) {
+export function SiteCompare({ metric = 'imaging', points, onSelect, selected }: { metric?: SiteMetric; points?: string[]; onSelect?: (id: string) => void; selected?: string | null }) {
   const m = SITE_METRIC[metric];
   const data = SITES.map((s) => ({ id: s.id, label: s.name, value: m.value(s.id) }));
   const { ref, width } = useWidth<HTMLDivElement>();
@@ -56,10 +54,10 @@ export function SiteCompare({ metric = 'lowValue', points, onSelect, selected }:
 
 /** The low-value measure library, largest first. */
 export function LvMeasures({ limit = 14, points, onSelect, selected, site }: { limit?: number; points?: string[]; onSelect?: (id: string) => void; selected?: string | null; site?: string }) {
-  const rows = [...LV_MEASURES].sort((a, b) => b.dollars - a.dollars).slice(0, limit);
-  const max = rows[0].dollars;
+  const rows = [...LV_MEASURES].sort((a, b) => b.services - a.services).slice(0, limit);
+  const max = rows[0].services;
   return (
-    <ValueBasedCareCard eyebrow="Low-value care" title={limit < 14 ? `The ${limit} largest low-value measures` : 'The 14-measure library, by annual spend'} points={points} aside={site ? <Pill tone="brand">{site}</Pill> : undefined}>
+    <ValueBasedCareCard eyebrow="Low-value care" title={limit < 14 ? `The ${limit} largest low-value measures` : 'The 14-measure library, by services'} points={points} aside={site ? <Pill tone="brand">{site}</Pill> : undefined}>
       <ul className="divide-y divide-border-subtle">
         {rows.map((r) => {
           const body = (
@@ -67,12 +65,9 @@ export function LvMeasures({ limit = 14, points, onSelect, selected, site }: { l
               <span className="min-w-0 text-[13px] text-text">
                 {r.name} <span className="text-[11px] text-text-subtle">· {r.basis}</span>
               </span>
-              <span className="text-right text-[13px] font-semibold tabular-nums text-text">{usdK(r.dollars)}</span>
-              <span className="col-span-2 flex items-center gap-2">
-                <span className="min-w-0 flex-1">
-                  <Meter className="h-1.5" max={max} spans={[{ from: 0, to: r.dollars, className: 'fill-critical/70' }]} />
-                </span>
-                <span className="w-[86px] text-right text-[11px] text-text-muted">{num(r.services)} services</span>
+              <span className="text-right text-[13px] font-semibold tabular-nums text-text">{num(r.services)}</span>
+              <span className="col-span-2 min-w-0">
+                <Meter className="h-1.5" max={max} spans={[{ from: 0, to: r.services, className: 'fill-critical/70' }]} />
               </span>
             </div>
           );
@@ -89,7 +84,7 @@ export function LvMeasures({ limit = 14, points, onSelect, selected, site }: { l
           );
         })}
       </ul>
-      <p className="mt-2 text-[12px] text-text-muted">All {LOW_VALUE.measures} measures: {num(LOW_VALUE.services)} services, {usdK(LOW_VALUE.annual)} a year (Choosing Wisely and USPSTF based).</p>
+      <p className="mt-2 text-[12px] text-text-muted">All {LOW_VALUE.measures} measures: {num(LOW_VALUE.services)} services (Choosing Wisely and USPSTF based).</p>
     </ValueBasedCareCard>
   );
 }

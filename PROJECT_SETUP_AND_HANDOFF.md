@@ -15,18 +15,21 @@ Cloning this branch is the only "source" step; nothing else needs to be cloned.
 
 ## 1. What "the application" actually is
 
-One `docker compose` project, five containers:
+One `docker compose` project, four long-running containers, plus an optional older UI:
 
 | Service | Built from (in this repo) | Port | What it is |
 | --- | --- | --- | --- |
-| `ultra` | `ULTRA/app` (Dockerfile) | 8191 | ULTRA shell with RAIN wired in as a client — **the primary UI** |
+| `ultra` | `ULTRA/app` (Dockerfile) | 8191 | ULTRA shell with RAIN wired in as a client — **the primary UI**. RAIN shows the care-management story (CMO hand-off from the CEO, CHW care management, Dr. Ruiz's care plan) and reads every value from `backend` |
 | `backend` | repo root (`deploy/backend/Dockerfile`) | 8000 | `rain-api` — one FastAPI service serving all of RAIN's data, chat, and the legacy `/api/v2` insights router |
-| `frontend` | `frontend/rain-app` (Dockerfile) | 8181 | An older, standalone RAIN UI (v0.4), still running alongside `ultra` |
+| `frontend` | `frontend/rain-app` (Dockerfile) | 8181 | An older, standalone RAIN UI (v0.4, the story from before the leadership feedback). **Not started by default**: `docker compose --profile legacy up -d frontend` |
 | `postgres` | `postgres:17` image | 55433 | RAIN's synthetic + public data (database `rain_v4`, plus `rain`/`rain_v3`) |
 | `neo4j` | `neo4j:5` image | 17474 (http), 17687 (bolt) | RAIN's knowledge graph (KAG) |
 
-A sixth entry, `neo4j-seed`, is a **one-shot** container (it runs once per `docker compose up` and
-exits) that populates Neo4j; it is not a long-running service.
+Two more entries are **one-shot** containers (each runs once per `docker compose up` and exits):
+`db-apply`, which brings `rain_v4` to what the Ultra care-management UI needs (care plan tables,
+medicine dose columns, UI templates, the app role's access to the write-back undo log; idempotent,
+`deploy/scripts/apply_ultra_v2.py`), and `neo4j-seed`, which populates Neo4j. Neither is a
+long-running service.
 
 There is a second, entirely separate piece of software living in the same repository: an
 **agentic build-time platform** (`insights/`, `skills/`, `agents/`, `knowledge-gathering/`) used to
@@ -137,14 +140,16 @@ That one `docker compose up -d --build` is the whole startup sequence. In order,
    `rain_v4` and all seed data. Its healthcheck (`pg_isready`) only reports healthy once this has
    finished.
 2. `neo4j` starts and reports healthy once it accepts Cypher queries.
-3. `neo4j-seed` runs once, after both of the above are healthy. It checks whether Neo4j already
+3. `db-apply` runs once Postgres is healthy and applies the care-management additions to `rain_v4`
+   (it changes nothing on a database that already has them). `neo4j-seed` then runs once, after
+   Postgres, Neo4j and `db-apply` are done. It checks whether Neo4j already
    holds a release; if not (a fresh volume), it runs `scripts/e2e/kag_v4_refresh.py` against the
    now-loaded `rain_v4` database and publishes the KAG, then exits 0. **No manual KAG step is
    needed on a fresh setup.**
 4. `backend` starts once Postgres and Neo4j are healthy, composes its own `rain-api/.env` from the
    mounted secrets plus docker-network overrides (`deploy/backend/entrypoint.sh`), and starts
    `rain-api/main.py` under `uvicorn`.
-5. `frontend` and `ultra` start once `backend` is up, each serving their own nginx-built bundle.
+5. `ultra` starts once `backend` is up, serving its own nginx-built bundle.
 
 ### Validate
 
@@ -152,7 +157,7 @@ That one `docker compose up -d --build` is the whole startup sequence. In order,
 curl http://localhost:8000/health                                   # backend      -> 200
 curl http://localhost:8191/                                         # ultra        -> 200
 curl "http://localhost:8191/api/v4/ui2/data?clientId=rain"           # RAIN data through ultra -> 200
-curl http://localhost:8181/                                         # legacy frontend -> 200
+curl http://localhost:8181/                                         # legacy frontend -> 200 (only with --profile legacy)
 curl http://localhost:17474/                                        # neo4j http   -> 200
 docker exec $(docker compose ps -q postgres) pg_isready -U postgres -d rain
 ```

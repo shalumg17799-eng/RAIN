@@ -1,8 +1,8 @@
 /**
- * Persona: Linda Garcia, rural patient (spec v2.1, Use Case C: Rural Patient
+ * Persona: Linda Garcia, rural member (spec v2.1, Use Case C: Rural Member
  * Access and Remote Monitoring). Last in the persona switcher.
  *
- * Her experience is not the operator shell: it is Ask AI for patients in her
+ * Her experience is not the operator shell: it is Ask AI for members in her
  * phone's web browser, at `/patient` (outside the app shell: no navigation, no
  * workbenches, no capability tags). Picking her in the switcher lands here for
  * a moment and `OpenPatientView` takes her straight to that page, the way the
@@ -19,7 +19,7 @@ import OpenPatientView from '@/components/value-based-care/patient/OpenPatientVi
 
 const UI_COPY = personaUi('patient') as ReturnType<typeof personaUi> & { dataSourceIds?: string[] };
 
-/** The sources behind her four steps (spec "Guided patient flow", Data rows). */
+/** The sources behind her four steps (spec "Guided member flow", Data rows). */
 const SOURCE_IDS = UI_COPY.dataSourceIds ?? [];
 
 /** The one chip an API client (or a presenter who came back here) gets: her week, from her contract. */

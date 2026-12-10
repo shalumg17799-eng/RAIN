@@ -7,10 +7,10 @@ import type { PatientDataAnswer, PatientQuery } from '@/data/rain/_shared/patien
 import { askPatientData, namesPatientQuery, patientQueries } from '@/data/rain/_shared/patientQueries';
 import type { LindaState, LindaTurn } from '@/components/value-based-care/shell/store';
 import { lindaAsk, lindaAskData, lindaShareReading, setLindaLang, setLindaWeekly } from '@/components/value-based-care/shell/store';
-import { ReadingForm, ReadingResult, ReadingTrend, RefillCard, VisitOptions, VisitSummary, WeekCards } from './patientCards';
+import { ReadingForm, ReadingResult, ReadingTrend, RefillCard, VisitOptions, CarePlanCard, MedsCard, WeekCards } from './patientCards';
 
 /**
- * Ask AI for patients (spec v2.1 "Patient experience"): Linda's conversation
+ * Ask AI for members (spec v2.1 "Member experience"): Linda's conversation
  * in her phone's browser. Clinic brand first, the product and Radiant in small
  * type, a language switch in the header that rewrites the whole page at once
  * (history, chips and cards are stored by step, not as text), large type, no
@@ -24,8 +24,9 @@ import { ReadingForm, ReadingResult, ReadingTrend, RefillCard, VisitOptions, Vis
 function aiText(turn: LindaTurn, lang: Lang): string {
   if (turn.data) return turn.data.text;
   const s = PATIENT.steps[turn.step!];
-  if (turn.step === 'pt_bp_result' && turn.reading) return readingReply(turn.reading, lang);
+  if (turn.step === 'pt_bp_result' && turn.reading) return readingReply(turn.reading, lang, !!turn.after);
   if (turn.mobile && s.aiMobile) return s.aiMobile[lang];
+  if (turn.followUp && s.aiFollowUp) return s.aiFollowUp[lang];
   return (turn.after && s.aiAfter ? s.aiAfter : s.ai)[lang];
 }
 
@@ -62,7 +63,7 @@ function DataAnswer({ answer, lang }: { answer: PatientDataAnswer; lang: Lang })
 }
 
 /** Her readings as they were at that turn, so later readings never rewrite an earlier card. */
-const asOf = (turn: LindaTurn, lang: Lang) => readingPoints({ homeReading: turn.reading ?? null, afterVisit: !!turn.after }, lang);
+const asOf = (turn: LindaTurn, lang: Lang) => readingPoints({ homeReading: turn.reading ?? null, afterVisit: !!turn.after, followUp: !!turn.followUp }, lang);
 
 export default function PatientChat({ linda }: { linda: LindaState }) {
   const { lang, thread } = linda;
@@ -138,7 +139,9 @@ export default function PatientChat({ linda }: { linda: LindaState }) {
       case 'options':
         return <VisitOptions lang={lang} chosen={linda.visit} active={latest && !linda.visit} onConfirm={ask} />;
       case 'summary':
-        return <VisitSummary lang={lang} weekly={linda.weekly} onWeekly={setLindaWeekly} />;
+        return <CarePlanCard lang={lang} weekly={linda.weekly} onWeekly={setLindaWeekly} />;
+      case 'meds':
+        return <MedsCard lang={lang} changed={!!turn.after} />;
       case 'refill':
         return <RefillCard lang={lang} mailed={linda.refillMailed} />;
       case 'readings':
@@ -179,7 +182,7 @@ export default function PatientChat({ linda }: { linda: LindaState }) {
             if (turn.who === 'divider')
               return (
                 <li key={turn.id} ref={turn.id === anchorId ? newest : undefined} className="flex justify-center">
-                  <span className="rounded-full bg-surface-2 px-3 py-1 text-[13px] font-semibold text-text-muted">{UI.afterDivider[lang]}</span>
+                  <span className="rounded-full bg-surface-2 px-3 py-1 text-[13px] font-semibold text-text-muted">{(turn.followUp ? UI.followUpDivider : UI.afterDivider)[lang]}</span>
                 </li>
               );
             if (turn.who === 'me')

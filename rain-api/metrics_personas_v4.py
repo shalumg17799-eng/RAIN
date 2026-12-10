@@ -14,7 +14,7 @@ templates (seed/rain_v4_ui_templates.json, contract and persona linda) always re
 """
 from __future__ import annotations
 
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 
 from metrics_v4 import CONFIG, DAY, ES_DAY, ES_MON, MON, MONTH, ROUTE, age_on, bp_text, col, hm, one, rnd, rows, table
 
@@ -230,7 +230,130 @@ def _patients(ctx, cur, calc):
     C.setdefault("SCOPES", {})["linda"] = {"self": True, "memberId": L["memberId"], "label": "Your own record only"}
 
 
+# ─── Version 2 (care management): the member's care plan ──────────────────────────────────────────────────────
+# The plan is a stored DEFINITION (synthetic.care_plan, synthetic.care_plan_reading and the member's prescription in
+# synthetic.medication, loaded by deploy/scripts/apply_ultra_v2.py). What has HAPPENED (the visit, the dose change,
+# the check-in, the follow-up readings, the gap closing) is written only by the flow (flow_v4) and read back here.
+GOAL_SYS, GOAL_DIA = 140, 90      # CMS165: a reading under 140/90 is controlled (flow_v4 closes the gap on the same rule)
+
+
+def _day(v) -> date:
+    return date.fromisoformat(v[:10]) if isinstance(v, str) else (v.date() if isinstance(v, datetime) else v)
+
+
+def _n(v):
+    """A stored numeric as a JSON number (25, not Decimal('25'))."""
+    f = float(v)
+    return int(f) if f.is_integer() else f
+
+
+def _es_on(d: date) -> str:
+    return f"el {ES_DAY[d.weekday()]} {d.day} de {ES_MON[d.month]}"
+
+
+def under_goal(sys_, dia) -> bool:
+    return float(sys_) < GOAL_SYS and float(dia) < GOAL_DIA
+
+
+def care_view(plan: dict, med: dict, readings: list[dict], provider_name: str, provider: dict, facts: dict | None = None) -> dict:
+    """The Version 2 care-plan constants from the stored definition rows. Pure: no database.
+
+    plan / med / readings / provider are rows (column name -> value) of synthetic.care_plan, the prescription the plan
+    changes (synthetic.medication), synthetic.care_plan_reading and synthetic.provider. `facts` is what the flow has
+    written so far (see _care_plan); with none given, nothing has happened yet.
+    """
+    facts = facts or {}
+    rs = sorted(readings, key=lambda r: r["seq"])
+
+    def label(r):
+        d = _day(r["reading_date"])
+        return {"en": f"{MON[d.month]} {d.day}", "es": f"{d.day} {ES_MON[d.month].rstrip('.')}"}
+
+    def reading(r):
+        return {"label": label(r), "sys": _n(r["systolic"]), "dia": _n(r["diastolic"])}
+    lab, check = _day(plan["lab_date"]), _day(plan["checkin_date"])
+    closing = next((r for r in rs if under_goal(r["systolic"], r["diastolic"])), rs[-1])
+    closed = _day(closing["reading_date"])
+    at_checkin = next((r for r in rs if _day(r["reading_date"]) == check), None)
+    before = {"mg": _n(med["dose_mg"]), "when": {"en": med["schedule"], "es": med["schedule_es"]}}
+    after = {"mg": _n(plan["new_dose_mg"]), "when": {"en": plan["new_schedule"], "es": plan["new_schedule_es"]}}
+    active = plan.get("status") == "active"
+    last = provider["last_name"]
+    return {
+        "CARE_PLAN": {
+            "drug": med["drug_name"],
+            "before": {**before, "missed": {"en": plan["adherence_note"], "es": plan["adherence_note_es"]}},
+            "after": after,
+            "dailyReadingDays": _n(plan["daily_reading_days"]),
+            "salt": {"en": plan["advice"], "es": plan["advice_es"]},
+            "lab": {"day": DAY[lab.weekday()], "date": f"{MON[lab.month]} {lab.day}", "where": plan["lab_where"],
+                    "es": f"{_es_on(lab)} {plan['lab_where_es']}"},
+            "checkIn": {"day": DAY[check.weekday()], "date": f"{MON[check.month]} {check.day}", "es": _es_on(check)},
+            "followUp": [reading(r) for r in rs],
+            "closedOn": {"en": f"{DAY[closed.weekday()]}, {MON[closed.month]} {closed.day}",
+                         "es": f"{ES_DAY[closed.weekday()]} {closed.day} de {ES_MON[closed.month]}"},
+        },
+        "FOLLOW_UP_READING": reading(closing),
+        "CLINICIAN": {"providerId": provider["provider_id"], "first": provider["first_name"], "last": last, "name": provider_name,
+                      "short": f"Dr. {last}" if provider_name.startswith("Dr. ") else provider_name},
+        # Not in the UI export: what the write-backs have recorded, and the plan values a template needs on their own.
+        "CARE_PLAN_STATE": {
+            "carePlanId": plan["care_plan_id"], "memberId": plan["patient_id"], "status": plan.get("status") or "draft",
+            "visitDone": active, "visitOn": facts.get("visitOn"), "previsitSent": bool(facts.get("previsitSent")),
+            "checkInLogged": bool(facts.get("checkInLogged")),
+            "readingsPlanned": len(rs), "readingsRecorded": sum(1 for r in rs if r.get("recorded_reading_id")),
+            "gapClosed": bool(facts.get("gapClosed")),
+            "medicine": facts.get("medicine") or {"drug": med["drug_name"], **before},
+            "checkIn": ({"sys": _n(at_checkin["systolic"]), "dia": _n(at_checkin["diastolic"])} if at_checkin else None),
+            "lab": {"dateEs": _es_on(lab), "whereEs": plan["lab_where_es"]},
+        },
+    }
+
+
+def _care_plan(cur, calc) -> dict | None:
+    """The care plan of the patient persona with what the flow has recorded, or None when no plan is stored."""
+    if not one(cur, "SELECT to_regclass('synthetic.care_plan') IS NOT NULL"):
+        return None
+    pid = CONFIG["linda"]
+    plans = rows(cur, "SELECT * FROM synthetic.care_plan WHERE patient_id = %(p)s ORDER BY care_plan_id LIMIT 1", {"p": pid})
+    if not plans:
+        return None
+    plan = plans[0]
+    med = rows(cur, "SELECT * FROM synthetic.medication WHERE medication_id = %(m)s", {"m": plan["medication_id"]})[0]
+    readings = rows(cur, "SELECT * FROM synthetic.care_plan_reading WHERE care_plan_id = %(c)s ORDER BY seq", {"c": plan["care_plan_id"]})
+    provider = rows(cur, "SELECT * FROM synthetic.provider WHERE provider_id = %(v)s", {"v": plan["provider_id"]})[0]
+    now = rows(cur, """SELECT drug_name, dose_mg, schedule, schedule_es FROM synthetic.medication
+                       WHERE patient_id = %(p)s AND drug_name = %(d)s AND end_date IS NULL AND dose_mg IS NOT NULL
+                       ORDER BY start_date DESC NULLS LAST, medication_id DESC LIMIT 1""", {"p": pid, "d": med["drug_name"]})
+    task = rows(cur, """SELECT status FROM synthetic.outreach_task WHERE patient_id = %(p)s AND task_type = 'care_plan_checkin'
+                        ORDER BY created_at DESC, task_id DESC LIMIT 1""", {"p": pid})
+    at = plan.get("activated_at")
+    facts = {
+        "visitOn": f"{DAY[at.weekday()]}, {MON[at.month]} {at.day}" if at else None,
+        "previsitSent": one(cur, "SELECT count(*) FROM synthetic.handoff WHERE handoff_id = %(h)s", {"h": f"HO-PREVISIT-{pid}"}),
+        "checkInLogged": bool(task) and task[0]["status"] == "closed",
+        "gapClosed": not one(cur, """SELECT count(*) FROM synthetic.care_gap WHERE patient_id = %(p)s AND measure_code = %(m)s
+                                     AND status = 'open'""", {"p": pid, "m": plan["measure_code"]}),
+        "medicine": ({"drug": now[0]["drug_name"], "mg": _n(now[0]["dose_mg"]),
+                      "when": {"en": now[0]["schedule"], "es": now[0]["schedule_es"]}} if now else None),
+    }
+    return care_view(plan, med, readings, calc.prov_name(plan["provider_id"]), provider, facts)
+
+
 def extend(ctx: dict, cur, calc) -> dict:
     """Add the patient persona's computed values to the context (in place) and return it."""
     _patients(ctx, cur, calc)
+    # Version 2 reads its care-plan values from ctx["ultra_v2"] (ui2_v4); /api/v4/ui does not serve this key. A failure
+    # here must never break the v0.4 context, so it runs inside a savepoint and is reported instead.
+    in_tx = not getattr(cur.connection, "autocommit", False)      # a savepoint needs a transaction
+    if in_tx:
+        cur.execute("SAVEPOINT ultra_v2")
+    try:
+        ctx["ultra_v2"] = _care_plan(cur, calc)
+        if in_tx:
+            cur.execute("RELEASE SAVEPOINT ultra_v2")
+    except Exception as exc:  # noqa: BLE001
+        if in_tx:
+            cur.execute("ROLLBACK TO SAVEPOINT ultra_v2")
+        ctx["ultra_v2"] = {"error": f"{type(exc).__name__}: {str(exc).strip().splitlines()[0] if str(exc).strip() else ''}"}
     return ctx

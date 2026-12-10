@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { LOCUMS, LOW_VALUE, LV_MEASURES, SITES, num, usdK } from '@/data/rain/_shared/constants';
+import { LOCUMS, LOW_VALUE, LV_MEASURES, SITES, num } from '@/data/rain/_shared/constants';
 import type { Access } from '@/data/rain/_shared/contract';
 import { WORKBENCHES } from '@/data/rain/_shared/contract';
 import WorkbenchLayout from '@/components/value-based-care/shell/WorkbenchLayout';
@@ -9,9 +9,9 @@ import { AnnotatedTrend } from '@/components/value-based-care/cards/quality';
 import { usePaneContext } from './useWorkbench';
 
 /**
- * Low-Value Care (P2, representative): the 14-measure library, spend by
- * measure, site and ordering provider, and the trend with the April
- * annotation. Scores claims as necessary, likely wasteful or wasteful; only
+ * Low-Value Care (P2, representative): the 14-measure library by services,
+ * the imaging rate by site and ordering provider, and the trend with the April
+ * annotation. v3 shows care quality only: no spend figures. Scores claims as necessary, likely wasteful or wasteful; only
  * the last two count.
  */
 export default function LowValueCare({ access, filter }: { access: Access; filter: string | null }) {
@@ -23,16 +23,16 @@ export default function LowValueCare({ access, filter }: { access: Access; filte
       ? { label: m.name, chips: ['Explain this low-value measure'], kind: 'lvMeasure', id: m.id }
       : site
         ? { label: `${SITES.find((s) => s.id === site)?.name}: low-value care`, chips: ['Explain this site', 'Draft a note to this provider'], kind: 'site', id: site }
-        : { label: `Low-value care: ${usdK(LOW_VALUE.annual)} a year`, chips: ['Explain this low-value measure'] },
+        : { label: `Low-value care: ${num(LOW_VALUE.services)} services`, chips: ['Explain this low-value measure'] },
   );
   return (
     <WorkbenchLayout meta={WORKBENCHES.lowValueCare} access={access}>
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         {[
           { label: 'Low-value services', value: num(LOW_VALUE.services) },
-          { label: 'Annualized spend', value: usdK(LOW_VALUE.annual) },
           { label: 'Measures', value: String(LOW_VALUE.measures) },
-          { label: 'Largest item', value: usdK(LOW_VALUE.lbpImaging) },
+          { label: 'Winnemucca imaging', value: `${LOW_VALUE.winnemuccaRatePct}%` },
+          { label: 'Network imaging', value: `${LOW_VALUE.networkRatePct}%` },
         ].map((t) => (
           <div key={t.label} className="rounded-xl border border-border bg-surface px-3 py-2">
             <p className="text-[11px] font-semibold text-text-muted">{t.label}</p>
@@ -43,7 +43,7 @@ export default function LowValueCare({ access, filter }: { access: Access; filte
       <div className="grid gap-4 @4xl:grid-cols-2">
         <LvMeasures selected={measure} onSelect={(id) => { setMeasure(id); }} />
         <div className="space-y-4">
-          <SiteCompare metric="lowValue" selected={site} onSelect={(id) => { setSite(id); setMeasure(null); }} />
+          <SiteCompare metric="imaging" selected={site} onSelect={(id) => { setSite(id); setMeasure(null); }} />
           <AnnotatedTrend />
         </div>
       </div>

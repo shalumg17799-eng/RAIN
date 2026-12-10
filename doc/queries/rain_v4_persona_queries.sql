@@ -31,16 +31,32 @@
 -- @persona rain_cmo
 -- @data synthetic
 -- @question How close are we to each quality target? Performance gap per measure.
-SELECT qm.measure_code, qm.measure_name, qm.gate_flag, qm.target_rate,
-       round(avg(CASE WHEN r.numerator_flag THEN 1.0 ELSE 0.0 END) FILTER (WHERE r.denominator_flag), 3) AS rate,
-       round(avg(CASE WHEN r.numerator_flag THEN 1.0 ELSE 0.0 END) FILTER (WHERE r.denominator_flag)
-             - qm.target_rate::numeric, 3)                                                                AS gap_to_target,
-       count(*) FILTER (WHERE r.denominator_flag)                                                         AS patients_in_denominator
-FROM synthetic.quality_measure qm
-JOIN synthetic.quality_measure_result r ON r.measure_code = qm.measure_code
-GROUP BY qm.measure_code, qm.measure_name, qm.gate_flag, qm.target_rate
-HAVING count(*) FILTER (WHERE r.denominator_flag) > 0
-ORDER BY qm.gate_flag DESC, patients_in_denominator DESC
+-- Our network's members, this measurement year (the year of the latest data refresh), as the screens compute it.
+-- rate and target_rate are percents, rate in whole percent as the screens show it. gap_to_target is in percentage
+-- points: negative = short of the target (for a lower-is-better measure, above it).
+WITH res AS (
+    SELECT r.measure_code,
+           count(*) FILTER (WHERE r.denominator_flag)                      AS denominator,
+           count(*) FILTER (WHERE r.denominator_flag AND r.numerator_flag) AS numerator
+    FROM synthetic.quality_measure_result r
+    JOIN synthetic.patient p ON p.patient_id = r.patient_id
+    WHERE p.network_id = 'sbch'
+      AND r.period_year = (SELECT extract(year FROM max(last_refreshed))::int FROM synthetic.data_source)
+    GROUP BY r.measure_code
+), rated AS (
+    SELECT qm.measure_code, qm.measure_name, qm.gate_flag, qm.target_rate, qm.lower_is_better,
+           round(100.0 * res.numerator / res.denominator) AS rate, res.numerator, res.denominator
+    FROM synthetic.quality_measure qm
+    JOIN res ON res.measure_code = qm.measure_code
+    WHERE res.denominator > 0
+)
+SELECT measure_code, measure_name, gate_flag, target_rate, lower_is_better, rate,
+       CASE WHEN lower_is_better THEN target_rate - rate ELSE rate - target_rate END   AS gap_to_target,
+       CASE WHEN lower_is_better THEN rate <= target_rate ELSE rate >= target_rate END AS target_met,
+       numerator   AS patients_in_numerator,
+       denominator AS patients_in_denominator
+FROM rated
+ORDER BY gate_flag DESC, gap_to_target, measure_code
 LIMIT 15;
 
 -- @id CMO-S2
@@ -76,15 +92,33 @@ LIMIT 20;
 -- @id CMO-S4
 -- @persona rain_cmo
 -- @data synthetic
--- @question Which providers order the most low-value services (the Winnemucca imaging question), and are they locums?
-SELECT pr.provider_id, pr.first_name || ' ' || pr.last_name AS provider, pr.locum_flag, cs.site_name,
+-- @question Which providers in our network order the most low-value imaging for low back pain (the Winnemucca imaging question), and are they locums?
+-- Low back pain imaging (measure LV01) on our network's members' claims, findings classed "necessary" left out,
+-- over the 12 months to the claims-through quarter end (the latest refresh less the claims lag), as the screens
+-- compute low-value care.
+WITH thru AS (
+    SELECT (date_trunc('quarter', max(ds.last_refreshed)
+              - make_interval(days => (SELECT lag_days FROM synthetic.data_source WHERE data_source_id = 'SYN-claim')))
+            + interval '3 months' - interval '1 day')::date AS period_end
+    FROM synthetic.data_source ds
+)
+SELECT pr.provider_id, pr.first_name || ' ' || pr.last_name AS provider, pr.locum_flag, cs.site_name, m.measure_name,
        count(lf.finding_id)                      AS low_value_findings,
        round(sum(lf.allowed_amount)::numeric, 2) AS low_value_allowed
 FROM synthetic.low_value_finding lf
+JOIN synthetic.low_value_measure m ON m.measure_id = lf.measure_id
+JOIN synthetic.claim_line cl       ON cl.claim_line_id = lf.claim_line_id
+JOIN synthetic.claim c             ON c.claim_id = cl.claim_id
+JOIN synthetic.patient p           ON p.patient_id = c.patient_id
 JOIN synthetic.provider pr         ON pr.provider_id = lf.ordering_provider_id
 LEFT JOIN synthetic.clinic_site cs ON cs.clinic_site_id = lf.clinic_site_id
-GROUP BY pr.provider_id, provider, pr.locum_flag, cs.site_name
-ORDER BY low_value_findings DESC, low_value_allowed DESC NULLS LAST
+CROSS JOIN thru
+WHERE p.network_id = 'sbch'
+  AND lf.measure_id = 'LV01'
+  AND lf.classification <> 'necessary'
+  AND lf.service_date > thru.period_end - interval '12 months' AND lf.service_date <= thru.period_end
+GROUP BY pr.provider_id, provider, pr.locum_flag, cs.site_name, m.measure_name
+ORDER BY low_value_findings DESC, low_value_allowed DESC NULLS LAST, pr.provider_id
 LIMIT 10;
 
 -- @id CMO-S5
@@ -256,14 +290,17 @@ ORDER BY failed_matching DESC, src;
 -- @id CIO-S5
 -- @persona rain_cio
 -- @data synthetic
--- @question Social needs coverage: how many attributed members have at least one SDOH screening?
+-- @question Social needs coverage: how many attributed members in our network have at least one SDOH screening?
+-- Our network's members only: the attribution table also holds the members of the other networks in the program.
 SELECT count(DISTINCT am.patient_id)                                           AS attributed_members,
        count(DISTINCT am.patient_id) FILTER (WHERE s.patient_id IS NOT NULL)   AS screened,
        count(DISTINCT am.patient_id) FILTER (WHERE s.patient_id IS NULL)       AS missing_screening,
        round(100.0 * count(DISTINCT am.patient_id) FILTER (WHERE s.patient_id IS NOT NULL)
              / NULLIF(count(DISTINCT am.patient_id), 0), 1)                     AS coverage_pct
 FROM synthetic.attributed_member am
-LEFT JOIN synthetic.sdoh_screening s ON s.patient_id = am.patient_id;
+JOIN synthetic.patient p             ON p.patient_id = am.patient_id
+LEFT JOIN synthetic.sdoh_screening s ON s.patient_id = am.patient_id
+WHERE p.network_id = 'sbch';
 
 -- @id CIO-P1
 -- @persona rain_cio
@@ -627,15 +664,18 @@ ORDER BY pr.city, providers DESC;
 -- @persona rain_access
 -- @data synthetic
 -- @question What slots are open? Open slots by site, in-person vs telehealth.
+-- Upcoming slots only: after the day of the latest data refresh, which is "today" on the screens.
+-- slot.status is 'open' or 'booked'.
 SELECT cs.clinic_site_id, cs.site_name, sl.telehealth_flag,
-       count(*)                                         AS slots,
-       count(*) FILTER (WHERE sl.status IN ('active', 'pending')) AS open_slots,
-       min(sl.slot_start::timestamp)                    AS first_slot
+       count(*)                                                        AS upcoming_slots,
+       count(*) FILTER (WHERE sl.status = 'open')                      AS open_slots,
+       min(sl.slot_start::timestamp) FILTER (WHERE sl.status = 'open') AS first_open_slot
 FROM synthetic.slot sl
 JOIN synthetic.schedule sc    ON sc.schedule_id = sl.schedule_id
 JOIN synthetic.clinic_site cs ON cs.clinic_site_id = sc.clinic_site_id
+WHERE sl.slot_start::date > (SELECT max(last_refreshed)::date FROM synthetic.data_source)
 GROUP BY cs.clinic_site_id, cs.site_name, sl.telehealth_flag
-ORDER BY open_slots DESC, slots DESC
+ORDER BY open_slots DESC, first_open_slot NULLS LAST, cs.site_name, sl.telehealth_flag
 LIMIT 20;
 
 -- @id ACCESS-S2

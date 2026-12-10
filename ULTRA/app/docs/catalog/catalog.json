@@ -22690,7 +22690,7 @@
         "points": [
           "144 in person, 268 telehealth with a home cuff (37 need a cuff shipped).",
           "Standing orders and a Winnemucca feedback note are ready for review.",
-          "Approving sends the list to the care team's Worklist."
+          "Approving sends the campaign and the rising-risk list to the care team's Worklist."
         ]
       },
       "exampleFrom": {
@@ -22972,7 +22972,8 @@
       },
       "example": {
         "ids": [
-          "bp412"
+          "bp412",
+          "outreach300"
         ]
       },
       "exampleFrom": {

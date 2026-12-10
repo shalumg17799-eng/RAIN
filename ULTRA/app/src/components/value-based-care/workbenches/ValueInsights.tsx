@@ -8,8 +8,8 @@ import { usePaneContext } from './useWorkbench';
 
 /**
  * Value Insights at state scope: the state lead's aggregated, de-identified
- * view by county. The provider-scope view (PMPM, the gap waterfall, segments),
- * which only the CEO persona used, was removed with the CEO persona.
+ * view by county. v3 removed the provider-scope view (PMPM, the gap waterfall,
+ * segments), which only the CEO persona used.
  */
 export default function ValueInsights({ access }: { access: Access }) {
   usePaneContext({ label: `State scope: ${STATE.networks} networks, ${num(STATE.members)} members`, chips: [] });
@@ -29,7 +29,7 @@ export default function ValueInsights({ access }: { access: Access }) {
           ]}
         />
         <p className="mt-2 text-[12px] text-text-muted">
-          Avoidable ED {STATE.edPer1000} per 1,000 and {usdM(STATE.lowValue)} in low-value care across the four networks. No identified patient data at state scope.
+          Avoidable ED {STATE.edPer1000} per 1,000 and {usdM(STATE.lowValue)} in low-value care across the four networks. No identified member data at state scope.
         </p>
       </ValueBasedCareCard>
       <CountyMap mode="ed" />

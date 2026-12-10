@@ -7,7 +7,7 @@
  */
 import type { ChatFlowConfig } from '@core/types';
 import type { RainContract } from '@/data/rain/_shared/contract';
-import { requestLaunch, runAction } from '@/components/value-based-care/shell/store';
+import { getRainState, requestLaunch, runAction } from '@/components/value-based-care/shell/store';
 
 /** Typed questions match with or without punctuation, in any case. */
 export const loose = (t: string) => t.toLowerCase().replace(/[?.!,':]/g, '').replace(/\s+/g, ' ').trim();
@@ -70,10 +70,20 @@ export function buildFlows(contract: RainContract, useCase: 'A' | 'B'): RainFlow
     askTurnSequence,
     signalSequence: [],
     strictMatch: true,
+    // A step's action runs when the step is entered (onFlowEnter below) and can
+    // write to the backend, so typed text reaches a step only as one of its
+    // `asks` labels (any case, with or without the punctuation `loose` strips).
+    // Everything else gets `__default__`; no substring or keyword match.
+    exactOnly: true,
     // The greeting lands at once, so the longer opening list (briefing chips
     // plus suggested questions) never shows as a row of buttons before it.
     instantGreeting: true,
     matchUtterance: (input: string) => byLoose.get(loose(input)) ?? null,
+    // A step that only makes sense after the member's visit answers with its stand-in until then.
+    resolveFlowKey: (flowKey: string) => {
+      const wait = contract.steps[flowKey]?.untilVisit;
+      return wait && !getRainState().linda.afterVisit ? wait : flowKey;
+    },
     onFlowEnter: (flowKey) => {
       const s = contract.steps[flowKey];
       if (!s) return;

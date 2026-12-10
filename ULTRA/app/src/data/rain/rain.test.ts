@@ -8,7 +8,8 @@
  *   2. Figures: every identity the spec's numbers rest on, and every record
  *      set against its headline; JSON tiles quote the master numbers.
  *   3. Flows: every chip routes, the golden path walks, Use Case A carries
- *      capability tags, Use Case B carries none.
+ *      capability tags, Use Case B carries none; typed text reaches a step
+ *      only as one of its own labels, so an action never runs on a near miss.
  *   4. Spec wording and text rules: verbatim lines present, no em dash, no
  *      internal names, no real plan or partner names.
  *   5. Closed loop: hand-offs, bookings and Linda's reading move the store.
@@ -17,6 +18,7 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { beforeEach, describe, expect, it } from 'vitest';
 import type { PersonaManifest } from '@core/types';
+import { resolveFlowKey } from '@core/engine/chatFlowEngine';
 import { rainClient } from '@/markets/sled/clients/rain/client.manifest';
 import cmoM from '@/markets/sled/clients/rain/personas/cmo/manifest';
 import cioM from '@/markets/sled/clients/rain/personas/cio/manifest';
@@ -24,7 +26,7 @@ import stateM from '@/markets/sled/clients/rain/personas/state/manifest';
 import chwM from '@/markets/sled/clients/rain/personas/chw/manifest';
 import accessM from '@/markets/sled/clients/rain/personas/access/manifest';
 import { rainAnswers } from '@/markets/sled/clients/rain/answers';
-import { getRainState, resetRainState, approve, book, recordLindaReading, runAction, requestLaunch, sign, isReleased } from '@/components/value-based-care/shell/store';
+import { getRainState, resetRainState, approve, book, lindaAfterVisit, recordLindaReading, runAction, requestLaunch, sign, isReleased } from '@/components/value-based-care/shell/store';
 import * as C from './_shared/constants';
 import { CONTRACT_KEYS, WORKBENCHES } from './_shared/contract';
 import type { RainContract } from './_shared/contract';
@@ -95,15 +97,12 @@ describe('RAIN data contract', () => {
 
 describe('RAIN figures reconcile', () => {
   it('ties the contract checkpoint together', () => {
-    expect(C.GAP_TOTAL).toBe(C.CONTRACT.actualPmpm - C.CONTRACT.expectedPmpm);
     expect(Math.round(((C.CONTRACT.actualPmpm - C.CONTRACT.expectedPmpm) / C.CONTRACT.expectedPmpm) * 1000) / 10).toBe(C.CONTRACT.abovePct);
     expect(Math.round((26 * C.CONTRACT.members * 12) / 100_000) / 10).toBe(2.9);
     expect(sum(C.SEGMENTS.map((s) => s.members))).toBe(C.CONTRACT.members);
     expect(Math.round((236 / 9400) * 1000) / 10).toBe(2.5);
     expect(Math.round((1180 / 9400) * 1000) / 10).toBe(12.6);
     expect(sum(C.SEGMENTS.map((s) => s.spendPct))).toBe(100);
-    expect(Math.round((C.CODING.members / C.CODING.ofHighNeed) * 100)).toBe(C.CODING.sharePct);
-    expect(Math.round(((C.CONTRACT.actualPmpm - C.CODING.correctedBenchmark) / C.CODING.correctedBenchmark) * 1000) / 10).toBe(C.CODING.gapAfterPct);
     expect(C.MEASURES.filter(C.isMet).length).toBe(C.CONTRACT.gateMet);
     expect(C.MEASURES.find((m) => m.id === 'CMS165')!.target - C.MEASURES.find((m) => m.id === 'CMS165')!.current).toBe(C.BP.shortPts);
     expect(C.BP.inPerson + C.BP.telehealth).toBe(C.BP.nearControl);
@@ -115,7 +114,6 @@ describe('RAIN figures reconcile', () => {
     expect(Math.round(sum(C.SITES.map((s) => s.pmpm * s.members)) / C.CONTRACT.members)).toBe(C.CONTRACT.actualPmpm);
     expect(Math.round(sum(C.SITES.map((s) => s.imagingPct * s.members)) / C.CONTRACT.members)).toBe(C.LOW_VALUE.networkRatePct);
     expect(sum(C.SITES.map((s) => s.lowValue))).toBe(C.LOW_VALUE.annual);
-    expect(Math.round(sum(C.PMPM_TREND.map((p) => p.actual)) / C.PMPM_TREND.length)).toBe(C.CONTRACT.actualPmpm);
     const fromApril = C.WINNEMUCCA_TREND.slice(3).map((p) => p.value);
     expect(Math.round(sum(fromApril) / fromApril.length)).toBe(C.LOW_VALUE.winnemuccaRatePct);
     expect(C.LV_MEASURES.length).toBe(C.LOW_VALUE.measures);
@@ -159,17 +157,17 @@ describe('RAIN figures reconcile', () => {
     expect(rem.filter((r) => r.status === 'No reply yet').length).toBe(C.CARE.brandonUnconfirmed);
     expect(rem.filter((r) => r.status === 'Change requested (R)').length).toBe(C.CARE.brandonRReplies);
     // Teresa's five unanswered calls are on her list, not in Brandon's queue, and no
-    // patient with a visit tomorrow still shows as uncalled on her worklist.
+    // member with a visit tomorrow still shows as uncalled on her worklist.
     const noCallback = teresa.filter((m) => m.status === 'Left message');
     expect(noCallback.length).toBe(C.CARE.teresaNoCallback);
     expect(noCallback.some((m) => pending.some((b) => b.memberId === m.id))).toBe(false);
     expect(rem.some((r) => r.memberId !== 'M-40107' && teresa.some((m) => m.id === r.memberId))).toBe(false);
-    // Every patient has a number to call, in the range reserved for fiction.
+    // Every member has a number to call, in the range reserved for fiction.
     expect(all.every((m) => /^\(775\) 555-01\d\d$/.test(m.phone) && m.bestTime)).toBe(true);
     expect(new Set(teresa.map((m) => m.phone)).size).toBe(teresa.length);
     expect(new Set(all.map((m) => m.name)).size).toBe(all.length);
     expect(all.some((m) => m.name.startsWith('Teresa '))).toBe(false);
-    // The campaign's 62 bookings are on the rows, and the reminder patients are among them, at Teresa's sites.
+    // The campaign's 62 bookings are on the rows, and the reminder members are among them, at Teresa's sites.
     expect(all.filter((m) => m.status === 'Reached and booked').length).toBe(C.CARE.booked);
     for (const r of rem.filter((x) => x.memberId !== 'M-40107')) {
       const m = all.find((x) => x.id === r.memberId)!;
@@ -199,9 +197,10 @@ describe('RAIN figures reconcile', () => {
 
   it('quotes the master numbers on every KPI tile', () => {
     const tile = (k: C.PersonaKey, id: string) => CONTRACTS[k].kpis.find((t) => t.id === id)!.value;
+    expect(tile('cmo', 'gate')).toBe(`${C.CONTRACT.gateMet} of ${C.CONTRACT.gateMeasures}`);
     expect(tile('cmo', 'bp')).toBe('58%');
     expect(tile('cmo', 'lowValue')).toBe(C.num(C.LOW_VALUE.services));
-    expect(tile('cmo', 'coding')).toBe(`${C.CODING.members} members`);
+    expect(tile('cmo', 'rising')).toBe(`${C.COHORT.topRanked} members`);
     expect(tile('cmo', 'social')).toBe(`${C.MODEL.socialScreenedPct}% of members`);
     expect(tile('cio', 'sources')).toBe(`${C.MODEL.publicSources} public + ${C.MODEL.syntheticSources} synthetic`);
     expect(tile('cio', 'claimsLag')).toBe(`${C.CONTRACT.claimsLagDays} days`);
@@ -225,7 +224,7 @@ describe('RAIN figures reconcile', () => {
 type Flow = { ai_message?: string; suggested_chips?: string[]; capability?: string };
 
 describe('RAIN client', () => {
-  it('lists the five operator personas and then Linda in the spec order, Dr. Castellanos default', () => {
+  it('lists the five operator personas and then Linda, Dr. Castellanos default (v3: no CEO persona)', () => {
     expect(rainClient.personas.map((p) => p.identity.name)).toEqual(['Dr. Naomi Castellanos', 'Raj Malhotra', 'Dr. Lauren Pike', 'Teresa Lopez, CHW', 'Brandon Kee', 'Linda Garcia']);
     expect(rainClient.defaultPersonaId).toBe('rain_cmo');
     expect(rainClient.branding.primaryColor).toBe('#003366');
@@ -317,12 +316,92 @@ describe.each(KEYS)('%s conversation', (k) => {
   });
 });
 
+/**
+ * Typed text goes through the engine's resolver with the persona's real flow
+ * config. A step can carry an `action` that writes to the backend when the step
+ * is entered, so text reaches a step only as one of that step's own labels
+ * (`asks`), in any case and with or without the punctuation `loose` strips.
+ * A sentence that shares words with a label, or asks not to take the action,
+ * gets the default step (ChatFlowConfig.exactOnly, set in flowKit).
+ */
+describe('RAIN typed text matches a label exactly or gets the default step', () => {
+  const land = (k: C.PersonaKey, text: string) => resolveFlowKey(MANIFESTS[k].flows, text).flowKey;
+
+  it.each(KEYS)('%s ends the matching ladder at the exact rungs, with a default step to fall to', (k) => {
+    expect(MANIFESTS[k].flows.exactOnly).toBe(true);
+    expect(MANIFESTS[k].flows.strictMatch).toBe(true);
+    expect(MANIFESTS[k].flows.chatFlows.__default__).toBeDefined();
+  });
+
+  // Before exactOnly each of these ran a step on two shared words: the first two
+  // the CMO's approval, the third the CIO's sign-off, the fourth the CMO's
+  // Winnemucca imaging-rate answer.
+  const NOT_A_LABEL = [
+    "Don't send the campaign to the Worklist",
+    'Should I approve and send to the worklist?',
+    'Should I sign off and release?',
+    'What is the 30 day mortality rate at Winnemucca since April',
+  ];
+
+  it.each(KEYS)('%s answers a sentence that is not a label with the default step', (k) => {
+    for (const text of NOT_A_LABEL) expect(land(k, text), text).toBe('__default__');
+  });
+
+  it.each(KEYS)('%s lands every label on its own step', (k) => {
+    for (const [key, s] of Object.entries(CONTRACTS[k].steps)) {
+      for (const label of s.asks ?? []) expect(land(k, label), `"${label}"`).toBe(key);
+    }
+  });
+
+  it.each(KEYS)('%s lands every chip on the step that lists it', (k) => {
+    const m = MANIFESTS[k];
+    const c = CONTRACTS[k];
+    for (const [chip, key] of Object.entries(m.flows.chipToFlowKey)) expect(land(k, chip), `"${chip}"`).toBe(key);
+    const offered = new Set([...m.ui.initialChips, ...Object.values(m.ui.signalToChip), ...Object.values(m.ui.goldenPathChip), ...c.queries, ...c.kpis.flatMap((t) => (t.chip ? [t.chip] : []))]);
+    for (const s of Object.values(c.steps)) for (const chip of s.chips) offered.add(chip);
+    for (const chip of offered) {
+      const key = land(k, chip);
+      expect(key, `"${chip}"`).not.toBe('__default__');
+      expect(c.steps[key as string]?.asks, `"${chip}" lands on ${key}`).toContain(chip);
+    }
+  });
+
+  it.each([
+    ['cmo', 'Approve and send to the Worklist', 'cmo_approve', /^approve:/],
+    ['cio', 'Sign off and release', 'cio_signoff', /^sign:/],
+  ] as const)('%s "%s" still reaches %s typed exactly, in any case, with or without the final punctuation', (k, label, key, action) => {
+    expect(CONTRACTS[k].steps[key].asks).toContain(label);
+    expect(CONTRACTS[k].steps[key].action).toMatch(action);
+    for (const text of [label, label.toLowerCase(), label.toUpperCase()]) {
+      for (const end of ['', '.', '!', '?']) expect(land(k, `${text}${end}`), `"${text}${end}"`).toBe(key);
+    }
+  });
+
+  it('runs the action of a step only from the label of that step', () => {
+    let labels = 0;
+    for (const k of KEYS) {
+      for (const [key, s] of Object.entries(CONTRACTS[k].steps)) {
+        if (!s.action) continue;
+        for (const label of s.asks ?? []) {
+          labels += 1;
+          expect(land(k, label), `${k} "${label}"`).toBe(key);
+          const nearMisses = [`Should I ${label.toLowerCase()}`, `Do not ${label.toLowerCase()}`, `${label} tomorrow`, label.split(' ').slice(0, -1).join(' ')];
+          for (const text of nearMisses) expect(land(k, text), `${k} "${text}"`).toBe('__default__');
+        }
+      }
+    }
+    expect(labels).toBeGreaterThan(0);
+  });
+});
+
 // ─── 4. Spec wording and text rules ─────────────────────────────────────────
 
 describe('RAIN keeps every spec fact, in short form', () => {
   const said = (k: C.PersonaKey, id: string) => [CONTRACTS[k].steps[id].ai, ...(CONTRACTS[k].steps[id].points ?? [])].join(' ');
   it.each([
-    ['cmo', 'cmo_winnemucca', ['27%', '9%', 'April', '71%', '$162K', 'red-flag', 'missing order set']],
+    ['cmo', 'cmo_brief', ['Gregory Haskins', '58%', '65%', '58 days', '412', '300 rising-risk', 'Winnemucca']],
+    ['cmo', 'cmo_winnemucca', ['27%', '9%', 'April', 'three times', 'red-flag', 'missing order set']],
+    ['cmo', 'cmo_approve', ['412', '46', '300 rising-risk']],
     ['cmo', 'cmo_close', ['210', '180', '65%', '268', 'CMS165', '4 points', 'Q1']],
     ['cmo', 'cmo_campaign', ['144 in person', '268 telehealth', '37']],
     ['cio', 'cio_subgroup', ['31%', '74-minute', '190', 'cost-as-proxy']],
@@ -331,8 +410,8 @@ describe('RAIN keeps every spec fact, in short form', () => {
     ['state', 'st_brief', ['14%', 'Lander and Pershing', '$2.4M', 'six frontier ZIP codes']],
     ['state', 'st_funds', ['A:', 'B:', 'C:', '12%', 'a third of the $2.4M', 'six low-broadband ZIP codes']],
     ['state', 'st_summary', ['people served', 'by county', 'PDF or CSV']],
-    ['chw', 'chw_brief', ['Dr. Castellanos', '412 patients', '46 of them']],
-    ['access', 'acc_brief', ['23 bookings', '9 visits tomorrow', '4 patients replied R']],
+    ['chw', 'chw_brief', ['Dr. Castellanos', '412 members', '46 of them']],
+    ['access', 'acc_brief', ['23 bookings', '9 visits tomorrow', '4 members replied R']],
   ] as const)('%s %s', (k, id, facts) => {
     const text = said(k, id).toLowerCase();
     for (const f of facts) expect(text, f).toContain(f.toLowerCase());
@@ -345,7 +424,7 @@ describe('RAIN keeps every spec fact, in short form', () => {
   it('answers the spec context chips in the pane', () => {
     expect(contextSpecs('mode', 'M-40107').map((s) => JSON.stringify(s.props)).join(' ')).toContain('Telehealth recommended: 81-minute drive, broadband available, visit type eligible.');
     expect(CONTRACTS.chw.steps.chw_ctx_rank.asks).toContain('Why is she ranked first?');
-    expect(CONTRACTS.chw.steps.chw_ctx_talk.asks).toContain('Give me talking points in Spanish for this patient');
+    expect(CONTRACTS.chw.steps.chw_ctx_talk.asks).toContain('Give me talking points in Spanish for this member');
     expect(CONTRACTS.access.steps.acc_ctx_slots.asks).toContain('What other slots work for an 81-minute drive?');
     expect(CONTRACTS.cmo.steps.cmo_ctx_rank.asks).toContain('Explain this ranking');
     expect(CONTRACTS.state.steps.st_ctx_lander.asks).toContain('Lander County: what changed since January?');
@@ -363,9 +442,8 @@ function files(dir: string, out: string[] = []): string[] {
 
 describe('RAIN text rules', () => {
   const SRC = join(__dirname, '..', '..');
-  // The contracts and copy are served by the backend; the new UI's view of its seed, and the
-  // new UI's own extras in the backend (rain-api/seed/rain_v4_ui2_overlay.json), are held to the same rules.
-  const SERVED = [join(SRC, 'test/fixtures/rain_v4_ui2_data.json'), join(SRC, '..', '..', '..', 'rain-api', 'seed', 'rain_v4_ui2_overlay.json')];
+  // The contracts and copy are served by the backend, so the snapshot of what it serves is held to the same rules.
+  const SERVED = [join(SRC, 'test/fixtures/rain_v4_ui2_data.json')];
   const all = [...[join(SRC, 'data/rain'), join(SRC, 'components/value-based-care'), join(SRC, 'markets/sled/clients/rain')].flatMap((d) => files(d)), ...SERVED];
   const text = all.map((f) => [f, readFileSync(f, 'utf8')] as const);
 
@@ -379,6 +457,54 @@ describe('RAIN text rules', () => {
   });
 });
 
+describe('RAIN v3 care management (Teresa)', () => {
+  beforeEach(resetRainState);
+
+  it('walks the call, the pre-visit summary and the booking in order', () => {
+    const S = CONTRACTS.chw.steps;
+    // The call guide is Linda's, so generic talking points do not offer it (her Worklist pane does).
+    expect(S.chw_ctx_talk.chips).not.toContain(S.chw_cm_call.asks![0]);
+    expect(S.chw_cm_call.next).toBe(S.chw_previsit.asks![0]);
+    expect(S.chw_previsit.next).toBe(S.chw_ctx_book.asks![0]);
+  });
+
+  it('quotes the care plan figures and leaves medicine changes to the clinician', () => {
+    const said = (id: string) => [CONTRACTS.chw.steps[id].ai, ...(CONTRACTS.chw.steps[id].points ?? [])].join(' ');
+    expect(said('chw_cm_call')).toContain(`${C.CARE_PLAN.drug} ${C.CARE_PLAN.before.mg} mg`);
+    expect(said('chw_cm_call')).toContain(`${C.CLINICIAN.short} decides`);
+    expect(said('chw_previsit')).toContain(C.CLINICIAN.name);
+    expect(said('chw_checkin')).toContain(`${C.CARE_PLAN.drug} ${C.CARE_PLAN.after.mg} mg`);
+    expect(said('chw_checkin')).toContain(C.CARE_PLAN.checkIn.date);
+    const r = C.CARE_PLAN.followUp.find((x) => x.label.en === C.CARE_PLAN.checkIn.date)!;
+    expect(said('chw_checkin')).toContain(`${r.sys} over ${r.dia}`);
+  });
+
+  it('answers the care plan and the check-in only after the visit', () => {
+    const resolve = (MANIFESTS.chw.flows as unknown as { resolveFlowKey: (k: string) => string }).resolveFlowKey;
+    expect(resolve('chw_careplan')).toBe('chw_before_visit');
+    expect(resolve('chw_checkin')).toBe('chw_before_visit');
+    lindaAfterVisit();
+    expect(resolve('chw_careplan')).toBe('chw_careplan');
+    expect(resolve('chw_checkin')).toBe('chw_checkin');
+  });
+
+  it('records the pre-visit summary and the check-in only when Teresa approves them', () => {
+    expect(getRainState().approved.previsit).toBeUndefined();
+    runAction(CONTRACTS.chw.steps.chw_previsit.action!);
+    runAction(CONTRACTS.chw.steps.chw_checkin.action!);
+    expect(getRainState().approved).toMatchObject({ previsit: true, checkin7: true });
+  });
+});
+
+describe('RAIN v3 wording', () => {
+  it('says member, not patient, in every operator contract (leadership feedback)', () => {
+    for (const k of KEYS) {
+      const hits = JSON.stringify(CONTRACTS[k]).match(/\bpatients?\b/gi) ?? [];
+      expect(hits, k).toEqual([]);
+    }
+  });
+});
+
 // ─── 5. Closed loop ─────────────────────────────────────────────────────────
 
 describe('RAIN closed loop', () => {
@@ -386,17 +512,19 @@ describe('RAIN closed loop', () => {
 
   it('hands off only on approval, and the care team progress flows back', () => {
     expect(getRainState().approved.bp412).toBeUndefined();
-    runAction('approve:outreach300,coding73');
-    expect(getRainState().approved).toMatchObject({ outreach300: true, coding73: true });
+    runAction(CONTRACTS.cmo.steps.cmo_approve.action!);
+    expect(getRainState().approved).toMatchObject({ bp412: true, outreach300: true });
+    expect(getRainState().approved.coding73).toBeUndefined();
     approve('bp412');
     expect(getRainState().approved.bp412).toBe(true);
     book('M-40107', 'S1');
     expect(getRainState().campaign.booked).toBe(C.CARE.booked + 1);
     book('M-40107', 'S1');
     expect(getRainState().campaign.booked).toBe(C.CARE.booked + 1);
-    recordLindaReading();
-    recordLindaReading();
+    recordLindaReading(C.FOLLOW_UP_READING, { en: 'today', es: 'hoy' });
+    recordLindaReading(C.FOLLOW_UP_READING, { en: 'today', es: 'hoy' });
     expect(getRainState().campaign.controlled).toBe(C.CARE.controlled + 1);
+    expect(getRainState().lindaGap?.reading).toEqual(C.FOLLOW_UP_READING);
   });
 
   it('releases the model only after both signatures', () => {

@@ -1,16 +1,16 @@
 import { useState } from 'react';
 import type { FormEvent, ReactNode } from 'react';
-import { AlertTriangle, Car, CheckCircle2, ChevronRight, MapPin, Package, Stethoscope, Video } from 'lucide-react';
+import { AlertTriangle, Car, CheckCircle2, ChevronRight, MapPin, Package, Pill, Stethoscope, Video } from 'lucide-react';
 import { resolveIcon } from '@core/contract/icons';
-import { LINDA, bpText } from '@/data/rain/_shared/constants';
+import { CARE_PLAN, LINDA, bpText } from '@/data/rain/_shared/constants';
 import type { Lang, PatientStepId, Reading, ReadingPoint as Point } from '@/data/rain/_shared/patient';
 import { PATIENT, UI, isPlausible, isUrgent, meetsGoal } from '@/data/rain/_shared/patient';
 import type { LindaVisitChoice } from '@/components/value-based-care/shell/store';
 
 /**
- * The cards in Linda's phone conversation (spec v2.1 "Guided patient flow"):
+ * The cards in Linda's phone conversation (spec v2.1 "Guided member flow"):
  * large type, large tap targets, plain words, both languages. They show her
- * own information only, never a score, a ranking or another patient.
+ * own information only, never a score, a ranking or another member.
  */
 
 const t = (key: keyof typeof UI, lang: Lang) => UI[key][lang];
@@ -239,27 +239,31 @@ export function RefillCard({ lang, mailed }: { lang: Lang; mailed: boolean }) {
   );
 }
 
-/** Step 4: the after-visit summary "From your care team", refill tracking and the weekly reminder. */
-export function VisitSummary({ lang, weekly, onWeekly }: { lang: Lang; weekly: boolean; onWeekly: (on: boolean) => void }) {
+/**
+ * Step 4 (v3): the care plan from Dr. Ruiz after the video visit. Every line is
+ * the clinician's: the dose change, daily readings, less salt, the blood test,
+ * when to call. Ask AI only relays it.
+ */
+export function CarePlanCard({ lang, weekly, onWeekly }: { lang: Lang; weekly: boolean; onWeekly: (on: boolean) => void }) {
+  const row = 'rounded-xl bg-surface p-2.5';
   return (
-    <Card tone="good" className="space-y-3">
+    <Card tone="good" className="space-y-2.5">
       <p className="flex items-center gap-2 text-[13px] font-bold uppercase tracking-wide text-success-700">
-        <Stethoscope className="h-4 w-4" aria-hidden="true" /> {t('fromTeam', lang)}
+        <Stethoscope className="h-4 w-4" aria-hidden="true" /> {t('carePlan', lang)}
       </p>
-      <div className="flex items-end justify-between gap-2 rounded-xl bg-surface p-2.5">
-        <span>
-          <span className="block text-[13px] font-semibold text-text-muted">{t('bpToday', lang)}</span>
-          <span className="block text-[28px] font-bold leading-none tabular-nums text-text">{bpText(LINDA.visitReading)}</span>
-        </span>
-        <span className="inline-flex items-center gap-1 rounded-lg bg-success-subtle px-2 py-1 text-[13px] font-bold text-success-700">
-          <CheckCircle2 className="h-4 w-4" aria-hidden="true" /> {t('meetsGoal', lang)}
-        </span>
+      <div className={row}>
+        <p className="text-[13px] font-semibold text-text-muted">{t('bpMedicine', lang)}</p>
+        <p className="text-[15px] font-semibold text-text">
+          {t('losartan', lang)} {CARE_PLAN.before.mg} mg → <span className="text-success-700">{CARE_PLAN.after.mg} mg</span>
+        </p>
+        <p className="text-[14px] text-text">{CARE_PLAN.after.when[lang]}</p>
       </div>
-      <div className="rounded-xl bg-surface p-2.5">
-        <p className="text-[13px] font-semibold text-text-muted">{t('medicine', lang)}</p>
-        <p className="text-[15px] font-semibold text-text">{t('sameWay', lang)}</p>
-      </div>
-      <div className="rounded-xl bg-surface p-2.5">
+      <p className={`${row} text-[15px] text-text`}>{t('dailyReadings', lang)}</p>
+      <p className={`${row} text-[15px] text-text`}>{CARE_PLAN.salt[lang]}</p>
+      <p className={`${row} text-[15px] text-text`}>{t('bloodTest', lang)}</p>
+      <p className={`${row} text-[15px] font-semibold text-warning-700`}>{t('callIf', lang)}</p>
+      <p className={`${row} text-[15px] text-text`}>{t('checkInCall', lang)}</p>
+      <div className={row}>
         <p className="text-[13px] font-semibold text-text-muted">{t('refillTitle', lang)}</p>
         <RefillTrack lang={lang} mailed />
       </div>
@@ -267,6 +271,33 @@ export function VisitSummary({ lang, weekly, onWeekly }: { lang: Lang; weekly: b
         <span className="text-[15px] font-semibold text-text">{t('weekly', lang)}</span>
         <input type="checkbox" role="switch" checked={weekly} onChange={(e) => onWeekly(e.target.checked)} className="h-6 w-6 flex-shrink-0 accent-brand" />
       </label>
+      <p className="text-[13px] text-text-muted">{t('fromClinician', lang)}</p>
+    </Card>
+  );
+}
+
+/** Her medicines: losartan (the dose Dr. Ruiz set, once the visit has happened) and metformin. */
+export function MedsCard({ lang, changed }: { lang: Lang; changed: boolean }) {
+  const meds = [
+    { name: `${t('losartan', lang)} ${changed ? CARE_PLAN.after.mg : CARE_PLAN.before.mg} mg`, why: t('forBp', lang), when: (changed ? CARE_PLAN.after.when : CARE_PLAN.before.when)[lang], note: changed ? t('changedBy', lang) : null },
+    { name: t('metformin', lang), why: t('forSugar', lang), when: t('sameDose', lang), note: null },
+  ];
+  return (
+    <Card>
+      <p className="flex items-center gap-2 text-[15px] font-bold text-text">
+        <Pill className="h-5 w-5 text-brand" aria-hidden="true" /> {t('medsTitle', lang)}
+      </p>
+      <ul className="mt-1.5 space-y-1.5">
+        {meds.map((m) => (
+          <li key={m.name} className="rounded-xl bg-surface-2 p-2.5">
+            <p className="text-[15px] font-semibold text-text">{m.name}</p>
+            <p className="text-[14px] text-text">
+              {m.why} · {m.when}
+            </p>
+            {m.note && <p className="mt-0.5 text-[13px] font-semibold text-success-700">{m.note}</p>}
+          </li>
+        ))}
+      </ul>
     </Card>
   );
 }

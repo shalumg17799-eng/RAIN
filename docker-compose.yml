@@ -14,8 +14,8 @@
 # ULTRA/app is vendored directly into this repo (see ULTRA/VENDORED.md) -- no second clone of the
 # ULTRA platform repo is needed to build or run anything below.
 #
-# URLs: frontend http://localhost:8181 - Ultra (ULTRA/app, RAIN + every other client) http://localhost:8191
-#       - backend http://localhost:8000 - neo4j http://localhost:17474
+# URLs: Ultra (ULTRA/app, RAIN + every other client) http://localhost:8191 - backend http://localhost:8000
+#       - neo4j http://localhost:17474   (the older RAIN UI on :8181 only with `--profile legacy`)
 #
 # The old standalone RAIN-only Ultra UI (frontend/ultra-rain-v2) has been retired and removed: RAIN
 # now ships as a client of ULTRA/app (the `ultra` service below), which is what gets deployed.
@@ -63,6 +63,24 @@ services:
       retries: 30
       start_period: 40s
 
+  # One-shot, every `up`: brings rain_v4 to what the Ultra care-management UI needs (deploy/scripts/apply_ultra_v2.py):
+  # the care plan tables, the medicine dose columns, the UI templates under client_id rain_ultra_v2, and the
+  # app role's read access to the write-back undo log. Idempotent: on a database that already has it all it
+  # changes nothing. It runs before the backend and the KAG seed, so a fresh volume gets the same database.
+  db-apply:
+    build:
+      context: .
+      dockerfile: deploy/backend/Dockerfile
+    entrypoint: ["python", "/app/deploy/scripts/apply_ultra_v2.py", "--grant-flow-log"]
+    environment:
+      PG_HOST: postgres
+      PG_PORT: "5432"
+      PG_ADMIN_PASSWORD: ${PG_ADMIN_PASSWORD:-root}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
   # Publishes the v0.4 KAG (scripts/e2e/kag_v4_refresh.py) only when Neo4j holds no release; never loads the
   # old v1/v2 graph (rain-neo4j-graph/*.cypher) unless NEO4J_SEED_LEGACY=1. See deploy/scripts/seed_neo4j.py.
   neo4j-seed:
@@ -82,6 +100,8 @@ services:
         condition: service_healthy
       postgres:
         condition: service_healthy
+      db-apply:
+        condition: service_completed_successfully
     restart: "no"
 
   backend:
@@ -106,8 +126,13 @@ services:
         condition: service_healthy
       neo4j:
         condition: service_healthy
+      db-apply:
+        condition: service_completed_successfully
 
+  # The older standalone RAIN UI (frontend/rain-app, the pre-feedback story with the CEO persona). It is no
+  # longer started by default: `docker compose --profile legacy up -d frontend` brings it back on :8181.
   frontend:
+    profiles: ["legacy"]
     build:
       context: ./frontend/rain-app
     restart: unless-stopped
@@ -116,9 +141,10 @@ services:
     depends_on:
       - backend
 
-  # Ultra (ULTRA/app): the multi-tenant platform, RAIN included as one of its clients, on the same
-  # backend as the UI above — RAIN's own values come from /api/v4/ui2 (rain-api/ui2_v4.py),
-  # write-back through /api/v4/flow. Start it alone with
+  # Ultra (ULTRA/app): the multi-tenant platform, RAIN included as one of its clients. RAIN shows the
+  # care-management story (CMO hand-off from the CEO, CHW care management, Dr. Ruiz's care plan) and reads
+  # every value from this backend: /api/v4/ui2 (rain-api/ui2_v4.py), write-back through /api/v4/flow.
+  # Start it alone with
   #   docker compose up -d --no-deps --build ultra
   ultra:
     build:

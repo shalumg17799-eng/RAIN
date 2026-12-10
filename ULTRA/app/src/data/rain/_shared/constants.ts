@@ -8,6 +8,11 @@
  * module only types them and keeps the formatting helpers. The county public
  * fields (htnPct, diabetesPct, svi, hpsa) are live public data (CDC PLACES,
  * CDC/ATSDR SVI, HRSA).
+ *
+ * v3 (the care-management story): the CEO persona and his financial views are
+ * gone, so the financial keys the backend may still send (GAP, CODING,
+ * PMPM_TREND) are not read here. New: the CEO's hand-off to the CMO, Linda's
+ * clinician, the care plan from her video visit and her follow-up readings.
  */
 import { rainValue } from './backendData';
 
@@ -19,9 +24,10 @@ export type CountyId = 'elko' | 'humboldt' | 'lander' | 'pershing' | 'whitePine'
 
 export const ILLUSTRATIVE = C<string>('ILLUSTRATIVE');
 
-/** Persona key → id, in the switcher's order (plan D1): the six operators. */
+/** Persona key → id, in the switcher's order. v3: the CEO persona was removed;
+ * his analysis reaches the CMO as a hand-off summary (CEO_HANDOFF below). */
 export const PERSONAS = C<Readonly<Record<PersonaKey, string>>>('PERSONAS');
-/** Linda Garcia, the patient (Use Case C): a persona, but not an operator, so not a contract key above. */
+/** Linda Garcia, the member (Use Case C): a persona, but not an operator, so not a contract key above. */
 export const PATIENT_PERSONA_ID = C<string>('PATIENT_PERSONA_ID');
 
 export const ORG = C<{ readonly network: string; readonly networkShort: string; readonly plan: string; readonly program: string; readonly product: string }>('ORG');
@@ -41,16 +47,17 @@ export const CONTRACT = C<{
   readonly gateMet: number; readonly claimsLagDays: number;
 }>('CONTRACT');
 
-/** The PMPM gap in four parts. */
-export const GAP = C<ReadonlyArray<{ readonly id: 'coding' | 'ed' | 'lowValue' | 'other'; readonly label: string; readonly value: number; readonly note: string }>>('GAP');
-export const GAP_TOTAL = GAP.reduce((s, g) => s + g.value, 0);
-
 /** Segmentation by impactability. */
 export const SEGMENTS = C<ReadonlyArray<{ readonly id: 'highNeed' | 'impactable' | 'stable'; readonly label: string; readonly members: number; readonly sharePct: number; readonly spendPct: number; readonly action: string }>>('SEGMENTS');
 
 export const COHORT = C<{ readonly topRanked: number; readonly avoidedCost12m: number }>('COHORT');
 
-export const CODING = C<{ readonly members: number; readonly ofHighNeed: number; readonly sharePct: number; readonly understatedPct: number; readonly correctedBenchmark: number; readonly gapAfterPct: number }>('CODING');
+/**
+ * v3 (leadership feedback): the CEO's contract analysis happens in another
+ * system and is not shown. What reaches the CMO is this summary, and the
+ * story starts there. It names goals, not the analysis behind them.
+ */
+export const CEO_HANDOFF = C<{ readonly from: string; readonly role: string; readonly at: string; readonly summary: string; readonly goals: ReadonlyArray<string> }>('CEO_HANDOFF');
 
 export const LOW_VALUE = C<{
   readonly services: number; readonly annual: number; readonly measures: number; readonly lbpImaging: number;
@@ -107,29 +114,72 @@ export interface BpReading {
   readonly dia: number;
 }
 
+/** A line in both of Linda's languages. */
+interface BiText {
+  readonly en: string;
+  readonly es: string;
+}
+
 /**
- * Linda Garcia, the patient (spec v2.1, Use Case C). Computed by the backend from
- * her own rows (name, age, town, drive, last reading, next visit, member id), with
- * the facts of her phone view (goal, readings she shares, refill, mobile clinic)
- * from the new UI's configuration. Bilingual: her phone view opens in English.
+ * Linda Garcia, the member (spec v2.1, Use Case C). Bilingual, English by
+ * default; her home reading (142/88) does not close her BP gap. v3: neither
+ * does the visit itself; the home reading two weeks after Dr. Ruiz changes her
+ * medicine does (CARE_PLAN.followUp). Served by the backend like every other
+ * value here. `memberId` and the Spanish day and date of her visit are on her
+ * record when the backend computes it from her own rows; a payload without
+ * them is read through LINDA_MEMBER_ID and the phone view's fixed wording.
  */
 export const LINDA = C<{
   readonly name: string; readonly first: string; readonly age: number; readonly town: string; readonly clinic: string;
   readonly driveMin: number; readonly bp: string; readonly bpMonth: string; readonly monthsSinceVisit: number;
-  readonly missedVisits: number; readonly language: string; readonly languages: string; readonly reading: string;
-  readonly link: string; readonly memberId: string;
+  readonly missedVisits: number; readonly language: string; readonly languages: string;
+  readonly memberId?: string;
   readonly goal: BpReading;
-  readonly last: BpReading & { readonly month: { readonly en: string; readonly es: string } };
+  readonly last: BpReading & { readonly month: BiText };
   readonly earlier: BpReading;
   readonly home: BpReading;
-  readonly visitReading: BpReading;
   /** A reading at or above either number shows the clinic's fixed safety message. */
   readonly urgent: BpReading;
-  readonly visit: { readonly day: string; readonly date: string; readonly time: string; readonly es: string; readonly esDay: string; readonly esDate: string };
+  readonly visit: { readonly day: string; readonly date: string; readonly time: string; readonly es: string; readonly esDay?: string; readonly esDate?: string };
   readonly refill: { readonly drug: string; readonly due: string; readonly arrives: string };
   readonly mobileClinic: { readonly day: string; readonly date: string; readonly time: string; readonly driveMin: number };
   readonly site: string;
 }>('LINDA');
+
+/**
+ * Her member id, the key of every write-back about her. From her own record
+ * (LINDA.memberId) when the backend sends it there, otherwise from her patient
+ * record in the same section (PATIENTS.linda.memberId).
+ */
+export const LINDA_MEMBER_ID: string = LINDA.memberId ?? C<{ readonly linda: { readonly memberId: string } }>('PATIENTS').linda.memberId;
+
+/**
+ * v3 care management (illustrative; leadership feedback, plan §4–5). Who
+ * Linda's clinician is, what the clinician changed at the video visit, and the
+ * home readings after it. The plan comes from the clinician, never from the
+ * AI; the CHW prepares the visit, checks in after it and escalates. A dose
+ * change works over weeks, so her BP gap closes on a home reading two weeks
+ * after the visit, not on the visit day. Dr. Ana Ruiz is her Thursday slot's
+ * provider (records.slots, slot S1).
+ */
+export const CLINICIAN = C<{ readonly name: string; readonly nameEs: string; readonly short: string; readonly shortEs: string; readonly role: BiText }>('CLINICIAN');
+
+export const CARE_PLAN = C<{
+  readonly drug: string;
+  /** What she took before the visit, and the habit Teresa found on her call. */
+  readonly before: { readonly mg: number; readonly when: BiText; readonly missed: BiText };
+  /** What Dr. Ruiz changed at the visit. */
+  readonly after: { readonly mg: number; readonly when: BiText };
+  readonly dailyReadingDays: number;
+  readonly salt: BiText;
+  readonly lab: { readonly day: string; readonly date: string; readonly where: string; readonly es: string };
+  readonly checkIn: { readonly day: string; readonly date: string; readonly es: string };
+  /** Home readings after the dose change, oldest first; the last one meets her goal. */
+  readonly followUp: ReadonlyArray<BpReading & { readonly label: BiText }>;
+  readonly closedOn: BiText;
+}>('CARE_PLAN');
+/** The last follow-up reading: the one that closes her BP gap. */
+export const FOLLOW_UP_READING = C<BpReading & { readonly label: BiText }>('FOLLOW_UP_READING');
 
 /** "142/88" for a reading. */
 export const bpText = (r: { sys: number; dia: number }) => `${r.sys}/${r.dia}`;
@@ -156,9 +206,6 @@ export const TERESA_SITES = C<ReadonlyArray<string>>('TERESA_SITES');
 
 /** Members with a social needs screening, by site (%). */
 export const SITE_SOCIAL = C<Readonly<Record<string, number>>>('SITE_SOCIAL');
-
-/** PMPM by month since January. */
-export const PMPM_TREND = C<ReadonlyArray<{ readonly month: string; readonly actual: number }>>('PMPM_TREND');
 
 /** Winnemucca low back pain imaging rate by month. */
 export const WINNEMUCCA_TREND = C<ReadonlyArray<{ readonly month: string; readonly value: number }>>('WINNEMUCCA_TREND');

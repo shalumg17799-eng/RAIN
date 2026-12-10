@@ -1,5 +1,5 @@
 /**
- * The six operator persona contracts, typed (Linda's is `_shared/patient.ts`). Served by the backend (GET /api/v4/ui2/data →
+ * The five operator persona contracts, typed (Linda's is `_shared/patient.ts`). Served by the backend (GET /api/v4/ui2/data →
  * section "contracts"); this module only indexes them (every launch by step id,
  * every hand-off by id) so a card can name its step or hand-off by id alone.
  */

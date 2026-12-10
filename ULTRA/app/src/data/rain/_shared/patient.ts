@@ -1,9 +1,7 @@
 /**
  * Linda Garcia's contract (spec v2.1, Use Case C), typed. The same seven
  * top-level keys as the operator personas, served by the backend
- * (GET /api/v4/ui2/data → section "contracts", key "patient": a template whose
- * visit day, date and time and her last reading are filled from her own computed
- * record in rain_v4.synthetic):
+ * (GET /api/v4/ui2/data → section "contracts", key "patient"):
  * her this-week cards are her `signals`, her guided and side turns are her
  * `steps`, her suggested questions are her `queries`, and her `handoffs` are
  * the Use Case C connections into Teresa's, Brandon's and Dr. Castellanos's
@@ -14,7 +12,7 @@
  * for any other reading), the clinic's fixed safety message, and the matcher
  * that routes a typed question to a step or to her care team.
  */
-import { LINDA, ORG } from './constants';
+import { CARE_PLAN, CLINICIAN, LINDA, ORG } from './constants';
 import type { WorkbenchId } from './contract';
 import { rainValue } from './backendData';
 
@@ -32,10 +30,10 @@ export interface PatientCard {
   chip: PatientStepId;
 }
 
-export type PatientCardKind = 'week' | 'bpForm' | 'bpResult' | 'options' | 'summary' | 'refill' | 'readings';
+export type PatientCardKind = 'week' | 'bpForm' | 'bpResult' | 'options' | 'summary' | 'refill' | 'readings' | 'meds';
 
 export interface PatientStep {
-  /** The spec step this scripts (1 to 4); side turns have none. */
+  /** The story step this scripts (1 to 4 from the spec, 5 added in v3); side turns have none. */
   step?: number;
   /** The chip or question that reaches this step. */
   label: Bi;
@@ -46,6 +44,8 @@ export interface PatientStep {
   aiAfter?: Bi;
   /** The answer once her switch to the mobile clinic is approved, where it differs. */
   aiMobile?: Bi;
+  /** The answer once her two-week follow-up readings are in (v3), where it differs. */
+  aiFollowUp?: Bi;
   card?: PatientCardKind;
   sources: string[];
   chips: PatientStepId[];
@@ -85,6 +85,8 @@ export type PatientStepId =
   | 'pt_mobile'
   | 'pt_ride'
   | 'pt_after'
+  | 'pt_followup'
+  | 'pt_meds'
   | 'pt_visit'
   | 'pt_join'
   | 'pt_next'
@@ -98,6 +100,11 @@ export const PATIENT = rainValue<PatientContract>('contracts', 'patient');
 
 /** "jueves" as "Jueves". */
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+/**
+ * The Spanish day and date of her video visit: from her record when the backend
+ * sends them (LINDA.visit.esDay, esDate), else the story's fixed wording.
+ */
+const VISIT_ES = { day: LINDA.visit.esDay ?? 'jueves', date: LINDA.visit.esDate ?? '5 de nov.' };
 export const patientStep = (id: PatientStepId) => PATIENT.steps[id];
 
 /** Screen words that are not turns: the entry text, the code screen, the header, the cards. */
@@ -134,7 +141,7 @@ export const UI: Record<string, Bi> = {
   noDrive: { en: 'No drive', es: 'Sin manejar' },
   confirm: { en: 'Confirm', es: 'Confirmar' },
   optVideo: { en: 'Video visit', es: 'Cita por video' },
-  optVideoWhen: { en: `${LINDA.visit.day}, ${LINDA.visit.time}, from this phone`, es: `${cap(LINDA.visit.esDay)}, ${LINDA.visit.time}, desde este teléfono` },
+  optVideoWhen: { en: `${LINDA.visit.day}, ${LINDA.visit.time}, from this phone`, es: `${cap(VISIT_ES.day)}, ${LINDA.visit.time}, desde este teléfono` },
   optMobile: { en: 'Mobile clinic', es: 'Clínica móvil' },
   optMobileWhen: { en: 'Battle Mountain, Tuesday, Nov 10, 10:00 AM', es: 'Battle Mountain, martes 10 de nov., 10:00 AM' },
   optRide: { en: 'Clinic with free ride', es: 'Clínica con viaje gratis' },
@@ -143,13 +150,28 @@ export const UI: Record<string, Bi> = {
   bpToday: { en: 'Blood pressure today', es: 'Presión hoy' },
   meetsGoal: { en: 'Meets your goal', es: 'Cumple su meta' },
   medicine: { en: 'Medicine', es: 'Medicina' },
-  sameWay: { en: 'Keep taking it the same way.', es: 'Siga tomándola igual.' },
+  carePlan: { en: `Your care plan from ${CLINICIAN.name}`, es: `Su plan de cuidado de la ${CLINICIAN.nameEs}` },
+  bpMedicine: { en: 'Blood pressure medicine', es: 'Medicina para la presión' },
+  dailyReadings: { en: 'Take your blood pressure every day for two weeks and add it here.', es: 'Tómese la presión todos los días por dos semanas y anótela aquí.' },
+  bloodTest: { en: `Blood test: ${CARE_PLAN.lab.day}, ${CARE_PLAN.lab.date}, ${CARE_PLAN.lab.where}`, es: `Análisis de sangre: ${CARE_PLAN.lab.es}` },
+  callIf: { en: 'Dizzy or faint? Call your care team.', es: '¿Mareada o siente que se va a desmayar? Llame a su equipo de salud.' },
+  checkInCall: { en: `Teresa will call you on ${CARE_PLAN.checkIn.day}, ${CARE_PLAN.checkIn.date}.`, es: `Teresa le llamará ${CARE_PLAN.checkIn.es}.` },
+  medsTitle: { en: 'Your medicines', es: 'Sus medicinas' },
+  losartan: { en: 'Losartan', es: 'Losartán' },
+  metformin: { en: 'Metformin', es: 'Metformina' },
+  forBp: { en: 'For blood pressure', es: 'Para la presión' },
+  forSugar: { en: 'For blood sugar', es: 'Para el azúcar' },
+  changedBy: { en: `Changed by ${CLINICIAN.short} on ${LINDA.visit.date}`, es: `Cambiada por la ${CLINICIAN.shortEs} el ${VISIT_ES.date}` },
+  sameDose: { en: 'Same as before', es: 'Igual que antes' },
+  fromClinician: { en: 'The advice in this plan comes from Dr. Ruiz, not from Ask AI.', es: 'Los consejos de este plan son de la Dra. Ruiz, no de Ask AI.' },
   refillTitle: { en: 'Metformin refill', es: 'Metformina' },
   ordered: { en: 'Ordered', es: 'Pedida' },
   mailed: { en: 'Mailed', es: 'Enviada' },
   arrives: { en: 'Arrives Saturday', es: 'Llega el sábado' },
-  weekly: { en: 'Weekly reminder to take my blood pressure', es: 'Recordatorio semanal para tomarme la presión' },
-  afterDivider: { en: `${LINDA.visit.day}, ${LINDA.visit.date}, after your visit`, es: `${cap(LINDA.visit.esDay)} ${LINDA.visit.esDate}, después de su cita` },
+  weekly: { en: 'Remind me to take my blood pressure', es: 'Recordarme tomarme la presión' },
+  afterDivider: { en: `${LINDA.visit.day}, ${LINDA.visit.date}, after your visit`, es: `${cap(VISIT_ES.day)} ${VISIT_ES.date}, después de su cita` },
+  followUpDivider: { en: 'Thursday, Nov 19, two weeks later', es: 'Jueves 19 de nov., dos semanas después' },
+  beforeVisit: { en: 'Before visit', es: 'Antes de la cita' },
   chosen: { en: 'Your choice', es: 'Su elección' },
   records: { en: 'Ask about your records and your county', es: 'Pregunte por sus datos y su condado' },
   checking: { en: 'Checking your records…', es: 'Revisando sus datos…' },
@@ -170,15 +192,21 @@ export interface ReadingPoint {
   r: Reading;
 }
 
-/** Her readings for the trend, oldest first: June (illustrative), August, then what she has shared since; the last three. */
-export function readingPoints(l: { homeReading: Reading | null; afterVisit: boolean }, lang: Lang): ReadingPoint[] {
+/**
+ * Her readings for the trend, oldest first; the last three. Before the
+ * follow-up: June (illustrative), August, then what she has shared. After it
+ * (v3): her reading before the visit, then her home readings since Dr. Ruiz
+ * changed her medicine, the last of which meets her goal.
+ */
+export function readingPoints(l: { homeReading: Reading | null; afterVisit: boolean; followUp?: boolean }, lang: Lang): ReadingPoint[] {
   const en = lang === 'en';
+  if (l.followUp)
+    return [{ label: UI.beforeVisit[lang], r: LINDA.home }, ...CARE_PLAN.followUp.slice(-2).map((p) => ({ label: p.label[lang], r: { sys: p.sys, dia: p.dia } }))];
   const pts: ReadingPoint[] = [
     { label: en ? 'Jun' : 'jun', r: LINDA.earlier },
     { label: en ? 'Aug' : 'ago', r: LINDA.last },
   ];
   if (l.homeReading) pts.push({ label: UI.today[lang], r: l.homeReading });
-  if (l.afterVisit) pts.push({ label: UI.visitDay[lang], r: LINDA.visitReading });
   return pts.slice(-3);
 }
 
@@ -196,7 +224,7 @@ export const isPlausible = (r: Reading) => r.sys >= 70 && r.sys <= 250 && r.dia 
  * reading at the urgent line gets only the reading; the clinic's fixed safety
  * message follows on its own card (spec "Safety message").
  */
-export function readingReply(r: Reading, lang: Lang): string {
+export function readingReply(r: Reading, lang: Lang, afterVisit = false): string {
   const en = lang === 'en';
   const parts = [en ? `Thank you, Linda. Your reading is ${over(r, lang)}.` : `Gracias, Linda. Su presión es ${over(r, lang)}.`];
   if (isUrgent(r)) return parts[0];
@@ -206,7 +234,9 @@ export function readingReply(r: Reading, lang: Lang): string {
   if (meetsGoal(r)) parts.push(en ? 'That meets your goal of under 140 over 90.' : 'Eso cumple su meta de menos de 140 sobre 90.');
   else if (r.sys < LINDA.goal.sys + 10 && r.dia < LINDA.goal.dia + 10) parts.push(en ? 'Your goal is under 140 over 90, so you are close.' : 'Su meta es menos de 140 sobre 90, así que está cerca.');
   else parts.push(en ? 'Your goal is under 140 over 90.' : 'Su meta es menos de 140 sobre 90.');
-  parts.push(en ? 'Your care team will see this before your video visit on Thursday.' : 'Su equipo de salud la verá antes de su cita del jueves.');
+  // v3: after the visit she sends daily readings for Dr. Ruiz, so the visit is no longer ahead of her.
+  if (afterVisit) parts.push(en ? 'Dr. Ruiz and your care team will see it today.' : 'La Dra. Ruiz y su equipo de salud la verán hoy.');
+  else parts.push(en ? 'Your care team will see this before your video visit on Thursday.' : 'Su equipo de salud la verá antes de su cita del jueves.');
   return parts.join(' ');
 }
 

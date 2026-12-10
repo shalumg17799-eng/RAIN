@@ -3,7 +3,7 @@
 
 Every answer component of every scripted turn, counted by where it comes from: the catalog (tiers 2–3, steps 1–3 of the gap ladder: pick, extend, compose) or a tenant's bespoke type (tier 4, step 4: create). The number to watch is the catalog share; each bespoke type is a candidate to promote or retire.
 
-**Catalog share of answer components: 69%** (1911 catalog, 862 bespoke) across 61 personas. Catalog types: 25 (tier 2: 14, tier 3: 11). Bespoke types: 205.
+**Catalog share of answer components: 69%** (1925 catalog, 864 bespoke) across 61 personas. Catalog types: 25 (tier 2: 14, tier 3: 11). Bespoke types: 205.
 
 ## By client
 
@@ -24,7 +24,7 @@ Every answer component of every scripted turn, counted by where it comes from: t
 | amisa | 2 | 7 | 24 | 23% |
 | md_comptroller | 3 | 44 | 39 | 53% |
 | sclac | 3 | 744 | 429 | 63% |
-| rain | 6 | 264 | 37 | 88% |
+| rain | 6 | 278 | 39 | 88% |
 | mdh | 2 | 101 | 1 | 99% |
 
 ## By persona
@@ -84,10 +84,10 @@ Every answer component of every scripted turn, counted by where it comes from: t
 | sclac | sclac_cx | 240 | 201 | 744 | 15 | 98% |
 | sclac | sclac_nancy | 139 | 97 | 0 | 97 | 0% |
 | sclac | sclac_jeff | 346 | 317 | 0 | 317 | 0% |
-| rain | rain_cmo | 23 | 22 | 107 | 8 | 93% |
+| rain | rain_cmo | 21 | 20 | 105 | 9 | 92% |
 | rain | rain_cio | 19 | 18 | 52 | 12 | 81% |
 | rain | rain_state | 19 | 18 | 53 | 10 | 84% |
-| rain | rain_chw | 12 | 11 | 33 | 4 | 89% |
+| rain | rain_chw | 17 | 15 | 49 | 5 | 91% |
 | rain | rain_access | 9 | 8 | 19 | 3 | 86% |
 | rain | rain_patient | 3 | 0 | 0 | 0 | — |
 | mdh | mdh_ltss | 15 | 13 | 51 | 1 | 98% |

@@ -13,9 +13,21 @@ The new UI ("Ultra for RAIN", cut from Ultra main 9009990) shows the same seven 
 This module is ADDITIVE. It reads the v0.4 data exactly as /api/v4/ui does (ui_data_v4.load_sections:
 numbers computed per request from rain_v4.synthetic and rain_v4.public_data, contracts rendered from the
 templates in ui_v4.dataset) and layers the new UI's extras on a copy. The extras are configuration and
-templates kept in the same table under their own client id, `rain_ui2` (loader:
-deploy/scripts/load_ui2_data_v4.py, seed rain-api/seed/rain_v4_ui2_overlay.json), which /api/v4/ui never
-reads. No existing table, row, endpoint or response changes.
+templates kept in the same table under their own client id, which /api/v4/ui never reads.
+
+Version 2 (care management) is what this API serves now: client id `rain_ultra_v2` (seed
+rain-api/seed/ultra_v2_overlay.json, built by scripts/e2e/templatize_ultra_v2.py, loaded by
+deploy/scripts/apply_ultra_v2.py). It replaces the six persona contracts with the Version 2 templates (the CMO
+opens on the CEO's hand-off, no financial content on the care screens, "member" wording, the CHW's
+care-management steps, Linda's care plan from her clinician), serves the persona copy (section personas) in
+the same wording, and adds
+  constants  CEO_HANDOFF, CLINICIAN, CARE_PLAN, FOLLOW_UP_READING (and CARE_PLAN_STATE: what the flow has recorded)
+  datasets   ceo_handoff, rising_300, cm_call, care_plan
+The care plan is read from its stored definition (rain_v4.synthetic.care_plan, care_plan_reading, medication)
+by metrics_personas_v4; what has happened to it comes from the write-back flow (flow_v4: handoff previsit /
+checkin7, visit, followup). The previous UI's extras stay in the table under `rain_ui2`
+(deploy/scripts/load_ui2_data_v4.py, seed rain-api/seed/rain_v4_ui2_overlay.json); apply_overlay still takes
+that format. No existing table, row or /api/v4/ui response changes.
 
 Endpoints (the Ultra API contract the new UI's http mode calls, plus its data boot):
   GET  /data?clientId=rain                      every value the UI shows (same proof headers as /api/v4/ui/data)
@@ -27,7 +39,7 @@ Endpoints (the Ultra API contract the new UI's http mode calls, plus its data bo
   POST /actions/{id}                            RAIN runs actions in the UI store: always 404 for a known persona
   GET  /catalog                                 the new UI's component catalog (frontend/ultra-rain-v2/docs/catalog)
   GET  /personas                                persona ids this API serves
-Write-back stays on the existing /api/v4/flow endpoints (flow_v4.py), unchanged.
+Write-back is on /api/v4/flow (flow_v4.py).
 """
 from __future__ import annotations
 
@@ -35,6 +47,7 @@ import copy
 import hashlib
 import json
 import logging
+import re
 import socket
 import time
 import uuid
@@ -44,19 +57,22 @@ from pathlib import Path
 from fastapi import APIRouter, HTTPException, Request, Response
 
 import chat_v4
+import metrics_v4
 import persona_queries_v4 as pq
 import ui_data_v4
 import ultra_v4_api as v4
-from templating_v4 import render_obj
+from templating_v4 import evaluate, render_obj
 
 router = APIRouter(tags=["ultra-v4-ui2"])
 log = logging.getLogger("rain.api.ui2")
 
 CLIENT_ID = "rain"
-OVERLAY_CLIENT_ID = "rain_ui2"
+OVERLAY_CLIENT_ID = "rain_ultra_v2"        # Version 2 (care management)
+PREVIOUS_OVERLAY_CLIENT_ID = "rain_ui2"    # the previous UI's extras: left in place, no longer read here
 PATIENT_KEY = "patient"
 DATA_SOURCE = ("postgres://rain_v4/synthetic + public_data (computed per request) + ui_v4.dataset "
-               "(templates, config; new UI extras under client_id rain_ui2)")
+               f"(templates, config; Version 2 under client_id {OVERLAY_CLIENT_ID})")
+APPLY_HINT = "run deploy/scripts/apply_ultra_v2.py"
 CHAT_SOURCE = "postgres://rain_v4/ui_v4.dataset"
 
 _REPO = Path(__file__).resolve().parent.parent
@@ -75,21 +91,23 @@ js = chat_v4.js
 spec = chat_v4.spec
 
 
-# ─── The overlay (configuration and templates under client_id rain_ui2) ───────────────────────────────
+# ─── The overlay (configuration and templates under client_id rain_ultra_v2) ──────────────────────────
 
-def _overlay_rows() -> tuple[dict, int]:
-    """{section: {key: payload}} for the new UI's extras, and how many rows they are."""
+def _overlay_rows() -> tuple[dict, int, dict | None]:
+    """{section: {key: payload}} for the UI's extras, how many rows they are, and the computed care plan."""
     out: dict = {}
     with ui_data_v4._conn() as conn, conn.cursor() as cur:
         cur.execute("SET TRANSACTION READ ONLY")
         cur.execute("SELECT section, key, payload FROM ui_v4.dataset WHERE client_id = %s", (OVERLAY_CLIENT_ID,))
         rows = cur.fetchall()
+        if not rows:
+            raise HTTPException(500, f"No Version 2 configuration in ui_v4.dataset (client_id {OVERLAY_CLIENT_ID}): {APPLY_HINT}")
+        # the care plan is part of the computed context (metrics_personas_v4), cached with it and recomputed after a write-back
+        ctx, _info = metrics_v4.cached(cur)
+        care = json.loads(json.dumps(ctx.get("ultra_v2"), default=str))
     for section, key, payload in rows:
         out.setdefault(section, {})[key] = payload
-    if not rows:
-        raise HTTPException(500, "No new-UI configuration in ui_v4.dataset (client_id rain_ui2): "
-                                 "run deploy/scripts/load_ui2_data_v4.py")
-    return out, len(rows)
+    return out, len(rows), care
 
 
 # ─── Linda's facts for the new UI ─────────────────────────────────────────────────────────────────────
@@ -197,6 +215,154 @@ def _new_datasets(c: dict) -> dict:
     }
 
 
+# ─── Version 2 (care management): the clinician, the four new stacks, the wording of computed datasets ─
+
+def clinician(computed: dict, config: dict) -> dict:
+    """constants.CLINICIAN: her name from her provider row (computed), the Spanish title and her role configured."""
+    title = config.get("titleEs", "Dr.")
+    return {"name": computed["name"], "nameEs": f"{title} {computed['first']} {computed['last']}", "short": computed["short"],
+            "shortEs": f"{title} {computed['last']}", "role": copy.deepcopy(config.get("role", {}))}
+
+
+def _lower1(text: str) -> str:
+    return text[:1].lower() + text[1:]
+
+
+def _care_datasets(s: dict) -> dict:
+    """The CEO's hand-off, the rising-risk list, the care-management call and the care plan, from the computed constants."""
+    c = s["constants"]
+    h, plan, clin, linda, state = c["CEO_HANDOFF"], c["CARE_PLAN"], c["CLINICIAN"], c["LINDA"], c["CARE_PLAN_STATE"]
+    rising = next(x for x in c["SEGMENTS"] if x["id"] == "impactable")
+    top = c["COHORT"]["topRanked"]
+    member = next(m for m in s["records"]["campaignMembers"] if m["id"] == state["memberId"])
+    visit, goal, before, after = linda["visit"], linda["goal"], plan["before"], plan["after"]
+    best = _lower1(member["bestTime"])
+    article = "An" if re.match(r"^(8|11|18)", js(member["driveMin"])) else "A"
+    weeks = evaluate("constants.CARE_PLAN.dailyReadingDays / 7 | round | words", s)
+    chw = s["personas"]["chw"]["identity"]["name"]
+
+    # the care plan says what has happened to it: active once the visit is recorded, closed once a reading meets the goal
+    first = plan["followUp"][0]
+    closing = c["FOLLOW_UP_READING"]
+    done = state["gapClosed"] and state["readingsRecorded"] == state["readingsPlanned"]
+    note = (f"Illustrative care plan. {js(closing['sys'])}/{js(closing['dia'])} on {closing['label']['en']} is under "
+            f"{js(goal['sys'])}/{js(goal['dia'])} on the new dose: the BP gap is closed." if done else
+            f"Illustrative care plan. A reading under {js(goal['sys'])}/{js(goal['dia'])} on the new dose closes the BP gap; "
+            f"{js(first['sys'])}/{js(first['dia'])} on {first['label']['en']} does not yet.")
+    now = state["medicine"]
+    active = ([spec("callout", {"status": "good", "title": f"Care plan active since the visit on {state['visitOn']}",
+                                "body": f"{linda['first']} now takes {now['drug']} {js(now['mg'])} mg {now['when']['en']}."})]
+              if state["visitDone"] else [])
+    return {
+        "ceo_handoff": _titled_stack(f"From {h['from']}, {h['role']}", "The contract review is done: your goals", [
+            spec("callout", {"status": "info", "title": h["summary"]}),
+            *[spec("text", {"text": f"{i}. {goal_text}"}) for i, goal_text in enumerate(h["goals"], start=1)],
+            spec("text", {"tone": "muted", "text": f"Received {h['at']}. The analysis behind it stays in the finance system."}),
+        ]),
+        "rising_300": _titled_stack("Care management", f"The {js(top)} rising-risk members, from the CEO hand-off", [
+            spec("grid", {"columns": 3, "children": [
+                chat_v4.stat("Rising-risk members", chat_v4.num(rising["members"]), f"{js(rising['sharePct'])}% of members"),
+                chat_v4.stat("Ranked first for care management", js(top), "By who can most improve", "info"),
+                chat_v4.stat("Ranking check", "Pending", f"{js(c['MODEL']['missingFromTop'])} frontier members under CIO review", "warning"),
+            ]}),
+            spec("text", {"tone": "muted", "text": "Each member gets a care-management call from a community health worker: barriers, "
+                                                   "medicines, home readings and a care plan with their clinician."}),
+        ]),
+        "cm_call": _titled_stack("Care-management call", f"{linda['name']}: what to ask, and the note for {clin['name']}", [
+            spec("data_table", {
+                "caption": f"Before the video visit on {visit['day']}, {visit['date']}",
+                "columns": [{"key": "topic", "label": "Ask about"}, {"key": "found", "label": f"What {linda['first']} said"},
+                            {"key": "note", "label": f"For {clin['short']}"}],
+                "rows": [
+                    {"topic": "Getting care", "found": f"{article} {js(member['driveMin'])}-minute drive; a shared family phone, best {best}",
+                     "note": f"Keep visits by video; call {best}"},
+                    {"topic": "Medicines", "found": f"{plan['drug']} {js(before['mg'])} mg {before['when']['en']}; {before['missed']['en']}",
+                     "note": "Missed doses: review the dose and the time of day"},
+                    {"topic": "Home cuff", "found": f"{'Has a cuff' if member['cuff'] == 'On file' else 'No cuff yet'}; last clinic reading "
+                                                    f"{linda['bp']} in {linda['bpMonth']}",
+                     "note": "Daily home readings can be synced"},
+                    {"topic": "Food", "found": "Canned soups and chips most days", "note": "Salt advice"},
+                ]}),
+            spec("text", {"tone": "muted", "text": f"You ask and listen; {clin['name']} decides any change to medicines."}),
+        ]),
+        "care_plan": _titled_stack("Care plan", f"From {clin['name']} after the video visit on {visit['date']}", [
+            *active,
+            spec("data_table", {
+                "caption": f"{linda['name']}'s care plan and who does what",
+                "columns": [{"key": "what", "label": "Plan"}, {"key": "who", "label": "Who"}, {"key": "when", "label": "When"}],
+                "rows": [
+                    {"what": f"{plan['drug']} {js(before['mg'])} mg {before['when']['en']} → {js(after['mg'])} mg {after['when']['en']}",
+                     "who": clin["name"], "when": f"From {linda['refill']['arrives']}, when it arrives"},
+                    {"what": f"Home blood pressure every day for {js(plan['dailyReadingDays'])} days, synced from her cuff",
+                     "who": linda["first"], "when": "Daily"},
+                    {"what": "Less salt", "who": linda["first"], "when": "Daily"},
+                    {"what": "Blood test for the new dose", "who": "Mobile clinic", "when": f"{plan['lab']['day']}, {plan['lab']['date']}"},
+                    {"what": "Check-in call: new dose, dizziness, readings", "who": chw,
+                     "when": f"{plan['checkIn']['day']}, {plan['checkIn']['date']}" + (" · logged" if state["checkInLogged"] else "")},
+                    {"what": f"Review the {weeks} weeks of readings", "who": clin["name"], "when": plan["closedOn"]["en"]},
+                ]}),
+            spec("text", {"tone": "muted", "text": note}),
+        ]),
+    }
+
+
+def _version2_datasets(s: dict) -> None:
+    """Version 2 wording of datasets the v0.4 context computes: members, and low-value care by services (no spend)."""
+    c, ds = s["constants"], s["datasets"]
+    low = c["LOW_VALUE"]
+    top5 = sorted(c["LV_MEASURES"], key=lambda m: -m["services"])[:5]
+    ds["lv_top5"] = {
+        "caption": f"The five largest of {js(low['measures'])} low-value measures, by services ({chat_v4.num(low['services'])} services in all)",
+        "columns": [{"key": "measure", "label": "Measure"}, {"key": "basis", "label": "Basis"},
+                    {"key": "services", "label": "Services", "kind": "number"}],
+        "rows": [{"measure": m["name"], "basis": m["basis"], "services": m["services"]} for m in top5]}
+    for name in ("teresa_top5", "reminders_r"):
+        ds[name]["caption"] = ds[name]["caption"].replace("patients", "members")
+    for name in ("teresa_noreply", "reminders_unconfirmed", "reminders_r"):
+        for column in ds[name]["columns"]:
+            if column.get("label") == "Patient":
+                column["label"] = "Member"
+
+
+def _version2(s: dict, config: dict, templates: dict, care: dict | None) -> list:
+    """Version 2 on top of the shared extras: its constants, datasets and the six contracts. Returns what changed."""
+    if not care or care.get("error"):
+        raise HTTPException(500, "The Version 2 care plan is not in rain_v4.synthetic "
+                                 f"({(care or {}).get('error') or 'no care plan stored'}): {APPLY_HINT}")
+    c = s["constants"]
+    for seg in c["SEGMENTS"]:
+        seg["action"] = config.get("segment_actions", {}).get(seg["id"], seg["action"])
+    patches = config.get("source_text", {})
+    for group in s["sources"].values():
+        for source in group:
+            source.update(patches.get(source.get("id"), {}))
+    c["CARE_PLAN"], c["FOLLOW_UP_READING"] = care["CARE_PLAN"], care["FOLLOW_UP_READING"]
+    c["CLINICIAN"] = clinician(care["CLINICIAN"], config.get("clinician", {}))
+    c["CARE_PLAN_STATE"] = care["CARE_PLAN_STATE"]
+    c["CEO_HANDOFF"] = render_obj(config.get("ceo_handoff", {}), s)
+    _version2_datasets(s)
+    s["datasets"].update(_care_datasets(s))
+
+    # the six contracts are the Version 2 templates; a KPI counted live from public data keeps the value just counted
+    live = {(key, k["id"]): k for key, contract in s["contracts"].items() for k in contract.get("kpis", []) if k.get("live")}
+    before = {key: set(contract.get("steps", {})) for key, contract in s["contracts"].items()}
+    s["contracts"] = render_obj(templates["contracts"], s)
+    changes = []
+    for key, contract in s["contracts"].items():
+        for k in contract.get("kpis", []):
+            if k.get("live") and (key, k["id"]) in live:
+                k.update({f: live[(key, k["id"])][f] for f in ("value", "liveSource") if f in live[(key, k["id"])]})
+        steps = contract.get("steps", {})
+        if c["CARE_PLAN_STATE"]["visitDone"]:      # the visit is recorded: steps that waited for it answer themselves
+            for step in steps.values():
+                step.pop("untilVisit", None)
+        changes.append({"persona": key, "contract": "version 2", "steps": len(steps),
+                        "added": sorted(set(steps) - before.get(key, set())), "removed": sorted(before.get(key, set()) - set(steps))})
+    # the persona copy the UI reads (identity, placeholder, subtitle, notifications) in Version 2 wording, numbers computed
+    s["personas"].update(render_obj(templates.get("personas", {}), s))
+    return changes
+
+
 # ─── The new UI's data set ────────────────────────────────────────────────────────────────────────────
 
 def _apply_overrides(contracts: dict, overrides: dict, ctx: dict) -> list:
@@ -219,11 +385,13 @@ def _apply_overrides(contracts: dict, overrides: dict, ctx: dict) -> list:
     return changes
 
 
-def apply_overlay(sections: dict, extra: dict) -> tuple[dict, list]:
+def apply_overlay(sections: dict, extra: dict, care: dict | None = None) -> tuple[dict, list]:
     """The new UI's view of a set of v0.4 sections: a copy with the extras applied. Pure (no database).
 
-    `extra` is {"config": {...}, "templates": {...}} as stored under client_id rain_ui2 (or as in the seed file).
-    Returns (sections, the contract changes made).
+    `extra` is {"config": {...}, "templates": {...}, "capabilities": {...}} as stored under the overlay's client id (or
+    as in the seed file). With `templates.contracts` it is Version 2 (seed ultra_v2_overlay.json): `care` is then the
+    computed care plan (metrics_personas_v4: ctx["ultra_v2"]). Without it, it is the previous UI's overlay
+    (rain_v4_ui2_overlay.json), applied as before. Returns (sections, the contract changes made).
     """
     s = copy.deepcopy(sections)
     config, templates = extra.get("config", {}), extra.get("templates", {})
@@ -248,9 +416,15 @@ def apply_overlay(sections: dict, extra: dict) -> tuple[dict, list]:
     # the six datasets the new contracts draw as stacks
     s["datasets"].update(_new_datasets(c))
 
-    # contracts: the new UI's visuals and KPI values, then the patient's contract and copy
-    changes = _apply_overrides(s["contracts"], templates.get("contract_overrides", {}), s)
-    s["contracts"][PATIENT_KEY] = render_obj(templates.get("patient_contract", {}), s)
+    if "contracts" in templates:
+        # Version 2: its constants and datasets, the six contracts from its own templates, its capability copy
+        changes = _version2(s, config, templates, care)
+        if extra.get("capabilities"):
+            s["capabilities"] = render_obj(extra["capabilities"], s)
+    else:
+        # the previous UI: its visuals and KPI values, then the patient's contract
+        changes = _apply_overrides(s["contracts"], templates.get("contract_overrides", {}), s)
+        s["contracts"][PATIENT_KEY] = render_obj(templates.get("patient_contract", {}), s)
     s["personas"][PATIENT_KEY] = render_obj(templates.get("patient_persona", {}), s)
     return s, changes
 
@@ -260,8 +434,8 @@ def load_sections_v2(client_id: str = CLIENT_ID) -> tuple[dict, dict]:
     if client_id != CLIENT_ID:
         raise HTTPException(404, f'No client "{client_id}"')
     sections, overlay, row_count, loaded_at = ui_data_v4.load_sections(client_id)
-    extra, extra_rows = _overlay_rows()
-    s, changes = apply_overlay(sections, extra)
+    extra, extra_rows, care = _overlay_rows()
+    s, changes = apply_overlay(sections, extra, care)
     info = {"overlay": overlay, "configRows": row_count, "configLoadedAt": loaded_at,
             "ui2Rows": extra_rows, "ui2Changes": changes}
     return s, info
@@ -368,9 +542,14 @@ def _load(persona_id: str) -> dict:
     if persona_id == s["constants"]["PATIENT_PERSONA_ID"]:
         return _build_patient(s, persona_id)
     try:
-        return _with_patient_in_switcher(chat_v4.build_persona(s, persona_id), s)
+        chat = _with_patient_in_switcher(chat_v4.build_persona(s, persona_id), s)
     except KeyError:
         raise HTTPException(404, f'No persona "{persona_id}" for client "{CLIENT_ID}"')
+    # Version 2: a step that only makes sense after the member's visit names its stand-in (`untilVisit`). The data drops
+    # that key once the visit is recorded (POST /api/v4/flow/visit), so what is left here still waits.
+    key = next(k for k, v in s["constants"]["PERSONAS"].items() if v == persona_id)
+    chat["untilVisit"] = {k: step["untilVisit"] for k, step in s["contracts"][key]["steps"].items() if step.get("untilVisit")}
+    return chat
 
 
 def _source(persona_id: str) -> str:
@@ -456,6 +635,7 @@ def ask(body: dict, response: Response):
         flow_key = v4._DEFAULT_FLOW_KEY if v4._DEFAULT_FLOW_KEY in chat["turns"] else None
     if not flow_key:
         raise HTTPException(422, f'No answer for "{user_input}"')
+    flow_key = chat.get("untilVisit", {}).get(flow_key, flow_key)
     _proof(response, persona_id, flow_key)
     log.info("ui2 ask persona=%s turn=%s built from %s", persona_id, flow_key, _source(persona_id))
     return chat["turns"][flow_key]

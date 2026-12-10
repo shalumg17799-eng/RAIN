@@ -32,7 +32,16 @@ const tile = (k: C.PersonaKey, id: string) => CONTRACTS[k].kpis.find((t) => t.id
 const measure = (id: C.MeasureId) => C.MEASURES.find((m) => m.id === id)!;
 
 describe('RAIN signal cards quote the master numbers', () => {
-  it('CMO: BP control, low back pain imaging and coding recapture', () => {
+  it('CEO hand-off: goals, not the analysis (v3)', () => {
+    expect(C.CEO_HANDOFF.summary).toContain(`${C.CONTRACT.abovePct}% above expected`);
+    expect(C.CEO_HANDOFF.summary).toContain(`${C.CONTRACT.gateMet} of ${C.CONTRACT.gateMeasures} quality goals`);
+    expect(C.CEO_HANDOFF.summary).toContain(`${C.CONTRACT.daysLeft} days left`);
+    expect(C.CEO_HANDOFF.goals.join(' ')).toContain(`${C.COHORT.topRanked} rising-risk members`);
+    // No dollar analysis reaches the care story.
+    expect(`${C.CEO_HANDOFF.summary} ${C.CEO_HANDOFF.goals.join(' ')}`).not.toMatch(/\$/);
+  });
+
+  it('CMO: BP control, low back pain imaging and the CEO hand-off', () => {
     const bp = measure('CMS165');
     const t1 = said('cmo', 'SIG-CMO-1');
     expect(t1).toContain(`${bp.current}% vs a ${bp.target}% target`);
@@ -41,13 +50,14 @@ describe('RAIN signal cards quote the master numbers', () => {
     expect(bp.target - bp.current).toBe(C.BP.shortPts);
 
     const t2 = said('cmo', 'SIG-CMO-2');
-    expect(t2).toContain(C.usdK(C.LOW_VALUE.lbpImaging));
-    expect(t2).toContain(`${C.LOW_VALUE.winnemuccaSharePct}%`);
+    expect(t2).toContain(`${C.LOW_VALUE.winnemuccaRatePct}%`);
+    expect(t2).toContain(`${C.LOW_VALUE.networkRatePct}%`);
     expect(t2).toContain(C.LOW_VALUE.rotationMonth);
+    expect(t2).not.toMatch(/\$/);
 
     const t3 = said('cmo', 'SIG-CMO-3');
-    expect(t3).toContain(`${C.CODING.members} high-need members`);
-    expect(t3).toContain(`${C.CODING.understatedPct}%`);
+    expect(t3).toContain(C.CEO_HANDOFF.from);
+    expect(t3).toContain(`${C.COHORT.topRanked} rising-risk members`);
   });
 
   it('keeps the near-control count inside the hypertensive population', () => {
@@ -90,6 +100,8 @@ describe('RAIN signal cards quote the master numbers', () => {
 
 describe('RAIN hand-offs and the remaining tiles', () => {
   it('hands off exactly the counts the constants hold', () => {
+    expect(HANDOFFS.outreach300.count).toBe(C.COHORT.topRanked);
+    expect(HANDOFFS.coding73).toBeUndefined();
     expect(HANDOFFS.bp412.count).toBe(C.BP.nearControl);
     expect(HANDOFFS.shareNetworks.count).toBe(C.STATE.networks);
     for (const h of Object.values(HANDOFFS)) {
@@ -148,7 +160,6 @@ describe('RAIN hand-offs and the remaining tiles', () => {
   it('ends every monthly series in September, the end of the Q3 claims the freshness line names', () => {
     expect(C.FRESHNESS).toContain('Q3');
     expect(C.FRESHNESS).toContain(`${C.CONTRACT.claimsLagDays}-day lag`);
-    expect(C.PMPM_TREND.at(-1)!.month).toBe('Sep');
     expect(C.WINNEMUCCA_TREND.at(-1)!.month).toBe('Sep');
     expect(C.PC_TREND.months.at(-1)).toBe('Sep');
     expect(C.WINNEMUCCA_TREND.findIndex((p) => p.month === C.LOW_VALUE.rotationMonth.slice(0, 3))).toBe(3);
@@ -178,7 +189,7 @@ describe('RAIN cited sources', () => {
   const UNLISTED = [
     'Aggregated Claims',
     'All aggregated sources',
-    'BP Campaign Worklist',
+      'BP Campaign Worklist',
     'Care Plan Templates',
     'Contact Log',
     'Data Quality Monitor',
@@ -196,7 +207,7 @@ describe('RAIN cited sources', () => {
   });
 
   it.todo(
-    'sources: signal/step sources in cmo/cio/state/chw/access.json name labels absent from _shared/sources.ts ALL_SOURCES (the Data Sources workbench): Aggregated Claims, BP Campaign Worklist, Care Plan Templates, Contact Log, Data Quality Monitor, Data Sources Registry, EHR Schedule, Grantee Registry, Model Card, Pipeline Monitor, Screening Tool, Worklist Hand-off (plus the umbrella label "All aggregated sources")',
+    'sources: signal/step sources in cmo/cio/state/chw/access.json name labels absent from _shared/sources.ts ALL_SOURCES (the Data Sources workbench): Aggregated Claims, BP Campaign Worklist, Care Plan Templates, Contact Log, Data Quality Monitor, Data Sources Registry, EHR Schedule, Grantee Registry, Model Card, Pipeline Monitor, Screening Tool, Worklist Hand-off (plus the umbrella labels "All aggregated sources")',
   );
 });
 
@@ -219,11 +230,15 @@ describe('RAIN Linda’s calendar', () => {
     expect(t(C.LINDA.refill.due.split(', ')[1])).toBeLessThan(t(C.LINDA.mobileClinic.date));
   });
 
-  it('keeps her last reading above goal and her visit reading at or under it', () => {
+  it('keeps her last reading above goal; only the last follow-up reading meets it (v3)', () => {
     expect(C.LINDA.bp).toBe(C.bpText(C.LINDA.last));
     expect(C.LINDA.last.sys).toBeGreaterThanOrEqual(C.LINDA.goal.sys);
-    expect(C.LINDA.visitReading.sys).toBeLessThan(C.LINDA.goal.sys);
-    expect(C.LINDA.visitReading.dia).toBeLessThan(C.LINDA.goal.dia);
     expect(C.LINDA.bpMonth).toBe(C.LINDA.last.month.en);
+    const f = C.CARE_PLAN.followUp;
+    const meets = (r: { sys: number; dia: number }) => r.sys < C.LINDA.goal.sys && r.dia < C.LINDA.goal.dia;
+    for (const r of f.slice(0, -1)) expect(meets(r), C.bpText(r)).toBe(false);
+    expect(meets(f[f.length - 1])).toBe(true);
+    const sys = [C.LINDA.home.sys, ...f.map((r) => r.sys)];
+    for (let i = 1; i < sys.length; i++) expect(sys[i]).toBeLessThan(sys[i - 1]);
   });
 });

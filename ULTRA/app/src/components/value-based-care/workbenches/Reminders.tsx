@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { CheckCircle2, MessageSquareText, PhoneCall, Send } from 'lucide-react';
-import { CARE, LINDA, bpText } from '@/data/rain/_shared/constants';
+import { CARE, CLINICIAN, LINDA, bpText } from '@/data/rain/_shared/constants';
 import type { Access } from '@/data/rain/_shared/contract';
 import { WORKBENCHES } from '@/data/rain/_shared/contract';
 import type { ReminderRow } from '@/data/rain/_shared/records';
@@ -17,10 +17,10 @@ type View = 'all' | 'unconfirmed' | 'r';
 /** What Linda did in her phone view, as it lands in her SMS log. */
 const STATUS_TONE: Record<ReminderRow['status'], Tone> = {
   'Change requested (R)': 'critical',
-  'Change requested by patient': 'warning',
+  'Change requested by member': 'warning',
   'No reply yet': 'warning',
   'Confirmed (C)': 'good',
-  'Confirmed by patient': 'good',
+  'Confirmed by member': 'good',
   Read: 'info',
   Scheduled: 'neutral',
 };
@@ -33,8 +33,8 @@ const APPROVED_LOG = {
 const VISIT_LOG = { keep: 'Confirmed her video visit in Ask AI', mobile: 'Asked in Ask AI to switch to the mobile clinic', ride: 'Asked in Ask AI for a covered ride' } as const;
 
 /**
- * Reminders (P2, representative): each patient's reminder plan and SMS log.
- * Patients who reply R get three new slots by SMS; no reply by 24 hours
+ * Reminders (P2, representative): each member's reminder plan and SMS log.
+ * Members who reply R get three new slots by SMS; no reply by 24 hours
  * before the visit creates a call task back on Teresa's worklist.
  */
 export default function Reminders({ access, filter }: { access: Access; filter: string | null }) {
@@ -49,14 +49,14 @@ export default function Reminders({ access, filter }: { access: Access; filter: 
   const lindaLang = linda.lang === 'es' ? 'Spanish' : 'English';
   const reminder =
     linda.lang === 'es'
-      ? `Hola Linda, tiene una cita por video con Sierra Basin ${LINDA.visit.es}. Responda C para confirmar o R para cambiar la cita.`
-      : `Hi Linda, you have a video visit with Sierra Basin on ${LINDA.visit.day}, ${LINDA.visit.date} at ${LINDA.visit.time}. Reply C to confirm or R to change it.`;
+      ? `Hola Linda, tiene una cita por video con la ${CLINICIAN.nameEs} de Sierra Basin ${LINDA.visit.es}. Responda C para confirmar o R para cambiar la cita.`
+      : `Hi Linda, you have a video visit with ${CLINICIAN.name} at Sierra Basin on ${LINDA.visit.day}, ${LINDA.visit.date} at ${LINDA.visit.time}. Reply C to confirm or R to change it.`;
 
   const rows: ReminderRow[] = getReminders().map((r) => {
     if (r.memberId !== LINDA_ID) return r;
     const log: ReminderRow['log'] = lindaBooked
       ? [
-          { at: 'Today', dir: 'out', text: 'Booking confirmed by Brandon Kee: video visit, Thursday 2:00 PM.' },
+          { at: 'Today', dir: 'out', text: `Booking confirmed by Brandon Kee: video visit with ${CLINICIAN.name}, Thursday 2:00 PM.` },
           { at: '72 h before', dir: 'out', text: `${reminder} Secure link: ${LINDA.site}` },
           ...(linda.opened ? [{ at: '72 h before', dir: 'in' as const, text: 'Read: opened her secure link' }] : []),
           ...(linda.homeReading ? [{ at: 'Today', dir: 'in' as const, text: `Home reading shared: ${bpText(linda.homeReading)}` }] : []),
@@ -66,7 +66,7 @@ export default function Reminders({ access, filter }: { access: Access; filter: 
         ]
       : [{ at: 'Not booked yet', dir: 'out', text: `Plan ready: ${lindaLang} SMS at 72, 24 and 3 hours before the visit.` }];
     const approved = linda.visit !== 'keep' && linda.requestApproved;
-    const status: ReminderRow['status'] = !lindaBooked ? 'Scheduled' : linda.visit === 'keep' ? 'Confirmed by patient' : approved ? 'Scheduled' : linda.visit ? 'Change requested by patient' : linda.opened ? 'Read' : 'Scheduled';
+    const status: ReminderRow['status'] = !lindaBooked ? 'Scheduled' : linda.visit === 'keep' ? 'Confirmed by member' : approved ? 'Scheduled' : linda.visit ? 'Change requested by member' : linda.opened ? 'Read' : 'Scheduled';
     const visit = approved && linda.visit === 'mobile' ? `${LINDA.mobileClinic.day}, ${LINDA.mobileClinic.date}, ${LINDA.mobileClinic.time} · mobile clinic` : r.visit;
     return { ...r, visit, language: lindaLang, status, log };
   });
@@ -112,7 +112,7 @@ export default function Reminders({ access, filter }: { access: Access; filter: 
             onRowClick={(r) => setSel(r.memberId)}
             selectedKey={row.memberId}
             columns={[
-              { key: 'name', label: 'Patient', render: (r) => <span className="font-semibold">{r.name}</span> },
+              { key: 'name', label: 'Member', render: (r) => <span className="font-semibold">{r.name}</span> },
               { key: 'visit', label: 'Visit' },
               { key: 'plan', label: 'Plan', wideOnly: true, render: (r) => <span className="text-[12px] text-text-muted">{r.plan}</span> },
               {

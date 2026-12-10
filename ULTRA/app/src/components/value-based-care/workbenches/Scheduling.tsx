@@ -25,7 +25,7 @@ function PatientChoice({ access }: { access: Access }) {
   if (linda.visit === 'keep')
     return (
       <p className="mt-3 flex items-center gap-1.5 rounded-lg border border-success/30 bg-success-subtle px-3 py-2 text-[12.5px] font-semibold text-success-700">
-        <CheckCircle2 className="h-4 w-4" aria-hidden="true" /> Confirmed by patient in Ask AI
+        <CheckCircle2 className="h-4 w-4" aria-hidden="true" /> Confirmed by member in Ask AI
       </p>
     );
   if (linda.visit !== 'mobile' && linda.visit !== 'ride') return null;
@@ -71,19 +71,19 @@ export default function Scheduling({ access, filter }: { access: Access; filter:
   const language = isLinda ? (linda.lang === 'es' ? 'Spanish' : 'English') : member.language;
 
   // Linda's slots as listed; anyone else's in-person drive is their own. The backend marks each slot open or booked:
-  // a booked slot is offered only to the patient who holds it (Linda's S1, or this patient's own booking); anyone else
+  // a booked slot is offered only to the member who holds it (Linda's S1, or this member's own booking); anyone else
   // booking it would get a 409 from the backend while the screen said "Booked".
   const slots: Slot[] = getSlots()
     .filter((s) => isLinda || s.id === booked || (s.status ?? 'open') === 'open')
     .map((s) => (s.mode === 'In person' ? { ...s, driveMin: member.driveMin } : s.mode === 'Mobile clinic' && !isLinda ? { ...s, where: `Mobile clinic, ${member.site}` } : s));
   const sorted = slots.filter((s) => mode === 'all' || s.mode === mode).sort((a, b) => a.driveMin - b.driveMin);
-  // a telehealth patient starts on the first video slot they can take (S1 for Linda)
+  // a telehealth member starts on the first video slot they can take (S1 for Linda)
   const firstVideo = slots.find((s) => s.mode === 'Telehealth (video)')?.id ?? null;
   const slot = slots.find((s) => s.id === (booked ?? slotId ?? (member.mode === 'Telehealth' ? firstVideo : null)));
 
   usePaneContext({
     label: `Booking: ${member.name}, ${member.mode === 'Telehealth' ? 'telehealth recheck' : 'in-person recheck'}`,
-    chips: [member.mode === 'Telehealth' ? 'Why telehealth for this patient?' : 'Why this visit mode?', member.driveMin === LINDA.driveMin ? `What other slots work for an ${LINDA.driveMin}-minute drive?` : 'What other slots work for this drive?', 'Explain the reminder plan'],
+    chips: [member.mode === 'Telehealth' ? 'Why telehealth for this member?' : 'Why this visit mode?', member.driveMin === LINDA.driveMin ? `What other slots work for an ${LINDA.driveMin}-minute drive?` : 'What other slots work for this drive?', 'Explain the reminder plan'],
     kind: 'booking',
     id: member.id,
   });
@@ -94,7 +94,7 @@ export default function Scheduling({ access, filter }: { access: Access; filter:
     <WorkbenchLayout meta={WORKBENCHES.scheduling} access={access} insights={false}>
       <div className="grid gap-4 @2xl:grid-cols-[minmax(0,240px)_minmax(0,1fr)]">
         <ValueBasedCareCard eyebrow="From Teresa's worklist" title={`${CARE.brandonBookings} bookings waiting`} className="self-start">
-          <p className="mb-2 text-[12px] text-text-muted">Select a patient to book.</p>
+          <p className="mb-2 text-[12px] text-text-muted">Select a member to book.</p>
           <ul className="max-h-[200px] space-y-1 overflow-y-auto pr-1 @2xl:max-h-[520px]">
             {pending.map((b) => (
               <li key={b.memberId}>
@@ -105,7 +105,7 @@ export default function Scheduling({ access, filter }: { access: Access; filter:
                   className={`flex w-full items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-left text-[12.5px] ${b.memberId === member.id ? 'bg-brand/10 font-semibold text-brand' : 'text-text hover:bg-surface-2'}`}
                 >
                   <span className="min-w-0 truncate">{b.name}</span>
-                  {store.bookings[b.memberId] ? <Pill tone="good">{b.memberId === LINDA_ID && linda.visit === 'keep' ? 'Confirmed by patient' : 'Booked'}</Pill> : b.eligibility === 'Lapsed' ? <Pill tone="warning">Lapsed</Pill> : <span className="text-[11px] text-text-subtle">{b.mode}</span>}
+                  {store.bookings[b.memberId] ? <Pill tone="good">{b.memberId === LINDA_ID && linda.visit === 'keep' ? 'Confirmed by member' : 'Booked'}</Pill> : b.eligibility === 'Lapsed' ? <Pill tone="warning">Lapsed</Pill> : <span className="text-[11px] text-text-subtle">{b.mode}</span>}
                 </button>
               </li>
             ))}
@@ -169,13 +169,13 @@ export default function Scheduling({ access, filter }: { access: Access; filter:
           )}
           {slot && (
             <ValueBasedCareCard eyebrow="3. Review and confirm" title="Reminder plan for this visit">
-              <p className="mb-2 text-[12px] text-text-muted">Check the details, then confirm. Nothing is sent to the patient until you do.</p>
+              <p className="mb-2 text-[12px] text-text-muted">Check the details, then confirm. Nothing is sent to the member until you do.</p>
               <ul className="grid gap-x-4 gap-y-1 text-[12.5px] @lg:grid-cols-2">
                 <li>
                   <b>Channel:</b> {member.channel === 'Voice' ? 'Voice call' : 'SMS'}
                 </li>
                 <li>
-                  <b>Language:</b> {language} (patient&rsquo;s choice, English by default)
+                  <b>Language:</b> {language} (member&rsquo;s choice, English by default)
                 </li>
                 <li className="@lg:col-span-2">
                   <b>Timing:</b> {timing}

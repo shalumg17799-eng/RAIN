@@ -72,6 +72,8 @@ export interface RainStep {
   launch?: RainLaunch;
   /** A store action run when the step is entered, e.g. "approve:bp412". */
   action?: string;
+  /** v3: the step that answers instead until the member's visit has happened (flowKit's resolveFlowKey). */
+  untilVisit?: string;
 }
 
 export interface RainVizSpec {
@@ -112,13 +114,13 @@ export interface WorkbenchMeta {
 export const WORKBENCHES: Record<WorkbenchId, WorkbenchMeta> = {
   valueInsights: { id: 'valueInsights', nav: 'valueInsights', path: '/value-insights', title: 'Value Insights', priority: 'P2', subtitle: 'The state view of cost and use by county: aggregated and de-identified.' },
   qualityGate: { id: 'qualityGate', nav: 'qualityGate', path: '/quality-gate', title: 'Quality Gate and Campaigns', priority: 'P1', subtitle: 'Track the five gate measures, see who is behind each gap, and approve outreach campaigns.' },
-  lowValueCare: { id: 'lowValueCare', nav: 'lowValueCare', path: '/low-value-care', title: 'Low-Value Care', priority: 'P2', subtitle: 'Find care that adds cost without adding value. Sort by spend, then select a measure, site or provider.' },
+  lowValueCare: { id: 'lowValueCare', nav: 'lowValueCare', path: '/low-value-care', title: 'Low-Value Care', priority: 'P2', subtitle: 'Find care that adds no value for members. Select a measure, site or provider to ask about it.' },
   modelGovernance: { id: 'modelGovernance', nav: 'modelGovernance', path: '/model-governance', title: 'Model Governance', priority: 'P1', subtitle: 'Check the risk model before outreach uses it: review the subgroup result, compare versions, then sign off.' },
   dataSources: { id: 'dataSources', nav: 'dataSources', path: '/data-sources', title: 'Data Sources', priority: 'P2', subtitle: 'Check that each feed is current before you rely on a number. Every source is labelled public or synthetic.' },
   countyExplorer: { id: 'countyExplorer', nav: 'countyExplorer', path: '/county-explorer', title: 'County Explorer', priority: 'P1', subtitle: 'Compare counties on need and access. Switch map layers and select a county for detail. All figures are aggregated and de-identified.' },
   rhtpReporting: { id: 'rhtpReporting', nav: 'rhtpReporting', path: '/rhtp-reporting', title: 'RHTP Reporting', priority: 'P2', subtitle: 'Review people served, services and outcomes by county, then export the progress report.' },
-  worklist: { id: 'worklist', nav: 'worklist', path: '/worklist', title: 'Worklist', priority: 'P1', subtitle: 'Call your patients from the top down. Select a patient for their number and reasons, then book the visit or log what happened.' },
-  scheduling: { id: 'scheduling', nav: 'scheduling', path: '/scheduling', title: 'Scheduling', priority: 'P1', subtitle: 'Book each waiting patient: choose a slot, check coverage, review the reminders, then confirm.' },
+  worklist: { id: 'worklist', nav: 'worklist', path: '/worklist', title: 'Worklist', priority: 'P1', subtitle: 'Call your members from the top down. Select a member for their number and reasons, then book the visit or log what happened.' },
+  scheduling: { id: 'scheduling', nav: 'scheduling', path: '/scheduling', title: 'Scheduling', priority: 'P1', subtitle: 'Book each waiting member: choose a slot, check coverage, review the reminders, then confirm.' },
   reminders: { id: 'reminders', nav: 'reminders', path: '/reminders', title: 'Reminders', priority: 'P2', subtitle: 'See who has confirmed. R replies get three new slots by text; no reply by 24 hours before the visit becomes a call for Teresa.' },
 };
 

@@ -1,20 +1,20 @@
 # RAIN v0.4 knowledge graph (KAG): release check
 
-Release **`rain-v4.1.0`** in Neo4j database `neo4j` of the compose project `rain4` (http://localhost:17477/browser/, bolt://localhost:17690). Written by `scripts/e2e/kag_v4_refresh.py` on 2026-11-30T08:54:40+00:00 (git 7d044aa); re-run that script to rebuild the release and this file.
+Release **`rain-v4.1.0`** in Neo4j database `neo4j` of the compose project `rain4` (http://localhost:17477/browser/, bolt://localhost:17690). Written by `scripts/e2e/kag_v4_refresh.py` on 2026-12-10T18:03:53+00:00 (git ae10ef9+ultra-v2); re-run that script to rebuild the release and this file.
 
 **20 of 21 checks pass**; failing: K21.
 
 ## What the release holds
 
-2,438 nodes and 3,362 relationships, all with `release = 'rain-v4.1.0'`, built from:
+2,477 nodes and 3,431 relationships, all with `release = 'rain-v4.1.0'`, built from:
 
 - PRD seed: knowledge-gathering/seeds/rain_v4_prd_seed.py (sha fc55edbe3634)
 - ontology: artifacts/rain-v4-kag-records.json (present) + platform/ontology/upper-ontology.v1.json
-- postgres: rain_v4 synthetic, public_data, ui_v4: 84 tables, 65 foreign keys (pg_catalog, exact counts)
+- postgres: rain_v4 synthetic, public_data, ui_v4: 86 tables, 70 foreign keys (pg_catalog, exact counts)
 - planned DDL: doc/prd/RAIN_Platform_PRD_v0.4_planned_schemas.sql: 53 planned tables
 - computed context: rain-api ui_data_v4.load_sections (computed now); templates from ui_v4.dataset (templates)
 - query pack: doc/queries/rain_v4_persona_queries.sql: 60 queries; backend PERSONA_IDS 6
-- flows: rain-api/flow_v4.py: 9 endpoints
+- flows: rain-api/flow_v4.py: 11 endpoints
 - frontend: WORKBENCHES 11, switcher personas 6
 - public manifest: .data/public/MANIFEST.md (missing)
 
@@ -52,7 +52,7 @@ Every run that deleted something is logged on the release node (`MATCH (r:Releas
   - superseded releases: none, 0 relationships
   - stale content of `rain-v4.1.0` from an earlier run: 0 nodes, 8 relationships
 
-This run: before 2,438 nodes / 3,370 relationships (rain-v4.1.0 2438); after 2,438 / 3,362 (rain-v4.1.0 2438).
+This run: before 2,438 nodes / 3,362 relationships (rain-v4.1.0 2438); after 2,477 / 3,431 (rain-v4.1.0 2477).
 
 ## Checks
 
@@ -64,7 +64,7 @@ MATCH (n) RETURN coalesce(n.release, '(none)') AS release, count(*) AS nodes ORD
 
 | release | nodes |
 |---|---|
-| rain-v4.1.0 | 2438 |
+| rain-v4.1.0 | 2477 |
 
 ### K02 PASS: No node without a release (the v1/v2 seed graph is gone)
 
@@ -174,8 +174,8 @@ MATCH (t:Table {release: 'rain-v4.1.0'}) RETURN t.schema AS schema, count(t) AS 
 | schema | tables | rows | columns |
 |---|---|---|---|
 | public_data | 24 | 64891 | 1505 |
-| synthetic | 59 | 689428 | 468 |
-| ui_v4 | 1 | 22 | 5 |
+| synthetic | 61 | 689432 | 501 |
+| ui_v4 | 1 | 35 | 5 |
 
 ### K14 PASS: Every column belongs to exactly one table; every foreign key points at a column of a table
 
@@ -265,10 +265,10 @@ MATCH (n {release: 'rain-v4.1.0'}) RETURN labels(n)[1] AS label, count(*) AS nod
 
 | label | nodes |
 |---|---|
-| Column | 1978 |
-| Table | 84 |
+| Column | 2011 |
+| Table | 86 |
+| Class | 61 |
 | Query | 60 |
-| Class | 59 |
 | MetricGroup | 40 |
 | DataSource | 33 |
 | System | 30 |
@@ -277,8 +277,8 @@ MATCH (n {release: 'rain-v4.1.0'}) RETURN labels(n)[1] AS label, count(*) AS nod
 | SuccessMetric | 17 |
 | Step | 12 |
 | Workbench | 11 |
+| Flow | 11 |
 | Metric | 10 |
-| Flow | 9 |
 | County | 6 |
 | Capability | 6 |
 | Measure | 5 |
@@ -302,24 +302,24 @@ MATCH ({release: 'rain-v4.1.0'})-[r]->() RETURN type(r) AS type, count(*) AS rel
 
 | type | relationships |
 |---|---|
-| HAS_COLUMN | 1978 |
-| COMPUTED_FROM | 206 |
-| READS | 175 |
-| IN_SCHEMA | 84 |
+| HAS_COLUMN | 2011 |
+| COMPUTED_FROM | 209 |
+| READS | 191 |
+| IN_SCHEMA | 86 |
 | ALIGNS_TO | 80 |
+| REFERENCES | 70 |
 | DERIVED_FROM | 69 |
 | RELATES_TO | 66 |
-| REFERENCES | 65 |
+| MAPS_TO | 61 |
+| FED_BY | 61 |
 | ASKS | 60 |
 | SEES | 60 |
 | SHOWS | 59 |
-| MAPS_TO | 59 |
-| FED_BY | 59 |
 | FEEDS | 33 |
+| WRITES | 31 |
 | LISTS | 30 |
 | CATALOGS | 29 |
 | PROVIDED_BY | 25 |
-| WRITES | 25 |
 | LOADS | 24 |
 | USES | 15 |
 | SERVES | 13 |
@@ -353,7 +353,7 @@ MATCH (t:Table {release: 'rain-v4.1.0'}) RETURN t.qualified_name  // compared wi
 
 | table_nodes | postgres_tables | not_in_postgres | not_in_kag |
 |---|---|---|---|
-| 84 | 84 |  |  |
+| 86 | 86 |  |  |
 
 ### K26 PASS: Row counts on the Table nodes match Postgres at validation time (write-back flows may move them)
 
@@ -363,5 +363,5 @@ MATCH (t:Table {release: 'rain-v4.1.0'}) RETURN t.qualified_name, t.row_count  /
 
 | tables_compared | different |
 |---|---|
-| 84 | {} |
+| 86 | {} |
 

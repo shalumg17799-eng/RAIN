@@ -12,6 +12,7 @@ import {
   getRainState,
   lindaAfterVisit,
   lindaAsk,
+  lindaFollowUp,
   lindaOpenLink,
   lindaShareReading,
   lindaSignedIn,
@@ -41,7 +42,7 @@ describe('Linda: contract', () => {
   it('ships every string in English and Spanish', () => {
     for (const id of ids) {
       const s = PATIENT.steps[id];
-      for (const b of [s.label, s.ai, s.aiAfter, s.aiMobile].filter(Boolean)) {
+      for (const b of [s.label, s.ai, s.aiAfter, s.aiMobile, s.aiFollowUp].filter(Boolean)) {
         expect(b!.en.trim().length, `${id} en`).toBeGreaterThan(0);
         expect(b!.es.trim().length, `${id} es`).toBeGreaterThan(0);
         expect(b!.es, `${id} is translated`).not.toBe(b!.en);
@@ -62,12 +63,12 @@ describe('Linda: contract', () => {
 describe('Linda: spec wording (English by default, Spanish ships)', () => {
   const step = (id: PatientStepId) => PATIENT.steps[id];
 
-  it('scripts the four guided steps verbatim in both languages', () => {
+  it('scripts the guided steps verbatim in both languages (v3: the clinician is named, the visit ends with a care plan)', () => {
     expect(step('pt_week').ai.en).toBe(
-      'Hi Linda! Here is what is coming up this week: 1) Take your blood pressure today. 2) Video visit with your care team on Thursday at 2:00 PM. No drive needed. 3) Your metformin refill is due Sunday. What would you like to do first?',
+      'Hi Linda! Here is what is coming up this week: 1) Take your blood pressure today. 2) Video visit with Dr. Ana Ruiz, your primary care doctor, on Thursday at 2:00 PM. No drive needed. 3) Your metformin refill is due Sunday. What would you like to do first?',
     );
     expect(step('pt_week').ai.es).toBe(
-      '¡Hola Linda! Esto es lo que tiene esta semana: 1) Tómese la presión hoy. 2) Cita por video con su equipo de salud el jueves a las 2:00 PM. No tiene que manejar. 3) Su metformina se renueva el domingo. ¿Qué quiere hacer primero?',
+      '¡Hola Linda! Esto es lo que tiene esta semana: 1) Tómese la presión hoy. 2) Cita por video con la Dra. Ana Ruiz, su doctora de cabecera, el jueves a las 2:00 PM. No tiene que manejar. 3) Su metformina se renueva el domingo. ¿Qué quiere hacer primero?',
     );
     expect(step('pt_drive').ai.en).toBe(
       'Yes. You already have a video visit on Thursday at 2:00 PM, and you can join from this phone. If you would rather see someone in person, the mobile clinic is in Battle Mountain next Tuesday, about 10 minutes from you. If you need to go to the clinic in Winnemucca, your health plan covers a free ride. Do you want to keep Thursday, switch to the mobile clinic, or ask for a ride?',
@@ -76,10 +77,10 @@ describe('Linda: spec wording (English by default, Spanish ships)', () => {
       'Sí. Ya tiene una cita por video el jueves a las 2:00 PM y puede entrar desde este teléfono. Si prefiere ver a alguien en persona, la clínica móvil estará en Battle Mountain el próximo martes, a unos 10 minutos de usted. Si necesita ir a la clínica en Winnemucca, su plan de salud cubre un viaje gratis. ¿Quiere mantener la cita del jueves, cambiar a la clínica móvil o pedir un viaje?',
     );
     expect(step('pt_after').ai.en).toBe(
-      'Thank you for your visit, Linda. Here is your summary from your care team: Your blood pressure today was 136 over 84. That meets your goal. Keep taking your medicine the same way. Your metformin refill is on its way by mail and should arrive Saturday. Next step: take your blood pressure once a week and add it here. We will remind you.',
+      'Thank you for your visit, Linda. Here is your care plan from Dr. Ana Ruiz: 1) Your blood pressure medicine changes: take losartan 50 mg once every morning, with breakfast, instead of 25 mg in the evening. The new dose comes by mail on Saturday; until then, keep taking your 25 mg. 2) Take your blood pressure every day for two weeks and add it here. 3) Use less salt. 4) A quick blood test at the mobile clinic in Battle Mountain on Tuesday, Nov 17. If you feel dizzy or faint, call your care team. Teresa will call you on Thursday, Nov 12 to see how it is going.',
     );
     expect(step('pt_after').ai.es).toBe(
-      'Gracias por su cita, Linda. Este es el resumen de su equipo de salud: Su presión hoy fue 136 sobre 84. Eso cumple su meta. Siga tomando su medicina igual. Su metformina ya va en camino por correo y debe llegar el sábado. Siguiente paso: tómese la presión una vez por semana y anótela aquí. Le vamos a recordar.',
+      'Gracias por su cita, Linda. Este es su plan de cuidado de la Dra. Ana Ruiz: 1) Cambia su medicina para la presión: tome losartán de 50 mg una vez cada mañana, con el desayuno, en lugar de 25 mg en la noche. La nueva dosis le llega por correo el sábado; hasta entonces, siga tomando su losartán de 25 mg. 2) Tómese la presión todos los días por dos semanas y anótela aquí. 3) Use menos sal. 4) Un análisis de sangre rápido en la clínica móvil de Battle Mountain el martes 17 de nov. Si se siente mareada o siente que se va a desmayar, llame a su equipo de salud. Teresa le va a llamar el jueves 12 de nov. para ver cómo va.',
     );
   });
 
@@ -97,21 +98,23 @@ describe('Linda: spec wording (English by default, Spanish ships)', () => {
   it('shows the three this-week cards and the chips the spec lists', () => {
     expect(PATIENT.signals.map((c) => [c.title.en, c.when.en, c.text.en])).toEqual([
       ['Take your blood pressure', 'Today', 'Your care team asked for a reading before Thursday.'],
-      ['Video visit', 'Thursday, Nov 5, 2:00 PM', 'Join from this phone. No drive needed.'],
+      ['Video visit', 'Thursday, Nov 5, 2:00 PM', 'With Dr. Ana Ruiz. Join from this phone. No drive needed.'],
       ['Metformin refill', 'Due Sunday, Nov 8', 'We can mail it to you.'],
     ]);
     const labels = (id: PatientStepId) => PATIENT.steps[id].chips.map((c) => PATIENT.steps[c].label.en);
     expect(labels('pt_week')).toEqual(['Add my blood pressure', 'About my video visit', 'Refill my medicine']);
     expect(labels('pt_bp_result')).toEqual(['Can I see the doctor without driving?', 'Show my readings', 'Refill my medicine']);
     expect(labels('pt_drive')).toEqual(['Keep Thursday', 'Switch to the mobile clinic', 'Ask for a ride']);
-    expect(labels('pt_after')).toEqual(['Show my readings', 'When is my next visit?', 'Talk to my care team']);
+    expect(labels('pt_after')).toEqual(['My medicines', 'When is my next visit?', 'Talk to my care team']);
+    expect(labels('pt_followup')).toEqual(['My medicines', 'When is my next visit?', 'Talk to my care team']);
   });
 
-  it('lists the six suggested questions in both languages', () => {
+  it('lists the seven suggested questions in both languages', () => {
     expect(PATIENT.queries.map((q) => `${q.en} / ${q.es}`)).toEqual([
       'When is my next visit? / ¿Cuándo es mi próxima cita?',
       'How do I join my video visit? / ¿Cómo entro a mi cita por video?',
       'I need a ride / Necesito un viaje',
+      'My medicines / Mis medicinas',
       'Refill my medicine / Renovar mi medicina',
       'Show my blood pressure readings / Ver mis lecturas de presión',
       'Talk to my care team / Hablar con mi equipo de salud',
@@ -128,7 +131,7 @@ describe('Linda: spec wording (English by default, Spanish ships)', () => {
 describe('Linda: readings and typed questions', () => {
   it('holds the goal and the safety line', () => {
     expect(meetsGoal(C.LINDA.home)).toBe(false);
-    expect(meetsGoal(C.LINDA.visitReading)).toBe(true);
+    expect(meetsGoal(C.FOLLOW_UP_READING)).toBe(true);
     expect(isUrgent({ sys: 180, dia: 100 })).toBe(true);
     expect(isUrgent({ sys: 150, dia: 110 })).toBe(true);
     expect(isUrgent({ sys: 179, dia: 109 })).toBe(false);
@@ -139,7 +142,8 @@ describe('Linda: readings and typed questions', () => {
   it('trends her last three readings, oldest first', () => {
     expect(readingPoints({ homeReading: null, afterVisit: false }, 'en').map((p) => C.bpText(p.r))).toEqual(['152/94', '148/92']);
     expect(readingPoints({ homeReading: C.LINDA.home, afterVisit: false }, 'en').map((p) => C.bpText(p.r))).toEqual(['152/94', '148/92', '142/88']);
-    expect(readingPoints({ homeReading: C.LINDA.home, afterVisit: true }, 'en').map((p) => C.bpText(p.r))).toEqual(['148/92', '142/88', '136/84']);
+    // v3: the visit day adds no reading; the trend moves on with the follow-up readings.
+    expect(readingPoints({ homeReading: C.LINDA.home, afterVisit: true }, 'en').map((p) => C.bpText(p.r))).toEqual(['152/94', '148/92', '142/88']);
   });
 
   it.each([
@@ -181,16 +185,32 @@ describe('Linda: Use Case C feeds A and B', () => {
     expect(getRainState().linda.alert).toEqual({ sys: 184, dia: 112 });
   });
 
-  it('keeps Thursday, then the visit closes her gap once: campaign and quality tracker up by one', () => {
+  it('keeps Thursday; the visit brings the care plan but does not close her gap (v3)', () => {
     lindaAsk('pt_keep');
     expect(getRainState().linda.visit).toBe('keep');
+    lindaFollowUp();
+    expect(getRainState().linda.followUp).toBe(false);
     lindaAfterVisit();
     lindaAfterVisit();
     const s = getRainState();
-    expect(s.lindaReading).toBe(true);
-    expect(s.campaign.controlled).toBe(C.CARE.controlled + 1);
+    expect(s.lindaReading).toBe(false);
+    expect(s.campaign.controlled).toBe(C.CARE.controlled);
     expect(s.linda.refillMailed).toBe(true);
     expect(s.linda.thread.filter((t) => t.step === 'pt_after')).toHaveLength(1);
+  });
+
+  it('two weeks later, the reading on the new dose closes her gap once', () => {
+    lindaAsk('pt_keep');
+    lindaAfterVisit();
+    lindaFollowUp();
+    lindaFollowUp();
+    const s = getRainState();
+    expect(s.linda.followUp).toBe(true);
+    expect(s.lindaReading).toBe(true);
+    expect(s.campaign.controlled).toBe(C.CARE.controlled + 1);
+    expect(s.linda.thread.filter((t) => t.step === 'pt_followup')).toHaveLength(1);
+    lindaAsk('pt_next');
+    expect(getRainState().linda.thread.at(-1)!.followUp).toBe(true);
   });
 
   it('sends a mobile clinic switch for staff approval; approving moves the booking', () => {
@@ -210,6 +230,60 @@ describe('Linda: Use Case C feeds A and B', () => {
     expect(getRainState().linda.lang).toBe('es');
     resetRainState();
     expect(getRainState().linda.lang).toBe('en');
+  });
+});
+
+describe('Linda: care plan and medicines (v3)', () => {
+  const en = (id: PatientStepId, k: 'ai' | 'aiAfter' = 'ai') => PATIENT.steps[id][k]!.en;
+  const es = (id: PatientStepId, k: 'ai' | 'aiAfter' = 'ai') => PATIENT.steps[id][k]!.es;
+
+  it('names her clinician wherever her visit is mentioned', () => {
+    for (const id of ['pt_week', 'pt_visit', 'pt_next'] as const) {
+      expect(en(id), id).toContain(C.CLINICIAN.name);
+      expect(es(id), id).toContain(C.CLINICIAN.nameEs);
+    }
+    expect(PATIENT.signals.find((c) => c.id === 'wk_visit')!.text.en).toContain(C.CLINICIAN.name);
+  });
+
+  it('gives the care plan from the clinician, with the figures the constants hold', () => {
+    const t = en('pt_after');
+    for (const f of [C.CLINICIAN.name, `${C.CARE_PLAN.drug} ${C.CARE_PLAN.after.mg} mg`, `${C.CARE_PLAN.before.mg} mg`, C.CARE_PLAN.lab.date, C.CARE_PLAN.checkIn.date, 'every day for two weeks'])
+      expect(t, f).toContain(f);
+    expect(es('pt_after')).toContain(`losartán de ${C.CARE_PLAN.after.mg} mg`);
+    expect(es('pt_after')).toContain(C.CLINICIAN.nameEs);
+  });
+
+  it('shows the readings coming down and the gap closing two weeks later', () => {
+    const t = en('pt_followup');
+    const over = (r: { sys: number; dia: number }) => `${r.sys} over ${r.dia}`;
+    expect(t).toContain(over(C.LINDA.home));
+    for (const r of C.CARE_PLAN.followUp.slice(-2)) expect(t).toContain(over(r));
+    expect(t).toContain('meets your goal');
+    expect(PATIENT.steps.pt_followup.step).toBe(5);
+    expect(PATIENT.steps.pt_followup.connects).toEqual(['c_gap']);
+    const pts = readingPoints({ homeReading: C.LINDA.home, afterVisit: true, followUp: true }, 'en');
+    expect(pts.map((p) => C.bpText(p.r))).toEqual([C.bpText(C.LINDA.home), ...C.CARE_PLAN.followUp.slice(-2).map(C.bpText)]);
+  });
+
+  it('lists her medicines before and after the change, attributed to the clinician', () => {
+    expect(en('pt_meds')).toContain(`${C.CARE_PLAN.drug} ${C.CARE_PLAN.before.mg} mg`);
+    expect(en('pt_meds', 'aiAfter')).toContain(`${C.CARE_PLAN.drug} ${C.CARE_PLAN.after.mg} mg`);
+    expect(en('pt_meds', 'aiAfter')).toContain(C.CLINICIAN.short);
+    expect(PATIENT.queries.some((q) => q.to === 'pt_meds')).toBe(true);
+    expect(matchQuestion('losartan')).toBe('pt_meds');
+    // A dose question still goes to the care team, never to an AI answer.
+    expect(matchQuestion('Should I change my dose?')).toBe('pt_clinical');
+  });
+});
+
+describe('Linda: readings after the visit (QA)', () => {
+  it('no longer points her to the visit once it has happened', () => {
+    const r = C.CARE_PLAN.followUp[0];
+    expect(readingReply(r, 'en', true)).toContain('Dr. Ruiz and your care team will see it today.');
+    expect(readingReply(r, 'en', true)).not.toContain('before your video visit');
+    expect(readingReply(r, 'es', true)).toContain('La Dra. Ruiz y su equipo de salud la verán hoy.');
+    // Before the visit, the spec sentence is unchanged.
+    expect(readingReply(C.LINDA.home, 'en')).toContain('before your video visit on Thursday');
   });
 });
 

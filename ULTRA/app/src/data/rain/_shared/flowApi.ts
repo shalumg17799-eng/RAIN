@@ -10,7 +10,7 @@
 import { logBackendCall, logBackendFailure } from '@core/api/proof';
 import { dataBase, refreshRainData } from './backendData';
 
-export type FlowAction = 'handoff' | 'contact' | 'book' | 'reply' | 'reading' | 'signoff' | 'note' | 'reset';
+export type FlowAction = 'handoff' | 'contact' | 'book' | 'reply' | 'reading' | 'visit' | 'followup' | 'signoff' | 'note' | 'reset';
 
 export interface FlowResult {
   ok: boolean;

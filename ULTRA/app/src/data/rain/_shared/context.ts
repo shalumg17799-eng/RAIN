@@ -6,18 +6,18 @@
  */
 import type { ContractSpec } from '@core/contract/spec';
 import { spec } from '@core/catalog/bespoke';
-import { BP, CONTRACT, COUNTIES, GAP, LINDA, LOW_VALUE, LV_MEASURES, MEASURES, ORG, SEGMENTS, SITES, isMet, num, siteById, usdK } from './constants';
+import { BP, COUNTIES, LINDA, LINDA_MEMBER_ID, LOW_VALUE, LV_MEASURES, MEASURES, ORG, SITES, isMet, num, siteById } from './constants';
 import { FEATURES, getCampaignMembers, getSlots } from './records';
 import { ALL_SOURCES } from './sources';
 
-export type ContextKind = 'rank' | 'talk' | 'mode' | 'slots' | 'plan' | 'site' | 'gap' | 'segment' | 'measure' | 'lvMeasure' | 'feature' | 'source' | 'county';
+export type ContextKind = 'rank' | 'talk' | 'mode' | 'slots' | 'plan' | 'site' | 'measure' | 'lvMeasure' | 'feature' | 'source' | 'county';
 
 const stat = (label: string, value: string, caption?: string, status?: string) => spec('stat', { label, value, ...(caption ? { caption } : {}), ...(status ? { status } : {}) });
 const grid = (columns: number, children: ContractSpec[]) => spec('grid', { columns, children });
 
 type Member = ReturnType<typeof getCampaignMembers>[number];
 
-/** Talking points that fit the patient's visit mode and cuff. */
+/** Talking points that fit the member's visit mode and cuff. */
 function talk(m: Member) {
   const video = m.mode === 'Telehealth';
   return [
@@ -31,18 +31,18 @@ function talk(m: Member) {
   ];
 }
 
-/** Why a telehealth or in-person visit, from this patient's own facts. */
+/** Why a telehealth or in-person visit, from this member's own facts. */
 export function modeReason(m: Member) {
   if (m.mode !== 'Telehealth') return `In person recommended: ${m.driveMin}-minute drive to ${m.site}.`;
-  return m.id === LINDA.memberId
+  return m.id === LINDA_MEMBER_ID
     ? `Telehealth recommended: ${m.driveMin}-minute drive, broadband available, visit type eligible.`
     : `Telehealth recommended: ${m.driveMin}-minute drive and visit type eligible; a phone visit if video is not possible.`;
 }
 
-/** The extra 72-hour reminder, and why, from this patient's own facts. */
+/** The extra 72-hour reminder, and why, from this member's own facts. */
 export function reminderPlan(m: Member) {
   const article = /^(8|11|18)/.test(String(m.driveMin)) ? 'an' : 'a';
-  const why = [m.id === LINDA.memberId ? `${LINDA.missedVisits} missed visits` : '', m.driveMin > 60 ? `${article} ${m.driveMin}-minute drive` : '', m.monthsSinceVisit >= 6 ? `no visit in ${m.monthsSinceVisit} months` : ''].filter(Boolean);
+  const why = [m.id === LINDA_MEMBER_ID ? `${LINDA.missedVisits} missed visits` : '', m.driveMin > 60 ? `${article} ${m.driveMin}-minute drive` : '', m.monthsSinceVisit >= 6 ? `no visit in ${m.monthsSinceVisit} months` : ''].filter(Boolean);
   return { early: why.length > 0, why, because: why.length > 1 ? `${why.slice(0, -1).join(', ')} and ${why[why.length - 1]}` : (why[0] ?? '') };
 }
 
@@ -77,7 +77,7 @@ export function contextSpecs(kind: ContextKind, selectedId: string | undefined, 
       ];
     if (kind === 'slots') {
       const slots = getSlots()
-        .map((s) => (s.mode === 'In person' ? { ...s, driveMin: m.driveMin } : s.mode === 'Mobile clinic' && m.id !== LINDA.memberId ? { ...s, where: `Mobile clinic, ${m.site}` } : s))
+        .map((s) => (s.mode === 'In person' ? { ...s, driveMin: m.driveMin } : s.mode === 'Mobile clinic' && m.id !== LINDA_MEMBER_ID ? { ...s, where: `Mobile clinic, ${m.site}` } : s))
         .sort((a, b) => a.driveMin - b.driveMin);
       return [
         spec('data_table', {
@@ -116,15 +116,7 @@ export function contextSpecs(kind: ContextKind, selectedId: string | undefined, 
   }
   if (kind === 'site') {
     const s = siteById(selectedId ?? '') ?? SITES[2];
-    return [grid(2, [stat(`${s.name} PMPM`, `$${s.pmpm}`, `Network $${CONTRACT.actualPmpm}`, s.pmpm > CONTRACT.actualPmpm ? 'warning' : 'good'), stat('Members', num(s.members)), stat('Low-value care', usdK(s.lowValue), 'A year'), stat('LBP imaging', `${s.imagingPct}%`, `Network ${LOW_VALUE.networkRatePct}%`, s.imagingPct > LOW_VALUE.networkRatePct ? 'critical' : 'good')]), spec('text', { text: s.locum ? 'Covered by rotating locum clinicians.' : 'Stable clinician staffing.' })];
-  }
-  if (kind === 'gap') {
-    const g = GAP.find((x) => x.id === selectedId) ?? GAP[0];
-    return [spec('callout', { title: `${g.label}: $${g.value % 1 ? g.value.toFixed(2) : g.value} of the $26 PMPM gap`, body: `${g.note}.`, status: g.id === 'coding' ? 'info' : 'warning' })];
-  }
-  if (kind === 'segment') {
-    const s = SEGMENTS.find((x) => x.id === selectedId) ?? SEGMENTS[1];
-    return [grid(2, [stat(s.label, num(s.members), `${s.sharePct}% of members`), stat('Share of spend', `${s.spendPct}%`), stat('Plan', s.action)])];
+    return [grid(2, [stat('Members', num(s.members), s.name), stat('LBP imaging', `${s.imagingPct}%`, `Network ${LOW_VALUE.networkRatePct}%`, s.imagingPct > LOW_VALUE.networkRatePct ? 'critical' : 'good')]), spec('text', { text: s.locum ? 'Covered by rotating locum clinicians.' : 'Stable clinician staffing.' })];
   }
   if (kind === 'measure') {
     const m = MEASURES.find((x) => x.id === selectedId) ?? MEASURES[2];
@@ -132,7 +124,7 @@ export function contextSpecs(kind: ContextKind, selectedId: string | undefined, 
   }
   if (kind === 'lvMeasure') {
     const m = LV_MEASURES.find((x) => x.id === selectedId) ?? LV_MEASURES[0];
-    return [grid(2, [stat('Services', num(m.services), m.name), stat('Annual spend', usdK(m.dollars)), stat('Basis', m.basis)]), spec('text', { text: 'Counted when a service is likely wasteful or wasteful; necessary services are excluded.' })];
+    return [grid(2, [stat('Services', num(m.services), m.name), stat('Basis', m.basis)]), spec('text', { text: 'Counted when a service is likely wasteful or wasteful; necessary services are excluded.' })];
   }
   if (kind === 'feature') {
     const f = FEATURES.find((x) => x.id === selectedId) ?? FEATURES[0];

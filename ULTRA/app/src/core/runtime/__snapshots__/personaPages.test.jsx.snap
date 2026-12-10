@@ -677,25 +677,6 @@ exports[`shared pages render identically per persona > nfcu/nfcu_platform_admin 
 }
 `;
 
-exports[`shared pages render identically per persona > nfcu/nfcu_platform_admin 2`] = `
-{
-  "actionDiagram": "e156263597",
-  "agentInventory": "5d4b22c72b",
-  "agentObservability": "5281836f20",
-  "anomalyDiagram": "ba84585196",
-  "dataSources": "56e07d65e0",
-  "governance": "4d4568edd2",
-  "journey": "6839f19e17",
-  "myReports": "aa776c8e0f",
-  "predictiveDiagram": "efc374d9c4",
-  "proactiveDiagram": "880a9f04e4",
-  "risk": "1ac06d390d",
-  "segmentationDiagram": "6046bbc592",
-  "stats": "9d2258c35c",
-  "talkToDataDiagram": "2183369eed",
-}
-`;
-
 exports[`shared pages render identically per persona > nfcu/nfcu_supervisor 1`] = `
 {
   "actionDiagram": "e156263597",
@@ -874,46 +855,46 @@ exports[`shared pages render identically per persona > rain/rain_chw 1`] = `
   "proactiveDiagram": "5b26a53f14",
   "risk": "d2d4c6de52",
   "segmentationDiagram": "84dde0d376",
-  "stats": "0191859f9e",
+  "stats": "87e9383b3e",
   "talkToDataDiagram": "913de68857",
 }
 `;
 
 exports[`shared pages render identically per persona > rain/rain_cio 1`] = `
 {
-  "actionDiagram": "689dff91b6",
+  "actionDiagram": "77b6f9150d",
   "agentInventory": "fc48bf85ea",
   "agentObservability": "d20ba27473",
-  "anomalyDiagram": "b5ad345101",
+  "anomalyDiagram": "5ed6d2d234",
   "dataSources": "!error window.matchMedia is not a function",
   "governance": "ad1a510b97",
   "journey": "38e3fb3ec3",
   "myReports": "aa776c8e0f",
-  "predictiveDiagram": "ff52729749",
-  "proactiveDiagram": "1012417d77",
+  "predictiveDiagram": "ff4d247e87",
+  "proactiveDiagram": "38967c1b1d",
   "risk": "d2d4c6de52",
-  "segmentationDiagram": "b3a6157702",
+  "segmentationDiagram": "bf82ccef5a",
   "stats": "11cc11bec5",
-  "talkToDataDiagram": "b7c6bd129a",
+  "talkToDataDiagram": "5b3d277e1e",
 }
 `;
 
 exports[`shared pages render identically per persona > rain/rain_cmo 1`] = `
 {
-  "actionDiagram": "689dff91b6",
+  "actionDiagram": "77b6f9150d",
   "agentInventory": "fc48bf85ea",
   "agentObservability": "d20ba27473",
-  "anomalyDiagram": "b5ad345101",
+  "anomalyDiagram": "5ed6d2d234",
   "dataSources": "da39a3ee5e",
   "governance": "ad1a510b97",
   "journey": "38e3fb3ec3",
   "myReports": "aa776c8e0f",
-  "predictiveDiagram": "ff52729749",
-  "proactiveDiagram": "1012417d77",
+  "predictiveDiagram": "ff4d247e87",
+  "proactiveDiagram": "38967c1b1d",
   "risk": "d2d4c6de52",
-  "segmentationDiagram": "b3a6157702",
-  "stats": "56da1f6666",
-  "talkToDataDiagram": "b7c6bd129a",
+  "segmentationDiagram": "bf82ccef5a",
+  "stats": "1977675117",
+  "talkToDataDiagram": "5b3d277e1e",
 }
 `;
 
@@ -923,7 +904,7 @@ exports[`shared pages render identically per persona > rain/rain_patient 1`] = `
   "agentInventory": "fc48bf85ea",
   "agentObservability": "d20ba27473",
   "anomalyDiagram": "bcf79192ed",
-  "dataSources": "c40ddd78cf",
+  "dataSources": "81d6a036ff",
   "governance": "ad1a510b97",
   "journey": "38e3fb3ec3",
   "myReports": "aa776c8e0f",
@@ -938,20 +919,20 @@ exports[`shared pages render identically per persona > rain/rain_patient 1`] = `
 
 exports[`shared pages render identically per persona > rain/rain_state 1`] = `
 {
-  "actionDiagram": "689dff91b6",
+  "actionDiagram": "77b6f9150d",
   "agentInventory": "fc48bf85ea",
   "agentObservability": "d20ba27473",
-  "anomalyDiagram": "b5ad345101",
+  "anomalyDiagram": "5ed6d2d234",
   "dataSources": "da39a3ee5e",
   "governance": "ad1a510b97",
   "journey": "38e3fb3ec3",
   "myReports": "aa776c8e0f",
-  "predictiveDiagram": "ff52729749",
-  "proactiveDiagram": "1012417d77",
+  "predictiveDiagram": "ff4d247e87",
+  "proactiveDiagram": "38967c1b1d",
   "risk": "d2d4c6de52",
-  "segmentationDiagram": "b3a6157702",
+  "segmentationDiagram": "bf82ccef5a",
   "stats": "fef44fafa7",
-  "talkToDataDiagram": "b7c6bd129a",
+  "talkToDataDiagram": "5b3d277e1e",
 }
 `;
 

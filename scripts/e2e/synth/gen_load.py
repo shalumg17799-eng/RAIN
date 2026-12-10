@@ -209,15 +209,18 @@ if bad:
     conn.rollback()
     raise SystemExit("foreign key check failed:\n  " + "\n  ".join(bad))
 
+# the write-back audit log. Created BEFORE the grants: "GRANT SELECT ON ALL TABLES" covers only the tables that exist
+# when it runs, and the flow reads its own log (INSERT ... RETURNING, /events, /reset), so without SELECT on this
+# table every write-back fails with "permission denied for table flow_event".
+cur.execute("""CREATE TABLE synthetic.flow_event (flow_event_id BIGSERIAL PRIMARY KEY, flow TEXT NOT NULL, actor TEXT, patient_id TEXT
+               REFERENCES synthetic.patient(patient_id), detail JSONB, created_at TIMESTAMP DEFAULT now())""")
+EXT.append(("flow_event", "*", "new table (write-back audit log)"))
 # the API role reads everything; the write-back flow writes a few operational tables
 cur.execute("GRANT USAGE ON SCHEMA synthetic TO rain_app")
 cur.execute("GRANT SELECT ON ALL TABLES IN SCHEMA synthetic TO rain_app")
 WRITE_BACK = ["appointment", "slot", "reminder_message", "outreach_task", "handoff", "remote_bp_reading", "rpm_reading", "inbox_item",
               "campaign_member", "care_gap", "quality_measure_result", "observation", "contact_preference", "standing_order",
               "eligibility_check", "flow_event", "model_card", "campaign"]
-cur.execute("""CREATE TABLE synthetic.flow_event (flow_event_id BIGSERIAL PRIMARY KEY, flow TEXT NOT NULL, actor TEXT, patient_id TEXT
-               REFERENCES synthetic.patient(patient_id), detail JSONB, created_at TIMESTAMP DEFAULT now())""")
-EXT.append(("flow_event", "*", "new table (write-back audit log)"))
 for t in WRITE_BACK:
     cur.execute(f"GRANT INSERT, UPDATE, DELETE ON synthetic.{t} TO rain_app")
 cur.execute("GRANT USAGE ON ALL SEQUENCES IN SCHEMA synthetic TO rain_app")

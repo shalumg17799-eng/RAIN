@@ -20,6 +20,8 @@ export interface LindaTurn {
   after?: boolean;
   /** The turn came after her mobile clinic switch was approved. */
   mobile?: boolean;
+  /** The turn came after her two-week follow-up readings (v3). */
+  followUp?: boolean;
 }
 
 export type LindaVisitChoice = 'keep' | 'mobile' | 'ride';
@@ -38,6 +40,8 @@ export interface LindaState {
   /** Brandon approved her mobile clinic switch or ride request. */
   requestApproved: boolean;
   afterVisit: boolean;
+  /** Two weeks later: her readings since the dose change are in (v3). */
+  followUp: boolean;
   refillMailed: boolean;
   weekly: boolean;
   /** She asked her care team to call her back. */
@@ -54,6 +58,7 @@ export const lindaInitial = (lang: Lang = 'en'): LindaState => ({
   visit: null,
   requestApproved: false,
   afterVisit: false,
+  followUp: false,
   refillMailed: false,
   weekly: true,
   message: false,

@@ -5,10 +5,9 @@
  *
  * v3 (leadership feedback): the CEO persona was removed. His contract review
  * reaches the CMO as a hand-off summary, so Dr. Naomi Castellanos is first and
- * default, followed by the other four operators and then the patient. Every
- * operator lands on Ask AI; the left navigation lists only that persona's
- * workbenches. Linda Garcia (spec v2.1, Use Case C) is last: picking her opens
- * her phone view at /patient.
+ * default, followed by the other four operators and then the member. Every operator lands on Ask AI; the left
+ * navigation lists only that persona's workbenches. Linda Garcia (spec v2.1,
+ * Use Case C) is last: picking her opens her phone view at /patient.
  *
  * Branding keeps v1's RAIN mark and the UNR wordmark in text (no UNR logo file
  * was supplied), on the spec's navy #003366 (12.6:1 on white). The theme

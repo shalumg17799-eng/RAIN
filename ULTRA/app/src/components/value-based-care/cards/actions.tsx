@@ -8,7 +8,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { CheckCircle2, Download, ExternalLink, FileText, PanelRight, PenLine, Printer, Send, ShieldCheck } from 'lucide-react';
 import { HANDOFFS, LAUNCHES } from '@/data/rain/contracts';
 import { WORKBENCHES, launchHref } from '@/data/rain/_shared/contract';
-import { BP, CODING, COHORT, CONTRACT, COUNTIES, GAP, LOW_VALUE, MODEL, OPTIONS, ORG, STATE, num, suppress, usdM } from '@/data/rain/_shared/constants';
+import { CONTRACT, COUNTIES, LOW_VALUE, MODEL, OPTIONS, STATE, num, suppress } from '@/data/rain/_shared/constants';
 import { Button, Pill, ValueBasedCareCard } from '@/components/value-based-care/shell/valueBasedCareKit';
 import { approve, editBrief, isReleased, sendNote, sign, useRainState } from '@/components/value-based-care/shell/store';
 import { usePanel } from '@/components/value-based-care/shell/panel';
@@ -79,19 +79,9 @@ export function HandoffCards({ ids, points }: { ids: string[]; points?: string[]
   );
 }
 
-type BriefKind = 'board' | 'note' | 'packet' | 'adt' | 'cms';
+type BriefKind = 'note' | 'packet' | 'adt' | 'cms';
 
 const BRIEFS: Record<BriefKind, { eyebrow: string; title: string; sections: Array<{ key: string; heading: string; body: string }> }> = {
-  board: {
-    eyebrow: 'Board brief · one page',
-    title: `Q3 contract checkpoint: ${ORG.plan}`,
-    sections: [
-      { key: 'checkpoint', heading: 'The checkpoint', body: `$${CONTRACT.actualPmpm} vs $${CONTRACT.expectedPmpm} PMPM (+${CONTRACT.abovePct}%, about $2.9M a year). Gate ${CONTRACT.gateMet} of ${CONTRACT.gateNeeded} needed. ${CONTRACT.daysLeft} days left.` },
-      { key: 'gap', heading: 'The gap in four parts', body: GAP.map((g) => `${g.label} $${g.value % 1 ? g.value.toFixed(2) : g.value}`).join(' · ') + '. About half is documentation.' },
-      { key: 'moves', heading: 'Three moves, owners and dates', body: `1. Coding recapture, ${CODING.members} members (CMO, this week). 2. BP campaign, about ${BP.needed} more controlled (CMO and care team, by December 31). 3. Top ${COHORT.topRanked} outreach (care team, now).` },
-      { key: 'position', heading: '2027 renegotiation position', body: `Gap about ${CODING.gapAfterPct}%, gate ${CONTRACT.gateNeeded} of ${CONTRACT.gateMeasures}, about ${usdM(COHORT.avoidedCost12m)} avoided over 12 months.` },
-    ],
-  },
   note: {
     eyebrow: 'Draft · provider feedback note',
     title: 'Low back pain imaging at Winnemucca',
@@ -165,7 +155,7 @@ export function BriefPreview({ kind, editable = false, points }: { kind: BriefKi
         </div>
       </div>
       <div className="mt-3 flex flex-wrap gap-2">
-        {(kind === 'board' || kind === 'note' || kind === 'adt') && (
+        {(kind === 'note' || kind === 'adt') && (
           <Button onClick={() => setEditing((e) => !e)}>
             <PenLine className="h-3.5 w-3.5" aria-hidden="true" /> {editing ? 'Done editing' : 'Edit'}
           </Button>

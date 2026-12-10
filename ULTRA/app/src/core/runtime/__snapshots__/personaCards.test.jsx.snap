@@ -1706,33 +1706,33 @@ exports[`persona chat cards render identically > penfed/risk 1`] = `
 exports[`persona chat cards render identically > rain/rain_access 1`] = `
 {
   "acc_brief": [
-    "div#562c7601a5",
+    "div#c672e7d44b",
   ],
   "acc_ctx_mode": [
     "Callout#479ead9d4e",
     "IllustrativeDataChip#9dfac96c4f",
   ],
   "acc_ctx_plan": [
-    "Stack#a64e1c759f",
+    "Stack#bcc4d3b02d",
     "Callout#ebbb47c14f",
     "IllustrativeDataChip#9dfac96c4f",
   ],
   "acc_ctx_slots": [
-    "Stack#e302889703",
+    "Stack#8f6d649596",
     "IllustrativeDataChip#9dfac96c4f",
   ],
   "acc_open_reminders": [
     "div#936266fadd",
   ],
   "acc_r": [
-    "Stack#16694d8376",
+    "Stack#bc6de21f66",
     "IllustrativeDataChip#9dfac96c4f",
   ],
   "acc_start": [
     "div#7beb24224c",
   ],
   "acc_unconfirmed": [
-    "Stack#31abbc3bc0",
+    "Stack#1e2ba2c487",
     "IllustrativeDataChip#9dfac96c4f",
   ],
 }
@@ -1741,21 +1741,34 @@ exports[`persona chat cards render identically > rain/rain_access 1`] = `
 exports[`persona chat cards render identically > rain/rain_chw 1`] = `
 {
   "chw_brief": [
-    "div#080d4d8623",
+    "div#bda5e30081",
+  ],
+  "chw_careplan": [
+    "Stack#be869f4f17",
+    "IllustrativeDataChip#9dfac96c4f",
+  ],
+  "chw_checkin": [
+    "Callout#382d132afc",
+    "IllustrativeDataChip#9dfac96c4f",
   ],
   "chw_closest": [
-    "Stack#5af06e8d7f",
+    "Stack#18c1c271fe",
+    "IllustrativeDataChip#9dfac96c4f",
+  ],
+  "chw_cm_call": [
+    "div#80c5a31f05",
+    "Stack#e91eccbb18",
     "IllustrativeDataChip#9dfac96c4f",
   ],
   "chw_ctx_book": [
-    "div#9de8d6b3b5",
+    "div#989e9116da",
   ],
   "chw_ctx_mode": [
     "Callout#479ead9d4e",
     "IllustrativeDataChip#9dfac96c4f",
   ],
   "chw_ctx_plan": [
-    "Stack#a64e1c759f",
+    "Stack#bcc4d3b02d",
     "Callout#ebbb47c14f",
     "IllustrativeDataChip#9dfac96c4f",
   ],
@@ -1765,21 +1778,25 @@ exports[`persona chat cards render identically > rain/rain_chw 1`] = `
     "IllustrativeDataChip#9dfac96c4f",
   ],
   "chw_ctx_slots": [
-    "Stack#e302889703",
+    "Stack#8f6d649596",
     "IllustrativeDataChip#9dfac96c4f",
   ],
   "chw_ctx_talk": [
-    "Stack#1aa3f08abe",
+    "Stack#e357223d77",
     "Callout#f1b30207cf",
     "IllustrativeDataChip#9dfac96c4f",
   ],
   "chw_noreply": [
-    "Stack#31abbc3bc0",
-    "Stack#9377a73335",
+    "Stack#1e2ba2c487",
+    "Stack#cbd69ad209",
     "IllustrativeDataChip#9dfac96c4f",
   ],
   "chw_open": [
-    "div#5864a0b4d4",
+    "div#5b4f5e7cb1",
+  ],
+  "chw_previsit": [
+    "Callout#e53072159e",
+    "IllustrativeDataChip#9dfac96c4f",
   ],
   "chw_progress": [
     "div#1ade7cf77d",
@@ -1831,7 +1848,7 @@ exports[`persona chat cards render identically > rain/rain_cio 1`] = `
     "IllustrativeDataChip#9dfac96c4f",
   ],
   "cio_match": [
-    "Stack#e32929a7fe",
+    "Stack#f0520ef71d",
     "IllustrativeDataChip#9dfac96c4f",
   ],
   "cio_open_ds": [
@@ -1879,15 +1896,16 @@ exports[`persona chat cards render identically > rain/rain_cmo 1`] = `
     "IllustrativeDataChip#9dfac96c4f",
   ],
   "cmo_approve": [
-    "div#86a7eaf9d4",
+    "div#456e34221f",
   ],
   "cmo_brief": [
-    "div#f3fb814995",
+    "div#7d80b5558e",
+    "Stack#59c51081c6",
     "Stack#0d7a542306",
     "IllustrativeDataChip#9dfac96c4f",
   ],
   "cmo_campaign": [
-    "div#3eaa392c53",
+    "div#24c5639668",
     "div#c5167b182d",
   ],
   "cmo_close": [
@@ -1896,20 +1914,12 @@ exports[`persona chat cards render identically > rain/rain_cmo 1`] = `
     "Grid#c75b3f4869",
     "IllustrativeDataChip#9dfac96c4f",
   ],
-  "cmo_coding": [
-    "Stack#ff3ace6191",
-    "IllustrativeDataChip#9dfac96c4f",
-  ],
   "cmo_ctx_feature": [
     "Callout#64b94aca78",
     "IllustrativeDataChip#9dfac96c4f",
   ],
-  "cmo_ctx_gap": [
-    "Callout#8213726c16",
-    "IllustrativeDataChip#9dfac96c4f",
-  ],
   "cmo_ctx_lvm": [
-    "Grid#5675491f1b",
+    "Grid#abaaa243ff",
     "Text#957acfb9d2",
     "IllustrativeDataChip#9dfac96c4f",
   ],
@@ -1922,12 +1932,8 @@ exports[`persona chat cards render identically > rain/rain_cmo 1`] = `
     "Grid#637b257391",
     "IllustrativeDataChip#9dfac96c4f",
   ],
-  "cmo_ctx_segment": [
-    "Grid#cbc882c5d9",
-    "IllustrativeDataChip#9dfac96c4f",
-  ],
   "cmo_ctx_site": [
-    "Grid#c19e4f2968",
+    "Grid#0b04504243",
     "Text#34a0c4eff6",
     "IllustrativeDataChip#9dfac96c4f",
   ],
@@ -1949,8 +1955,13 @@ exports[`persona chat cards render identically > rain/rain_cmo 1`] = `
     "Stack#22ff7e9724",
     "IllustrativeDataChip#9dfac96c4f",
   ],
+  "cmo_rising": [
+    "div#ba7e1ca36f",
+    "Stack#85581ea54c",
+    "IllustrativeDataChip#9dfac96c4f",
+  ],
   "cmo_sites": [
-    "Chart#65448f035a",
+    "Chart#44f22da5a3",
     "IllustrativeDataChip#9dfac96c4f",
   ],
   "cmo_targets": [
@@ -1958,10 +1969,10 @@ exports[`persona chat cards render identically > rain/rain_cmo 1`] = `
     "IllustrativeDataChip#9dfac96c4f",
   ],
   "cmo_winnemucca": [
-    "div#a3c6976d6f",
+    "div#252da3e9b8",
     "Chart#44f22da5a3",
     "Stack#7d7280d483",
-    "Stack#745e9b7c58",
+    "Stack#abc48a517c",
     "IllustrativeDataChip#9dfac96c4f",
   ],
 }
@@ -4135,29 +4146,6 @@ exports[`persona chat cards render identically > ussfcu/ussfcu_evelyn 1`] = `
 `;
 
 exports[`persona chat cards render identically > ussfcu/ussfcu_finance 1`] = `
-{
-  "ussfcu_finance_turn_cushion": [
-    "CapitalLiquidityGauges#912b944bf6",
-  ],
-  "ussfcu_finance_turn_delinquency": [
-    "DelinquencyTrend#893f903022",
-  ],
-  "ussfcu_finance_turn_limits": [
-    "PortfolioLimitChart#f69cc1d1c7",
-  ],
-  "ussfcu_finance_turn_playbook": [
-    "PlaybookActionTable#6713e9696d",
-  ],
-  "ussfcu_finance_turn_seg_deposits": [
-    "SegDepositPanel#8bac0aa304",
-  ],
-  "ussfcu_finance_turn_shutdown": [
-    "ScenarioImpactTable#b085ae4316",
-  ],
-}
-`;
-
-exports[`persona chat cards render identically > ussfcu/ussfcu_finance 2`] = `
 {
   "ussfcu_finance_turn_cushion": [
     "CapitalLiquidityGauges#912b944bf6",
