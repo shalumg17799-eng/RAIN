@@ -5,7 +5,7 @@ import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { ArrowLeft, BatteryFull, BookOpen, CalendarCheck2, ChevronLeft, ChevronRight, Copy, Lock, RotateCcw, Share, Signal, TrendingDown, Wifi } from 'lucide-react';
 import { useBranding } from '@/context/BrandingContext';
 import { usePersona } from '@/context/PersonaContext';
-import { CARE, CARE_PLAN, CLINICIAN, LINDA, PATIENT_PERSONA_ID, PERSONAS, bpText } from '@/data/rain/_shared/constants';
+import { CARE_PLAN, CLINICIAN, LINDA, PATIENT_PERSONA_ID, PERSONAS, bpText } from '@/data/rain/_shared/constants';
 import { WORKBENCHES } from '@/data/rain/_shared/contract';
 import { UI } from '@/data/rain/_shared/patient';
 import { DataLabel } from '@/components/value-based-care/shell/valueBasedCareKit';
@@ -120,7 +120,8 @@ function careTeamUpdates(s: ValueBasedCareState): Array<{ id: string; text: stri
     });
   if (l.message) out.push({ id: 'message', text: "Teresa's Worklist: asked for a call back", href: at('worklist', PERSONAS.chw), tone: 'warning' });
   if (l.afterVisit) out.push({ id: 'plan', text: `Teresa's Worklist: care plan from ${CLINICIAN.name}, check-in due ${CARE_PLAN.checkIn.date}`, href: at('worklist', PERSONAS.chw), tone: 'good' });
-  if (s.lindaGap) out.push({ id: 'gap', text: `BP gap closed (${bpText(s.lindaGap.reading)} ${s.lindaGap.when.en}): campaign now ${s.campaign.controlled} controlled (was ${CARE.controlled})`, href: at('qualityGate', PERSONAS.cmo), tone: 'good' });
+  // Her reading added exactly one. The backend's own count already includes her once the follow-up is saved, so it cannot be the "was" figure.
+  if (s.lindaGap) out.push({ id: 'gap', text: `BP gap closed (${bpText(s.lindaGap.reading)} ${s.lindaGap.when.en}): campaign now ${s.campaign.controlled} controlled (was ${s.campaign.controlled - 1})`, href: at('qualityGate', PERSONAS.cmo), tone: 'good' });
   return out;
 }
 
