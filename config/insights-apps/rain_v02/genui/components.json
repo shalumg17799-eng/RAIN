@@ -1,0 +1,63 @@
+{
+  "note": "SYNTHETIC placeholder for the GenUI JSON Repository (design step 10). Replace this file verbatim with the real repository export when the UI team delivers it. The server looks up components.<component>.variants.<variant or 'default'> and returns the matched object unchanged in AskResponse.presentation.component_json; it interprets nothing inside the objects. The 'bind' values name fields of AskResponse.presentation (x, y, series) and AskResponse.data.",
+  "components": {
+    "number": {
+      "variants": {
+        "default": {
+          "type": "number",
+          "props": {"valueFrom": {"bind": "y[0]"}, "labelFrom": {"bind": "question"}}
+        }
+      }
+    },
+    "bar-chart": {
+      "variants": {
+        "default": {
+          "type": "bar-chart",
+          "props": {"xField": {"bind": "x"}, "yFields": {"bind": "y"}, "legend": true}
+        },
+        "grouped": {
+          "type": "bar-chart",
+          "props": {
+            "xField": {"bind": "x"},
+            "yFields": {"bind": "y"},
+            "seriesField": {"bind": "series"},
+            "mode": "grouped"
+          }
+        },
+        "stacked": {
+          "type": "bar-chart",
+          "props": {
+            "xField": {"bind": "x"},
+            "yFields": {"bind": "y"},
+            "seriesField": {"bind": "series"},
+            "mode": "stacked"
+          }
+        }
+      }
+    },
+    "line-chart": {
+      "variants": {
+        "default": {
+          "type": "line-chart",
+          "props": {"xField": {"bind": "x"}, "yFields": {"bind": "y"}, "seriesField": {"bind": "series"}}
+        }
+      }
+    },
+    "pie-chart": {
+      "variants": {
+        "default": {
+          "type": "pie-chart",
+          "props": {"dimensionField": {"bind": "x"}, "measureField": {"bind": "y[0]"}}
+        }
+      }
+    },
+    "table": {
+      "variants": {
+        "default": {
+          "type": "table",
+          "props": {"columnsFrom": "columns", "pageSize": 25, "sortable": true}
+        }
+      }
+    }
+  }
+}

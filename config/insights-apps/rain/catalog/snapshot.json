@@ -1,0 +1,4074 @@
+{
+  "dialect": "postgres",
+  "format": 1,
+  "schema_name": "public",
+  "source_id": "main",
+  "tables": [
+    {
+      "columns": [
+        {
+          "description": "",
+          "name": "adt_event_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "patient_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "facility_id",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: A01, A04",
+          "name": "event_type",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "event_time",
+          "nullable": true,
+          "primary_key": false,
+          "type": "timestamp"
+        },
+        {
+          "description": "",
+          "name": "ed_flag",
+          "nullable": true,
+          "primary_key": false,
+          "type": "boolean"
+        },
+        {
+          "description": "",
+          "name": "received_at",
+          "nullable": true,
+          "primary_key": false,
+          "type": "timestamp"
+        }
+      ],
+      "description": "Near real time emergency visits use adt_event data from the health information exchange.",
+      "foreign_keys": [
+        {
+          "columns": [
+            "facility_id"
+          ],
+          "ref_columns": [
+            "facility_id"
+          ],
+          "ref_table": "facility"
+        },
+        {
+          "columns": [
+            "patient_id"
+          ],
+          "ref_columns": [
+            "patient_id"
+          ],
+          "ref_table": "patient"
+        }
+      ],
+      "freshness": {},
+      "name": "adt_event"
+    },
+    {
+      "columns": [
+        {
+          "description": "",
+          "name": "appointment_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "slot_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "patient_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "provider_id",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: in person, telehealth",
+          "name": "visit_mode",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: booked, completed, confirmed, no-show",
+          "name": "status",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: front desk",
+          "name": "booked_via",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "booked_at",
+          "nullable": true,
+          "primary_key": false,
+          "type": "timestamp"
+        },
+        {
+          "description": "range 0.06 to 0.46",
+          "name": "no_show_risk",
+          "nullable": true,
+          "primary_key": false,
+          "type": "numeric(5,2)"
+        },
+        {
+          "description": "values: BP recheck, Diabetes follow-up, Primary care",
+          "name": "visit_type",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: sierrabasin.example/v/4821, sierrabasin.example/v/5317",
+          "name": "visit_link",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        }
+      ],
+      "description": "Providers get a previsit_summary for each confirmed appointment.",
+      "foreign_keys": [
+        {
+          "columns": [
+            "patient_id"
+          ],
+          "ref_columns": [
+            "patient_id"
+          ],
+          "ref_table": "patient"
+        },
+        {
+          "columns": [
+            "provider_id"
+          ],
+          "ref_columns": [
+            "provider_id"
+          ],
+          "ref_table": "provider"
+        },
+        {
+          "columns": [
+            "slot_id"
+          ],
+          "ref_columns": [
+            "slot_id"
+          ],
+          "ref_table": "slot"
+        }
+      ],
+      "freshness": {},
+      "name": "appointment"
+    },
+    {
+      "columns": [
+        {
+          "description": "",
+          "name": "member_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "patient_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: High Desert Health Plan, Silver Sage Health Plan",
+          "name": "payer",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: 2026",
+          "name": "contract_year",
+          "nullable": true,
+          "primary_key": false,
+          "type": "integer"
+        },
+        {
+          "description": "",
+          "name": "attribution_start",
+          "nullable": true,
+          "primary_key": false,
+          "type": "date"
+        },
+        {
+          "description": "",
+          "name": "attribution_end",
+          "nullable": true,
+          "primary_key": false,
+          "type": "date"
+        },
+        {
+          "description": "values: Aged/blind/disabled, Child, Expansion adult, Medicaid managed care, Parent/caretaker",
+          "name": "aid_category",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: 32001, 32007, 32013, 32015, 32027, 32033",
+          "name": "county_fips",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        }
+      ],
+      "description": "A managed care member attributed to the value-based contract; one attributed_member row per member and contract year.",
+      "foreign_keys": [
+        {
+          "columns": [
+            "patient_id"
+          ],
+          "ref_columns": [
+            "patient_id"
+          ],
+          "ref_table": "patient"
+        }
+      ],
+      "freshness": {},
+      "name": "attributed_member"
+    },
+    {
+      "columns": [
+        {
+          "description": "",
+          "name": "coverage_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: 32001, 32007, 32013, 32015, 32027, 32033",
+          "name": "county_fips",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: 89301, 89310, 89311, 89317, 89318, 89404, 89406, 89414, 89418, 89419, 89421, 89425 ...",
+          "name": "zcta",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: Cable / fiber, Licensed fixed wireless",
+          "name": "technology",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "range 3.46 to 1000.0",
+          "name": "max_down_mbps",
+          "nullable": true,
+          "primary_key": false,
+          "type": "numeric(8,1)"
+        },
+        {
+          "description": "range 1.0 to 35.0",
+          "name": "max_up_mbps",
+          "nullable": true,
+          "primary_key": false,
+          "type": "numeric(8,1)"
+        },
+        {
+          "description": "",
+          "name": "served_flag",
+          "nullable": true,
+          "primary_key": false,
+          "type": "boolean"
+        },
+        {
+          "description": "range 20 to 95",
+          "name": "household_pct",
+          "nullable": true,
+          "primary_key": false,
+          "type": "bigint"
+        }
+      ],
+      "description": "County context uses county_metric, shortage_area, rural_classification, broadband_coverage and travel_time data for access and equity views.",
+      "foreign_keys": [],
+      "freshness": {},
+      "name": "broadband_coverage"
+    },
+    {
+      "columns": [
+        {
+          "description": "",
+          "name": "campaign_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: Blood pressure control recheck, Mailed FIT kits, Top 300 impactable outreach",
+          "name": "campaign_name",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "measure_code",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: Dr. Naomi Castellanos, Gregory Haskins",
+          "name": "created_by",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: active, planned, proposed",
+          "name": "status",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "created_at",
+          "nullable": true,
+          "primary_key": false,
+          "type": "timestamp"
+        },
+        {
+          "description": "range 302 to 409",
+          "name": "target_count",
+          "nullable": true,
+          "primary_key": false,
+          "type": "integer"
+        }
+      ],
+      "description": "Campaigns use campaign and campaign_member records.",
+      "foreign_keys": [
+        {
+          "columns": [
+            "measure_code"
+          ],
+          "ref_columns": [
+            "measure_code"
+          ],
+          "ref_table": "quality_measure"
+        }
+      ],
+      "freshness": {},
+      "name": "campaign"
+    },
+    {
+      "columns": [
+        {
+          "description": "",
+          "name": "campaign_member_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "campaign_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "patient_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "range 9 to 403",
+          "name": "outreach_rank",
+          "nullable": true,
+          "primary_key": false,
+          "type": "integer"
+        },
+        {
+          "description": "values: In person, Mail, Telehealth",
+          "name": "recommended_visit_mode",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "cuff_on_file",
+          "nullable": true,
+          "primary_key": false,
+          "type": "boolean"
+        },
+        {
+          "description": "",
+          "name": "booked_flag",
+          "nullable": true,
+          "primary_key": false,
+          "type": "boolean"
+        },
+        {
+          "description": "values: Kit to mail, Left message, Not contacted, Reached and booked",
+          "name": "outcome",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        }
+      ],
+      "description": "Campaigns use campaign and campaign_member records.",
+      "foreign_keys": [
+        {
+          "columns": [
+            "campaign_id"
+          ],
+          "ref_columns": [
+            "campaign_id"
+          ],
+          "ref_table": "campaign"
+        },
+        {
+          "columns": [
+            "patient_id"
+          ],
+          "ref_columns": [
+            "patient_id"
+          ],
+          "ref_table": "patient"
+        }
+      ],
+      "freshness": {},
+      "name": "campaign_member"
+    },
+    {
+      "columns": [
+        {
+          "description": "",
+          "name": "care_gap_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "patient_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "measure_code",
+          "nullable": false,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: closed, open",
+          "name": "status",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "opened_at",
+          "nullable": true,
+          "primary_key": false,
+          "type": "timestamp"
+        },
+        {
+          "description": "",
+          "name": "closed_at",
+          "nullable": true,
+          "primary_key": false,
+          "type": "timestamp"
+        },
+        {
+          "description": "values: reading, visit",
+          "name": "closed_by",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        }
+      ],
+      "description": "Opens when a quality measure is unmet and closes when a qualifying visit or reading arrives.",
+      "foreign_keys": [
+        {
+          "columns": [
+            "patient_id"
+          ],
+          "ref_columns": [
+            "patient_id"
+          ],
+          "ref_table": "patient"
+        },
+        {
+          "columns": [
+            "measure_code"
+          ],
+          "ref_columns": [
+            "measure_code"
+          ],
+          "ref_table": "quality_measure"
+        }
+      ],
+      "freshness": {},
+      "name": "care_gap"
+    },
+    {
+      "columns": [
+        {
+          "description": "",
+          "name": "claim_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "patient_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "encounter_id",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: facility, pharmacy, professional",
+          "name": "claim_type",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "service_date",
+          "nullable": true,
+          "primary_key": false,
+          "type": "date"
+        },
+        {
+          "description": "",
+          "name": "paid_date",
+          "nullable": true,
+          "primary_key": false,
+          "type": "date"
+        },
+        {
+          "description": "range 68.39 to 1836.5",
+          "name": "allowed_amount",
+          "nullable": true,
+          "primary_key": false,
+          "type": "numeric(12,2)"
+        },
+        {
+          "description": "",
+          "name": "ed_flag",
+          "nullable": true,
+          "primary_key": false,
+          "type": "boolean"
+        },
+        {
+          "description": "",
+          "name": "avoidable_ed_flag",
+          "nullable": true,
+          "primary_key": false,
+          "type": "boolean"
+        },
+        {
+          "description": "",
+          "name": "admission_flag",
+          "nullable": true,
+          "primary_key": false,
+          "type": "boolean"
+        }
+      ],
+      "description": "Cost analysis uses claim and claim_line history for spend, emergency and admission patterns measured against the contract_benchmark.",
+      "foreign_keys": [
+        {
+          "columns": [
+            "encounter_id"
+          ],
+          "ref_columns": [
+            "encounter_id"
+          ],
+          "ref_table": "encounter"
+        },
+        {
+          "columns": [
+            "patient_id"
+          ],
+          "ref_columns": [
+            "patient_id"
+          ],
+          "ref_table": "patient"
+        }
+      ],
+      "freshness": {},
+      "name": "claim"
+    },
+    {
+      "columns": [
+        {
+          "description": "",
+          "name": "claim_line_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "claim_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "range 1 to 2",
+          "name": "line_number",
+          "nullable": true,
+          "primary_key": false,
+          "type": "integer"
+        },
+        {
+          "description": "values: 29881, 36415, 70450, 72148, 77080, 80048, 80053, 82306, 84443, 88175, 93000, 99214 ...",
+          "name": "procedure_code",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: E11.9, F32.9, I10, I50.9, J44.9, M54.50, Z00.00",
+          "name": "diagnosis_code",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: 01, 11, 21, 22, 23, 81",
+          "name": "place_of_service",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "ordering_provider_id",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "clinic_site_id",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "range 22.1 to 1243.75",
+          "name": "allowed_amount",
+          "nullable": true,
+          "primary_key": false,
+          "type": "numeric(12,2)"
+        }
+      ],
+      "description": "table claim_line sourced from rain_prototype_data_layer (extraction)",
+      "foreign_keys": [
+        {
+          "columns": [
+            "claim_id"
+          ],
+          "ref_columns": [
+            "claim_id"
+          ],
+          "ref_table": "claim"
+        },
+        {
+          "columns": [
+            "clinic_site_id"
+          ],
+          "ref_columns": [
+            "clinic_site_id"
+          ],
+          "ref_table": "clinic_site"
+        },
+        {
+          "columns": [
+            "ordering_provider_id"
+          ],
+          "ref_columns": [
+            "provider_id"
+          ],
+          "ref_table": "provider"
+        }
+      ],
+      "freshness": {},
+      "name": "claim_line"
+    },
+    {
+      "columns": [
+        {
+          "description": "",
+          "name": "clinic_site_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: Great Basin Carlin, Great Basin Elko, Great Basin Fallon, Great Basin Fallon Station, Humboldt River Battle Mountain, Humboldt River Lovelock, Humboldt River Winnemucca, Ruby Valley Elko, Ruby Valley Ely, Ruby Valley McGill, Ruby Valley Spring Creek, Sierra Basin Battle Mountain ...",
+          "name": "site_name",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: FQHC site, Mobile clinic",
+          "name": "site_type",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: Battle Mountain, NV 89820, Carlin, NV 89822, Elko, NV 89801, Ely, NV 89301, Fallon Station, NV 89496, Fallon, NV 89406, Lovelock, NV 89419, McGill, NV 89318, Rotating stops, Battle Mountain, NV 89820, Spring Creek, NV 89815, Wells, NV 89835, Winnemucca, NV 89445",
+          "name": "address",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: 32001, 32007, 32013, 32015, 32027, 32033",
+          "name": "county_fips",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "range 39.25 to 41.06",
+          "name": "latitude",
+          "nullable": true,
+          "primary_key": false,
+          "type": "numeric(9,6)"
+        },
+        {
+          "description": "range -118.78 to -114.82",
+          "name": "longitude",
+          "nullable": true,
+          "primary_key": false,
+          "type": "numeric(9,6)"
+        },
+        {
+          "description": "",
+          "name": "telehealth_capable",
+          "nullable": true,
+          "primary_key": false,
+          "type": "boolean"
+        },
+        {
+          "description": "",
+          "name": "grantee_id",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        }
+      ],
+      "description": "A participating health center site; every patient and provider belongs to one.",
+      "foreign_keys": [
+        {
+          "columns": [
+            "grantee_id"
+          ],
+          "ref_columns": [
+            "grantee_id"
+          ],
+          "ref_table": "grantee"
+        }
+      ],
+      "freshness": {},
+      "name": "clinic_site"
+    },
+    {
+      "columns": [
+        {
+          "description": "",
+          "name": "condition_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "patient_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: E11.9, F32.9, I10, I50.9, J44.9, N18.4",
+          "name": "icd10_code",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: 13645005, 35489007, 38341003, 431857002, 44054006, 84114007",
+          "name": "snomed_code",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "onset_date",
+          "nullable": true,
+          "primary_key": false,
+          "type": "date"
+        },
+        {
+          "description": "range 2025 to 2026",
+          "name": "documented_year",
+          "nullable": true,
+          "primary_key": false,
+          "type": "integer"
+        },
+        {
+          "description": "values: 2026",
+          "name": "recaptured_year",
+          "nullable": true,
+          "primary_key": false,
+          "type": "integer"
+        },
+        {
+          "description": "values: active, primary",
+          "name": "status",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        }
+      ],
+      "description": "Clinical history uses encounter, condition, medication, observation and ehr_order records.",
+      "foreign_keys": [
+        {
+          "columns": [
+            "patient_id"
+          ],
+          "ref_columns": [
+            "patient_id"
+          ],
+          "ref_table": "patient"
+        }
+      ],
+      "freshness": {},
+      "name": "condition"
+    },
+    {
+      "columns": [
+        {
+          "description": "",
+          "name": "preference_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "patient_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: SMS, Voice, Voice (IVR)",
+          "name": "channel",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: English, Spanish",
+          "name": "language",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "consent_flag",
+          "nullable": true,
+          "primary_key": false,
+          "type": "boolean"
+        },
+        {
+          "description": "",
+          "name": "quiet_hours_start",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "quiet_hours_end",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "updated_at",
+          "nullable": true,
+          "primary_key": false,
+          "type": "timestamp"
+        },
+        {
+          "description": "values: After 5 PM, Any time, Midday, Mornings",
+          "name": "best_time",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: Shared family phone; ask for Linda, Shares a phone with her sister",
+          "name": "phone_note",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        }
+      ],
+      "description": "Reminders use reminder_message and contact_preference data in the patient's own language over text or voice, with pattern-based timing.",
+      "foreign_keys": [
+        {
+          "columns": [
+            "patient_id"
+          ],
+          "ref_columns": [
+            "patient_id"
+          ],
+          "ref_table": "patient"
+        }
+      ],
+      "freshness": {},
+      "name": "contact_preference"
+    },
+    {
+      "columns": [
+        {
+          "description": "",
+          "name": "benchmark_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: 2026",
+          "name": "contract_year",
+          "nullable": true,
+          "primary_key": false,
+          "type": "integer"
+        },
+        {
+          "description": "values: High Desert Health Plan, Silver Sage Health Plan",
+          "name": "payer",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "range 368.18 to 385.58",
+          "name": "expected_pmpm",
+          "nullable": true,
+          "primary_key": false,
+          "type": "numeric(8,2)"
+        },
+        {
+          "description": "values: 0.5",
+          "name": "sharing_rate",
+          "nullable": true,
+          "primary_key": false,
+          "type": "numeric(5,2)"
+        },
+        {
+          "description": "values: 3",
+          "name": "quality_gate_required",
+          "nullable": true,
+          "primary_key": false,
+          "type": "integer"
+        },
+        {
+          "description": "values: 5",
+          "name": "quality_gate_total",
+          "nullable": true,
+          "primary_key": false,
+          "type": "integer"
+        },
+        {
+          "description": "",
+          "name": "contract_start",
+          "nullable": true,
+          "primary_key": false,
+          "type": "date"
+        },
+        {
+          "description": "",
+          "name": "contract_end",
+          "nullable": true,
+          "primary_key": false,
+          "type": "date"
+        },
+        {
+          "description": "",
+          "name": "network_id",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: 45",
+          "name": "claims_lag_days",
+          "nullable": true,
+          "primary_key": false,
+          "type": "bigint"
+        }
+      ],
+      "description": "The expected cost per member per month, the sharing rate and the quality gate for a contract year.",
+      "foreign_keys": [],
+      "freshness": {},
+      "name": "contract_benchmark"
+    },
+    {
+      "columns": [
+        {
+          "description": "",
+          "name": "county_metric_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: 32001, 32003, 32005, 32007, 32009, 32011, 32013, 32015, 32017, 32019, 32021, 32023 ...",
+          "name": "county_fips",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "zcta",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "metric_code",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "metric_name",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "range 4.0 to 83.79",
+          "name": "value",
+          "nullable": true,
+          "primary_key": false,
+          "type": "numeric(12,4)"
+        },
+        {
+          "description": "range 2022 to 2023",
+          "name": "year",
+          "nullable": true,
+          "primary_key": false,
+          "type": "integer"
+        },
+        {
+          "description": "values: CDC PLACES (crude prevalence), synthetic (FCC BDC needs an account token)",
+          "name": "source_dataset",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "suppressed_flag",
+          "nullable": true,
+          "primary_key": false,
+          "type": "boolean"
+        }
+      ],
+      "description": "Utilization comparisons use utilization_benchmark data for avoidable emergency visit rates by county.",
+      "foreign_keys": [],
+      "freshness": {},
+      "name": "county_metric"
+    },
+    {
+      "columns": [
+        {
+          "description": "",
+          "name": "data_source_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: EHR (encounters, conditions, observations, orders), HIE ADT feed, Home BP cuffs (RPM), Payer claims, Scheduling and reminders, Social needs screening, acs_county, acs_variables, cdc_places, cms_hospitals, cms_pos_facilities, cms_unplanned_visits ...",
+          "name": "source_name",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: public, synthetic",
+          "name": "source_kind",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: Sierra Basin (synthetic), public",
+          "name": "publisher",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: 2026-11-03, loaded",
+          "name": "release_label",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "range 20 to 118271",
+          "name": "record_count",
+          "nullable": true,
+          "primary_key": false,
+          "type": "bigint"
+        },
+        {
+          "description": "",
+          "name": "last_refreshed",
+          "nullable": true,
+          "primary_key": false,
+          "type": "timestamp"
+        },
+        {
+          "description": "range 0 to 40",
+          "name": "lag_days",
+          "nullable": true,
+          "primary_key": false,
+          "type": "integer"
+        }
+      ],
+      "description": "Data freshness uses data_source records.",
+      "foreign_keys": [],
+      "freshness": {},
+      "name": "data_source"
+    },
+    {
+      "columns": [
+        {
+          "description": "",
+          "name": "order_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "patient_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "encounter_id",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "ordering_provider_id",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "clinic_site_id",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: imaging, lab",
+          "name": "order_type",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: 72148, 83036",
+          "name": "procedure_code",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: E11.65, M54.50",
+          "name": "diagnosis_code",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "ordered_at",
+          "nullable": true,
+          "primary_key": false,
+          "type": "timestamp"
+        }
+      ],
+      "description": "Clinical history uses encounter, condition, medication, observation and ehr_order records.",
+      "foreign_keys": [
+        {
+          "columns": [
+            "clinic_site_id"
+          ],
+          "ref_columns": [
+            "clinic_site_id"
+          ],
+          "ref_table": "clinic_site"
+        },
+        {
+          "columns": [
+            "encounter_id"
+          ],
+          "ref_columns": [
+            "encounter_id"
+          ],
+          "ref_table": "encounter"
+        },
+        {
+          "columns": [
+            "patient_id"
+          ],
+          "ref_columns": [
+            "patient_id"
+          ],
+          "ref_table": "patient"
+        },
+        {
+          "columns": [
+            "ordering_provider_id"
+          ],
+          "ref_columns": [
+            "provider_id"
+          ],
+          "ref_table": "provider"
+        }
+      ],
+      "freshness": {},
+      "name": "ehr_order"
+    },
+    {
+      "columns": [
+        {
+          "description": "",
+          "name": "check_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "patient_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "appointment_id",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: High Desert Health Plan",
+          "name": "payer",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: active, inactive, lapsed",
+          "name": "coverage_status",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: 1, 6",
+          "name": "response_code",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "checked_at",
+          "nullable": true,
+          "primary_key": false,
+          "type": "timestamp"
+        }
+      ],
+      "description": "Coverage checks use eligibility_check responses before a visit.",
+      "foreign_keys": [
+        {
+          "columns": [
+            "appointment_id"
+          ],
+          "ref_columns": [
+            "appointment_id"
+          ],
+          "ref_table": "appointment"
+        },
+        {
+          "columns": [
+            "patient_id"
+          ],
+          "ref_columns": [
+            "patient_id"
+          ],
+          "ref_table": "patient"
+        }
+      ],
+      "freshness": {},
+      "name": "eligibility_check"
+    },
+    {
+      "columns": [
+        {
+          "description": "",
+          "name": "encounter_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "patient_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "provider_id",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "clinic_site_id",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: ed, inpatient, office",
+          "name": "encounter_type",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "start_time",
+          "nullable": true,
+          "primary_key": false,
+          "type": "timestamp"
+        },
+        {
+          "description": "",
+          "name": "end_time",
+          "nullable": true,
+          "primary_key": false,
+          "type": "timestamp"
+        },
+        {
+          "description": "",
+          "name": "telehealth_flag",
+          "nullable": true,
+          "primary_key": false,
+          "type": "boolean"
+        }
+      ],
+      "description": "Clinical history uses encounter, condition, medication, observation and ehr_order records.",
+      "foreign_keys": [
+        {
+          "columns": [
+            "clinic_site_id"
+          ],
+          "ref_columns": [
+            "clinic_site_id"
+          ],
+          "ref_table": "clinic_site"
+        },
+        {
+          "columns": [
+            "patient_id"
+          ],
+          "ref_columns": [
+            "patient_id"
+          ],
+          "ref_table": "patient"
+        },
+        {
+          "columns": [
+            "provider_id"
+          ],
+          "ref_columns": [
+            "provider_id"
+          ],
+          "ref_table": "provider"
+        }
+      ],
+      "freshness": {},
+      "name": "encounter"
+    },
+    {
+      "columns": [
+        {
+          "description": "",
+          "name": "facility_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "ccn",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "facility_name",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: Acute Care - Department of Defense, Acute Care - Veterans Administration, Acute Care Hospitals, Critical Access Hospitals, Psychiatric",
+          "name": "facility_type",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: NV",
+          "name": "state",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: 32001, 32003, 32005, 32007, 32013, 32015, 32017, 32019, 32021, 32023, 32027, 32031 ...",
+          "name": "county_fips",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "zip_code",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "bed_count",
+          "nullable": true,
+          "primary_key": false,
+          "type": "integer"
+        }
+      ],
+      "description": "Hospital context uses facility data for critical access hospitals and rural health clinics.",
+      "foreign_keys": [],
+      "freshness": {},
+      "name": "facility"
+    },
+    {
+      "columns": [
+        {
+          "description": "",
+          "name": "grantee_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: Great Basin Rural Clinics, Humboldt River Health Partners, Ruby Valley Family Health, Sierra Basin Community Health",
+          "name": "network_name",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: Rural Health Outcomes Accelerator",
+          "name": "program_initiative",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "range 3 to 6",
+          "name": "site_count",
+          "nullable": true,
+          "primary_key": false,
+          "type": "integer"
+        },
+        {
+          "description": "values: 32001, 32007, 32013",
+          "name": "county_fips",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "range 1512000.0 to 2558000.0",
+          "name": "award_amount",
+          "nullable": true,
+          "primary_key": false,
+          "type": "numeric(12,2)"
+        },
+        {
+          "description": "",
+          "name": "start_date",
+          "nullable": true,
+          "primary_key": false,
+          "type": "date"
+        }
+      ],
+      "description": "Every clinic_site belongs to a grantee of the state program.",
+      "foreign_keys": [],
+      "freshness": {},
+      "name": "grantee"
+    },
+    {
+      "columns": [
+        {
+          "description": "",
+          "name": "handoff_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "campaign_id",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: Use case A: insights",
+          "name": "from_bucket",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: CMO: coding recapture, Use case B: Worklist",
+          "name": "to_bucket",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "range 82 to 407",
+          "name": "member_count",
+          "nullable": true,
+          "primary_key": false,
+          "type": "integer"
+        },
+        {
+          "description": "values: Dr. Naomi Castellanos",
+          "name": "approved_by",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "approved_at",
+          "nullable": true,
+          "primary_key": false,
+          "type": "timestamp"
+        },
+        {
+          "description": "values: pending approval, sent",
+          "name": "status",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        }
+      ],
+      "description": "The hand-off between insight and workflow uses handoff records, and closed care gaps flow back to the quality gate.",
+      "foreign_keys": [
+        {
+          "columns": [
+            "campaign_id"
+          ],
+          "ref_columns": [
+            "campaign_id"
+          ],
+          "ref_table": "campaign"
+        }
+      ],
+      "freshness": {},
+      "name": "handoff"
+    },
+    {
+      "columns": [
+        {
+          "description": "",
+          "name": "score_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "patient_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: v1.3, v1.4",
+          "name": "model_version",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "range 1.9 to 83.79",
+          "name": "score",
+          "nullable": true,
+          "primary_key": false,
+          "type": "numeric(5,2)"
+        },
+        {
+          "description": "values: highNeed, impactable, stable",
+          "name": "segment",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "range 24 to 1156",
+          "name": "outreach_rank",
+          "nullable": true,
+          "primary_key": false,
+          "type": "integer"
+        },
+        {
+          "description": "range 118.72 to 3411.06",
+          "name": "predicted_cost_avoided",
+          "nullable": true,
+          "primary_key": false,
+          "type": "numeric(12,2)"
+        },
+        {
+          "description": "",
+          "name": "computed_at",
+          "nullable": true,
+          "primary_key": false,
+          "type": "timestamp"
+        }
+      ],
+      "description": "Ranks a member as impactable rising risk, already expensive or stable low risk, with a predicted cost avoided.",
+      "foreign_keys": [
+        {
+          "columns": [
+            "patient_id"
+          ],
+          "ref_columns": [
+            "patient_id"
+          ],
+          "ref_table": "patient"
+        }
+      ],
+      "freshness": {},
+      "name": "impactability_score"
+    },
+    {
+      "columns": [
+        {
+          "description": "",
+          "name": "inbox_item_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "clinic_site_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "patient_id",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "appointment_id",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: Clinical question, Coverage flag, Free-text reply, Undeliverable number",
+          "name": "item_type",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "message_text",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "received_at",
+          "nullable": true,
+          "primary_key": false,
+          "type": "timestamp"
+        },
+        {
+          "description": "values: open, resolved",
+          "name": "status",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: Kayla Brooks",
+          "name": "resolved_by",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        }
+      ],
+      "description": "The front desk works an inbox of inbox_item records, one per free-text reply, clinical question, undeliverable number or coverage flag.",
+      "foreign_keys": [
+        {
+          "columns": [
+            "appointment_id"
+          ],
+          "ref_columns": [
+            "appointment_id"
+          ],
+          "ref_table": "appointment"
+        },
+        {
+          "columns": [
+            "clinic_site_id"
+          ],
+          "ref_columns": [
+            "clinic_site_id"
+          ],
+          "ref_table": "clinic_site"
+        },
+        {
+          "columns": [
+            "patient_id"
+          ],
+          "ref_columns": [
+            "patient_id"
+          ],
+          "ref_table": "patient"
+        }
+      ],
+      "freshness": {},
+      "name": "inbox_item"
+    },
+    {
+      "columns": [
+        {
+          "description": "",
+          "name": "finding_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "claim_line_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "measure_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: likely wasteful, necessary, wasteful",
+          "name": "classification",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "range 99.21 to 631.66",
+          "name": "allowed_amount",
+          "nullable": true,
+          "primary_key": false,
+          "type": "numeric(12,2)"
+        },
+        {
+          "description": "",
+          "name": "clinic_site_id",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "ordering_provider_id",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "service_date",
+          "nullable": true,
+          "primary_key": false,
+          "type": "date"
+        }
+      ],
+      "description": "Each low_value_finding carries its classification, the wasted allowed dollars, the clinic_site and the ordering provider.",
+      "foreign_keys": [
+        {
+          "columns": [
+            "claim_line_id"
+          ],
+          "ref_columns": [
+            "claim_line_id"
+          ],
+          "ref_table": "claim_line"
+        },
+        {
+          "columns": [
+            "clinic_site_id"
+          ],
+          "ref_columns": [
+            "clinic_site_id"
+          ],
+          "ref_table": "clinic_site"
+        },
+        {
+          "columns": [
+            "measure_id"
+          ],
+          "ref_columns": [
+            "measure_id"
+          ],
+          "ref_table": "low_value_measure"
+        },
+        {
+          "columns": [
+            "ordering_provider_id"
+          ],
+          "ref_columns": [
+            "provider_id"
+          ],
+          "ref_table": "provider"
+        }
+      ],
+      "freshness": {},
+      "name": "low_value_finding"
+    },
+    {
+      "columns": [
+        {
+          "description": "",
+          "name": "measure_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: Annual EKG in low-risk adults, Antibiotics for acute upper respiratory infection, Arthroscopic knee surgery for osteoarthritis, Cervical screening after age 65 at low risk, Colorectal screening after age 85, Head imaging for simple fainting, Imaging for uncomplicated headache, Imaging for uncomplicated low back pain, Opioids first for acute low back pain, PSA screening after age 70, Preoperative testing before low-risk surgery, Repeat bone density test within 2 years ...",
+          "name": "measure_name",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: Choosing Wisely, USPSTF",
+          "name": "basis",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: 29881, 70450, 70450;70551, 72148;72100, 77080, 80048;93000, 82306, 84443, 88175, 93000, G0103, G0121 ...",
+          "name": "service_codes",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "description",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        }
+      ],
+      "description": "Low-value care detection scores each claim_line against the low_value_measure library.",
+      "foreign_keys": [],
+      "freshness": {},
+      "name": "low_value_measure"
+    },
+    {
+      "columns": [
+        {
+          "description": "",
+          "name": "medication_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "patient_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: 197361, 310798, 314076, 860975",
+          "name": "rxnorm_code",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "start_date",
+          "nullable": true,
+          "primary_key": false,
+          "type": "date"
+        },
+        {
+          "description": "",
+          "name": "end_date",
+          "nullable": true,
+          "primary_key": false,
+          "type": "date"
+        },
+        {
+          "description": "range 0.52 to 0.99",
+          "name": "adherence_ratio",
+          "nullable": true,
+          "primary_key": false,
+          "type": "numeric(5,2)"
+        }
+      ],
+      "description": "Clinical history uses encounter, condition, medication, observation and ehr_order records.",
+      "foreign_keys": [
+        {
+          "columns": [
+            "patient_id"
+          ],
+          "ref_columns": [
+            "patient_id"
+          ],
+          "ref_table": "patient"
+        }
+      ],
+      "freshness": {},
+      "name": "medication"
+    },
+    {
+      "columns": [
+        {
+          "description": "",
+          "name": "model_version",
+          "nullable": false,
+          "primary_key": true,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: Impactability score",
+          "name": "model_name",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "purpose",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "feature_summary",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "access_adjusted_flag",
+          "nullable": true,
+          "primary_key": false,
+          "type": "boolean"
+        },
+        {
+          "description": "values: candidate, released",
+          "name": "release_status",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: Raj Malhotra",
+          "name": "signed_off_by",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: Dr. Naomi Castellanos",
+          "name": "cosigned_by",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "released_at",
+          "nullable": true,
+          "primary_key": false,
+          "type": "timestamp"
+        },
+        {
+          "description": "range 0.79 to 0.81",
+          "name": "auc",
+          "nullable": true,
+          "primary_key": false,
+          "type": "numeric(14,4)"
+        },
+        {
+          "description": "values: 5",
+          "name": "release_threshold_pct",
+          "nullable": true,
+          "primary_key": false,
+          "type": "bigint"
+        }
+      ],
+      "description": "Model governance uses model_card and subgroup_check records.",
+      "foreign_keys": [],
+      "freshness": {},
+      "name": "model_card"
+    },
+    {
+      "columns": [
+        {
+          "description": "",
+          "name": "no_show_rate_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "patient_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: all",
+          "name": "visit_type",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: 12",
+          "name": "window_months",
+          "nullable": true,
+          "primary_key": false,
+          "type": "integer"
+        },
+        {
+          "description": "range 1 to 4",
+          "name": "scheduled_count",
+          "nullable": true,
+          "primary_key": false,
+          "type": "integer"
+        },
+        {
+          "description": "range 0 to 1",
+          "name": "no_show_count",
+          "nullable": true,
+          "primary_key": false,
+          "type": "integer"
+        },
+        {
+          "description": "range 0.0 to 0.25",
+          "name": "rate",
+          "nullable": true,
+          "primary_key": false,
+          "type": "numeric(5,2)"
+        },
+        {
+          "description": "",
+          "name": "computed_at",
+          "nullable": true,
+          "primary_key": false,
+          "type": "timestamp"
+        }
+      ],
+      "description": "Share of booked visits missed, per patient and visit type; drives reminder timing.",
+      "foreign_keys": [
+        {
+          "columns": [
+            "patient_id"
+          ],
+          "ref_columns": [
+            "patient_id"
+          ],
+          "ref_table": "patient"
+        }
+      ],
+      "freshness": {},
+      "name": "no_show_rate"
+    },
+    {
+      "columns": [
+        {
+          "description": "",
+          "name": "observation_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "patient_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "encounter_id",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: 85354-9",
+          "name": "loinc_code",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: blood pressure",
+          "name": "observation_type",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "value_numeric",
+          "nullable": true,
+          "primary_key": false,
+          "type": "numeric(10,2)"
+        },
+        {
+          "description": "range 114.0 to 174.0",
+          "name": "value_systolic",
+          "nullable": true,
+          "primary_key": false,
+          "type": "numeric(5,1)"
+        },
+        {
+          "description": "range 69.0 to 102.0",
+          "name": "value_diastolic",
+          "nullable": true,
+          "primary_key": false,
+          "type": "numeric(5,1)"
+        },
+        {
+          "description": "values: mm[Hg]",
+          "name": "unit",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "observed_at",
+          "nullable": true,
+          "primary_key": false,
+          "type": "timestamp"
+        }
+      ],
+      "description": "Clinical history uses encounter, condition, medication, observation and ehr_order records.",
+      "foreign_keys": [
+        {
+          "columns": [
+            "encounter_id"
+          ],
+          "ref_columns": [
+            "encounter_id"
+          ],
+          "ref_table": "encounter"
+        },
+        {
+          "columns": [
+            "patient_id"
+          ],
+          "ref_columns": [
+            "patient_id"
+          ],
+          "ref_table": "patient"
+        }
+      ],
+      "freshness": {},
+      "name": "observation"
+    },
+    {
+      "columns": [
+        {
+          "description": "",
+          "name": "task_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "patient_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "campaign_id",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: book_visit, bp_campaign_call, care_gap_followup",
+          "name": "task_type",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "range 14.16 to 87.0",
+          "name": "priority_score",
+          "nullable": true,
+          "primary_key": false,
+          "type": "numeric(5,2)"
+        },
+        {
+          "description": "values: In person recheck, Telehealth recheck",
+          "name": "reason_summary",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: Brandon Kee, Care team, Denise Holloway, Teresa Lopez",
+          "name": "assigned_to",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: closed, left_message, open",
+          "name": "status",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "created_at",
+          "nullable": true,
+          "primary_key": false,
+          "type": "timestamp"
+        },
+        {
+          "description": "",
+          "name": "closed_at",
+          "nullable": true,
+          "primary_key": false,
+          "type": "timestamp"
+        },
+        {
+          "description": "",
+          "name": "last_attempt_at",
+          "nullable": true,
+          "primary_key": false,
+          "type": "timestamp"
+        },
+        {
+          "description": "values: Teresa Lopez, CHW",
+          "name": "handed_off_by",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        }
+      ],
+      "description": "Care coordination uses outreach_task records.",
+      "foreign_keys": [
+        {
+          "columns": [
+            "campaign_id"
+          ],
+          "ref_columns": [
+            "campaign_id"
+          ],
+          "ref_table": "campaign"
+        },
+        {
+          "columns": [
+            "patient_id"
+          ],
+          "ref_columns": [
+            "patient_id"
+          ],
+          "ref_table": "patient"
+        }
+      ],
+      "freshness": {},
+      "name": "outreach_task"
+    },
+    {
+      "columns": [
+        {
+          "description": "",
+          "name": "patient_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "mrn",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "first_name",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "last_name",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "birth_date",
+          "nullable": true,
+          "primary_key": false,
+          "type": "date"
+        },
+        {
+          "description": "values: F, M",
+          "name": "sex",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: American Indian or Alaska Native, Asian, Black, Other, White",
+          "name": "race",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: Hispanic or Latino, Not Hispanic or Latino",
+          "name": "ethnicity",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: English, Spanish",
+          "name": "language",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: 89301, 89310, 89311, 89317, 89318, 89404, 89406, 89414, 89418, 89419, 89421, 89425 ...",
+          "name": "zip_code",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: 32001, 32007, 32013, 32015, 32027, 32033",
+          "name": "county_fips",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "phone",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "home_site_id",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "network_id",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        }
+      ],
+      "description": "The platform manages patient and provider records.",
+      "foreign_keys": [],
+      "freshness": {},
+      "name": "patient"
+    },
+    {
+      "columns": [
+        {
+          "description": "",
+          "name": "population_profile_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: 32001, 32003, 32005, 32007, 32009, 32011, 32013, 32015, 32017, 32019, 32021, 32023 ...",
+          "name": "county_fips",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "range 1206 to 1743196",
+          "name": "total_population",
+          "nullable": true,
+          "primary_key": false,
+          "type": "integer"
+        },
+        {
+          "description": "range 284 to 280048",
+          "name": "population_65_plus",
+          "nullable": true,
+          "primary_key": false,
+          "type": "integer"
+        },
+        {
+          "description": "range 0 to 38519",
+          "name": "limited_english_households",
+          "nullable": true,
+          "primary_key": false,
+          "type": "integer"
+        },
+        {
+          "description": "range 507 to 600726",
+          "name": "broadband_households",
+          "nullable": true,
+          "primary_key": false,
+          "type": "integer"
+        },
+        {
+          "description": "range 31 to 48615",
+          "name": "no_vehicle_households",
+          "nullable": true,
+          "primary_key": false,
+          "type": "integer"
+        },
+        {
+          "description": "values: ACS 5-Year Estimates (2020-2024)",
+          "name": "acs_vintage",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        }
+      ],
+      "description": "County denominators use population_profile data for population, language, internet and vehicle access.",
+      "foreign_keys": [],
+      "freshness": {},
+      "name": "population_profile"
+    },
+    {
+      "columns": [
+        {
+          "description": "",
+          "name": "previsit_summary_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "appointment_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "patient_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "provider_id",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "risk_tier",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "top_reasons",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "open_gap_count",
+          "nullable": true,
+          "primary_key": false,
+          "type": "integer"
+        },
+        {
+          "description": "",
+          "name": "adherence_gap_flag",
+          "nullable": true,
+          "primary_key": false,
+          "type": "boolean"
+        },
+        {
+          "description": "",
+          "name": "latest_bp",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "coding_recapture_flag",
+          "nullable": true,
+          "primary_key": false,
+          "type": "boolean"
+        },
+        {
+          "description": "",
+          "name": "generated_at",
+          "nullable": true,
+          "primary_key": false,
+          "type": "timestamp"
+        }
+      ],
+      "description": "Providers get a previsit_summary for each confirmed appointment.",
+      "foreign_keys": [
+        {
+          "columns": [
+            "appointment_id"
+          ],
+          "ref_columns": [
+            "appointment_id"
+          ],
+          "ref_table": "appointment"
+        },
+        {
+          "columns": [
+            "patient_id"
+          ],
+          "ref_columns": [
+            "patient_id"
+          ],
+          "ref_table": "patient"
+        },
+        {
+          "columns": [
+            "provider_id"
+          ],
+          "ref_columns": [
+            "provider_id"
+          ],
+          "ref_table": "provider"
+        }
+      ],
+      "freshness": {},
+      "name": "previsit_summary"
+    },
+    {
+      "columns": [
+        {
+          "description": "",
+          "name": "provider_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "npi",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: Amanda, Ana, Andrew, Anthony, Ashley, Betty, Brian, Charles, Donna, Elizabeth, Emily, George ...",
+          "name": "first_name",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: Adams, Anderson, Baker, Begay, Carter, Chavez, Clinician 1, Clinician 2, Clinician 3, Clinician 4, Cruz, Diaz ...",
+          "name": "last_name",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: Family Medicine, Family Medicine (locum), Family Medicine (telehealth), Internal Medicine, Mobile clinic team, Nurse Practitioner, Nurse Practitioner (telehealth)",
+          "name": "specialty",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "locum_flag",
+          "nullable": true,
+          "primary_key": false,
+          "type": "boolean"
+        },
+        {
+          "description": "",
+          "name": "clinic_site_id",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        }
+      ],
+      "description": "The platform manages patient and provider records.",
+      "foreign_keys": [
+        {
+          "columns": [
+            "clinic_site_id"
+          ],
+          "ref_columns": [
+            "clinic_site_id"
+          ],
+          "ref_table": "clinic_site"
+        }
+      ],
+      "freshness": {},
+      "name": "provider"
+    },
+    {
+      "columns": [
+        {
+          "description": "",
+          "name": "quality_benchmark_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "measure_code",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: nation, state",
+          "name": "geo_type",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "geo_id",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "range 2021 to 2025",
+          "name": "benchmark_year",
+          "nullable": true,
+          "primary_key": false,
+          "type": "integer"
+        },
+        {
+          "description": "range 25.81 to 82.81",
+          "name": "rate",
+          "nullable": true,
+          "primary_key": false,
+          "type": "numeric(5,2)"
+        }
+      ],
+      "description": "Quality targets use quality_benchmark data for health center comparisons.",
+      "foreign_keys": [
+        {
+          "columns": [
+            "measure_code"
+          ],
+          "ref_columns": [
+            "measure_code"
+          ],
+          "ref_table": "quality_measure"
+        }
+      ],
+      "freshness": {},
+      "name": "quality_benchmark"
+    },
+    {
+      "columns": [
+        {
+          "description": "",
+          "name": "measure_code",
+          "nullable": false,
+          "primary_key": true,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: Breast cancer screening, Colorectal cancer screening, Controlling high blood pressure, Depression screening, HbA1c poor control (over 9%)",
+          "name": "measure_name",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "range 30.8 to 69.6",
+          "name": "target_rate",
+          "nullable": true,
+          "primary_key": false,
+          "type": "numeric(5,2)"
+        },
+        {
+          "description": "",
+          "name": "lower_is_better",
+          "nullable": true,
+          "primary_key": false,
+          "type": "boolean"
+        },
+        {
+          "description": "",
+          "name": "gate_flag",
+          "nullable": true,
+          "primary_key": false,
+          "type": "boolean"
+        }
+      ],
+      "description": "Quality measurement uses quality_measure definitions and quality_measure_result records.",
+      "foreign_keys": [],
+      "freshness": {},
+      "name": "quality_measure"
+    },
+    {
+      "columns": [
+        {
+          "description": "",
+          "name": "result_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "measure_code",
+          "nullable": false,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "patient_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: 2026",
+          "name": "period_year",
+          "nullable": true,
+          "primary_key": false,
+          "type": "integer"
+        },
+        {
+          "description": "",
+          "name": "denominator_flag",
+          "nullable": true,
+          "primary_key": false,
+          "type": "boolean"
+        },
+        {
+          "description": "",
+          "name": "numerator_flag",
+          "nullable": true,
+          "primary_key": false,
+          "type": "boolean"
+        },
+        {
+          "description": "",
+          "name": "computed_at",
+          "nullable": true,
+          "primary_key": false,
+          "type": "timestamp"
+        }
+      ],
+      "description": "table quality_measure_result sourced from rain_prototype_data_layer (extraction)",
+      "foreign_keys": [
+        {
+          "columns": [
+            "patient_id"
+          ],
+          "ref_columns": [
+            "patient_id"
+          ],
+          "ref_table": "patient"
+        },
+        {
+          "columns": [
+            "measure_code"
+          ],
+          "ref_columns": [
+            "measure_code"
+          ],
+          "ref_table": "quality_measure"
+        }
+      ],
+      "freshness": {},
+      "name": "quality_measure_result"
+    },
+    {
+      "columns": [
+        {
+          "description": "",
+          "name": "message_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "appointment_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "patient_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: SMS, Voice",
+          "name": "channel",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: English, Spanish",
+          "name": "language",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: booking_confirmation, reminder, reminder_offer_telehealth",
+          "name": "template",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "range 3 to 72",
+          "name": "offset_hours",
+          "nullable": true,
+          "primary_key": false,
+          "type": "integer"
+        },
+        {
+          "description": "",
+          "name": "sent_at",
+          "nullable": true,
+          "primary_key": false,
+          "type": "timestamp"
+        },
+        {
+          "description": "values: delivered, scheduled",
+          "name": "delivery_status",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: R",
+          "name": "reply",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "scheduled_for",
+          "nullable": true,
+          "primary_key": false,
+          "type": "timestamp"
+        },
+        {
+          "description": "",
+          "name": "replied_at",
+          "nullable": true,
+          "primary_key": false,
+          "type": "timestamp"
+        }
+      ],
+      "description": "Reminders use reminder_message and contact_preference data in the patient's own language over text or voice, with pattern-based timing.",
+      "foreign_keys": [
+        {
+          "columns": [
+            "appointment_id"
+          ],
+          "ref_columns": [
+            "appointment_id"
+          ],
+          "ref_table": "appointment"
+        },
+        {
+          "columns": [
+            "patient_id"
+          ],
+          "ref_columns": [
+            "patient_id"
+          ],
+          "ref_table": "patient"
+        }
+      ],
+      "freshness": {},
+      "name": "reminder_message"
+    },
+    {
+      "columns": [
+        {
+          "description": "",
+          "name": "reading_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "patient_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "range 112.0 to 174.42",
+          "name": "value_systolic",
+          "nullable": true,
+          "primary_key": false,
+          "type": "numeric(5,1)"
+        },
+        {
+          "description": "range 68.0 to 103.0",
+          "name": "value_diastolic",
+          "nullable": true,
+          "primary_key": false,
+          "type": "numeric(5,1)"
+        },
+        {
+          "description": "",
+          "name": "reading_time",
+          "nullable": true,
+          "primary_key": false,
+          "type": "timestamp"
+        },
+        {
+          "description": "values: home cuff",
+          "name": "device_type",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "counts_for_measure",
+          "nullable": true,
+          "primary_key": false,
+          "type": "boolean"
+        }
+      ],
+      "description": "A home blood pressure reading that counts toward the blood pressure control measure.",
+      "foreign_keys": [
+        {
+          "columns": [
+            "patient_id"
+          ],
+          "ref_columns": [
+            "patient_id"
+          ],
+          "ref_table": "patient"
+        }
+      ],
+      "freshness": {},
+      "name": "remote_bp_reading"
+    },
+    {
+      "columns": [
+        {
+          "description": "",
+          "name": "rhtp_report_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "grantee_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: 32001, 32007, 32013, 32015, 32027, 32033",
+          "name": "county_fips",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: 2026-Q3",
+          "name": "reporting_period",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "range 409 to 2738",
+          "name": "people_served",
+          "nullable": true,
+          "primary_key": false,
+          "type": "integer"
+        },
+        {
+          "description": "range 497 to 3452",
+          "name": "services_delivered",
+          "nullable": true,
+          "primary_key": false,
+          "type": "integer"
+        },
+        {
+          "description": "values: Controlling high blood pressure (CMS165)",
+          "name": "outcome_measure",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "range 50.36 to 64.84",
+          "name": "outcome_value",
+          "nullable": true,
+          "primary_key": false,
+          "type": "numeric(10,2)"
+        },
+        {
+          "description": "",
+          "name": "suppressed_flag",
+          "nullable": true,
+          "primary_key": false,
+          "type": "boolean"
+        },
+        {
+          "description": "",
+          "name": "exported_at",
+          "nullable": true,
+          "primary_key": false,
+          "type": "timestamp"
+        }
+      ],
+      "description": "Program reporting uses rhtp_report records.",
+      "foreign_keys": [
+        {
+          "columns": [
+            "grantee_id"
+          ],
+          "ref_columns": [
+            "grantee_id"
+          ],
+          "ref_table": "grantee"
+        }
+      ],
+      "freshness": {},
+      "name": "rhtp_report"
+    },
+    {
+      "columns": [
+        {
+          "description": "",
+          "name": "risk_score_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "patient_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: bp_control_likelihood",
+          "name": "model_name",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "range 40.0 to 87.0",
+          "name": "score",
+          "nullable": true,
+          "primary_key": false,
+          "type": "numeric(5,2)"
+        },
+        {
+          "description": "values: High, Rising",
+          "name": "risk_tier",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "top_reasons",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "computed_at",
+          "nullable": true,
+          "primary_key": false,
+          "type": "timestamp"
+        }
+      ],
+      "description": "A patient's risk tier with the top three reasons.",
+      "foreign_keys": [
+        {
+          "columns": [
+            "patient_id"
+          ],
+          "ref_columns": [
+            "patient_id"
+          ],
+          "ref_table": "patient"
+        }
+      ],
+      "freshness": {},
+      "name": "risk_score"
+    },
+    {
+      "columns": [
+        {
+          "description": "",
+          "name": "reading_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "patient_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: 85354-9",
+          "name": "loinc_code",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "range 112.0 to 174.4",
+          "name": "value_systolic",
+          "nullable": true,
+          "primary_key": false,
+          "type": "numeric(5,1)"
+        },
+        {
+          "description": "range 68.0 to 103.0",
+          "name": "value_diastolic",
+          "nullable": true,
+          "primary_key": false,
+          "type": "numeric(5,1)"
+        },
+        {
+          "description": "",
+          "name": "value_numeric",
+          "nullable": true,
+          "primary_key": false,
+          "type": "numeric(10,2)"
+        },
+        {
+          "description": "values: mm[Hg]",
+          "name": "unit",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "reading_time",
+          "nullable": true,
+          "primary_key": false,
+          "type": "timestamp"
+        },
+        {
+          "description": "values: cellular BP cuff",
+          "name": "device_type",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        }
+      ],
+      "description": "Remote monitoring also uses rpm_reading data for glucose, weight and oxygen trends.",
+      "foreign_keys": [
+        {
+          "columns": [
+            "patient_id"
+          ],
+          "ref_columns": [
+            "patient_id"
+          ],
+          "ref_table": "patient"
+        }
+      ],
+      "freshness": {},
+      "name": "rpm_reading"
+    },
+    {
+      "columns": [
+        {
+          "description": "",
+          "name": "classification_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: 32001, 32003, 32005, 32007, 32009, 32011, 32013, 32015, 32017, 32019, 32021, 32023 ...",
+          "name": "county_fips",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "zcta",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "range 1 to 9",
+          "name": "rucc_code",
+          "nullable": true,
+          "primary_key": false,
+          "type": "integer"
+        },
+        {
+          "description": "",
+          "name": "forhp_rural_flag",
+          "nullable": true,
+          "primary_key": false,
+          "type": "boolean"
+        },
+        {
+          "description": "",
+          "name": "frontier_flag",
+          "nullable": true,
+          "primary_key": false,
+          "type": "boolean"
+        }
+      ],
+      "description": "County context uses county_metric, shortage_area, rural_classification, broadband_coverage and travel_time data for access and equity views.",
+      "foreign_keys": [],
+      "freshness": {},
+      "name": "rural_classification"
+    },
+    {
+      "columns": [
+        {
+          "description": "",
+          "name": "schedule_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "provider_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "clinic_site_id",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: mobile clinic, primary care, telehealth",
+          "name": "service_category",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "horizon_start",
+          "nullable": true,
+          "primary_key": false,
+          "type": "date"
+        },
+        {
+          "description": "",
+          "name": "horizon_end",
+          "nullable": true,
+          "primary_key": false,
+          "type": "date"
+        }
+      ],
+      "description": "Smart scheduling uses schedule, slot and appointment records.",
+      "foreign_keys": [
+        {
+          "columns": [
+            "clinic_site_id"
+          ],
+          "ref_columns": [
+            "clinic_site_id"
+          ],
+          "ref_table": "clinic_site"
+        },
+        {
+          "columns": [
+            "provider_id"
+          ],
+          "ref_columns": [
+            "provider_id"
+          ],
+          "ref_table": "provider"
+        }
+      ],
+      "freshness": {},
+      "name": "schedule"
+    },
+    {
+      "columns": [
+        {
+          "description": "",
+          "name": "screening_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "patient_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: Food, Housing, Transportation, Utilities",
+          "name": "domain",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: 71802-3, 88124-3, 96779-4",
+          "name": "loinc_code",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: Z59.00, Z59.12, Z59.41, Z59.82",
+          "name": "z_code",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: negative, positive",
+          "name": "response",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "screened_at",
+          "nullable": true,
+          "primary_key": false,
+          "type": "timestamp"
+        }
+      ],
+      "description": "A response to the five core social-need domains.",
+      "foreign_keys": [
+        {
+          "columns": [
+            "patient_id"
+          ],
+          "ref_columns": [
+            "patient_id"
+          ],
+          "ref_table": "patient"
+        }
+      ],
+      "freshness": {},
+      "name": "sdoh_screening"
+    },
+    {
+      "columns": [
+        {
+          "description": "",
+          "name": "shortage_area_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "geo_id",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "geo_type",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: Primary Care",
+          "name": "discipline",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "range 0.0 to 18.0",
+          "name": "hpsa_score",
+          "nullable": true,
+          "primary_key": false,
+          "type": "numeric(5,1)"
+        },
+        {
+          "description": "",
+          "name": "designated_at",
+          "nullable": true,
+          "primary_key": false,
+          "type": "date"
+        },
+        {
+          "description": "values: Designated, Proposed For Withdrawal, Withdrawn",
+          "name": "status",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        }
+      ],
+      "description": "County context uses county_metric, shortage_area, rural_classification, broadband_coverage and travel_time data for access and equity views.",
+      "foreign_keys": [],
+      "freshness": {},
+      "name": "shortage_area"
+    },
+    {
+      "columns": [
+        {
+          "description": "",
+          "name": "slot_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "schedule_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "slot_start",
+          "nullable": true,
+          "primary_key": false,
+          "type": "timestamp"
+        },
+        {
+          "description": "",
+          "name": "slot_end",
+          "nullable": true,
+          "primary_key": false,
+          "type": "timestamp"
+        },
+        {
+          "description": "values: booked, open",
+          "name": "status",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "telehealth_flag",
+          "nullable": true,
+          "primary_key": false,
+          "type": "boolean"
+        }
+      ],
+      "description": "Smart scheduling uses schedule, slot and appointment records.",
+      "foreign_keys": [
+        {
+          "columns": [
+            "schedule_id"
+          ],
+          "ref_columns": [
+            "schedule_id"
+          ],
+          "ref_table": "schedule"
+        }
+      ],
+      "freshness": {},
+      "name": "slot"
+    },
+    {
+      "columns": [
+        {
+          "description": "",
+          "name": "social_vulnerability_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: 32001, 32003, 32005, 32007, 32009, 32011, 32013, 32015, 32017, 32019, 32021, 32023 ...",
+          "name": "county_fips",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "range 0.19 to 0.89",
+          "name": "svi_overall",
+          "nullable": true,
+          "primary_key": false,
+          "type": "numeric(5,4)"
+        },
+        {
+          "description": "range 0.13 to 0.89",
+          "name": "svi_socioeconomic",
+          "nullable": true,
+          "primary_key": false,
+          "type": "numeric(5,4)"
+        },
+        {
+          "description": "range 0.3 to 0.9",
+          "name": "svi_household",
+          "nullable": true,
+          "primary_key": false,
+          "type": "numeric(5,4)"
+        },
+        {
+          "description": "range 0.46 to 0.89",
+          "name": "svi_minority",
+          "nullable": true,
+          "primary_key": false,
+          "type": "numeric(5,4)"
+        },
+        {
+          "description": "range 0.03 to 0.97",
+          "name": "svi_housing_transport",
+          "nullable": true,
+          "primary_key": false,
+          "type": "numeric(5,4)"
+        },
+        {
+          "description": "values: 2022",
+          "name": "svi_year",
+          "nullable": true,
+          "primary_key": false,
+          "type": "integer"
+        }
+      ],
+      "description": "County equity views use social_vulnerability data.",
+      "foreign_keys": [],
+      "freshness": {},
+      "name": "social_vulnerability"
+    },
+    {
+      "columns": [
+        {
+          "description": "",
+          "name": "standing_order_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "campaign_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "provider_id",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: BP recheck",
+          "name": "order_type",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: BP recheck by video with home cuff; titrate per protocol, BP recheck; titrate per protocol if 140/90 or higher",
+          "name": "description",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: pending review",
+          "name": "status",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "reviewed_at",
+          "nullable": true,
+          "primary_key": false,
+          "type": "timestamp"
+        },
+        {
+          "description": "",
+          "name": "patient_id",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        }
+      ],
+      "description": "Provider review uses standing_order records.",
+      "foreign_keys": [
+        {
+          "columns": [
+            "campaign_id"
+          ],
+          "ref_columns": [
+            "campaign_id"
+          ],
+          "ref_table": "campaign"
+        },
+        {
+          "columns": [
+            "patient_id"
+          ],
+          "ref_columns": [
+            "patient_id"
+          ],
+          "ref_table": "patient"
+        },
+        {
+          "columns": [
+            "provider_id"
+          ],
+          "ref_columns": [
+            "provider_id"
+          ],
+          "ref_table": "provider"
+        }
+      ],
+      "freshness": {},
+      "name": "standing_order"
+    },
+    {
+      "columns": [
+        {
+          "description": "",
+          "name": "check_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "model_version",
+          "nullable": false,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: Frontier: All chronic groups, Frontier: COPD or asthma, Frontier: Depression, Frontier: Diabetes, Frontier: Heart failure, Frontier: Hypertension",
+          "name": "subgroup",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: Town: All chronic groups, Town: COPD or asthma, Town: Depression, Town: Diabetes, Town: Heart failure, Town: Hypertension",
+          "name": "comparison_group",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: mean impactability score",
+          "name": "metric",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "range -6.55 to 17.8",
+          "name": "gap_percent",
+          "nullable": true,
+          "primary_key": false,
+          "type": "numeric(5,2)"
+        },
+        {
+          "description": "values: 5.0",
+          "name": "threshold_percent",
+          "nullable": true,
+          "primary_key": false,
+          "type": "numeric(5,2)"
+        },
+        {
+          "description": "",
+          "name": "passed",
+          "nullable": true,
+          "primary_key": false,
+          "type": "boolean"
+        },
+        {
+          "description": "",
+          "name": "checked_at",
+          "nullable": true,
+          "primary_key": false,
+          "type": "timestamp"
+        }
+      ],
+      "description": "Model governance uses model_card and subgroup_check records.",
+      "foreign_keys": [
+        {
+          "columns": [
+            "model_version"
+          ],
+          "ref_columns": [
+            "model_version"
+          ],
+          "ref_table": "model_card"
+        }
+      ],
+      "freshness": {},
+      "name": "subgroup_check"
+    },
+    {
+      "columns": [
+        {
+          "description": "",
+          "name": "travel_time_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: 89301, 89310, 89311, 89317, 89318, 89404, 89406, 89414, 89418, 89419, 89421, 89425 ...",
+          "name": "patient_zcta",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "clinic_site_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "range 5.0 to 119.0",
+          "name": "drive_minutes",
+          "nullable": true,
+          "primary_key": false,
+          "type": "numeric(6,1)"
+        },
+        {
+          "description": "",
+          "name": "computed_at",
+          "nullable": true,
+          "primary_key": false,
+          "type": "timestamp"
+        },
+        {
+          "description": "",
+          "name": "patient_id",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        }
+      ],
+      "description": "table travel_time sourced from rain_prototype_data_layer (extraction)",
+      "foreign_keys": [
+        {
+          "columns": [
+            "clinic_site_id"
+          ],
+          "ref_columns": [
+            "clinic_site_id"
+          ],
+          "ref_table": "clinic_site"
+        },
+        {
+          "columns": [
+            "patient_id"
+          ],
+          "ref_columns": [
+            "patient_id"
+          ],
+          "ref_table": "patient"
+        }
+      ],
+      "freshness": {},
+      "name": "travel_time"
+    },
+    {
+      "columns": [
+        {
+          "description": "",
+          "name": "benchmark_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "geo_id",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: state",
+          "name": "geo_type",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: avoidable_ed_per_1000, lbp_imaging_pct",
+          "name": "metric_code",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "range 12.86 to 246.14",
+          "name": "benchmark_value",
+          "nullable": true,
+          "primary_key": false,
+          "type": "numeric(12,4)"
+        },
+        {
+          "description": "values: 2026",
+          "name": "year",
+          "nullable": true,
+          "primary_key": false,
+          "type": "integer"
+        }
+      ],
+      "description": "Utilization comparisons use utilization_benchmark data for avoidable emergency visit rates by county.",
+      "foreign_keys": [],
+      "freshness": {},
+      "name": "utilization_benchmark"
+    },
+    {
+      "columns": [
+        {
+          "description": "",
+          "name": "zip_county_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "",
+          "name": "zcta",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "values: 32001, 32003, 32005, 32007, 32009, 32011, 32013, 32015, 32017, 32019, 32021, 32023 ...",
+          "name": "county_fips",
+          "nullable": true,
+          "primary_key": false,
+          "type": "varchar(255)"
+        },
+        {
+          "description": "range 0.02 to 1.0",
+          "name": "population_share",
+          "nullable": true,
+          "primary_key": false,
+          "type": "numeric(5,4)"
+        }
+      ],
+      "description": "Patient geography uses zip_county data to place each zip code in a county.",
+      "foreign_keys": [],
+      "freshness": {},
+      "name": "zip_county"
+    }
+  ],
+  "version": "c71fd5af1aad"
+}

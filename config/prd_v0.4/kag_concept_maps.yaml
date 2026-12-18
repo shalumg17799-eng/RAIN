@@ -1,0 +1,156 @@
+# Business vocabulary -> tables, for the Insights Server's KAG retrieval (tools/project_kag_for_insights.py).
+#
+# Source of the words: RAIN PRD v0.4 (the two use-case questions, the persona questions of section 6, the glossary given
+# to the KAG build in config/build_inputs/rain_knowledge.yaml). Source of the tables: the PRD's own sentences, e.g.
+# "Cost analysis uses claim and claim_line history for spend, emergency and admission patterns measured against the
+# contract_benchmark." Each entry becomes a (:Concept {name, synonyms, definition})-[:MAPS_TO]->(:Entity {table}) in the KAG.
+# A term maps only to tables that exist in the KAG release; an unknown table name is reported and skipped.
+concepts:
+  - term: cost
+    synonyms: [spend, spending, allowed amount, allowed dollars, cost of care, total cost]
+    definition: "Allowed spend from claim and claim_line history, measured against the contract_benchmark."
+    tables: [claim, claim_line, contract_benchmark]
+    # Metric definitions below go to the app glossary as `kind: metric` + `expression`, which the query generator is shown.
+    # Found necessary when the same question produced 464,376.76 (correct) and 473,713.12 (a join fan-out) in testing.
+    expression: "SUM(claim.allowed_amount)"
+  - term: PMPM
+    synonyms: [per member per month, cost per member per month, expected PMPM, expected cost]
+    definition: "Cost per member per month; the contract_benchmark sets the expected PMPM, the sharing rate and the quality gate for a contract year."
+    tables: [contract_benchmark, attributed_member, claim]
+  - term: attributed member
+    synonyms: [member, members, contract member, managed care member]
+    definition: "A managed care member of the value-based contract (one attributed_member row per member and contract year)."
+    tables: [attributed_member, patient]
+    expression: "COUNT(DISTINCT attributed_member.member_id)"
+  - term: emergency visit
+    synonyms: [ED visit, emergency department, avoidable ED, avoidable emergency visit, emergency]
+    definition: "Emergency and admission patterns come from claim flags and adt_event; avoidable ED visit rates are compared with the utilization_benchmark by county."
+    tables: [claim, adt_event, utilization_benchmark]
+  - term: admission
+    synonyms: [admissions, hospital admission, inpatient]
+    definition: "Admission patterns from claim history."
+    tables: [claim, adt_event]
+  - term: low-value care
+    synonyms: [low value, low-value services, wasted dollars, wasted spend, low value finding]
+    definition: "Each claim_line is scored against the low_value_measure library; a low_value_finding carries its classification, the wasted allowed dollars, the clinic_site and the ordering provider."
+    tables: [low_value_finding, low_value_measure, claim_line]
+  - term: quality measure
+    synonyms: [quality, quality gate, measures met, measure result, quality target]
+    definition: "Quality measurement uses quality_measure definitions and quality_measure_result records; targets come from quality_benchmark."
+    tables: [quality_measure, quality_measure_result, quality_benchmark]
+  - term: care gap
+    synonyms: [care gaps, open gap, open gaps, gap closure]
+    definition: "A care_gap opens when a measure is unmet and closes when a qualifying visit or reading arrives."
+    tables: [care_gap, quality_measure, patient]
+  - term: blood pressure
+    synonyms: [BP, home blood pressure, remote blood pressure, hypertension]
+    definition: "Home blood pressure readings that count toward the blood pressure control measure (remote_bp_reading); other home readings are in rpm_reading."
+    tables: [remote_bp_reading, rpm_reading, observation]
+  - term: remote monitoring
+    synonyms: [RPM, remote patient monitoring, glucose, weight, oxygen]
+    definition: "Remote monitoring uses remote_bp_reading and rpm_reading (glucose, weight and oxygen trends)."
+    tables: [rpm_reading, remote_bp_reading]
+  - term: risk
+    synonyms: [risk score, risk tier, high risk, rising risk, risk stratification]
+    definition: "Risk stratification uses risk_score data with a tier and the top three reasons for each patient."
+    tables: [risk_score, impactability_score, patient]
+  - term: impactability
+    synonyms: [impactable, segment, segmentation, already expensive, stable low risk, cost avoided]
+    definition: "The impactability_score ranks each member into a segment (impactable rising risk, already expensive, stable low risk) with a predicted cost avoided per member."
+    tables: [impactability_score, attributed_member, model_card, subgroup_check]
+  - term: model governance
+    synonyms: [model card, subgroup check, sign-off, signed off, bias]
+    definition: "Model governance uses model_card and subgroup_check records; impactability is used for outreach only after its subgroup_check passes and a sign-off lands on the model_card."
+    tables: [model_card, subgroup_check]
+  - term: campaign
+    synonyms: [campaigns, outreach, outreach rank, visit mode, worklist]
+    definition: "Campaigns use campaign and campaign_member records; each campaign_member carries an outreach rank and a recommended visit mode."
+    tables: [campaign, campaign_member, outreach_task]
+  - term: call list
+    synonyms: [who to call, calls today, outreach task, outreach tasks, ranked worklist, community health worker]
+    definition: "Care coordination uses outreach_task records; community health workers get a ranked worklist with the reason for each call."
+    tables: [outreach_task, campaign_member, patient]
+  - term: hand-off
+    synonyms: [handoff, hand off, handoffs, approved hand-off]
+    definition: "The hand-off between insight and workflow uses handoff records; closed care gaps flow back to the quality gate."
+    tables: [handoff, campaign, care_gap]
+  - term: appointment
+    synonyms: [appointments, visit, visits, booked visit, booking, telehealth, confirmed appointment]
+    definition: "Smart scheduling uses schedule, slot and appointment records."
+    tables: [appointment, slot, schedule, provider]
+  - term: no-show
+    synonyms: [no show, no-shows, missed visit, missed visits, no show rate]
+    definition: "Reminder timing uses no_show_rate data per patient and visit type."
+    tables: [no_show_rate, appointment, reminder_message]
+  - term: reminder
+    synonyms: [reminders, text message, SMS, voice, language, contact preference]
+    definition: "Reminders use reminder_message and contact_preference data in the patient's own language over text or voice."
+    tables: [reminder_message, contact_preference, appointment]
+  - term: inbox
+    synonyms: [front desk, front desk inbox, free-text reply, undeliverable number, coverage flag]
+    definition: "The front desk works an inbox of inbox_item records: free-text replies, clinical questions, undeliverable numbers and coverage flags."
+    tables: [inbox_item, appointment]
+  - term: eligibility
+    synonyms: [coverage, coverage check, insurance check, eligible]
+    definition: "Coverage checks use eligibility_check responses before a visit."
+    tables: [eligibility_check, patient]
+  - term: social needs
+    synonyms: [SDOH, social determinants, screening, social domains]
+    definition: "Social needs use sdoh_screening responses covering the five core social domains."
+    tables: [sdoh_screening, patient]
+  - term: pre-visit summary
+    synonyms: [previsit, previsit summary, standing order, standing orders]
+    definition: "Providers get a previsit_summary for each confirmed appointment; provider review uses standing_order records."
+    tables: [previsit_summary, standing_order, appointment]
+  - term: clinical history
+    synonyms: [encounter, encounters, diagnosis, condition, conditions, medication, medications, lab, observation, order]
+    definition: "Clinical history uses encounter, condition, medication, observation and ehr_order records."
+    tables: [encounter, condition, medication, observation, ehr_order]
+  - term: clinic site
+    synonyms: [site, sites, clinic, clinics, health center, health centers, grantee]
+    definition: "Every patient and provider belongs to a clinic_site of the participating health centers; every clinic_site belongs to a grantee of the state program."
+    tables: [clinic_site, grantee, patient, provider]
+  - term: county
+    synonyms: [counties, county context, rural county, access and equity, equity]
+    definition: "County context uses county_metric, shortage_area, rural_classification, broadband_coverage and travel_time data for access and equity views."
+    tables: [county_metric, shortage_area, rural_classification, broadband_coverage, travel_time, population_profile, social_vulnerability, zip_county]
+  - term: shortage area
+    synonyms: [HPSA, health professional shortage]
+    definition: "County access views use shortage_area data."
+    tables: [shortage_area, county_metric]
+  - term: broadband
+    synonyms: [internet, connectivity, internet access]
+    definition: "County access views use broadband_coverage; population_profile carries internet and vehicle access."
+    tables: [broadband_coverage, population_profile]
+  - term: travel time
+    synonyms: [drive time, distance, drive minutes, long drive]
+    definition: "County access views use travel_time data."
+    tables: [travel_time, zip_county, clinic_site]
+  - term: social vulnerability
+    synonyms: [SVI, vulnerability]
+    definition: "County equity views use social_vulnerability data."
+    tables: [social_vulnerability, county_metric]
+  - term: population
+    synonyms: [population profile, denominator, denominators, language, vehicle access]
+    definition: "County denominators use population_profile data for population, language, internet and vehicle access."
+    tables: [population_profile, county_metric]
+  - term: program report
+    synonyms: [RHTP, RHTP report, state report, CMS report, grant]
+    definition: "Program reporting uses rhtp_report records."
+    tables: [rhtp_report, grantee]
+  - term: data freshness
+    synonyms: [data source, data sources, freshness, last refreshed, stale]
+    definition: "Data freshness uses data_source records."
+    tables: [data_source]
+  - term: hospital
+    synonyms: [hospitals, critical access hospital, facility, facilities, rural health clinic, ADT, admission feed]
+    definition: "Hospital context uses facility data for critical access hospitals and rural health clinics; near real time emergency visits use adt_event data."
+    tables: [facility, adt_event]
+  - term: patient
+    synonyms: [patients, panel]
+    definition: "The platform manages patient and provider records; each belongs to a clinic_site."
+    tables: [patient, provider, clinic_site]
+  - term: provider
+    synonyms: [providers, doctor, doctors, physician, clinician, ordering provider]
+    definition: "Provider records; each provider belongs to a clinic_site."
+    tables: [provider, clinic_site]

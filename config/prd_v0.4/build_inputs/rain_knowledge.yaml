@@ -1,0 +1,1174 @@
+# Use-case knowledge for the RAIN build (contracts/use-case-knowledge.v1.json).
+# Glossary/synonyms/taxonomy: written from PRD v0.4. value_hints: observed values of the prototype data layer.
+glossary:
+- term: PMPM
+  definition: 'Cost per member per month: allowed spend divided by attributed member months; compared with the expected PMPM of the contract benchmark.'
+  synonyms:
+  - per member per month
+  - cost per member
+- term: Attributed member
+  definition: A managed care member attributed to the value-based contract; one attributed_member row per member and contract year.
+  synonyms:
+  - member
+  - contract member
+  - attributed patient
+- term: Contract benchmark
+  definition: The expected cost per member per month, the sharing rate and the quality gate for a contract year.
+  synonyms:
+  - expected cost
+  - benchmark
+  - shared savings benchmark
+- term: Avoidable ED visit
+  definition: An emergency department visit that primary care could have prevented; measured as a rate against the utilization benchmark.
+  synonyms:
+  - avoidable emergency visit
+  - avoidable ED
+- term: Care gap
+  definition: Opens when a quality measure is unmet and closes when a qualifying visit or reading arrives.
+  synonyms:
+  - open gap
+  - quality gap
+- term: Impactability score
+  definition: Ranks a member as impactable rising risk, already expensive or stable low risk, with a predicted cost avoided.
+  synonyms:
+  - impactability
+  - segment
+- term: Low-value care
+  definition: A claim line that matches a low_value_measure; the finding carries the wasted allowed dollars, the clinic site and the ordering
+    provider.
+  synonyms:
+  - low value service
+  - wasted spend
+- term: Risk score
+  definition: A patient's risk tier with the top three reasons.
+  synonyms:
+  - risk tier
+  - risk stratification
+- term: Remote BP reading
+  definition: A home blood pressure reading that counts toward the blood pressure control measure.
+  synonyms:
+  - home blood pressure
+  - RPM blood pressure
+- term: Hand-off
+  definition: The single approved link between insight (use case A) and workflow (use case B).
+  synonyms:
+  - handoff
+  - approved hand-off
+- term: No-show rate
+  definition: Share of booked visits missed, per patient and visit type; drives reminder timing.
+  synonyms:
+  - missed visits
+- term: SDOH screening
+  definition: A response to the five core social-need domains.
+  synonyms:
+  - social needs
+  - social determinants
+- term: RHTP
+  definition: CMS Rural Health Transformation Program; the state program that funds the grantees and receives the program report.
+  synonyms:
+  - rural health transformation program
+- term: Clinic site
+  definition: A participating health center site; every patient and provider belongs to one.
+  synonyms:
+  - site
+  - clinic
+  - health center site
+synonyms:
+  member: attributed_member
+  site: clinic_site
+  clinic: clinic_site
+  handoff: handoff
+  bp: remote_bp_reading
+  pmpm: contract_benchmark
+  ed: claim
+taxonomy:
+  version: rain-prd-0.4
+  domains:
+  - name: Value-Based Care
+    capabilities:
+    - name: Contract Performance
+      keywords:
+      - contract
+      - benchmark
+      - attributed
+      - claim
+      - pmpm
+      - sharing
+      - utilization
+    - name: Quality Measurement
+      keywords:
+      - quality
+      - measure
+      - gate
+      - result
+      - benchmark
+    - name: Low-Value Care
+      keywords:
+      - low
+      - value
+      - finding
+      - wasted
+  - name: Population Health
+    capabilities:
+    - name: Risk Stratification
+      keywords:
+      - risk
+      - score
+      - impactability
+      - model
+      - subgroup
+      - card
+      - feature
+    - name: Care Gaps and Remote Monitoring
+      keywords:
+      - gap
+      - remote
+      - reading
+      - rpm
+      - bp
+      - observation
+    - name: Clinical History
+      keywords:
+      - encounter
+      - condition
+      - medication
+      - ehr
+      - order
+      - adt
+      - patient
+      - provider
+  - name: Care Management
+    capabilities:
+    - name: Outreach and Campaigns
+      keywords:
+      - campaign
+      - outreach
+      - task
+      - handoff
+      - standing
+      - previsit
+    - name: Scheduling and Reminders
+      keywords:
+      - schedule
+      - slot
+      - appointment
+      - reminder
+      - contact
+      - preference
+      - no_show
+      - inbox
+    - name: Eligibility and Social Needs
+      keywords:
+      - eligibility
+      - sdoh
+      - screening
+      - coverage
+  - name: Access and Equity
+    capabilities:
+    - name: County Context
+      keywords:
+      - county
+      - metric
+      - shortage
+      - rural
+      - broadband
+      - travel
+      - social
+      - vulnerability
+      - population
+      - zip
+      - facility
+    - name: Program Reporting
+      keywords:
+      - rhtp
+      - report
+      - data_source
+      - grantee
+      - clinic_site
+roles:
+- CEO
+- CMO
+- quality director
+- CIO
+- program lead
+- program manager
+- community health worker
+- care coordinator
+- scheduler
+- front desk
+- provider
+- patient
+value_hints:
+  adt_event.event_type:
+  - A01
+  - A04
+  appointment.visit_mode:
+  - in person
+  - telehealth
+  appointment.status:
+  - booked
+  - completed
+  - confirmed
+  - no-show
+  appointment.booked_via:
+  - front desk
+  appointment.no_show_risk:
+    min: 0.06
+    max: 0.46
+  appointment.visit_type:
+  - BP recheck
+  - Diabetes follow-up
+  - Primary care
+  appointment.visit_link:
+  - sierrabasin.example/v/4821
+  - sierrabasin.example/v/5317
+  attributed_member.payer:
+  - High Desert Health Plan
+  - Silver Sage Health Plan
+  attributed_member.contract_year:
+  - 2026
+  attributed_member.aid_category:
+  - Aged/blind/disabled
+  - Child
+  - Expansion adult
+  - Medicaid managed care
+  - Parent/caretaker
+  attributed_member.county_fips:
+  - '32001'
+  - '32007'
+  - '32013'
+  - '32015'
+  - '32027'
+  - '32033'
+  broadband_coverage.county_fips:
+  - '32001'
+  - '32007'
+  - '32013'
+  - '32015'
+  - '32027'
+  - '32033'
+  broadband_coverage.zcta:
+  - '89301'
+  - '89310'
+  - '89311'
+  - '89317'
+  - '89318'
+  - '89404'
+  - '89406'
+  - '89414'
+  - '89418'
+  - '89419'
+  - '89421'
+  - '89425'
+  - '89445'
+  - '89496'
+  - '89801'
+  - '89815'
+  - '89820'
+  - '89822'
+  - '89823'
+  - '89825'
+  - '89826'
+  - '89831'
+  - '89832'
+  - '89835'
+  broadband_coverage.technology:
+  - Cable / fiber
+  - Licensed fixed wireless
+  broadband_coverage.max_down_mbps:
+    min: 3.46
+    max: 1000.0
+  broadband_coverage.max_up_mbps:
+    min: 1.0
+    max: 35.0
+  broadband_coverage.household_pct:
+    min: 20
+    max: 95
+  campaign.campaign_name:
+  - Blood pressure control recheck
+  - Mailed FIT kits
+  - Top 300 impactable outreach
+  campaign.created_by:
+  - Dr. Naomi Castellanos
+  - Gregory Haskins
+  campaign.status:
+  - active
+  - planned
+  - proposed
+  campaign.target_count:
+    min: 302
+    max: 409
+  campaign_member.outreach_rank:
+    min: 9
+    max: 403
+  campaign_member.recommended_visit_mode:
+  - In person
+  - Mail
+  - Telehealth
+  campaign_member.outcome:
+  - Kit to mail
+  - Left message
+  - Not contacted
+  - Reached and booked
+  care_gap.status:
+  - closed
+  - open
+  care_gap.closed_by:
+  - reading
+  - visit
+  claim.claim_type:
+  - facility
+  - pharmacy
+  - professional
+  claim.allowed_amount:
+    min: 68.39
+    max: 1836.5
+  claim_line.line_number:
+    min: 1
+    max: 2
+  claim_line.procedure_code:
+  - '29881'
+  - '36415'
+  - '70450'
+  - '72148'
+  - '77080'
+  - '80048'
+  - '80053'
+  - '82306'
+  - '84443'
+  - '88175'
+  - '93000'
+  - '99214'
+  - '99223'
+  - '99283'
+  - '99284'
+  - G0103
+  - G0121
+  - J0696
+  - J2270
+  - J3490
+  claim_line.diagnosis_code:
+  - E11.9
+  - F32.9
+  - I10
+  - I50.9
+  - J44.9
+  - M54.50
+  - Z00.00
+  claim_line.place_of_service:
+  - '01'
+  - '11'
+  - '21'
+  - '22'
+  - '23'
+  - '81'
+  claim_line.allowed_amount:
+    min: 22.1
+    max: 1243.75
+  clinic_site.site_name:
+  - Great Basin Carlin
+  - Great Basin Elko
+  - Great Basin Fallon
+  - Great Basin Fallon Station
+  - Humboldt River Battle Mountain
+  - Humboldt River Lovelock
+  - Humboldt River Winnemucca
+  - Ruby Valley Elko
+  - Ruby Valley Ely
+  - Ruby Valley McGill
+  - Ruby Valley Spring Creek
+  - Sierra Basin Battle Mountain
+  - Sierra Basin Elko
+  - Sierra Basin Ely
+  - Sierra Basin Fallon
+  - Sierra Basin Lovelock
+  - Sierra Basin Mobile Clinic
+  - Sierra Basin Wells
+  - Sierra Basin Winnemucca
+  clinic_site.site_type:
+  - FQHC site
+  - Mobile clinic
+  clinic_site.address:
+  - Battle Mountain, NV 89820
+  - Carlin, NV 89822
+  - Elko, NV 89801
+  - Ely, NV 89301
+  - Fallon Station, NV 89496
+  - Fallon, NV 89406
+  - Lovelock, NV 89419
+  - McGill, NV 89318
+  - Rotating stops, Battle Mountain, NV 89820
+  - Spring Creek, NV 89815
+  - Wells, NV 89835
+  - Winnemucca, NV 89445
+  clinic_site.county_fips:
+  - '32001'
+  - '32007'
+  - '32013'
+  - '32015'
+  - '32027'
+  - '32033'
+  clinic_site.latitude:
+    min: 39.25
+    max: 41.06
+  clinic_site.longitude:
+    min: -118.78
+    max: -114.82
+  condition.icd10_code:
+  - E11.9
+  - F32.9
+  - I10
+  - I50.9
+  - J44.9
+  - N18.4
+  condition.snomed_code:
+  - '13645005'
+  - '35489007'
+  - '38341003'
+  - '431857002'
+  - '44054006'
+  - '84114007'
+  condition.documented_year:
+    min: 2025
+    max: 2026
+  condition.recaptured_year:
+  - 2026
+  condition.status:
+  - active
+  - primary
+  contact_preference.channel:
+  - SMS
+  - Voice
+  - Voice (IVR)
+  contact_preference.language:
+  - English
+  - Spanish
+  contact_preference.best_time:
+  - After 5 PM
+  - Any time
+  - Midday
+  - Mornings
+  contact_preference.phone_note:
+  - Shared family phone; ask for Linda
+  - Shares a phone with her sister
+  contract_benchmark.contract_year:
+  - 2026
+  contract_benchmark.payer:
+  - High Desert Health Plan
+  - Silver Sage Health Plan
+  contract_benchmark.expected_pmpm:
+    min: 368.18
+    max: 385.58
+  contract_benchmark.sharing_rate:
+  - 0.5
+  contract_benchmark.quality_gate_required:
+  - 3
+  contract_benchmark.quality_gate_total:
+  - 5
+  contract_benchmark.claims_lag_days:
+  - 45
+  county_metric.county_fips:
+  - '32001'
+  - '32003'
+  - '32005'
+  - '32007'
+  - '32009'
+  - '32011'
+  - '32013'
+  - '32015'
+  - '32017'
+  - '32019'
+  - '32021'
+  - '32023'
+  - '32027'
+  - '32029'
+  - '32031'
+  - '32033'
+  - '32510'
+  county_metric.value:
+    min: 4.0
+    max: 83.79
+  county_metric.year:
+    min: 2022
+    max: 2023
+  county_metric.source_dataset:
+  - CDC PLACES (crude prevalence)
+  - synthetic (FCC BDC needs an account token)
+  data_source.source_name:
+  - EHR (encounters, conditions, observations, orders)
+  - HIE ADT feed
+  - Home BP cuffs (RPM)
+  - Payer claims
+  - Scheduling and reminders
+  - Social needs screening
+  - acs_county
+  - acs_variables
+  - cdc_places
+  - cms_hospitals
+  - cms_pos_facilities
+  - cms_unplanned_visits
+  - county_boundaries
+  - county_health_rankings
+  - ecqm_measures
+  - forhp_county_status
+  - forhp_rural_tracts
+  - health_center_sites
+  - hpsa_mental_health
+  - hpsa_primary_care
+  - osrm_drive_times
+  - osrm_nearest_site
+  - providers
+  - rucc_county
+  - svi_county
+  - uds_health_center_cqm
+  - uds_state_national_cqm
+  - uds_state_national_summary
+  - zcta_centroids
+  - zcta_county
+  data_source.source_kind:
+  - public
+  - synthetic
+  data_source.publisher:
+  - Sierra Basin (synthetic)
+  - public
+  data_source.release_label:
+  - '2026-11-03'
+  - loaded
+  data_source.record_count:
+    min: 20
+    max: 118271
+  data_source.lag_days:
+    min: 0
+    max: 40
+  ehr_order.order_type:
+  - imaging
+  - lab
+  ehr_order.procedure_code:
+  - '72148'
+  - '83036'
+  ehr_order.diagnosis_code:
+  - E11.65
+  - M54.50
+  eligibility_check.payer:
+  - High Desert Health Plan
+  eligibility_check.coverage_status:
+  - active
+  - inactive
+  - lapsed
+  eligibility_check.response_code:
+  - '1'
+  - '6'
+  encounter.encounter_type:
+  - ed
+  - inpatient
+  - office
+  facility.facility_type:
+  - Acute Care - Department of Defense
+  - Acute Care - Veterans Administration
+  - Acute Care Hospitals
+  - Critical Access Hospitals
+  - Psychiatric
+  facility.state:
+  - NV
+  facility.county_fips:
+  - '32001'
+  - '32003'
+  - '32005'
+  - '32007'
+  - '32013'
+  - '32015'
+  - '32017'
+  - '32019'
+  - '32021'
+  - '32023'
+  - '32027'
+  - '32031'
+  - '32033'
+  - '32510'
+  grantee.network_name:
+  - Great Basin Rural Clinics
+  - Humboldt River Health Partners
+  - Ruby Valley Family Health
+  - Sierra Basin Community Health
+  grantee.program_initiative:
+  - Rural Health Outcomes Accelerator
+  grantee.site_count:
+    min: 3
+    max: 6
+  grantee.county_fips:
+  - '32001'
+  - '32007'
+  - '32013'
+  grantee.award_amount:
+    min: 1512000.0
+    max: 2558000.0
+  handoff.from_bucket:
+  - 'Use case A: insights'
+  handoff.to_bucket:
+  - 'CMO: coding recapture'
+  - 'Use case B: Worklist'
+  handoff.member_count:
+    min: 82
+    max: 407
+  handoff.approved_by:
+  - Dr. Naomi Castellanos
+  handoff.status:
+  - pending approval
+  - sent
+  impactability_score.model_version:
+  - v1.3
+  - v1.4
+  impactability_score.score:
+    min: 1.9
+    max: 83.79
+  impactability_score.segment:
+  - highNeed
+  - impactable
+  - stable
+  impactability_score.outreach_rank:
+    min: 24
+    max: 1156
+  impactability_score.predicted_cost_avoided:
+    min: 118.72
+    max: 3411.06
+  inbox_item.item_type:
+  - Clinical question
+  - Coverage flag
+  - Free-text reply
+  - Undeliverable number
+  inbox_item.status:
+  - open
+  - resolved
+  inbox_item.resolved_by:
+  - Kayla Brooks
+  low_value_finding.classification:
+  - likely wasteful
+  - necessary
+  - wasteful
+  low_value_finding.allowed_amount:
+    min: 99.21
+    max: 631.66
+  low_value_measure.measure_name:
+  - Annual EKG in low-risk adults
+  - Antibiotics for acute upper respiratory infection
+  - Arthroscopic knee surgery for osteoarthritis
+  - Cervical screening after age 65 at low risk
+  - Colorectal screening after age 85
+  - Head imaging for simple fainting
+  - Imaging for uncomplicated headache
+  - Imaging for uncomplicated low back pain
+  - Opioids first for acute low back pain
+  - PSA screening after age 70
+  - Preoperative testing before low-risk surgery
+  - Repeat bone density test within 2 years
+  - Thyroid screening in adults without symptoms
+  - Vitamin D screening in low-risk adults
+  low_value_measure.basis:
+  - Choosing Wisely
+  - USPSTF
+  low_value_measure.service_codes:
+  - '29881'
+  - '70450'
+  - 70450;70551
+  - 72148;72100
+  - '77080'
+  - 80048;93000
+  - '82306'
+  - '84443'
+  - '88175'
+  - '93000'
+  - G0103
+  - G0121
+  - J0696
+  - J2270
+  medication.rxnorm_code:
+  - '197361'
+  - '310798'
+  - '314076'
+  - '860975'
+  medication.adherence_ratio:
+    min: 0.52
+    max: 0.99
+  model_card.model_name:
+  - Impactability score
+  model_card.release_status:
+  - candidate
+  - released
+  model_card.signed_off_by:
+  - Raj Malhotra
+  model_card.cosigned_by:
+  - Dr. Naomi Castellanos
+  model_card.auc:
+    min: 0.79
+    max: 0.81
+  model_card.release_threshold_pct:
+  - 5
+  no_show_rate.visit_type:
+  - all
+  no_show_rate.window_months:
+  - 12
+  no_show_rate.scheduled_count:
+    min: 1
+    max: 4
+  no_show_rate.no_show_count:
+    min: 0
+    max: 1
+  no_show_rate.rate:
+    min: 0.0
+    max: 0.25
+  observation.loinc_code:
+  - 85354-9
+  observation.observation_type:
+  - blood pressure
+  observation.value_systolic:
+    min: 114.0
+    max: 174.0
+  observation.value_diastolic:
+    min: 69.0
+    max: 102.0
+  observation.unit:
+  - mm[Hg]
+  outreach_task.task_type:
+  - book_visit
+  - bp_campaign_call
+  - care_gap_followup
+  outreach_task.priority_score:
+    min: 14.16
+    max: 87.0
+  outreach_task.reason_summary:
+  - In person recheck
+  - Telehealth recheck
+  outreach_task.assigned_to:
+  - Brandon Kee
+  - Care team
+  - Denise Holloway
+  - Teresa Lopez
+  outreach_task.status:
+  - closed
+  - left_message
+  - open
+  outreach_task.handed_off_by:
+  - Teresa Lopez, CHW
+  patient.sex:
+  - F
+  - M
+  patient.race:
+  - American Indian or Alaska Native
+  - Asian
+  - Black
+  - Other
+  - White
+  patient.ethnicity:
+  - Hispanic or Latino
+  - Not Hispanic or Latino
+  patient.language:
+  - English
+  - Spanish
+  patient.zip_code:
+  - '89301'
+  - '89310'
+  - '89311'
+  - '89317'
+  - '89318'
+  - '89404'
+  - '89406'
+  - '89414'
+  - '89418'
+  - '89419'
+  - '89421'
+  - '89425'
+  - '89445'
+  - '89496'
+  - '89801'
+  - '89815'
+  - '89820'
+  - '89822'
+  - '89823'
+  - '89825'
+  - '89826'
+  - '89831'
+  - '89832'
+  - '89835'
+  patient.county_fips:
+  - '32001'
+  - '32007'
+  - '32013'
+  - '32015'
+  - '32027'
+  - '32033'
+  population_profile.county_fips:
+  - '32001'
+  - '32003'
+  - '32005'
+  - '32007'
+  - '32009'
+  - '32011'
+  - '32013'
+  - '32015'
+  - '32017'
+  - '32019'
+  - '32021'
+  - '32023'
+  - '32027'
+  - '32029'
+  - '32031'
+  - '32033'
+  - '32510'
+  population_profile.total_population:
+    min: 1206
+    max: 1743196
+  population_profile.population_65_plus:
+    min: 284
+    max: 280048
+  population_profile.limited_english_households:
+    min: 0
+    max: 38519
+  population_profile.broadband_households:
+    min: 507
+    max: 600726
+  population_profile.no_vehicle_households:
+    min: 31
+    max: 48615
+  population_profile.acs_vintage:
+  - ACS 5-Year Estimates (2020-2024)
+  provider.first_name:
+  - Amanda
+  - Ana
+  - Andrew
+  - Anthony
+  - Ashley
+  - Betty
+  - Brian
+  - Charles
+  - Donna
+  - Elizabeth
+  - Emily
+  - George
+  - Jordan
+  - Joseph
+  - Joshua
+  - Karen
+  - Kenneth
+  - Kevin
+  - Linda
+  - Lisa
+  - Locum
+  - Matthew
+  - Mobile
+  - Nancy
+  - Owen
+  - Patricia
+  - Samuel
+  - Sandra
+  - Stephanie
+  - Steven
+  - Susan
+  - Thomas
+  provider.last_name:
+  - Adams
+  - Anderson
+  - Baker
+  - Begay
+  - Carter
+  - Chavez
+  - Clinician 1
+  - Clinician 2
+  - Clinician 3
+  - Clinician 4
+  - Cruz
+  - Diaz
+  - Garcia
+  - Gomez
+  - Green
+  - Hale
+  - Jackson
+  - Jim
+  - Johnson
+  - Jones
+  - King
+  - Lee
+  - Martinez
+  - Miller
+  - Mitchell
+  - Okafor
+  - Pace
+  - Ramirez
+  - Rivera
+  - Ruiz
+  - Sanchez
+  - Scott
+  - Smith
+  - Thomas
+  - Walker
+  - White
+  - team
+  provider.specialty:
+  - Family Medicine
+  - Family Medicine (locum)
+  - Family Medicine (telehealth)
+  - Internal Medicine
+  - Mobile clinic team
+  - Nurse Practitioner
+  - Nurse Practitioner (telehealth)
+  quality_benchmark.geo_type:
+  - nation
+  - state
+  quality_benchmark.benchmark_year:
+    min: 2021
+    max: 2025
+  quality_benchmark.rate:
+    min: 25.81
+    max: 82.81
+  quality_measure.measure_name:
+  - Breast cancer screening
+  - Colorectal cancer screening
+  - Controlling high blood pressure
+  - Depression screening
+  - HbA1c poor control (over 9%)
+  quality_measure.target_rate:
+    min: 30.8
+    max: 69.6
+  quality_measure_result.period_year:
+  - 2026
+  reminder_message.channel:
+  - SMS
+  - Voice
+  reminder_message.language:
+  - English
+  - Spanish
+  reminder_message.template:
+  - booking_confirmation
+  - reminder
+  - reminder_offer_telehealth
+  reminder_message.offset_hours:
+    min: 3
+    max: 72
+  reminder_message.delivery_status:
+  - delivered
+  - scheduled
+  reminder_message.reply:
+  - R
+  remote_bp_reading.value_systolic:
+    min: 112.0
+    max: 174.42
+  remote_bp_reading.value_diastolic:
+    min: 68.0
+    max: 103.0
+  remote_bp_reading.device_type:
+  - home cuff
+  rhtp_report.county_fips:
+  - '32001'
+  - '32007'
+  - '32013'
+  - '32015'
+  - '32027'
+  - '32033'
+  rhtp_report.reporting_period:
+  - 2026-Q3
+  rhtp_report.people_served:
+    min: 409
+    max: 2738
+  rhtp_report.services_delivered:
+    min: 497
+    max: 3452
+  rhtp_report.outcome_measure:
+  - Controlling high blood pressure (CMS165)
+  rhtp_report.outcome_value:
+    min: 50.36
+    max: 64.84
+  risk_score.model_name:
+  - bp_control_likelihood
+  risk_score.score:
+    min: 40.0
+    max: 87.0
+  risk_score.risk_tier:
+  - High
+  - Rising
+  rpm_reading.loinc_code:
+  - 85354-9
+  rpm_reading.value_systolic:
+    min: 112.0
+    max: 174.4
+  rpm_reading.value_diastolic:
+    min: 68.0
+    max: 103.0
+  rpm_reading.unit:
+  - mm[Hg]
+  rpm_reading.device_type:
+  - cellular BP cuff
+  rural_classification.county_fips:
+  - '32001'
+  - '32003'
+  - '32005'
+  - '32007'
+  - '32009'
+  - '32011'
+  - '32013'
+  - '32015'
+  - '32017'
+  - '32019'
+  - '32021'
+  - '32023'
+  - '32027'
+  - '32029'
+  - '32031'
+  - '32033'
+  - '32510'
+  rural_classification.rucc_code:
+    min: 1
+    max: 9
+  schedule.service_category:
+  - mobile clinic
+  - primary care
+  - telehealth
+  sdoh_screening.domain:
+  - Food
+  - Housing
+  - Transportation
+  - Utilities
+  sdoh_screening.loinc_code:
+  - 71802-3
+  - 88124-3
+  - 96779-4
+  sdoh_screening.z_code:
+  - Z59.00
+  - Z59.12
+  - Z59.41
+  - Z59.82
+  sdoh_screening.response:
+  - negative
+  - positive
+  shortage_area.discipline:
+  - Primary Care
+  shortage_area.hpsa_score:
+    min: 0.0
+    max: 18.0
+  shortage_area.status:
+  - Designated
+  - Proposed For Withdrawal
+  - Withdrawn
+  slot.status:
+  - booked
+  - open
+  social_vulnerability.county_fips:
+  - '32001'
+  - '32003'
+  - '32005'
+  - '32007'
+  - '32009'
+  - '32011'
+  - '32013'
+  - '32015'
+  - '32017'
+  - '32019'
+  - '32021'
+  - '32023'
+  - '32027'
+  - '32029'
+  - '32031'
+  - '32033'
+  - '32510'
+  social_vulnerability.svi_overall:
+    min: 0.19
+    max: 0.89
+  social_vulnerability.svi_socioeconomic:
+    min: 0.13
+    max: 0.89
+  social_vulnerability.svi_household:
+    min: 0.3
+    max: 0.9
+  social_vulnerability.svi_minority:
+    min: 0.46
+    max: 0.89
+  social_vulnerability.svi_housing_transport:
+    min: 0.03
+    max: 0.97
+  social_vulnerability.svi_year:
+  - 2022
+  standing_order.order_type:
+  - BP recheck
+  standing_order.description:
+  - BP recheck by video with home cuff; titrate per protocol
+  - BP recheck; titrate per protocol if 140/90 or higher
+  standing_order.status:
+  - pending review
+  subgroup_check.subgroup:
+  - 'Frontier: All chronic groups'
+  - 'Frontier: COPD or asthma'
+  - 'Frontier: Depression'
+  - 'Frontier: Diabetes'
+  - 'Frontier: Heart failure'
+  - 'Frontier: Hypertension'
+  subgroup_check.comparison_group:
+  - 'Town: All chronic groups'
+  - 'Town: COPD or asthma'
+  - 'Town: Depression'
+  - 'Town: Diabetes'
+  - 'Town: Heart failure'
+  - 'Town: Hypertension'
+  subgroup_check.metric:
+  - mean impactability score
+  subgroup_check.gap_percent:
+    min: -6.55
+    max: 17.8
+  subgroup_check.threshold_percent:
+  - 5.0
+  travel_time.patient_zcta:
+  - '89301'
+  - '89310'
+  - '89311'
+  - '89317'
+  - '89318'
+  - '89404'
+  - '89406'
+  - '89414'
+  - '89418'
+  - '89419'
+  - '89421'
+  - '89425'
+  - '89445'
+  - '89496'
+  - '89801'
+  - '89815'
+  - '89820'
+  - '89822'
+  - '89823'
+  - '89825'
+  - '89826'
+  - '89831'
+  - '89832'
+  - '89835'
+  travel_time.drive_minutes:
+    min: 5.0
+    max: 119.0
+  utilization_benchmark.geo_type:
+  - state
+  utilization_benchmark.metric_code:
+  - avoidable_ed_per_1000
+  - lbp_imaging_pct
+  utilization_benchmark.benchmark_value:
+    min: 12.86
+    max: 246.14
+  utilization_benchmark.year:
+  - 2026
+  zip_county.county_fips:
+  - '32001'
+  - '32003'
+  - '32005'
+  - '32007'
+  - '32009'
+  - '32011'
+  - '32013'
+  - '32015'
+  - '32017'
+  - '32019'
+  - '32021'
+  - '32023'
+  - '32027'
+  - '32029'
+  - '32031'
+  - '32033'
+  - '32510'
+  zip_county.population_share:
+    min: 0.02
+    max: 1.0

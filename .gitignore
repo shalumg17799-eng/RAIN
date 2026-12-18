@@ -1,0 +1,20 @@
+# Secrets and local state. Never commit these.
+.env
+.env.*
+!.env.example
+config/generated.env
+config/keys.local.yaml
+.runtime/
+data/
+
+# Python
+__pycache__/
+*.pyc
+
+# The three cloned repos live next to this repo. They have their own git history and are not part of it.
+/dif-knowledge-gathering-agents/
+/dif-insights-server-agents/
+/insights-api/
+
+# The source PRD documents. Add them on purpose, not by accident.
+/RAIN_prd/

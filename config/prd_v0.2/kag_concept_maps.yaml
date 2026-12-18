@@ -1,0 +1,87 @@
+# Business vocabulary -> tables, for the Insights Server's KAG retrieval (tools/project_kag_for_insights.py), PRD v0.2.
+#
+# Source of the words: RAIN PRD v0.2 (its two use cases UC-01 smart scheduling and UC-02 population health insights, the 7
+# personas' "needs from RAIN", the business rules BR-01..BR-10, the success metrics M-01..M-08) and the glossary given to the KAG
+# build in config/prd_v0.2/build_inputs/rain_knowledge.yaml. Source of the tables: the PRD's own sentences in the factory extract,
+# e.g. "Reminders use reminder_message and contact_preference data in the patient's own language over text or voice."
+# Each entry becomes a (:Concept {name, synonyms, definition})-[:MAPS_TO]->(:Entity {table}) in the KAG. A term maps only to tables
+# that exist in the KAG release; an unknown table name is reported and skipped.
+concepts:
+  - term: appointment
+    synonyms: [appointments, visit, visits, booked visit, booking, confirmed visit, confirmation, telehealth, telehealth visit]
+    definition: "Smart scheduling uses schedule, slot and appointment records; patients book, confirm or switch to telehealth."
+    tables: [appointment, slot, schedule, provider]
+  - term: open slot
+    synonyms: [open slots, available slot, available slots, availability, next available, openings, appointments available, slots]
+    definition: "Open slots are slot records of a provider schedule at a clinic site that are not booked."
+    tables: [slot, schedule, clinic_site, provider]
+  - term: no-show
+    synonyms: [no show, no-shows, missed visit, missed visits, no show rate, no-show rate]
+    definition: "Share of booked visits missed, per patient and visit type (no_show_rate); it drives reminder timing and who the community health worker calls."
+    tables: [no_show_rate, appointment, reminder_message]
+    # the rate is the ratio of the sums, not an average of per-patient rates
+    expression: "100.0 * SUM(no_show_rate.no_show_count) / NULLIF(SUM(no_show_rate.scheduled_count), 0)"
+  - term: reminder
+    synonyms: [reminders, text message, SMS, voice, voice reminder, reply, confirm, reschedule]
+    definition: "Reminders use reminder_message and contact_preference data in the patient's own language over text or voice."
+    tables: [reminder_message, contact_preference, appointment]
+  - term: contact preference
+    synonyms: [consent, SMS consent, preferred channel, preferred language, language, opt out, opt-out]
+    definition: "contact_preference holds each patient's preferred channel and language and the SMS consent on record."
+    tables: [contact_preference, patient]
+  - term: eligibility
+    synonyms: [coverage, coverage check, coverage status, insurance check, eligible, covered, insured, inactive coverage, lapsed coverage, prior authorization, "270/271"]
+    definition: "Coverage checks use eligibility_check responses before a visit."
+    tables: [eligibility_check, patient, appointment]
+  - term: travel time
+    synonyms: [drive time, drive minutes, long drive, long drives, distance, minutes to care, minutes from, minutes away, away from, far from, live far, commute, "60 minutes", "more than 60 minutes"]
+    definition: "County context uses travel_time data: drive minutes from the patient's ZIP area to a clinic site."
+    tables: [travel_time, clinic_site, patient]
+  - term: risk
+    synonyms: [risk score, risk tier, high risk, rising risk, risk stratification, at risk]
+    definition: "Risk and follow-up use risk_score records: a tier (high, rising, low) with the top three reasons per patient."
+    tables: [risk_score, patient]
+  - term: call list
+    synonyms: [who to call, outreach task, outreach tasks, follow-up list, worklist, care coordinator, community health worker, CHW]
+    definition: "Risk and follow-up use outreach_task records; care coordinators get a prioritized follow-up list."
+    tables: [outreach_task, risk_score, patient, appointment]
+  - term: clinical history
+    synonyms: [encounter, encounters, diagnosis, condition, conditions, chronic condition, medication, medications]
+    definition: "Clinical history uses encounter, condition and medication records."
+    tables: [encounter, condition, medication, patient]
+  - term: remote monitoring
+    synonyms: [RPM, remote patient monitoring, blood pressure, BP, glucose, weight, oxygen, SpO2, home reading, remote reading]
+    definition: "Remote monitoring uses rpm_reading data for blood pressure, glucose, weight and oxygen trends."
+    tables: [rpm_reading, patient]
+  - term: social needs
+    synonyms: [SDOH, social determinants, social screening, screening, housing, food, transportation, utilities, safety]
+    definition: "Social needs use sdoh_screening responses covering the five core social domains."
+    tables: [sdoh_screening, patient]
+  - term: utilization
+    synonyms: [ED visit, ED visits, emergency visit, emergency visits, emergency department, emergency department visit, avoidable ED visit, admission, admissions, claim, claims]
+    definition: "Utilization analysis uses claim history for emergency and admission patterns: claim.ed_flag marks an emergency department visit, claim.avoidable_ed_flag an avoidable one and claim.admission_flag an admission. encounter has no emergency flag."
+    tables: [claim, patient]
+  - term: emergency visit
+    synonyms: [emergency visits, ED visit, ED visits, emergency department visit, emergency department visits, went to the emergency department, emergency room, ER visit]
+    definition: "An emergency department visit is a claim row with ed_flag true (avoidable_ed_flag marks an avoidable one). encounter has no emergency flag: use claim."
+    tables: [claim, patient]
+  - term: county
+    synonyms: [counties, county context, county metric, county metrics, rural county, access and equity, equity, need]
+    definition: "County context uses county_metric, broadband_coverage and travel_time data for access and equity views."
+    tables: [county_metric, broadband_coverage, travel_time]
+  - term: broadband
+    synonyms: [internet, internet access, connectivity, broadband coverage]
+    definition: "County access views use broadband_coverage; low coverage makes telehealth by video hard."
+    tables: [broadband_coverage, county_metric]
+  - term: clinic site
+    synonyms: [site, sites, clinic, clinics, health center, health centers, health center site]
+    definition: "Patients and providers belong to a clinic_site of the participating health centers."
+    tables: [clinic_site, provider, patient]
+  - term: patient
+    synonyms: [patients, rural patient, panel]
+    definition: "The platform manages patient and provider records with clinic_site context."
+    tables: [patient, provider, clinic_site]
+  - term: provider
+    synonyms: [providers, doctor, doctors, physician, clinician, NP, PA]
+    definition: "Provider records; each provider belongs to a clinic_site and has a schedule."
+    tables: [provider, clinic_site, schedule]

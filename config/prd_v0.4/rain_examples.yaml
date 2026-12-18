@@ -1,0 +1,55 @@
+# Question -> SQL anchors for the Insights Server's query generator (shown as few-shot only when the question's tables are inside
+# the caller's entitled schema slice). SOURCE for config/insights-apps/rain/examples.yaml, written by tools/build_rain_app.py.
+#
+# PROVENANCE, stated plainly: these are drafted by Claude for the PRD's headline questions and EXECUTED against rain_local at build
+# time (tools/build_rain_app.py refuses to write the app if any of them fails to run). They have NOT had a human PRD review; the
+# reviewer field says so. Metrics the data cannot define unambiguously (PMPM needs member-months, which the factory data lacks) are
+# deliberately left out rather than invented.
+# Router exemplars: sentences the router compares a question with to decide it is a data question.
+router_exemplars:
+  - how many attributed members do we have by payer
+  - where does cost of care run above the contract benchmark
+  - what is the cost per member per month by clinic site
+  - which quality measures have the most open care gaps
+  - which low value services are driving the most spend
+  - what is the no show rate by clinic site
+  - which counties have the highest social vulnerability
+  - how many avoidable emergency visits did we have last quarter
+  - which members have the highest impactability score
+  - how many outreach tasks are still open by campaign
+  - which patients have remote blood pressure readings above 140 over 90
+  - how many open slots are there next week by clinic site
+  - which counties are rural with a health professional shortage area
+  - what share of eligible members meet the hypertension control measure
+
+examples:
+  - question: How many attributed members do we have by payer?
+    sql: >-
+      SELECT payer, COUNT(DISTINCT member_id) AS attributed_member_count
+      FROM attributed_member GROUP BY payer ORDER BY attributed_member_count DESC
+    note: One attributed_member row per member and contract year (PRD); members are counted by member_id.
+  - question: What is the total allowed spend?
+    sql: SELECT SUM(allowed_amount) AS total_allowed_spend FROM claim
+    note: Claim-level allowed amount. Summing claim_line.allowed_amount gives a different (line-level) figure; do not add the two.
+  - question: What is our total allowed spend and how many attributed members do we have?
+    sql: >-
+      SELECT (SELECT SUM(allowed_amount) FROM claim) AS total_allowed_spend,
+             (SELECT COUNT(DISTINCT member_id) FROM attributed_member) AS attributed_member_count
+    note: Two independent aggregates in scalar subqueries; joining claim to attributed_member on patient_id would multiply rows.
+  - question: Which quality measures have the most open care gaps?
+    sql: >-
+      SELECT m.measure_name, COUNT(*) AS open_gap_count
+      FROM care_gap g JOIN quality_measure m ON m.measure_code = g.measure_code
+      WHERE g.status = 'open' GROUP BY m.measure_name ORDER BY open_gap_count DESC LIMIT 10
+    note: care_gap.status is open or closed.
+  - question: Which low value services are driving the most spend?
+    sql: >-
+      SELECT m.measure_name, COUNT(*) AS finding_count, SUM(f.allowed_amount) AS total_allowed_amount
+      FROM low_value_finding f JOIN low_value_measure m ON m.measure_id = f.measure_id
+      GROUP BY m.measure_name ORDER BY total_allowed_amount DESC NULLS LAST LIMIT 10
+  - question: What is the no show rate by visit type?
+    sql: >-
+      SELECT visit_type, SUM(no_show_count) AS no_show_count, SUM(scheduled_count) AS scheduled_count,
+             ROUND(100.0 * SUM(no_show_count) / NULLIF(SUM(scheduled_count), 0), 1) AS no_show_percent
+      FROM no_show_rate GROUP BY visit_type ORDER BY no_show_percent DESC NULLS LAST
+    note: no_show_rate holds per-patient counts per visit type; the rate is the ratio of the sums, not an average of rates.

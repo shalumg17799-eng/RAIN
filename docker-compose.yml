@@ -1,0 +1,146 @@
+# RAIN unified runtime: Insights API (8000) -> Insights Server (8091) -> rain_local (Postgres) + rain-local-kag (Neo4j).
+# Lives OUTSIDE the three cloned repos; they are only used as build contexts and are not modified.
+#
+#   docker compose --env-file .env --env-file config/generated.env up -d --build
+#
+# .env              the user's connection details and LLM settings (read, never rewritten here)
+# generated.env     secrets created by tools/*.py (Fernet key, JWT secret, db logins, per-persona keys); gitignore it
+#
+# Each service gets ONLY the variables it needs (no shared env_file), so the server container never holds the API's
+# persona keys and the API never holds the database or LLM credentials.
+#
+# The DIF builder (dif-api-local, :8080) is the user's own and is not part of this file. Postgres and Neo4j are the host's
+# (rain_local on :5432, rain-local-kag on :7687) and are reached from the containers as host.docker.internal.
+name: rain-unified
+
+services:
+  # Tool Access MCP server: the only component that opens connections to rain_local (Postgres) and rain-local-kag (Neo4j).
+  # It holds no connection details: the Insights Server hands it each source sealed (HMAC envelope, INSIGHTS_MCP_SECRET).
+  insights-mcp:
+    image: rain-insights-server:local
+    container_name: rain-insights-mcp
+    restart: unless-stopped
+    command: ["python", "-m", "mcp_server", "--host", "0.0.0.0", "--port", "8765"]
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      INSIGHTS_MCP_SECRET: ${INSIGHTS_MCP_SECRET:?run tools/make_rain_keys.py}
+      INSIGHTS_APPS_DIR: /rain/apps
+    volumes:
+      - ./config/insights-apps:/rain/apps:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket,sys; socket.create_connection(('127.0.0.1', 8765), 3).close()"]
+      interval: 10s
+      timeout: 5s
+      start_period: 15s
+      retries: 6
+
+  insights-server:
+    build: ./dif-insights-server-agents
+    image: rain-insights-server:local
+    container_name: rain-insights-server
+    restart: unless-stopped
+    depends_on:
+      insights-mcp:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8091:8080"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      INSIGHTS_MCP_URL: http://insights-mcp:8765/mcp
+      INSIGHTS_MCP_SECRET: ${INSIGHTS_MCP_SECRET:?run tools/make_rain_keys.py}
+      INSIGHTS_HOST: 0.0.0.0
+      INSIGHTS_PORT: "8080"
+      # the RAIN app profile is generated outside the repo (tools/build_rain_app.py) and mounted below
+      INSIGHTS_APPS_DIR: /rain/apps
+      # two builds side by side: client rain = PRD v0.4 (11 personas), client rain_v02 = PRD v0.2 (7 personas)
+      INSIGHTS_CLIENT_APPS: rain:rain,rain_v02:rain_v02
+      INSIGHTS_API_KEYS_FILE: /rain/keys.yaml
+      # where each client's data and KAG live: the Insights API database (read-only login, Fernet key shared with the API)
+      INSIGHTS_APIDB_URL: postgresql://rain_apidb_ro:${RAIN_APIDB_RO_PASSWORD:?run tools/setup_rain_apidb.py}@host.docker.internal:5432/rain_ultramaster
+      INSIGHTS_APIDB_ENCRYPTION_KEY: ${ENCRYPTION_KEY:?run tools/setup_rain_apidb.py}
+      # language model (Anthropic through its OpenAI-compatible endpoint; the root .env leaves the base URL empty)
+      INSIGHTS_LLM_PROVIDER: ${INSIGHTS_LLM_PROVIDER:-openai_compat}
+      INSIGHTS_LLM_BASE_URL: ${INSIGHTS_LLM_BASE_URL:-https://api.anthropic.com/v1}
+      INSIGHTS_LLM_MODEL: ${INSIGHTS_LLM_MODEL:-claude-sonnet-4-6}
+      INSIGHTS_LLM_MODEL_FAST: ${INSIGHTS_LLM_MODEL_FAST:-claude-haiku-4-5}
+      INSIGHTS_LLM_MODEL_STRONG: ${INSIGHTS_LLM_MODEL_STRONG:-${INSIGHTS_LLM_MODEL:-claude-sonnet-4-6}}
+      INSIGHTS_LLM_API_KEY: ${INSIGHTS_LLM_API_KEY:-${ANTHROPIC_API_KEY:?set ANTHROPIC_API_KEY in .env}}
+      INSIGHTS_LLM_STRUCTURED_OUTPUT: ${INSIGHTS_LLM_STRUCTURED_OUTPUT:-none}
+      INSIGHTS_LLM_TIMEOUT_S: ${INSIGHTS_LLM_TIMEOUT_S:-240}
+      INSIGHTS_OTEL_EXPORTER: none
+      INSIGHTS_AUDIT_FILE: /var/log/insights/audit.jsonl
+      # debugging: one readable line per pipeline stage on `docker logs rain-insights-server` (INSIGHTS_CONSOLE_STAGES=on)
+      INSIGHTS_CONSOLE_STAGES: ${INSIGHTS_CONSOLE_STAGES:-off}
+    volumes:
+      - ./config/insights-apps:/rain/apps:ro
+      - ./config/keys.local.yaml:/rain/keys.yaml:ro
+      - auditlog:/var/log/insights
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8080/health/ready', timeout=4).status == 200 else 1)"]
+      interval: 15s
+      timeout: 6s
+      start_period: 30s
+      retries: 5
+
+  insights-api:
+    build: ./insights-api
+    image: rain-insights-api:local
+    container_name: rain-insights-api
+    restart: unless-stopped
+    depends_on:
+      insights-server:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8000:8000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    # OPTIONAL SHIM (see tools/container/rain_api_shim.py): insights-api HEAD never calls its own ask_insights_server, so /api/ask
+    # answers HTTP 500 for Insights-Server clients. The shim routes them to it, in memory, without changing the repo. To run the
+    # API exactly as shipped, delete `command:` and the shim volume below.
+    command: ["uvicorn", "rain_api_shim:app", "--host", "0.0.0.0", "--port", "8000"]
+    volumes:
+      - ./tools/container/rain_api_shim.py:/shim/rain_api_shim.py:ro
+    environment:
+      PYTHONPATH: /app:/shim
+      APP_ENV: development
+      DATABASE_URL: postgresql://rain_api:${RAIN_API_DB_PASSWORD:?run tools/setup_rain_apidb.py}@host.docker.internal:5432/rain_ultramaster
+      DB_POOL_MIN_SIZE: "1"
+      DB_POOL_MAX_SIZE: "5"
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY:?run tools/setup_rain_apidb.py}
+      JWT_SECRET: ${JWT_SECRET:?run tools/setup_rain_apidb.py}
+      JWT_ISSUER: insights-api
+      ADMIN_USERNAME: admin
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?run tools/setup_rain_apidb.py}
+      ALLOWED_ORIGINS: http://localhost:5173,http://localhost:3000
+      ACCESS_TOKEN_TTL_MIN: "15"
+      REFRESH_TOKEN_TTL_DAYS: "14"
+      REFRESH_COOKIE_NAME: insights_refresh
+      REFRESH_COOKIE_SAMESITE: strict
+      # /api/ask for clients "rain" (PRD v0.4) and "rain_v02" (PRD v0.2) is answered live by the Insights Server
+      INSIGHTS_SERVER_URL: http://insights-server:8080
+      INSIGHTS_SERVER_APPS: rain:rain,rain_v02:rain_v02
+      INSIGHTS_SERVER_TIMEOUT_S: "120"
+      INSIGHTS_SERVER_KEY_RAIN_CEO: ${INSIGHTS_SERVER_KEY_RAIN_CEO:?run tools/make_rain_keys.py}
+      INSIGHTS_SERVER_KEY_RAIN_CMO: ${INSIGHTS_SERVER_KEY_RAIN_CMO:?}
+      INSIGHTS_SERVER_KEY_RAIN_HARGROVE: ${INSIGHTS_SERVER_KEY_RAIN_HARGROVE:?}
+      INSIGHTS_SERVER_KEY_RAIN_CIO: ${INSIGHTS_SERVER_KEY_RAIN_CIO:?}
+      INSIGHTS_SERVER_KEY_RAIN_STATE: ${INSIGHTS_SERVER_KEY_RAIN_STATE:?}
+      INSIGHTS_SERVER_KEY_RAIN_BELL: ${INSIGHTS_SERVER_KEY_RAIN_BELL:?}
+      INSIGHTS_SERVER_KEY_RAIN_CHW: ${INSIGHTS_SERVER_KEY_RAIN_CHW:?}
+      INSIGHTS_SERVER_KEY_RAIN_HOLLOWAY: ${INSIGHTS_SERVER_KEY_RAIN_HOLLOWAY:?}
+      INSIGHTS_SERVER_KEY_RAIN_ACCESS: ${INSIGHTS_SERVER_KEY_RAIN_ACCESS:?}
+      INSIGHTS_SERVER_KEY_RAIN_BROOKS: ${INSIGHTS_SERVER_KEY_RAIN_BROOKS:?}
+      INSIGHTS_SERVER_KEY_RAIN_OKAFOR: ${INSIGHTS_SERVER_KEY_RAIN_OKAFOR:?}
+      # PRD v0.2 personas (client rain_v02)
+      INSIGHTS_SERVER_KEY_RAIN2_MARTINEZ: ${INSIGHTS_SERVER_KEY_RAIN2_MARTINEZ:?run tools/make_rain_keys.py}
+      INSIGHTS_SERVER_KEY_RAIN2_BROOKS: ${INSIGHTS_SERVER_KEY_RAIN2_BROOKS:?run tools/make_rain_keys.py}
+      INSIGHTS_SERVER_KEY_RAIN2_HOLLOWAY: ${INSIGHTS_SERVER_KEY_RAIN2_HOLLOWAY:?run tools/make_rain_keys.py}
+      INSIGHTS_SERVER_KEY_RAIN2_OKAFOR: ${INSIGHTS_SERVER_KEY_RAIN2_OKAFOR:?run tools/make_rain_keys.py}
+      INSIGHTS_SERVER_KEY_RAIN2_HARGROVE: ${INSIGHTS_SERVER_KEY_RAIN2_HARGROVE:?run tools/make_rain_keys.py}
+      INSIGHTS_SERVER_KEY_RAIN2_BELL: ${INSIGHTS_SERVER_KEY_RAIN2_BELL:?run tools/make_rain_keys.py}
+      INSIGHTS_SERVER_KEY_RAIN2_LEE: ${INSIGHTS_SERVER_KEY_RAIN2_LEE:?run tools/make_rain_keys.py}
+
+volumes:
+  auditlog:

@@ -1,0 +1,72 @@
+# PROPOSED / UNCONFIRMED access model for the RAIN Insights app, PRD v0.2 (section 2: "Expanded to 7 roles; needs validation").
+#
+# The 7 personas of PRD v0.2, one Insights Server role each. Ids are rain2_<surname> so that they can sit beside the 11 personas
+# of the first (PRD v0.4) build in the same Insights API database. Each role reads only the table groups listed here; the database
+# enforces it (one NOLOGIN Postgres role per role, SELECT on those tables only: tools/setup_rain_db_access.py).
+#
+# The PRD does not give an access matrix. What it says, and how it is read here:
+#   BR-09  "Users see only their scope: state users see aggregates and de-identified drill-downs ...; clinic users see their own patients."
+#   NFR-03 "Role-based access by scope (state, clinic, panel) ... least-privilege defaults"
+#   A4     "Small numbers in an aggregate view (fewer than 11 patients): suppress the cell."
+# NOT enforced yet (needs row filters / masks and a reviewed access model): one-site scope (Hargrove, Brooks), own-panel scope
+# (Okafor), own-record scope (Martinez), the <11 suppression. Table-level grants are the only enforcement; the state seat is
+# therefore limited to county / site tables that hold no person-level column (build_rain_app.py refuses to build otherwise).
+groups:
+  scheduling:  [schedule, slot, appointment, reminder_message, contact_preference, no_show_rate, eligibility_check]
+  patients:    [patient]
+  sites:       [clinic_site, provider]
+  site_list:   [clinic_site]          # no person-level column (provider holds clinician names, so the state seat does not get it)
+  travel:      [travel_time]          # carries patient_id and patient_zcta: patient-level
+  clinical:    [encounter, condition, medication, rpm_reading, sdoh_screening]
+  risk:        [risk_score, outreach_task]
+  utilization: [claim]
+  county:      [county_metric, broadband_coverage]
+  open_slots:  [slot, schedule, clinic_site, provider]   # what a patient may see: when and where, never another patient's rows
+  coverage:    [eligibility_check]
+
+personas:
+  rain2_martinez:
+    name: Rosa Martínez
+    title: Rural patient
+    use_case: UC-01
+    scope: Own record (row filter not enforced yet); limited to open slots and sites
+    # PRD: patients book, confirm or switch to telehealth by SMS or voice. The Insights app is not their channel; this seat is the
+    # closest safe stand-in: open slots and sites only, no table that holds another patient's rows.
+    groups: [open_slots]
+  rain2_brooks:
+    name: Kayla Brooks
+    title: Clinic scheduler / front desk
+    use_case: UC-01
+    scope: One site schedule (site filter not enforced yet)
+    groups: [scheduling, patients, sites, travel]
+  rain2_holloway:
+    name: Denise Holloway
+    title: Community health worker (CHW) / care coordinator
+    use_case: UC-01, UC-02
+    scope: Assigned patients (assignment filter not enforced yet)
+    groups: [risk, scheduling, patients, sites, travel, clinical, county]
+  rain2_okafor:
+    name: Dr. Samuel Okafor
+    title: Provider (physician, NP, PA)
+    use_case: UC-01, UC-02
+    scope: Own panel (panel filter not enforced yet)
+    groups: [scheduling, patients, sites, clinical, risk]
+  rain2_hargrove:
+    name: Dr. Linda Hargrove
+    title: Clinic medical / quality director
+    use_case: UC-02
+    scope: One site (site filter not enforced yet)
+    groups: [patients, sites, clinical, risk, utilization, scheduling, county]
+  rain2_bell:
+    name: Marcus Bell
+    title: State RHTP program manager
+    use_case: UC-02
+    scope: State
+    aggregate_only: true   # BR-09: aggregates; only tables without person-level columns (county and site level)
+    groups: [county, site_list]
+  rain2_lee:
+    name: Hannah Lee
+    title: Payer / Medicaid MCO analyst (phase 2)
+    use_case: Phase 2 (eligibility status in UC-01)
+    scope: Plan members, eligibility status only; outcome roll-ups are phase 2 and need views that do not exist yet
+    groups: [coverage, county]

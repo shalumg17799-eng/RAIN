@@ -1,0 +1,5 @@
+# PRD v0.4 build (the first one): the databases are the ones the user's root .env names (rain_local / rain-local-kag).
+# Nothing here overrides them. NO TOOL MAY WIPE THESE (tools/common.py::protected_databases).
+use_case: rain-local
+app: rain
+client: rain

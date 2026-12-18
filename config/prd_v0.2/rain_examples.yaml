@@ -1,0 +1,77 @@
+# Question -> SQL anchors for the Insights Server's query generator (shown as few-shot only when the question's tables are inside
+# the caller's entitled schema slice). SOURCE for config/insights-apps/rain_v02/examples.yaml, written by tools/build_rain_app.py.
+#
+# PROVENANCE, stated plainly: drafted by Claude from the PRD v0.2 questions (UC-01: which patients are likely to miss an
+# appointment, which open slots fit them, which visits can switch to telehealth; UC-02: which patients are rising risk, where are the
+# county-level gaps) and EXECUTED against rain_v02 at build time (tools/build_rain_app.py refuses to write the app if one fails to run
+# or returns no row). They have NOT had a human PRD review; the reviewer field says so. The PRD names metrics (M-01 .. M-08) whose
+# denominators the factory data does not carry (e.g. ED visits per 1,000 needs a panel size): those are left out, not invented.
+
+# Router exemplars: sentences the router compares a question with to decide it is a data question.
+router_exemplars:
+  - how many open slots are there by clinic site
+  - what is the no show rate by visit type
+  - which patients are high risk and have an open outreach task
+  - how many visits are telehealth versus in person
+  - which patients have inactive or lapsed coverage
+  - how many patients live more than 60 minutes from their clinic
+  - which patients have reminders that were not confirmed
+  - how many patients are in each risk tier
+  - how many emergency department visits and what allowed spend do the claims show
+  - how many high risk patients had an emergency visit
+  - which patients have a home blood pressure reading of 180 over 110 or more
+  - which social needs do patients report most often
+  - which counties have the lowest broadband coverage
+  - what are the preferred contact channels of our patients
+  - which providers have the most booked appointments
+
+examples:
+  - question: How many open slots are there by clinic site?
+    sql: >-
+      SELECT c.site_name, COUNT(*) AS open_slot_count
+      FROM slot s JOIN schedule sc ON sc.schedule_id = s.schedule_id JOIN clinic_site c ON c.clinic_site_id = sc.clinic_site_id
+      WHERE s.status = 'open' GROUP BY c.site_name ORDER BY open_slot_count DESC, c.site_name LIMIT 10
+    note: slot.status is open or booked; a slot belongs to a schedule, and a schedule to a provider and a clinic site.
+  - question: What is the no show rate by visit type?
+    sql: >-
+      SELECT visit_type, SUM(no_show_count) AS no_show_count, SUM(scheduled_count) AS scheduled_count,
+             ROUND(100.0 * SUM(no_show_count) / NULLIF(SUM(scheduled_count), 0), 1) AS no_show_percent
+      FROM no_show_rate WHERE visit_type IS NOT NULL GROUP BY visit_type ORDER BY no_show_percent DESC NULLS LAST
+    note: no_show_rate holds per-patient counts per visit type; the rate is the ratio of the sums, not an average of rates.
+  - question: How many visits are telehealth and how many are in person?
+    sql: SELECT visit_mode, COUNT(*) AS appointment_count FROM appointment WHERE visit_mode IS NOT NULL GROUP BY visit_mode ORDER BY appointment_count DESC
+    note: appointment.visit_mode is 'in person' or 'telehealth'.
+  - question: Which high risk patients have an open outreach task?
+    sql: >-
+      SELECT t.patient_id, r.risk_tier, t.task_type, t.priority_score, t.reason_summary
+      FROM outreach_task t JOIN risk_score r ON r.patient_id = t.patient_id
+      WHERE r.risk_tier = 'High' AND t.status = 'open' ORDER BY t.priority_score DESC NULLS LAST LIMIT 20
+    note: risk_score.risk_tier is High or Rising; outreach_task.status is open, left_message or closed. Person-level, so only roles entitled to both tables get it.
+  - question: How many patients are in each risk tier?
+    sql: SELECT risk_tier, COUNT(DISTINCT patient_id) AS patient_count FROM risk_score WHERE risk_tier IS NOT NULL GROUP BY risk_tier ORDER BY patient_count DESC
+    note: "A patient can have more than one risk_score row (one per model run): count distinct patients."
+  - question: How many patients have inactive or lapsed coverage?
+    sql: >-
+      SELECT coverage_status, COUNT(DISTINCT patient_id) AS patient_count
+      FROM eligibility_check WHERE coverage_status IN ('inactive', 'lapsed') GROUP BY coverage_status ORDER BY patient_count DESC
+    note: eligibility_check.coverage_status is active, inactive or lapsed.
+  - question: How many patients live more than 60 minutes from their clinic site?
+    sql: SELECT COUNT(DISTINCT patient_id) AS patient_count FROM travel_time WHERE drive_minutes > 60
+    note: travel_time.drive_minutes is the drive time from the patient's ZIP area to a clinic site; more than 60 minutes is the PRD's long drive.
+  - question: What is the total allowed spend and how many emergency department visits do the claims show?
+    sql: >-
+      SELECT SUM(allowed_amount) AS total_allowed_spend, COUNT(*) FILTER (WHERE ed_flag) AS emergency_visit_count,
+             COUNT(*) FILTER (WHERE admission_flag) AS admission_count
+      FROM claim
+    note: claim carries ed_flag, avoidable_ed_flag and admission_flag per claim.
+  - question: Which social needs do patients report most often?
+    sql: >-
+      SELECT domain, COUNT(*) AS screening_count FROM sdoh_screening WHERE domain IS NOT NULL
+      GROUP BY domain ORDER BY screening_count DESC
+    note: sdoh_screening.domain is one of the core social-need domains (housing, food, transportation, utilities, safety).
+  - question: How many high risk patients had an emergency department visit?
+    sql: >-
+      SELECT COUNT(DISTINCT r.patient_id) AS high_risk_patients_with_ed_visit
+      FROM risk_score r JOIN claim c ON c.patient_id = r.patient_id
+      WHERE r.risk_tier = 'High' AND c.ed_flag
+    note: "Emergency department visits are claim rows with ed_flag true (admission_flag marks admissions). encounter has no emergency flag: do not infer emergencies from encounter_type."

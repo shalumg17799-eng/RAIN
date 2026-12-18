@@ -1,0 +1,7 @@
+# PRD v0.2 build (7 personas): ADDITIVE. Its own Postgres database, Neo4j database, builder use case, Insights app and client,
+# so the v0.4 KAG and data (rain-local-kag / rain_local) are never touched.
+use_case: rain-v02
+app: rain_v02
+client: rain_v02
+pg_db: rain_v02
+kag_db: rain-v02-kag
